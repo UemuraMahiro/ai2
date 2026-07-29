@@ -1,0 +1,304 @@
+/* モバイル対応 (FR-032, SC-003): 最小画面幅 320px を想定したレイアウト */
+* {
+  box-sizing: border-box;
+}
+
+:root {
+  --color-primary: #3b6fd8;
+  --color-primary-dark: #2d56ab;
+  --color-danger: #d9534f;
+  --color-danger-dark: #b3392f;
+  --color-border: #dfe3e8;
+  --color-bg: #f4f6f9;
+  --color-surface: #ffffff;
+  --color-text: #24292f;
+  --color-muted: #6b7280;
+  --radius: 6px;
+  --shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  min-width: 320px;
+  background: var(--color-bg);
+  color: var(--color-text);
+}
+
+h1 {
+  font-size: 1.4rem;
+  margin: 0 0 12px;
+}
+
+.page {
+  padding: 16px;
+  max-width: 100%;
+}
+
+.navbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+  padding: 10px 16px;
+  background: var(--color-surface);
+  border-bottom: 1px solid var(--color-border);
+  box-shadow: var(--shadow);
+}
+
+.navbar a {
+  color: var(--color-text);
+  text-decoration: none;
+  padding: 6px 10px;
+  border-radius: var(--radius);
+  font-size: 0.95rem;
+}
+
+.navbar a:hover {
+  background: var(--color-bg);
+}
+
+.navbar button {
+  margin-left: auto;
+}
+
+form,
+.task-form,
+.wbs-editor form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-width: 560px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  padding: 16px;
+  margin-bottom: 16px;
+  box-shadow: var(--shadow);
+}
+
+.task-form-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.task-form-row > div {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+label {
+  font-size: 0.85rem;
+  color: var(--color-muted);
+}
+
+input,
+select,
+textarea,
+button {
+  font-size: 0.95rem;
+  padding: 7px 10px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  background: var(--color-surface);
+  color: var(--color-text);
+}
+
+input[type="date"] {
+  min-width: 130px;
+}
+
+textarea {
+  font-family: inherit;
+  resize: vertical;
+}
+
+button {
+  cursor: pointer;
+  border-color: var(--color-border);
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+button:hover {
+  background: var(--color-bg);
+}
+
+button.btn-primary {
+  background: var(--color-primary);
+  border-color: var(--color-primary);
+  color: #fff;
+}
+
+button.btn-primary:hover {
+  background: var(--color-primary-dark);
+  border-color: var(--color-primary-dark);
+}
+
+button.btn-danger {
+  background: var(--color-danger);
+  border-color: var(--color-danger);
+  color: #fff;
+}
+
+button.btn-danger:hover {
+  background: var(--color-danger-dark);
+  border-color: var(--color-danger-dark);
+}
+
+.task-list {
+  list-style: none;
+  padding: 0;
+}
+
+.task-list li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 8px;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.task-table,
+.wbs-table {
+  border-collapse: collapse;
+  width: 100%;
+  background: var(--color-surface);
+  border-radius: var(--radius);
+  overflow-x: auto;
+  display: block;
+  box-shadow: var(--shadow);
+}
+
+.task-table th,
+.task-table td,
+.wbs-table th,
+.wbs-table td {
+  border-bottom: 1px solid var(--color-border);
+  border-right: 1px solid var(--color-border);
+  padding: 8px 10px;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.task-table thead th,
+.wbs-table thead th {
+  background: #eef2f8;
+  color: var(--color-muted);
+  font-weight: 600;
+  position: sticky;
+  top: 0;
+}
+
+.task-table tbody tr:hover,
+.wbs-table tbody tr:hover {
+  background: #f7f9fc;
+}
+
+.wbs-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 12px;
+}
+
+.wbs-toolbar label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.wbs-table-wrapper {
+  overflow-x: auto;
+  border-radius: var(--radius);
+}
+
+.wbs-gantt-cell {
+  min-width: 0;
+  padding: 0 !important;
+  vertical-align: middle;
+}
+
+.gantt-header {
+  position: relative;
+  height: 28px;
+  background: #eef2f8;
+}
+
+.gantt-month-tick {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  border-left: 1px solid #c3cbd6;
+  padding: 4px 4px 0;
+  font-size: 0.7rem;
+  color: var(--color-muted);
+  white-space: nowrap;
+}
+
+.gantt-bar-track {
+  position: relative;
+  height: 28px;
+  background-color: #fafbfc;
+  background-image: repeating-linear-gradient(
+    to right,
+    #e6e9ee 0,
+    #e6e9ee 1px,
+    transparent 1px,
+    transparent 100%
+  );
+}
+
+.gantt-bar {
+  position: absolute;
+  top: 6px;
+  height: 16px;
+  border-radius: 3px;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.08);
+}
+
+.leave-date-list {
+  list-style: none;
+  padding: 0;
+  margin: 8px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.leave-date-list li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.task-filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 12px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  padding: 10px;
+}
+
+@media (max-width: 480px) {
+  .navbar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .navbar button {
+    margin-left: 0;
+  }
+
+  .task-list li {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

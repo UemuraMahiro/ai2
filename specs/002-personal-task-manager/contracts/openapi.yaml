@@ -1,0 +1,541 @@
+openapi: "3.0.3"
+info:
+  title: 個人向けタスク管理アプリ API
+  version: "1.6"
+  description: >
+    個人向けタスク管理アプリの REST API 契約。
+    仕様: specs/002-personal-task-manager/spec.md (v1.5)。
+    認証はサーバーサイドセッション + HttpOnly Cookie（後発ログイン優先 FR-004）。
+    セッション Cookie はブラウザセッション Cookie（persistent=false）で発行しサーバー側で 24 時間後に自動失効（FR-036）。
+    スケジュール管理・WBS（Task の parent_id による階層ビュー）・稼働日設定・国民の祝日設定を含む。
+    v1.6: WBS を独立エンティティ(WbsItem)から Task 階層のビューへ統合。工数(man_days)は
+    開始予定日・完了予定日から自動算出する方式に変更（ユーザー入力不可）。
+
+servers:
+  - url: http://localhost:8000
+    description: ローカル開発サーバー
+
+tags:
+  - name: auth
+    description: 認証・アカウント
+  - name: tasks
+    description: タスク管理
+  - name: wbs
+    description: WBS（作業分解構成）管理
+  - name: calendar
+    description: 稼働日・祝日・有給設定
+
+paths:
+  /api/auth/signup:
+    post:
+      tags: [auth]
+      summary: アカウント作成 (FR-001, FR-002)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/Credentials"
+      responses:
+        "201":
+          description: 作成成功・ログイン状態
+          headers:
+            Set-Cookie:
+              schema: { type: string }
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/UserPublic" }
+        "409":
+          description: ユーザー名重複 (FR-001)
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Error" }
+        "422":
+          description: バリデーションエラー
+
+  /api/auth/login:
+    post:
+      tags: [auth]
+      summary: ログイン (FR-003, FR-004 後発ログイン優先)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/Credentials" }
+      responses:
+        "200":
+          description: ログイン成功・旧セッションは即時無効化（FR-004）
+          headers:
+            Set-Cookie:
+              schema: { type: string }
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/UserPublic" }
+        "401":
+          description: 認証失敗 (FR-003)
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Error" }
+
+  /api/auth/logout:
+    post:
+      tags: [auth]
+      summary: ログアウト
+      security:
+        - sessionAuth: []
+      responses:
+        "204":
+          description: ログアウト成功
+
+  /api/auth/password:
+    put:
+      tags: [auth]
+      summary: パスワード更新 (FR-018, FR-019 全セッション無効化)
+      security:
+        - sessionAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [current_password, new_password]
+              properties:
+                current_password:
+                  type: string
+                new_password:
+                  type: string
+                  minLength: 8
+      responses:
+        "204":
+          description: 更新成功・全セッション無効化
+        "401":
+          description: 現在のパスワード不一致 (FR-018)
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Error" }
+
+  /api/tasks:
+    get:
+      tags: [tasks]
+      summary: タスク一覧・検索・フィルタ・ソート (FR-008, FR-012, FR-014, FR-015, FR-016, FR-017)
+      security:
+        - sessionAuth: []
+      parameters:
+        - name: q
+          in: query
+          schema: { type: string }
+          description: タイトルキーワード検索 (FR-014)
+        - name: task_id
+          in: query
+          schema: { type: string }
+          description: タスク ID 検索 (FR-015)
+        - name: completed
+          in: query
+          schema: { type: boolean }
+          description: 完了状態フィルタ (FR-016)
+        - name: priority
+          in: query
+          schema: { $ref: "#/components/schemas/Priority" }
+          description: 優先度フィルタ (FR-016)
+        - name: sort
+          in: query
+          schema:
+            type: string
+            enum: [priority]
+          description: "ソート順（priority: 高⇒中⇒低 FR-012）"
+      responses:
+        "200":
+          description: 自分のタスクのみ返す (FR-020)。完了タスクは progress_display を含む (FR-013)
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { $ref: "#/components/schemas/Task" }
+        "401":
+          description: 未認証
+    post:
+      tags: [tasks]
+      summary: タスク登録 (FR-005, FR-006, FR-011, FR-021)
+      security:
+        - sessionAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/TaskInput" }
+      responses:
+        "201":
+          description: 登録成功（ID 付きで返す FR-021）
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Task" }
+        "422":
+          description: バリデーションエラー（タイトル空 FR-023・日付前後関係等）
+
+  /api/tasks/{taskId}:
+    parameters:
+      - name: taskId
+        in: path
+        required: true
+        schema: { type: string }
+        description: タスク UUID (FR-021)
+    get:
+      tags: [tasks]
+      summary: タスク取得 (FR-008, FR-021)
+      security:
+        - sessionAuth: []
+      responses:
+        "200":
+          description: タスク取得成功
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Task" }
+        "403":
+          description: 他ユーザーのタスク (FR-020)
+        "500":
+          description: 存在しない ID（内部処理エラー FR-022）
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/InternalError" }
+    put:
+      tags: [tasks]
+      summary: タスク編集 (FR-009)
+      security:
+        - sessionAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/TaskInput" }
+      responses:
+        "200":
+          description: 編集成功
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Task" }
+        "403":
+          description: 他ユーザーのタスク (FR-020)
+        "422":
+          description: バリデーションエラー（日付前後関係等）
+        "500":
+          description: 存在しない ID（内部処理エラー FR-022）
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/InternalError" }
+    delete:
+      tags: [tasks]
+      summary: タスク削除 (FR-010)
+      security:
+        - sessionAuth: []
+      responses:
+        "204":
+          description: 削除成功
+        "403":
+          description: 他ユーザーのタスク (FR-020)
+        "500":
+          description: 存在しない ID（内部処理エラー FR-022）
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/InternalError" }
+
+  /api/tasks/{taskId}/completion:
+    parameters:
+      - name: taskId
+        in: path
+        required: true
+        schema: { type: string }
+    patch:
+      tags: [tasks]
+      summary: 完了状態の切替・チェックボックス完了 (FR-007, FR-033)
+      description: >
+        completed=true かつ end_date_actual が未設定の場合、当日の日付を end_date_actual に自動保存する（FR-033）。
+        既存の end_date_actual がある場合は上書きしない（FR-033 Edge Case）。
+      security:
+        - sessionAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [completed]
+              properties:
+                completed:
+                  type: boolean
+                  description: "true=完了, false=未完了"
+      responses:
+        "200":
+          description: 状態変更成功
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Task" }
+        "403":
+          description: 他ユーザーのタスク (FR-020)
+        "500":
+          description: 存在しない ID（内部処理エラー FR-022）
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/InternalError" }
+
+  /api/wbs:
+    get:
+      tags: [wbs]
+      summary: WBS 一覧取得（ログインユーザーの全タスクを階層順に返す） (FR-024)
+      description: >
+        WBS はタスクを最上位の管理単位として階層管理するビュー（v1.6）。
+        タスク自身の parent_id で階層を表現し、親タスクの直後に子タスクを
+        深さ優先で並べて返す。専用の永続化エンティティは持たない。
+      security:
+        - sessionAuth: []
+      responses:
+        "200":
+          description: 階層順に並んだタスクの一覧（期限色・工数情報含む）
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { $ref: "#/components/schemas/Task" }
+
+  /api/wbs/export:
+    get:
+      tags: [wbs]
+      summary: WBS を Excel (.xlsx) にエクスポート (FR-026, FR-027, FR-028)
+      description: >
+        WBS 画面の表示内容（タスク一覧 + 指定年の1年分の線表）をそのまま出力する。
+        固定列（タスクID/優先度/タスク名/工数（人日）/開始予定日/完了予定日/
+        開始日(実績)/完了日(実績)）に続けて、指定年の 1/1〜12/31 を1日単位の列として並べ、
+        各タスクの予定期間に該当する日セルを期限状態の色（黄=FR-027, 赤=FR-028, 通常=青）で
+        塗りつぶし、画面上の線表（ガントチャート）を再現する。階層インデントは US6#7 準拠。
+      security:
+        - sessionAuth: []
+      parameters:
+        - name: year
+          in: query
+          required: false
+          description: 線表を描画する年（未指定時はサーバーの今日時点の年）
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: .xlsx ファイルを返す。期限色分け・階層インデント・1年分の日次線表を含む
+          content:
+            application/vnd.openxmlformats-officedocument.spreadsheetml.sheet:
+              schema:
+                type: string
+                format: binary
+
+  /api/users/me/calendar-settings:
+    get:
+      tags: [calendar]
+      summary: 稼働日設定取得 (FR-029, FR-030, FR-034)
+      security:
+        - sessionAuth: []
+      responses:
+        "200":
+          description: 現在の稼働日設定を返す
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/CalendarSetting" }
+    put:
+      tags: [calendar]
+      summary: 稼働日設定更新 (FR-029, FR-030, FR-034)
+      security:
+        - sessionAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/CalendarSetting" }
+      responses:
+        "200":
+          description: 更新成功
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/CalendarSetting" }
+        "422":
+          description: バリデーションエラー
+
+components:
+  securitySchemes:
+    sessionAuth:
+      type: apiKey
+      in: cookie
+      name: session_id
+
+  schemas:
+    Credentials:
+      type: object
+      required: [username, password]
+      properties:
+        username:
+          type: string
+          minLength: 3
+          maxLength: 20
+          pattern: "^[A-Za-z0-9]+$"
+        password:
+          type: string
+          minLength: 8
+
+    Priority:
+      type: string
+      enum: [high, medium, low]
+
+    ProgressDisplay:
+      type: object
+      description: 完了タスクの進捗表示情報 (FR-013)
+      properties:
+        label:
+          type: string
+          description: "例: '3日遅れ', '計画通り', '2日巻き'"
+        color:
+          type: string
+          enum: [red, normal, green]
+
+    TaskInput:
+      type: object
+      required: [title]
+      properties:
+        title:
+          type: string
+          minLength: 1
+          maxLength: 100
+        description:
+          type: string
+          maxLength: 1000
+          nullable: true
+          description: タスクの説明・メモ（FR-035）。任意・0〜1000文字・ null ・空文字を許容
+        priority:
+          $ref: "#/components/schemas/Priority"
+        start_date_planned:
+          type: string
+          format: date
+          nullable: true
+        end_date_planned:
+          type: string
+          format: date
+          nullable: true
+        start_date_actual:
+          type: string
+          format: date
+          nullable: true
+        end_date_actual:
+          type: string
+          format: date
+          nullable: true
+          description: 入力があれば completed=true に自動設定 (FR-007)
+        parent_id:
+          type: string
+          nullable: true
+          description: >
+            WBS 上の親タスク UUID。null でルート項目（FR-024）。
+            存在しない ID は 500（内部処理エラー FR-022）、他ユーザーのタスクは 403（FR-020）。
+
+    Task:
+      type: object
+      properties:
+        id:
+          type: string
+          description: UUID = タスク ID (FR-021)
+        owner_id:
+          type: string
+        title:
+          type: string
+        description:
+          type: string
+          nullable: true
+          description: タスクの説明・メモ（FR-035）
+        priority:
+          $ref: "#/components/schemas/Priority"
+        start_date_planned:
+          type: string
+          format: date
+          nullable: true
+        end_date_planned:
+          type: string
+          format: date
+          nullable: true
+        start_date_actual:
+          type: string
+          format: date
+          nullable: true
+        end_date_actual:
+          type: string
+          format: date
+          nullable: true
+        completed:
+          type: boolean
+        parent_id:
+          type: string
+          nullable: true
+          description: WBS 上の親タスク UUID。null はルート項目（FR-024）
+        man_days:
+          type: number
+          nullable: true
+          description: >
+            工数（人日）。読取専用・自動算出（FR-025）。
+            start_date_planned と end_date_planned が両方設定されている場合のみ、
+            稼働日設定（土日・国民の祝日・有給）に基づき計算する。いずれか未設定なら null。
+        deadline_color:
+          type: string
+          enum: [yellow, red, normal]
+          description: "FR-027: 1日前/当日=yellow, FR-028: 超過=red, それ以外=normal"
+        progress_display:
+          nullable: true
+          description: 完了タスクのみ。未完了または終了予定日未設定の場合は null (FR-013)
+          allOf:
+            - $ref: "#/components/schemas/ProgressDisplay"
+        created_at:
+          type: string
+          format: date-time
+        updated_at:
+          type: string
+          format: date-time
+
+    CalendarSetting:
+      type: object
+      required: [weekends_enabled, national_holidays_enabled, paid_leave_dates]
+      properties:
+        weekends_enabled:
+          type: boolean
+          description: "true=土日も稼働日, false=土日を除外（FR-029）"
+        national_holidays_enabled:
+          type: boolean
+          description: "true=国民の祝日も稼働日, false=祝日を除外（FR-034）。weekends_enabled とは独立"
+        paid_leave_dates:
+          type: array
+          items:
+            type: string
+            format: date
+          description: 有給日の一覧。工数計算から除外（FR-030）
+          uniqueItems: true
+
+    UserPublic:
+      type: object
+      properties:
+        id:
+          type: string
+        username:
+          type: string
+        created_at:
+          type: string
+          format: date-time
+
+    Error:
+      type: object
+      properties:
+        code:
+          type: string
+        message:
+          type: string
+
+    InternalError:
+      type: object
+      description: 存在しない ID 参照時のエラー (FR-022)
+      properties:
+        code:
+          type: string
+          example: INTERNAL_ERROR
+        message:
+          type: string
+          example: 内部処理エラー
