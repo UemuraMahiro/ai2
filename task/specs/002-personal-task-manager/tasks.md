@@ -391,3 +391,14 @@ Task: "ログインページを frontend/src/pages/LoginPage.tsx に実装"
 - [X] T-R20 バックエンド統合テスト（`test_wbs_export.py`）の列インデックスを新レイアウトに合わせて更新、`TaskCompletionCheckbox.test.tsx` の `Task` フィクスチャに不足フィールドを追加
 
 **検証結果**: バックエンド 100/100 pytest 成功。フロントエンド TypeScript コンパイルエラー 0 件、Vitest 22/22 成功。
+
+### 開発環境整備・テストエビデンス整備（2026-07-29）
+
+**背景**: プロジェクト本体が `ai/` 直下から `ai/task/` 配下に移設されたことを確認した上で、「作業に関わる許可設定を自動承認にしてほしい」「テストのエビデンスを出してほしい」という要望に対応。
+
+- [X] T-R21 `.vscode/settings.json` に `chat.permissions.default` を追加しチャットの許可レベルを自動承認（`autoApprove`）に設定（新規セッションのデフォルト適用、既存セッションは手動切替が必要）
+- [X] T-R22 バックエンド（`backend/`）・フロントエンド（`frontend/`）の全テストを移設後のパス（`ai/task/`配下）で再実行し、実行結果を [docs/test-evidence-2026-07-29.md](../../docs/test-evidence-2026-07-29.md) に保存（カテゴリ別内訳・Red/Green分類を含む）
+
+**検証結果**: バックエンド pytest 100/100 成功（Red 0件）。フロントエンド Vitest 22/22 成功（Red 0件）、TypeScript コンパイルエラー 0 件。合計 122/122 Green。
+
+**未対応事項**: `chat.permissions.default` の変更は新規チャットセッションから有効。現行セッションへ即時反映するには、チャット入力欄の許可レベルドロップダウンからの手動切替、または新規セッション開始が必要。
