@@ -1,6 +1,6 @@
 ---
 description: "spec.md(機能仕様書)を仮想のお客様(設計書レビュー者)視点でレビューする"
-agent: speckit.design-reviewer
+agent: speckit.design-review
 argument-hint: "レビュー対象のfeature名やspec.mdのパス(省略時は.specify/feature.jsonのアクティブfeatureを使用)"
 ---
 

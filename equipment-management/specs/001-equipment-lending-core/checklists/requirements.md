@@ -1,37 +1,37 @@
-# Specification Quality Checklist: 備品の登録・一覧表示・貸出・返却と入力チェック・エラー表示(コア機能一式)
+# 仕様品質チェックリスト: 備品の登録・一覧表示・貸出・返却と入力チェック・エラー表示(コア機能一式)
 
-**Purpose**: Validate specification completeness and quality before proceeding to planning
-**Created**: 2026-08-18
-**Feature**: [spec.md](../spec.md)
+**目的**: 計画立案フェーズに進む前に、機能仕様書の完全性と品質を検証する
+**作成日**: 2026-08-18
+**対象機能**: [spec.md](../spec.md)
 
-## Content Quality
+## 内容の品質
 
-- [x] No implementation details (languages, frameworks, APIs)
-- [x] Focused on user value and business needs
-- [x] Written for non-technical stakeholders
-- [x] All mandatory sections completed
+- [x] 実装の詳細(言語・フレームワーク・API等)が含まれていない
+- [x] 利用者価値と業務ニーズに焦点を当てている
+- [x] 非技術者にも理解できる記述になっている
+- [x] 必須セクションがすべて記入済みである
 
-## Requirement Completeness
+## 要件の完全性
 
-- [x] No [NEEDS CLARIFICATION] markers remain
-- [x] Requirements are testable and unambiguous
-- [x] Success criteria are measurable
-- [x] Success criteria are technology-agnostic (no implementation details)
-- [x] All acceptance scenarios are defined
-- [x] Edge cases are identified
-- [x] Scope is clearly bounded
-- [x] Dependencies and assumptions identified
+- [x] [要確認]マーカーが残っていない
+- [x] 要件はテスト可能かつ曖昧さがない
+- [x] 成功基準は測定可能である
+- [x] 成功基準は技術非依存である(実装の詳細を含まない)
+- [x] すべての受入シナリオが定義されている
+- [x] エッジケースが洗い出されている
+- [x] スコープが明確に区切られている
+- [x] 依存関係と前提条件が明確化されている
 
-## Feature Readiness
+## 機能としての準備状況
 
-- [x] All functional requirements have clear acceptance criteria
-- [x] User scenarios cover primary flows
-- [x] Feature meets measurable outcomes defined in Success Criteria
-- [x] No implementation details leak into specification
+- [x] すべての機能要件に明確な受入基準がある
+- [x] 利用者シナリオが主要なフローを網羅している
+- [x] 成功基準に定義された測定可能な成果を満たしている
+- [x] 実装の詳細が仕様書に混入していない
 
-## Notes
+## 補足
 
-- 対象は要件整理シートのFR-1(備品一覧表示)・FR-2(備品登録)・FR-4(貸出)・FR-5(返却)・FR-7(入力チェック)・FR-8(エラー表示)。当初specs/002-input-validation-errorsとして分離作成したFR-7/8のUser Story・受入条件を、本フィーチャーにUser Story 3・4として統合し、1つのspecに集約した(002ディレクトリは削除済み)。
-- 高額備品承認(FR-13)・ログイン試行回数制限(FR-10)に依存する入力チェック項目は、それらの機能が未実装のためAssumptionsで明示的にスコープ外とした。
+- 対象は要件整理シートのFR-1(備品一覧表示)・FR-2(備品登録)・FR-4(貸出)・FR-5(返却)・FR-7(入力チェック)・FR-8(エラー表示)。当初specs/002-input-validation-errorsとして分離作成したFR-7/8のユーザーストーリー・受入条件を、本機能にユーザーストーリー3・4として統合し、1つのspecに集約した(002ディレクトリは削除済み)。
+- 高額備品承認(FR-13)・ログイン試行回数制限(FR-10)に依存する入力チェック項目は、それらの機能が未実装のため前提条件で明示的にスコープ外とした。
 - 全項目パス。`/speckit.clarify` または `/speckit.plan` に進める状態。
 
