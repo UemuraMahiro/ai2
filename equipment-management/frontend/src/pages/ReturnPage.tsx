@@ -1,0 +1,38 @@
+import { useState } from "react";
+import { ReturnForm, type ReturnFormValues } from "../components/ReturnForm";
+import { useRole } from "../App";
+import { ApiError, type ApiFieldError } from "../services/apiClient";
+import { returnEquipment } from "../services/lendingService";
+
+export function ReturnPage() {
+  const role = useRole();
+  const [errors, setErrors] = useState<ApiFieldError[]>([]);
+  const [completedEquipmentId, setCompletedEquipmentId] = useState<string | null>(null);
+
+  async function handleSubmit(values: ReturnFormValues) {
+    setErrors([]);
+    setCompletedEquipmentId(null);
+    try {
+      const result = await returnEquipment(
+        values.equipment_id,
+        { return_date: values.return_date },
+        role
+      );
+      setCompletedEquipmentId(result.equipment_id);
+    } catch (e) {
+      if (e instanceof ApiError) {
+        setErrors(e.errors);
+      } else {
+        setErrors([{ field: null, message: "システムエラーが発生しました" }]);
+      }
+    }
+  }
+
+  return (
+    <div>
+      <h1>返却</h1>
+      {completedEquipmentId && <p>返却処理が完了しました(備品ID: {completedEquipmentId})</p>}
+      <ReturnForm errors={errors} onSubmit={handleSubmit} />
+    </div>
+  );
+}

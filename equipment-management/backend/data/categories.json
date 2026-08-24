@@ -1,0 +1,14 @@
+[
+  {
+    "id": "cat-pc",
+    "name": "PC"
+  },
+  {
+    "id": "cat-monitor",
+    "name": "モニター"
+  },
+  {
+    "id": "cat-phone",
+    "name": "携帯電話"
+  }
+]

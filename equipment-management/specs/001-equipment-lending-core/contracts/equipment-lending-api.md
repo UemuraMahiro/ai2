@@ -168,9 +168,9 @@
 
 **レスポンス 400 Bad Request**: 入力チェックNG(必須項目未入力、`return_date` < `lending_date`)
 
-**レスポンス 404 Not Found**: `equipmentId`が存在しない、または対応する未返却の貸与記録が存在しない
+**レスポンス 404 Not Found**: `equipmentId`が存在しない
 
-**レスポンス 409 Conflict**: 対象備品が`status=lent`ではない(FR-010、在庫状態は変更されない)
+**レスポンス 409 Conflict**: 対象備品が`status=lent`ではない場合、または`status=lent`であってもLendStore側に対応する未返却の貸与記録が存在しない場合(FR-010、EqStore/LendStore二重ガードによる不整合検知。在庫状態は変更されない)
 
 **レスポンス 403 Forbidden**: `X-User-Role`が`dept_manager`の場合(FR-004a、返却処理は`admin`のみ可)
 
