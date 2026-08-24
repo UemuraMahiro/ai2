@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
+import { useRole } from "../App";
 import { EquipmentTable } from "../components/EquipmentTable";
 import { ErrorMessageList } from "../components/ErrorMessageList";
-import { useRole } from "../App";
 import { ApiError, type ApiFieldError } from "../services/apiClient";
 import { getEquipmentList, type EquipmentListItem } from "../services/equipmentService";
 

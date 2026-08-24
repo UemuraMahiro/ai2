@@ -49,7 +49,10 @@ class EquipmentService:
         require(management_number, "management_number", "管理番号を入力してください", errors)
         if require(name, "name", "備品名を入力してください", errors):
             check_max_length(name, NAME_MAX_LENGTH, "name", "備品名は50文字以内で入力してください", errors)
-        require(category_id, "category_id", "カテゴリを選択してください", errors)
+        # 必須チェック(未入力)と形式チェック(未登録カテゴリ)のメッセージを分離する
+        if require(category_id, "category_id", "カテゴリを選択してください", errors):
+            if self._category_repository.get_by_id(category_id) is None:
+                errors.append(FieldError("category_id", "指定されたカテゴリが見つかりません"))
         # 必須チェック(未入力)と形式チェック(0以下)のメッセージを分離する(T046)
         if require(price, "price", "金額を入力してください", errors):
             check_positive_number(price, "price", "金額は0より大きい数値を入力してください", errors)

@@ -53,6 +53,13 @@ def test_register_invalid_purchase_date_raises(service: EquipmentService) -> Non
     assert any(e.field == "purchase_date" for e in exc_info.value.errors)
 
 
+def test_register_unknown_category_id_raises(service: EquipmentService) -> None:
+    """FR-013/入力チェック定義「カテゴリ: 登録済みカテゴリマスタの値から選択」の検証(未実装、RED)。"""
+    with pytest.raises(ValidationException) as exc_info:
+        service.register(**{**VALID_KWARGS, "category_id": "cat-not-exists"})
+    assert any(e.field == "category_id" for e in exc_info.value.errors)
+
+
 def test_register_missing_required_fields_reports_all(service: EquipmentService) -> None:
     with pytest.raises(ValidationException) as exc_info:
         service.register(

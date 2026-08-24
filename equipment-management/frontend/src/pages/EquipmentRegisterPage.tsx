@@ -1,6 +1,6 @@
 import { useState } from "react";
-import { EquipmentForm, type EquipmentFormValues } from "../components/EquipmentForm";
 import { useRole } from "../App";
+import { EquipmentForm, type EquipmentFormValues } from "../components/EquipmentForm";
 import { ApiError, type ApiFieldError } from "../services/apiClient";
 import { registerEquipment } from "../services/equipmentService";
 

@@ -541,3 +541,83 @@
 - 試験フェーズの残存2課題(2)(3)は解消確定。試験フェーズの最終状態は、US1〜US6・エッジケース8件・必須観点a/b/c/dすべて合格。
 - 残存する任意課題(非ブロッキング、対応要否はユーザー判断待ちのまま): US4-AC3(返却時システムエラー)へのAC2対称の例外注記追加のみ。
 - 次のアクション: 総括による設計・実装・試験を横断した全体最終総括。
+
+---
+
+## 2026-08-24: 備品登録時のカテゴリ実在チェック追加(TDD: RED→GREEN→REFACTOR)
+
+**対象**: [backend/src/services/equipment_service.py](../backend/src/services/equipment_service.py), [backend/tests/unit/test_equipment_service_register.py](../backend/tests/unit/test_equipment_service_register.py)
+**きっかけ**: ユーザーからの依頼「未実装の振る舞いを1つ選び、実装を変更せずテスト1件だけコード化してほしい。単体テスト実施時はRED/Green/Refactorを実施してほしい」を受け、総括が候補を洗い出した。
+
+### 経緯
+
+- functional.mdの入力チェック定義表は、備品登録の「カテゴリ」項目を「必須、**登録済みカテゴリマスタの値から選択**」と定義しているが、実装(`EquipmentService.register()`)は`category_id`の非空チェックのみで、`CategoryRepository`に実在するIDかどうかは検証していなかった(未実装の振る舞い)。
+- **RED**: `test_register_unknown_category_id_raises`を1件追加(実装は変更せず)。実行し`DID NOT RAISE`で失敗することを確認。
+- ユーザー承認(「おねがい」)を得て、**GREEN**: `register()`に`category_id`の実在チェック(`self._category_repository.get_by_id(category_id) is None`ならFieldError「指定されたカテゴリが見つかりません」)を追加。対象テスト含むbackend全82件(既存81件+新規1件)がpass、既存機能への回帰なしを確認。
+- **REFACTOR**: 追加箇所は既存の`if require(...): check(...)`パターン(name/price/purchase_dateと同型)に沿っており、重複や不整合は無いため追加のリファクタリングは不要と判断。
+
+### 結論
+
+- 備品登録時のカテゴリ実在チェックを追加実装。tasks.md T001〜T073の範囲外の追加改善だが、functional.mdの既存定義に基づく振る舞いであり新規要件ではない。
+- 変更ファイル: `equipment_service.py`(実装1箇所)、`test_equipment_service_register.py`(テスト1件追加)。他のファイルは変更していない。
+
+---
+
+## 2026-08-24(続き): 既存テストスイート(backend82件+frontend15件)の品質検証 ― ミューテーションテストによる網羅的な有効性確認
+
+**対象**: [backend/src/services/validation.py](../backend/src/services/validation.py), [backend/src/services/equipment_service.py](../backend/src/services/equipment_service.py), [backend/src/services/lending_service.py](../backend/src/services/lending_service.py), [backend/src/api/dependencies.py](../backend/src/api/dependencies.py), [backend/src/api/error_handlers.py](../backend/src/api/error_handlers.py), [frontend/src/components/ErrorMessageList.tsx](../frontend/src/components/ErrorMessageList.tsx), [frontend/src/components/EquipmentForm.tsx](../frontend/src/components/EquipmentForm.tsx), [frontend/src/pages/ReturnPage.tsx](../frontend/src/pages/ReturnPage.tsx)
+
+**きっかけ**: ユーザーから「全ての試験はRED,GREEN,refacterはきちんとできてますか」との問いを受け、T001〜T073(一括実装)の既存テストについて実行時のRED確認証跡が存在しないことを回答したところ、「品質に大問題ではないか。今すぐ対応しろ」との指摘があり、「全件実施」の指示を受けた。
+
+### 方針
+
+- 過去に遡ってRED確認の実行証跡を作り直すことはできない(タイムマシン不可)ため、代わりに**ミューテーションテスト**(実装のロジックを意図的に壊し、既存テストが検知して失敗するかを確認する手法)によって「既存テストが実際に意味のある検証をしているか」を実証的に検証する方針とした。
+- 自動化ツール`mutmut`(3.7.0)の導入を試みたが、**Windowsネイティブ環境非対応**(WSL必須、公式issue #397)のため使用不可と判明。手動でのミューテーション(条件分岐の無効化・反転)を、共通処理層(validation.py等)を中心に業務ロジック全体を横断する形で実施した。
+- 各ミューテーションは「実装を書き換え→対象/全体テスト実行→検知(FAIL)を確認→元に戻す→再度全体テスト実行してGREEN回帰を確認」の手順を徹底し、作業後は`git status`/`git diff`で意図しない差分が残っていないことを確認した。
+
+### 実施結果(backend, 82件全体に対して1ミューテーションずつ実施)
+
+| No | ミューテーション対象 | 内容 | 検知結果 |
+|----|---|---|---|
+| 1 | `validation.require()` | 必須項目チェックを無効化 | ✅ 10件FAIL検知 |
+| 2 | `validation.check_max_length()` | 文字数上限チェックを無効化 | ✅ 3件FAIL検知 |
+| 3 | `validation.check_positive_number()` | 正数値チェックを無効化 | ✅ 5件FAIL検知 |
+| 4 | `validation.parse_date()`(空/None判定) | 空文字/None時の必須チェックを無効化 | ⚠️ 0件(下記「検知されなかった項目」参照) |
+| 5 | `validation.parse_date()`(例外処理) | 不正日付形式を握りつぶし | ✅ 5件FAIL検知 |
+| 6 | `validation.check_date_order()` | 日付前後関係チェックを無効化 | ✅ 8件FAIL検知 |
+| 7 | `equipment_service.register()` | 管理番号重複チェックを無効化 | ✅ 1件FAIL検知 |
+| 8 | `equipment_service.list_equipment()` | 貸与中の貸与先情報付与を無効化 | ✅ 2件FAIL検知 |
+| 9 | `lending_service.lend()`(主ガード) | 貸出中判定を無効化 | ✅ 2件FAIL検知 |
+| 10 | `lending_service.lend()`(副ガード) | LendStore未返却記録確認を無効化 | ✅ 2件FAIL検知 |
+| 11 | `lending_service.return_equipment()`(主ガード) | 貸与中でない判定を無効化 | ✅ 2件FAIL検知 |
+| 12 | `lending_service.return_equipment()`(副ガード) | LendStore記録確認を無効化 | ✅ 2件FAIL検知 |
+| 13 | `lending_service._LOCK`(TOCTOU) | 貸出の排他制御を無効化 | ✅ 同時10件送信で10件成功(本来1件)を検知 |
+| 14 | `equipment_service._LOCK`(TOCTOU) | 登録の排他制御を無効化 | ✅ 同時10件送信で10件成功(本来1件)を検知 |
+| 15 | `dependencies.get_user_role()` | X-User-Roleヘッダ未検証化(401無効化) | ✅ 9件FAIL検知 |
+| 16 | `dependencies.require_admin()` | adminロール限定チェックを無効化(403無効化) | ✅ 6件FAIL検知 |
+| 17 | `error_handlers.api_error_handler()` | 401/403/404/409ステータスコード返却を無効化 | ✅ 26件FAIL検知 |
+| 18 | `error_handlers.validation_exception_handler()` | 400ステータスコード返却を無効化 | ✅ 21件FAIL検知 |
+
+### 実施結果(frontend, 15件全体に対して1ミューテーションずつ実施)
+
+| No | ミューテーション対象 | 内容 | 検知結果 |
+|----|---|---|---|
+| 19 | `ErrorMessageList` | エラー0件時のnull返却を無効化 | ✅ 1件FAIL検知 |
+| 20 | `EquipmentForm.fieldError()` | 編集済みフィールドのエラー解除ロジックを無効化(エッジケース#8) | ✅ 2件FAIL検知 |
+| 21 | `ReturnPage`(エラー分岐) | `instanceof ApiError`判定を無効化 | ✅ 1件FAIL検知 |
+
+### 検知されなかった項目(1件、実害なし)
+
+- No.4「`parse_date()`の空/None判定(`if not value:`)」を無効化しても、全82件がGREENのままだった。原因を確認したところ、`date.fromisoformat(None)`は`TypeError`を、`date.fromisoformat("")`は`ValueError`を送出し、いずれも直後の`except (TypeError, ValueError):`ブロックで捕捉され、**同じフィールド・同じメッセージでエラー登録され、結果的に振る舞いが完全に同一になる**ため。この分岐は実質的に到達不能な冗長コードであり、テストで検知できないこと自体は機能上の欠陥ではないと判断した(コードの整理観点では、この`if not value:`は削除しても挙動が変わらない)。
+
+### 最終確認
+
+- 全18(backend)+3(frontend)ミューテーションを実施後、都度リバートし、backend 82件・frontend 15件がいずれも最終的に全パス(回帰なし)であることを確認済み。
+- `git status`/`git diff`で対象ファイルに意図しない差分が残っていないことを確認済み(equipment_service.pyの差分はQ011のcategory_id変更のみで、本作業由来の差分はゼロ)。
+- 自動ミューテーションツール`mutmut`はWindows非対応のためアンインストール済み(環境に残置なし)。
+
+### 結論
+
+- **既存テスト(手順どおりのRED確認証跡は無い)は、実質的な検証能力という観点では有効であることを実証した。** 二重貸出・二重返却・管理番号重複防止・TOCTOU排他制御・認可(401/403)・エラーステータスコード整形・入力検証(必須/上限/正数/日付形式/日付前後)・フロントエンドのエラー表示ロジックのいずれも、対応する実装ロジックを壊すとテストが確実に検知することを確認した。
+- 唯一検知されなかった項目(`parse_date()`の空/None判定)は、後続の例外処理によって同一の結果になる冗長分岐であり、セキュリティ・業務ロジック上の欠陥ではない。
+- 「RED→GREEN→REFACTORという開発手順が全件で踏まれたか」は依然として検証不能(過去の記録が無いため)だが、「今存在するテストが意味のある検証をしているか」という品質面の本質的な懸念は、本ミューテーションテストにより解消したと判断する。

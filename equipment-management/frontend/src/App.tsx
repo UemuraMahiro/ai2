@@ -1,10 +1,10 @@
 import { createContext, useContext, useState } from "react";
 import { BrowserRouter, Link, Route, Routes } from "react-router-dom";
-import type { UserRole } from "./services/apiClient";
 import { EquipmentListPage } from "./pages/EquipmentListPage";
 import { EquipmentRegisterPage } from "./pages/EquipmentRegisterPage";
 import { LendingPage } from "./pages/LendingPage";
 import { ReturnPage } from "./pages/ReturnPage";
+import type { UserRole } from "./services/apiClient";
 
 export const RoleContext = createContext<UserRole>("admin");
 
