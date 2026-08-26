@@ -18,6 +18,17 @@
 
 ---
 
+## 0-2. 追記(2026-08-26): category_id実在チェック追加分の試験(結合テスト・総合テスト再実施)
+
+総括からの依頼により、2026-08-24のTDDサイクル(コミット`44851bc`、functional.md「カテゴリ: 登録済みカテゴリマスタの値から選択」定義に基づく`category_id`実在チェック追加、docs/decision-log.md 2026-08-24・docs/qa_log.md Q011/Q012・docs/tdd_log.md参照)を反映し、結合テスト(backend/tests/integration)と総合テスト(backend全層+frontend)を再実行した。結果は以下のとおり。
+
+- 結合テスト(`pytest tests/integration -q`): **17 passed**(初版時点と同数、category_id実在チェックはunit層のみの変更のためintegration層に増減なし)。
+- 総合テスト(`pytest tests/unit tests/contract tests/integration -q`): **82 passed**(unit 27→28件に増加、既存81件から+1件)。
+- frontend(`npx vitest run`): **15 passed (6 files)**(変更なし)。
+- 新規追加試験項目は下記TC-US1-05を参照。既存81件+frontend15件への回帰は無し。
+
+---
+
 ## 1. 試験方針
 
 1. spec.md 各ユーザーストーリー(US1〜US6)の受入シナリオを正常系・異常系の試験項目に変換した。
@@ -57,6 +68,7 @@
 | TC-US1-02 | AC2/FR-001,013 | 管理番号`PC-0001`登録済み | 同一管理番号で再登録 | 400、「この管理番号は既に使用されています」、既存データ不変 | 自動(test_register_duplicate_management_number_returns_400) | 合格 |
 | TC-US1-03 | AC3/FR-004a | - | `dept_manager`ヘッダで登録要求 | 403 | 自動(test_register_as_dept_manager_returns_403) | 合格 |
 | TC-US1-04 | FR-004a周辺 | - | ロールヘッダ無し/不正値で登録要求 | 401 | 自動(test_register_without/with_invalid_role_header_returns_401) | 合格 |
+| TC-US1-05 | 追加観点(functional.md FR-2/入力チェック定義表「カテゴリ:登録済みカテゴリマスタの値から選択」、2026-08-24追加。spec.mdのUS1受入シナリオには明記されていないfunctional.mdベースの振る舞い) | カテゴリ`cat-pc`のみ登録済み | 存在しない`category_id`(`cat-not-exists`)で`POST /api/equipment` | 400、「指定されたカテゴリが見つかりません」検出、既存データ不変 | 自動(test_register_unknown_category_id_raises, unit層) | 合格(要確認注記あり→6.参照) |
 
 ### US2 - 備品を貸し出す (P1)
 
@@ -215,6 +227,10 @@
 4. **React Router Future Flag警告【実害なし】**
    - frontendテスト実行時に`v7_startTransition`/`v7_relativeSplatPath`のfuture flag警告が出力されるが、テスト結果自体には影響しない(単なる将来バージョン向け情報表示)。
 
+5. **category_id実在チェック(TC-US1-05)のAPI(contract)層専用テスト不在【軽微・任意、2026-08-26追記】**
+   - 2026-08-24のTDDサイクルで追加された`category_id`実在チェック(`EquipmentService.register()`)は、`backend/tests/unit/test_equipment_service_register.py::test_register_unknown_category_id_raises`でサービス層のロジックとして検証済みだが、`POST /api/equipment`をHTTP経由で叩き400応答・エラーメッセージを確認する専用のcontractテストは存在しない。
+   - `ValidationException`→400変換の共通エラーハンドリングパイプライン(`error_handlers.validation_exception_handler`)は、既存の他フィールド(管理番号・備品名・金額・購入日等)の未入力/形式エラーで21件のミューテーションテスト検知済み(docs/decision-log.md 2026-08-24続き No.18)であり、`category_id`の実在チェックも同一の`FieldError`→例外→ハンドラ経路を通るため、実害としての未検証リスクは低いと判断する。ただし、これはわたし個人が現状のコードを読んだ上での推論であり、API層での直接的な自動アサーションが無いことも事実のため、「合格(要確認注記あり)」として記録する。総括・ユーザー側で専用contractテストの追加要否を判断していただきたい。
+
 ---
 
 ## 7. サマリ
@@ -226,3 +242,29 @@
 - **2026-08-21追記で解消した軽微任意事項**: 2件(返却側二重ガードintegrationテストの非対称性、4-c、エッジケース#8のフロントエンド専用テスト不在、4-d)
 
 全ての試験項目において、実装は仕様・契約書(FR-007, FR-010, FR-016〜018, contracts section 3/4)と一致し、TOCTOUレース対策も同時実行下で機能することを確認した。2026-08-21追記の追加試験(返却側二重ガード対称テスト・EquipmentForm.test.tsx)により、初版で軽微な任意事項として残っていた2件はいずれも解消済み。US4-AC3の文言非対称性のみ、引き続き意思決定待ちの申し送り事項として残す。
+
+---
+
+## 8. 追記(2026-08-26): 結合テスト・総合テスト再実施(category_id実在チェック追加分反映)
+
+**実施者**: 試験者(speckit.tester)
+**きっかけ**: 総括からの依頼。直近の変更(2026-08-24 category_id実在チェック追加〈コミット`44851bc`〉、既存テストへのミューテーションテスト検証)を踏まえ、結合テストと総合テストを再実施した。
+
+### 8-1. 結合テスト(backend/tests/integration)
+
+- 実行コマンド: `.venv\Scripts\python -m pytest tests/integration -q`
+- 結果: **17 passed**、不合格0件。category_id実在チェックはunit層の変更のためintegration層の件数増減は無し。既存の登録/貸出/返却フロー・二重ガード・TOCTOU同時実行・一覧アクセス制御・性能テストの全17件が回帰なく合格。
+
+### 8-2. 総合テスト(backend全層 + frontend)
+
+- backend実行コマンド: `.venv\Scripts\python -m pytest tests/unit tests/contract tests/integration -q`
+- 結果: **82 passed**(unit 27→28件に増加、既存81件から+1件、内訳はTC-US1-05参照)、不合格0件。
+- frontend実行コマンド: `npx vitest run`
+- 結果: **15 passed (6 files)**、不合格0件。変更なし(category_id実在チェックはbackendのみの変更)。
+- **backend + frontend 合計: 97件、全パス**(2026-08-21時点の96件から+1件)。
+- spec.md US1〜US6の受入シナリオ・エッジケース8件・quickstart.mdの全シナリオ(シナリオ1〜5)について、上記自動テストおよび3.節の試験項目表(TC-US1-05追加分含む)で網羅していることを確認した。既存の試験項目・判定結果(セクション3〜7)からの書き換えは無く、本節はcategory_id実在チェック追加分の反映確認として追記する。
+
+### 8-3. 懸念事項(新規)
+
+- 上記「6. 残課題・懸念事項」5.に記載のとおり、`category_id`実在チェックのAPI(contract)層専用テストが無い点を軽微な任意事項として追加した。ブロッキングではない。
+- それ以外に新規の不合格・回帰・懸念は検出されなかった。
