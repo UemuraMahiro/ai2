@@ -1,0 +1,12 @@
+{
+    "chat.agentFilesLocations": {
+        ".github/agents": true,
+        "equipment-management/.github/agents": true,
+        "task/.github/agents":false
+    },
+    "chat.promptFilesLocations": {
+        ".github/prompts": true,
+        "equipment-management/.github/prompts": true,
+        "task/.github/prompts": false
+    }
+}
