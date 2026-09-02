@@ -19,6 +19,7 @@ export function EquipmentTable({ items }: EquipmentTableProps) {
     <table>
       <thead>
         <tr>
+          <th>備品ID</th>
           <th>管理番号</th>
           <th>備品名</th>
           <th>状態</th>
@@ -29,6 +30,7 @@ export function EquipmentTable({ items }: EquipmentTableProps) {
       <tbody>
         {items.map((item) => (
           <tr key={item.id}>
+            <td>{item.id}</td>
             <td>{item.management_number}</td>
             <td>{item.name}</td>
             <td>{STATUS_LABELS[item.status]}</td>
