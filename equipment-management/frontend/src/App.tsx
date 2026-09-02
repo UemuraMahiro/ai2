@@ -1,5 +1,5 @@
 import { createContext, useContext, useState } from "react";
-import { BrowserRouter, Link, Route, Routes } from "react-router-dom";
+import { BrowserRouter, NavLink, Route, Routes } from "react-router-dom";
 import { EquipmentListPage } from "./pages/EquipmentListPage";
 import { EquipmentRegisterPage } from "./pages/EquipmentRegisterPage";
 import { LendingPage } from "./pages/LendingPage";
@@ -33,11 +33,28 @@ export function App() {
     <RoleContext.Provider value={role}>
       <BrowserRouter>
         <RoleSwitcher role={role} onChange={setRole} />
-        <nav>
-          <Link to="/">備品一覧</Link>
-          <Link to="/equipment/register">備品登録</Link>
-          <Link to="/equipment/lending">貸出</Link>
-          <Link to="/equipment/return">返却</Link>
+        <nav className="main-nav">
+          <NavLink to="/" end className={({ isActive }) => (isActive ? "active" : undefined)}>
+            備品一覧
+          </NavLink>
+          <NavLink
+            to="/equipment/register"
+            className={({ isActive }) => (isActive ? "active" : undefined)}
+          >
+            備品登録
+          </NavLink>
+          <NavLink
+            to="/equipment/lending"
+            className={({ isActive }) => (isActive ? "active" : undefined)}
+          >
+            貸出
+          </NavLink>
+          <NavLink
+            to="/equipment/return"
+            className={({ isActive }) => (isActive ? "active" : undefined)}
+          >
+            返却
+          </NavLink>
         </nav>
         <Routes>
           <Route path="/" element={<EquipmentListPage />} />

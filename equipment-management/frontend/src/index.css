@@ -1,0 +1,144 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 24px;
+  background: #ffffff;
+  color: #1a1a1a;
+  font-family: "Segoe UI", "Hiragino Sans", "Meiryo", sans-serif;
+}
+
+#root {
+  max-width: 1120px;
+  margin: 0 auto;
+  border: 1px solid #333;
+}
+
+.role-switcher {
+  display: flex;
+  justify-content: flex-end;
+  padding: 6px 12px;
+  border-bottom: 1px solid #333;
+  font-size: 0.85rem;
+}
+
+.role-switcher select {
+  margin-left: 6px;
+}
+
+.main-nav {
+  display: flex;
+  gap: 8px;
+  padding: 8px 12px;
+  border-bottom: 3px double #333;
+}
+
+.main-nav a {
+  flex: 1;
+  text-align: center;
+  padding: 10px 12px;
+  border: 1px solid #333;
+  text-decoration: none;
+  color: #1a1a1a;
+  background: #fff;
+}
+
+.main-nav a.active {
+  background: #dcdcdc;
+  font-weight: bold;
+}
+
+.main-nav a:hover {
+  background: #f0f0f0;
+}
+
+.page {
+  padding: 0;
+}
+
+.page-title {
+  margin: 0;
+  padding: 10px 12px;
+  text-align: center;
+  font-size: 1.1rem;
+  font-weight: bold;
+  border-bottom: 3px double #333;
+}
+
+.page-body {
+  padding: 16px 20px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 0;
+}
+
+table,
+th,
+td {
+  border: 1px solid #333;
+}
+
+th,
+td {
+  padding: 8px 10px;
+  text-align: left;
+  font-size: 0.9rem;
+}
+
+thead th {
+  background: #f5f5f5;
+  text-align: center;
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-width: 480px;
+}
+
+form label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 0.9rem;
+}
+
+form input,
+form select {
+  padding: 8px;
+  border: 1px solid #333;
+  font-size: 0.9rem;
+}
+
+form button[type="submit"] {
+  padding: 10px 16px;
+  border: 1px solid #333;
+  background: #f0f0f0;
+  cursor: pointer;
+  font-size: 0.95rem;
+}
+
+form button[type="submit"]:hover {
+  background: #e0e0e0;
+}
+
+.field-error {
+  color: #c00;
+  font-size: 0.8rem;
+}
+
+.error-message-list {
+  list-style: none;
+  margin: 0 0 8px 0;
+  padding: 8px 10px;
+  border: 1px solid #c00;
+  background: #fdeeee;
+  color: #c00;
+  font-size: 0.85rem;
+}

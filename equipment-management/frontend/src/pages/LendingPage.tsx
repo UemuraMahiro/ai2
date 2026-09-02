@@ -33,10 +33,12 @@ export function LendingPage() {
   }
 
   return (
-    <div>
-      <h1>貸出</h1>
-      {completedEquipmentId && <p>貸出登録が完了しました(備品ID: {completedEquipmentId})</p>}
-      <LendingForm errors={errors} onSubmit={handleSubmit} />
+    <div className="page">
+      <h1 className="page-title">貸出</h1>
+      <div className="page-body">
+        {completedEquipmentId && <p>貸出登録が完了しました（備品ID: {completedEquipmentId}）</p>}
+        <LendingForm errors={errors} onSubmit={handleSubmit} />
+      </div>
     </div>
   );
 }

@@ -40,10 +40,12 @@ export function EquipmentListPage() {
   }, [role]);
 
   return (
-    <div>
-      <h1>備品一覧</h1>
-      <ErrorMessageList errors={errors} />
-      {loading ? <p>読み込み中...</p> : <EquipmentTable items={items} />}
+    <div className="page">
+      <h1 className="page-title">備品一覧</h1>
+      <div className="page-body">
+        <ErrorMessageList errors={errors} />
+        {loading ? <p>読み込み中...</p> : <EquipmentTable items={items} />}
+      </div>
     </div>
   );
 }

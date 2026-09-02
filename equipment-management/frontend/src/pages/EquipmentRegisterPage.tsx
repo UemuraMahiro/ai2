@@ -34,10 +34,12 @@ export function EquipmentRegisterPage() {
   }
 
   return (
-    <div>
-      <h1>備品登録</h1>
-      {registeredId && <p>登録が完了しました(備品ID: {registeredId})</p>}
-      <EquipmentForm errors={errors} onSubmit={handleSubmit} />
+    <div className="page">
+      <h1 className="page-title">備品登録</h1>
+      <div className="page-body">
+        {registeredId && <p>登録が完了しました（備品ID: {registeredId}）</p>}
+        <EquipmentForm errors={errors} onSubmit={handleSubmit} />
+      </div>
     </div>
   );
 }
