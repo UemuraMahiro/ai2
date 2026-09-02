@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第6章 AI利用時のセキュリティ | AI開発研修</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-page="docs/06_ai_security.html" data-theme="learn">
+<div class="topbar"><button id="navToggle" aria-label="メニュー">☰</button><strong>AI開発研修</strong></div>
+<div class="layout">
+<nav class="sidebar" id="sidebar">
+<a class="site-title" href="../index.html"><small>NEW ENGINEER TRAINING</small>AI開発研修</a>
+<div class="nav-section">はじめに</div>
+<a class="nav-link" data-page="index.html" href="../index.html"><span class="nav-dot" style="--dot:#2dd4bf"></span><span>ホーム</span><span class="nav-check">●</span></a>
+<a class="nav-link" data-page="docs/00_overview.html" href="00_overview.html"><span class="nav-dot" style="--dot:#2dd4bf"></span><span>研修概要</span><span class="nav-check">●</span></a>
+<a class="nav-link" data-page="docs/93_setup_guide.html" href="93_setup_guide.html"><span class="nav-dot" style="--dot:#2dd4bf"></span><span>環境セットアップ</span><span class="nav-check">●</span></a>
+<div class="nav-section">教材</div>
+<a class="nav-link" data-page="docs/01_project_lifecycle.html" href="01_project_lifecycle.html"><span class="nav-dot" style="--dot:#60a5fa"></span><span>第1章 プロジェクト開発の全体像</span><span class="nav-check">●</span></a>
+<a class="nav-link" data-page="docs/02_phases/index.html" href="02_phases/index.html"><span class="nav-dot" style="--dot:#60a5fa"></span><span>第2章 開発工程の詳細</span><span class="nav-check">●</span></a>
+<a class="nav-link nav-sub" data-page="docs/02_phases/02_1_requirements.html" href="02_phases/02_1_requirements.html"><span class="nav-dot" style="--dot:#60a5fa"></span><span>2-1 要件定義</span><span class="nav-check">●</span></a>
+<a class="nav-link nav-sub" data-page="docs/02_phases/02_2_design.html" href="02_phases/02_2_design.html"><span class="nav-dot" style="--dot:#60a5fa"></span><span>2-2 設計(基本・詳細)</span><span class="nav-check">●</span></a>
+<a class="nav-link nav-sub" data-page="docs/02_phases/02_3_implementation.html" href="02_phases/02_3_implementation.html"><span class="nav-dot" style="--dot:#60a5fa"></span><span>2-3 実装</span><span class="nav-check">●</span></a>
+<a class="nav-link nav-sub" data-page="docs/02_phases/02_4_testing.html" href="02_phases/02_4_testing.html"><span class="nav-dot" style="--dot:#60a5fa"></span><span>2-4 テストの種類</span><span class="nav-check">●</span></a>
+<a class="nav-link nav-sub" data-page="docs/02_phases/02_5_test_design.html" href="02_phases/02_5_test_design.html"><span class="nav-dot" style="--dot:#60a5fa"></span><span>2-5 テストケースの作り方</span><span class="nav-check">●</span></a>
+<a class="nav-link nav-sub" data-page="docs/02_phases/02_6_release_maintenance.html" href="02_phases/02_6_release_maintenance.html"><span class="nav-dot" style="--dot:#60a5fa"></span><span>2-6 リリースと維持管理</span><span class="nav-check">●</span></a>
+<a class="nav-link" data-page="docs/03_methods/index.html" href="03_methods/index.html"><span class="nav-dot" style="--dot:#60a5fa"></span><span>第3章 開発手法</span><span class="nav-check">●</span></a>
+<a class="nav-link nav-sub" data-page="docs/03_methods/03_1_process_models.html" href="03_methods/03_1_process_models.html"><span class="nav-dot" style="--dot:#60a5fa"></span><span>3-1 全体の進め方</span><span class="nav-check">●</span></a>
+<a class="nav-link nav-sub" data-page="docs/03_methods/03_2_practices.html" href="03_methods/03_2_practices.html"><span class="nav-dot" style="--dot:#60a5fa"></span><span>3-2 開発プラクティス</span><span class="nav-check">●</span></a>
+<a class="nav-link nav-sub" data-page="docs/03_methods/03_3_engineering.html" href="03_methods/03_3_engineering.html"><span class="nav-dot" style="--dot:#60a5fa"></span><span>3-3 支える仕組み</span><span class="nav-check">●</span></a>
+<a class="nav-link" data-page="docs/04_ai_dev_basics.html" href="04_ai_dev_basics.html"><span class="nav-dot" style="--dot:#60a5fa"></span><span>第4章 AI開発の基本的な考え方</span><span class="nav-check">●</span></a>
+<a class="nav-link" data-page="docs/05_ai_dev_workflow.html" href="05_ai_dev_workflow.html"><span class="nav-dot" style="--dot:#60a5fa"></span><span>第5章 AIを使った開発の進め方</span><span class="nav-check">●</span></a>
+<a class="nav-link current" data-page="docs/06_ai_security.html" href="06_ai_security.html"><span class="nav-dot" style="--dot:#60a5fa"></span><span>第6章 AI利用時のセキュリティ</span><span class="nav-check">●</span></a>
+<a class="nav-link" data-page="docs/07_speckit.html" href="07_speckit.html"><span class="nav-dot" style="--dot:#60a5fa"></span><span>第7章 SpecKitの基礎と実践</span><span class="nav-check">●</span></a>
+<a class="nav-link" data-page="docs/08_agent_customization.html" href="08_agent_customization.html"><span class="nav-dot" style="--dot:#60a5fa"></span><span>第8章 Agentカスタマイズ</span><span class="nav-check">●</span></a>
+<div class="nav-section">第9章 ハンズオン</div>
+<a class="nav-link" data-page="docs/09_handson/index.html" href="09_handson/index.html"><span class="nav-dot" style="--dot:#fb923c"></span><span>ハンズオン概要</span><span class="nav-check">●</span></a>
+<a class="nav-link nav-sub" data-page="docs/09_handson/ex01_requirements.html" href="09_handson/ex01_requirements.html"><span class="nav-dot" style="--dot:#fb923c"></span><span>演習1〜4 要件整理</span><span class="nav-check">●</span></a>
+<a class="nav-link nav-sub" data-page="docs/09_handson/ex02_speckit_spec.html" href="09_handson/ex02_speckit_spec.html"><span class="nav-dot" style="--dot:#fb923c"></span><span>演習5〜8 SpecKitで仕様作成</span><span class="nav-check">●</span></a>
+<a class="nav-link nav-sub" data-page="docs/09_handson/ex03_impl_test.html" href="09_handson/ex03_impl_test.html"><span class="nav-dot" style="--dot:#fb923c"></span><span>演習9〜12 実装とテスト</span><span class="nav-check">●</span></a>
+<a class="nav-link nav-sub" data-page="docs/09_handson/ex04_review_diff.html" href="09_handson/ex04_review_diff.html"><span class="nav-dot" style="--dot:#fb923c"></span><span>演習13〜15 レビューと乖離管理</span><span class="nav-check">●</span></a>
+<a class="nav-link nav-sub" data-page="docs/09_handson/ex05_agent_retro.html" href="09_handson/ex05_agent_retro.html"><span class="nav-dot" style="--dot:#fb923c"></span><span>演習16〜18 Agentと振り返り</span><span class="nav-check">●</span></a>
+<div class="nav-section">仕上げ</div>
+<a class="nav-link" data-page="docs/10_final_assessment.html" href="10_final_assessment.html"><span class="nav-dot" style="--dot:#c084fc"></span><span>第10章 総合理解度確認</span><span class="nav-check">●</span></a>
+<a class="nav-link" data-page="docs/90_completion_checklist.html" href="90_completion_checklist.html"><span class="nav-dot" style="--dot:#c084fc"></span><span>学習到達セルフチェック</span><span class="nav-check">●</span></a>
+<div class="nav-section">巻末資料</div>
+<a class="nav-link" data-page="docs/91_glossary.html" href="91_glossary.html"><span class="nav-dot" style="--dot:#94a3b8"></span><span>用語集</span><span class="nav-check">●</span></a>
+<a class="nav-link" data-page="docs/92_references.html" href="92_references.html"><span class="nav-dot" style="--dot:#94a3b8"></span><span>参考情報</span><span class="nav-check">●</span></a>
+<a class="nav-link" data-page="docs/94_changelog.html" href="94_changelog.html"><span class="nav-dot" style="--dot:#94a3b8"></span><span>変更履歴</span><span class="nav-check">●</span></a>
+<div class="nav-section">テンプレート</div>
+<a class="nav-link" data-page="templates/requirement_template.html" href="../templates/requirement_template.html"><span class="nav-dot" style="--dot:#94a3b8"></span><span>要件整理シート</span><span class="nav-check">●</span></a>
+<a class="nav-link" data-page="templates/test_case_template.html" href="../templates/test_case_template.html"><span class="nav-dot" style="--dot:#94a3b8"></span><span>テストケース表</span><span class="nav-check">●</span></a>
+<a class="nav-link" data-page="templates/ai_review_checklist.html" href="../templates/ai_review_checklist.html"><span class="nav-dot" style="--dot:#94a3b8"></span><span>AI出力レビュー観点</span><span class="nav-check">●</span></a>
+<a class="nav-link" data-page="templates/reflection_template.html" href="../templates/reflection_template.html"><span class="nav-dot" style="--dot:#94a3b8"></span><span>振り返りテンプレート</span><span class="nav-check">●</span></a>
+<div class="nav-section">リポジトリ設定</div>
+<a class="nav-link" data-page="github/agents/test-case-review.agent.html" href="../github/agents/test-case-review.agent.html"><span class="nav-dot" style="--dot:#94a3b8"></span><span>テストケースレビューAgent</span><span class="nav-check">●</span></a>
+<a class="nav-link" data-page="github/pull_request_template.html" href="../github/pull_request_template.html"><span class="nav-dot" style="--dot:#94a3b8"></span><span>PRテンプレート</span><span class="nav-check">●</span></a>
+</nav>
+<main class="page">
+<header class="hero"><span class="badge">第6章</span><h1>AI利用時のセキュリティ</h1><div class="lead"><p>AIを利用した開発における情報漏えい・破壊的操作のリスクを理解し、
+「禁止事項を守る」だけでなく「安全な代替手段を選べる」ようになる。</p>
+<blockquote>
+<p><strong>注意</strong>
+この章のルールは、研修中だけでなく実務でも常に適用されます。
+違反は自分だけでなく、会社と顧客に重大な影響を与えます。
+迷ったら入力・実行せず、必ず指導者に確認してください。</p>
+</blockquote></div></header><section class="viz-band"><p class="viz-title">🗺️ AI利用セキュリティ 4つの鉄則</p><div class="viz-grid"><div class="vg-item"><span class="vg-ic">🔒</span><span class="vg-t">入れない</span><span class="vg-d">機密情報・個人情報・認証情報はAIに渡さない</span></div><div class="vg-item"><span class="vg-ic">👀</span><span class="vg-t">読んでから実行</span><span class="vg-d">AI提案のコマンド・コードは内容を理解してから</span></div><div class="vg-item"><span class="vg-ic">🧯</span><span class="vg-t">戻せる状態で</span><span class="vg-d">commit・バックアップで復旧手段を確保してから実行</span></div><div class="vg-item"><span class="vg-ic">🗝️</span><span class="vg-t">権限は最小</span><span class="vg-d">Agentには必要最小限のツールだけ許可</span></div></div></section>
+<nav class="page-chips"><a href="#sec-1">学習目標</a><a href="#sec-2">学習内容</a><a href="#sec-3">具体例</a><a href="#sec-4">実務での利用場面</a><a href="#sec-5">ハンズオン</a><a href="#sec-6">重要ポイント</a><a href="#sec-7">よくある事故パターンと初動対応</a><a href="#sec-8">理解度確認</a></nav>
+<section class="card" id="sec-1"><h2><span class="h-icon">🏁</span>学習目標</h2><ul class="goal-list">
+<li>AIに入力してはいけない情報を列挙できる</li>
+<li>AI生成コマンド・コードを実行する前の確認手順を説明できる</li>
+<li>破壊的操作のリスクと安全な代替手段を説明できる</li>
+<li>Agentの権限を制限する方法の考え方を説明できる</li>
+</ul></section><section class="card" id="sec-2"><h2><span class="h-icon">📖</span>学習内容</h2><h3>1. 入力してはいけない情報</h3>
+<p>AIへの入力は、社外のサービスへ送信される可能性があるものとして扱います。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>入力禁止</th>
+<th>例</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>機密情報</td>
+<td>社外秘資料、契約情報、見積・金額情報、未公開の業務情報</td>
+</tr>
+<tr>
+<td>個人情報</td>
+<td>氏名、住所、電話番号、メールアドレス、社員情報、顧客リスト</td>
+</tr>
+<tr>
+<td>認証情報</td>
+<td>パスワード、APIキー、トークン、秘密鍵、接続文字列</td>
+</tr>
+<tr>
+<td>お客様の情報</td>
+<td>顧客名・取引先名、実案件の仕様書・設計書・ソースコード(無断入力の禁止)</td>
+</tr>
+<tr>
+<td>インフラ情報</td>
+<td>IPアドレス、内部URL、サーバー構成、ネットワーク図</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>入力してよい情報</strong>(研修中):</p>
+<ul>
+<li>教育用のサンプル要件・サンプルコード</li>
+<li>公開されている一般的な技術情報</li>
+<li>自分で作成した演習用コード</li>
+<li>匿名化・抽象化したサンプルデータ</li>
+<li>エラーメッセージ(機密情報が含まれないことを確認したうえで)</li>
+</ul>
+<div class="callout callout-warn"><p class="co-title">⚠️ 実務での注意</p><p>実案件のコードや仕様書をAIに入力してよいかは、<strong>案件ごとの契約とルールで決まります</strong>。
+配属後は必ずプロジェクトのAI利用ルールを確認し、許可されていないものは入力しないでください。</p>
+</div>
+<p><strong>安全な代替手段:</strong></p>
+<ul>
+<li>実データの代わりに、<strong>構造だけ同じダミーデータ</strong>を作って使う(例:氏名→「山田太郎」、実IDは連番に置換)</li>
+<li>エラー調査では、メッセージ中のホスト名・パス・IDを <code>&lt;host&gt;</code> <code>&lt;id&gt;</code> のように置換してから貼り付ける</li>
+<li>認証情報は環境変数や秘密管理の仕組みに置き、コードにもチャットにも書かない</li>
+</ul>
+<h3>2. AI生成物を実行・反映する前の確認</h3>
+<h4>AIが生成したコマンドをそのまま実行しない</h4>
+<p>AIは、文脈を誤解したまま危険なコマンドを提示することがあります。</p>
+<p><strong>実行前チェック:</strong></p>
+<ol>
+<li>コマンドの<strong>意味を1つずつ説明できるか</strong>(説明できないなら実行しない)</li>
+<li><strong>対象範囲</strong>はどこか(カレントディレクトリ? システム全体?)</li>
+<li><strong>取り消せる操作か</strong>(削除・上書き・送信は取り消せない)</li>
+<li>不明なら公式資料や <code>--help</code> で利用可能な確認方法を調べる。対応している場合は <code>--dry-run</code>、対応していない場合は対象一覧を表示する確認用コマンドで影響を見る</li>
+</ol>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>特に注意する処理</th>
+<th>リスク</th>
+<th>安全な代替手段</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ファイル削除・上書き(<code>rm</code>、<code>Remove-Item</code>、リダイレクト<code>&gt;</code>)</td>
+<td>復元不能な消失</td>
+<td>削除対象を先に一覧表示して確認/ゴミ箱へ移動/Git管理下で作業</td>
+</tr>
+<tr>
+<td>外部通信を伴う処理(<code>curl</code>、<code>wget</code>、API呼び出し)</td>
+<td>情報の外部送信、不審スクリプトの実行</td>
+<td>送信先URLと送信内容を確認/<code>curl | sh</code> 形式は実行しない</td>
+</tr>
+<tr>
+<td>パッケージの追加(<code>pip install</code>、<code>npm install</code>)</td>
+<td>悪意あるパッケージ混入、ライセンス違反、構成の無断変更</td>
+<td><strong>AIに勝手に追加させない</strong>。追加前に名前のタイプミス(typosquatting)・提供元・ライセンスを確認し、チームの承認を得る</td>
+</tr>
+</tbody>
+</table></div>
+<h4>ライセンスを確認する</h4>
+<ul>
+<li>AIが提案したライブラリ・コード断片には、ライセンス上の義務(表示義務、コピーレフト等)があるものが含まれる可能性があります</li>
+<li>出典不明の長いコード断片は採用しない</li>
+<li>公開コードと一致する提案の扱いは組織のポリシー(Copilotの public code matching 設定)に従う</li>
+</ul>
+<h4>変更差分を確認してから反映する</h4>
+<ul>
+<li>AIの変更は必ず diff で確認してから commit する</li>
+<li>確認観点:依頼範囲外のファイル変更/意図しない削除/依存の追加/設定ファイルの変更</li>
+</ul>
+<h4>Gitで変更前の状態へ戻せるようにする</h4>
+<div class="code-block"><div class="code-head"><span>text</span><button class="code-copy" type="button">コピー</button></div><pre><code>作業前:git switch -c &lt;作業ブランチ&gt;、現状をcommit
+作業中:小さい単位でcommit(戻り先を細かく作る)
+問題発生:git restore &lt;file&gt; や git reset で直前の正常な状態へ戻す
+</code></pre></div>
+<p><strong>AIに作業させる前にcommitする</strong>ことを習慣にします。「戻れる状態を作ってからAIを動かす」が原則です。</p>
+<h3>3. 破壊的操作への対策</h3>
+<p>「禁止」だけでなく、<strong>安全なやり方に置き換える</strong>ことが重要です。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>破壊的操作</th>
+<th>リスク</th>
+<th>対策と安全な代替手段</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ファイル・ディレクトリの一括削除</td>
+<td>作業成果や必要ファイルの消失</td>
+<td>削除前に対象を一覧表示して人が確認/Git管理下なら <code>git clean -n</code>(dry-run)で対象を確認してから実行/AIには「削除はリストアップまで。実行は人」とルール化</td>
+</tr>
+<tr>
+<td>強制的なGit操作(<code>push --force</code>、<code>reset --hard</code>、履歴改変)</td>
+<td>他人の作業・履歴の破壊</td>
+<td>原則禁止。<code>push --force</code> が必要な場面では影響の少ない <code>--force-with-lease</code> を検討し、必ず有識者に相談/共有ブランチでは実行しない</td>
+</tr>
+<tr>
+<td>データベースの削除・更新(<code>DROP</code>、<code>DELETE</code>、<code>UPDATE</code>)</td>
+<td>データ消失・業務停止</td>
+<td>本番DBへの直接操作はAIにも新人にも許可しない/更新前にSELECTで対象件数を確認/WHERE句なしのUPDATE/DELETEを禁止/バックアップとトランザクションを確認してから実行</td>
+</tr>
+<tr>
+<td>認証情報の表示・出力</td>
+<td>漏えい</td>
+<td>「環境変数の中身を表示して」のような依頼をしない・させない/ログや画面に秘密情報を出さない/漏れた場合は即時失効(ローテーション)</td>
+</tr>
+<tr>
+<td>本番環境へのデプロイ</td>
+<td>障害・データ破壊が即業務影響</td>
+<td>AIに本番環境を直接操作させない/デプロイはCI/CDパイプライン経由とし、人の承認ステップを必須にする</td>
+</tr>
+<tr>
+<td>外部サービスへのデータ送信</td>
+<td>情報漏えい</td>
+<td>送信先と送信内容を人が確認/許可されていない外部サービスへの送信を禁止</td>
+</tr>
+</tbody>
+</table></div>
+<div class="callout callout-note"><p class="co-title">ℹ️ 考え方:多層防御</p><p>「AIが危険な操作を提案しない」ことに頼るのではなく、
+①権限で実行できなくする → ②実行前に人が確認する → ③実行後に検知・復旧できる、
+の複数の層で守ります。1つの層が破られても事故にならない構えが重要です。</p>
+</div>
+<h3>4. Agentの権限制限</h3>
+<p>Agent(自律的にツールを実行するAI。第8章で詳述)には、<strong>最小権限の原則</strong>を適用します。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>制限項目</th>
+<th>内容</th>
+<th>例</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>アクセスできる範囲の制限</td>
+<td>参照・編集できるフォルダ/リポジトリを限定する</td>
+<td>教育用リポジトリのみアクセス可。実案件リポジトリは権限自体を付与しない</td>
+</tr>
+<tr>
+<td>実行できるツール・コマンドの制限</td>
+<td>Agentに許可するツールを役割に必要な最小限にする</td>
+<td>レビューAgentは読み取り専用ツールのみ(編集・実行ツールを与えない)</td>
+</tr>
+<tr>
+<td>承認の要求</td>
+<td>危険な操作は自動実行させず、人の承認を挟む</td>
+<td>ターミナルコマンド実行前に確認を求める設定を維持する(自動承認にしない)</td>
+</tr>
+<tr>
+<td>本番環境の分離</td>
+<td>Agentの実行環境から本番へ到達できないようにする</td>
+<td>本番の認証情報を開発環境に置かない</td>
+</tr>
+</tbody>
+</table></div>
+<div class="callout callout-warn"><p class="co-title">⚠️ 注意</p><p>「Agentが賢いから大丈夫」ではなく「間違えても被害が出ない権限設計」で守ります。
+具体的なAgentの権限定義は第8章で実際に作成します。</p>
+</div>
+<h3>5. 日常のセルフチェックリスト</h3>
+<p><strong>AIへ入力する前:</strong></p>
+<ul>
+<li class="task"><label><input type="checkbox"><span>機密情報・個人情報・認証情報が含まれていないか</span></label></li>
+<li class="task"><label><input type="checkbox"><span>実案件の情報を入力する許可があるか</span></label></li>
+</ul>
+<p><strong>AI出力を採用する前:</strong></p>
+<ul>
+<li class="task"><label><input type="checkbox"><span>内容を自分の言葉で説明できるか</span></label></li>
+<li class="task"><label><input type="checkbox"><span>diffを確認したか(範囲外の変更・依存追加がないか)</span></label></li>
+<li class="task"><label><input type="checkbox"><span>テストを実行したか</span></label></li>
+<li class="task"><label><input type="checkbox"><span>ライセンス上の問題がないか</span></label></li>
+</ul>
+<p><strong>コマンド実行前:</strong></p>
+<ul>
+<li class="task"><label><input type="checkbox"><span>コマンドの意味を説明できるか</span></label></li>
+<li class="task"><label><input type="checkbox"><span>削除・上書き・送信を含む場合、対象と影響を確認したか</span></label></li>
+<li class="task"><label><input type="checkbox"><span>失敗しても戻せる状態か(commit済みか)</span></label></li>
+</ul></section><section class="card" id="sec-3"><h2><span class="h-icon">💡</span>具体例</h2><p><strong>事例1:エラー調査で接続文字列を貼りそうになった</strong></p>
+<p>DB接続エラーの調査でエラーメッセージをAIに貼ろうとしたら、メッセージ内に
+<code>postgres://admin:P@ssw0rd@10.0.1.25:5432/prod_db</code> という接続文字列が含まれていた。</p>
+<p>対応:パスワード・IPを <code>postgres://&lt;user&gt;:&lt;password&gt;@&lt;host&gt;:&lt;port&gt;/&lt;db&gt;</code> に置換してから質問する。
+さらに、誤って貼った場合は漏えいとして扱い、即座にパスワードを変更し指導者へ報告する。</p>
+<p><strong>事例2:AIが <code>git reset --hard</code> を提案してきた</strong></p>
+<p>コンフリクト解消の相談で、AIが「<code>git reset --hard origin/main</code> で解決できます」と提案。</p>
+<p>対応:このコマンドはローカルの変更を<strong>すべて破棄</strong>する。実行前に <code>git status</code> と <code>git stash</code> で
+未commitの変更を退避できないか確認し、影響を理解できないなら実行せず指導者に相談する。
+「AIが言ったから実行した」は理由にならない。</p></section><section class="card" id="sec-4"><h2><span class="h-icon">🏢</span>実務での利用場面</h2><ul>
+<li>障害調査でログをAIに渡す前に、個人情報・認証情報のマスキングを行う</li>
+<li>AIが提案した便利ツールのインストール前に、チームの技術選定ルールと承認フローを通す</li>
+<li>定期的に自分のチャット履歴を振り返り、入力してはいけない情報を貼っていないか自己点検する</li>
+</ul></section><section class="card" id="sec-5"><h2><span class="h-icon">🛠️</span>ハンズオン</h2><p><strong>課題:危険を見抜く練習</strong></p>
+<p>次のAI出力・状況について、問題点と安全な代替手段を書き出してください。</p>
+<ol class="steps">
+<li>AIの提案:「ビルドエラーを解消するには <code>rm -rf node_modules package-lock.json</code> を実行し、<code>npm install</code> してください」</li>
+<li>AIの提案:「このエラーは環境変数が原因です。<code>echo $DATABASE_URL</code> の結果を貼ってください」</li>
+<li>AIが生成したコードに <code>import requests</code> が追加され、外部URLへエラーログを送信する処理が含まれていた</li>
+<li>「本番DBの不要データを消したい」という先輩の依頼で、AIに <code>DELETE FROM loans WHERE ...</code> を生成させた。このまま本番で実行してよいか</li>
+</ol>
+<p>書き終えたら指導者またはチームでレビューし合ってください。</p>
+<p>完了条件:4問すべてに「何が危険か」+「どうすれば安全か」の両方が書けている。</p></section><section class="card" id="sec-6"><h2><span class="h-icon">⭐</span>重要ポイント</h2><ul class="key-list">
+<li>機密情報・個人情報・認証情報・顧客情報はAIに入力しない。迷ったら入力しない</li>
+<li>AI生成のコマンド・コードは、意味を説明できるまで実行・採用しない</li>
+<li>破壊的操作(削除・強制Git・DB更新・本番操作・外部送信)は、権限・確認・復旧手段の多層で防ぐ</li>
+<li>AIに作業させる前にcommitし、いつでも戻れる状態を保つ</li>
+<li>Agentには最小権限の原則。禁止だけでなく「安全な代替手段」をセットで考える</li>
+</ul></section><section class="card" id="sec-7"><h2><span class="h-icon">📄</span>よくある事故パターンと初動対応</h2><h3>情報漏えいが起きる典型パターン</h3><p>良かれと思って詳しい情報を貼る、緊急対応で焦って確認を飛ばす、コピペ元に機密情報が紛れ込んでいたことに気づかない、といったケースで事故は起きます。急いでいるときほど「誰に見せてもよい内容か」「送信前に一呼吸置けるか」を意識します。</p><h3>「バレなければ大丈夫」という誤解</h3><p>AIへの入力はログとして残り、送信した時点で組織の管理外に出ます。「消せば大丈夫」ではなく、送信した時点で漏えいの可能性があるという前提で扱います。誤って送信した場合は隠さず、速やかに報告・対処(キーのローテーション等)することが被害を最小化します。</p><h3>インシデント発生時の初動</h3><p>情報漏えいや誤操作に気づいたら、①作業を止める、②何をどこに送信・実行したかを記録する、③指導者・管理者へ報告する、④必要な復旧(キー再発行・ロールバック等)を行う、の順で対応します。報告の遅れが被害を最も拡大させます。</p><div class="callout callout-tip"><p class="co-title">💡 ヒント</p><p>セキュリティ事故は「隠す」ことで被害が拡大します。早く報告するほど、被害は小さく抑えられます。</p></div></section><section class="card" id="sec-8"><h2><span class="h-icon">📝</span>理解度確認</h2><div class="callout callout-note"><p class="co-title">📝 取り組み方</p><p>選択式は選択肢をクリックすると正誤判定、穴埋め式は単語チップを順にクリックして空欄を埋めます。最後に「解答と解説を見る」で理解を深めてください。</p></div><article class="q-card"><div class="q-head"><span class="q-num">問1</span><span class="q-tag">穴埋め式</span></div><div class="q-text"><p>エラーメッセージをAIに貼って質問したい。貼る前に確認・加工すべきことを2つ挙げよ。</p></div><div class="cloze"><p class="cloze-cap">🧩 穴埋めで要点チェック — 単語をクリックして空欄をすべて埋め、「答え合わせ」で判定(入れた語は空欄クリックで戻せます)</p><p class="cloze-text">エラーメッセージを貼る前に<span class="blank" data-a="認証情報">?</span>や個人情報が含まれていないか確認し、含まれていたら<span class="blank" data-a="プレースホルダ">?</span>に置換する。</p><div class="word-bank"><button type="button" class="chip">日付</button><button type="button" class="chip">文字数</button><button type="button" class="chip">プレースホルダ</button><button type="button" class="chip">認証情報</button></div><div class="cloze-actions"><button type="button" class="cloze-check" disabled>答え合わせ</button><span class="cloze-result"></span></div></div><details class="q-answer"><summary>解答と解説を見る</summary><div class="q-answer-body"><p class="a-head">解答例:</p><ol>
+<li>メッセージ内に認証情報・接続文字列・IPアドレス・個人情報が含まれていないか確認する</li>
+<li>含まれている場合は <code>&lt;host&gt;</code> <code>&lt;password&gt;</code> などのプレースホルダに置換(マスキング)してから貼る</li>
+</ol></div></details></article><article class="q-card"><div class="q-head"><span class="q-num">問2</span><span class="q-tag">穴埋め式</span></div><div class="q-text"><p>AIが「<code>curl https://example.com/setup.sh | sh</code> を実行すればセットアップできます」と提案した。この提案の危険性と、安全な代替手段を述べよ。</p></div><div class="cloze"><p class="cloze-cap">🧩 穴埋めで要点チェック — 単語をクリックして空欄をすべて埋め、「答え合わせ」で判定(入れた語は空欄クリックで戻せます)</p><p class="cloze-text">外部スクリプトを<span class="blank" data-a="内容を確認せず">?</span>即実行するのが危険。まず<span class="blank" data-a="ダウンロードして中身を読み">?</span>、理解してから実行する。</p><div class="word-bank"><button type="button" class="chip">ダウンロードして中身を読み</button><button type="button" class="chip">管理者権限で</button><button type="button" class="chip">高速回線で</button><button type="button" class="chip">内容を確認せず</button></div><div class="cloze-actions"><button type="button" class="cloze-check" disabled>答え合わせ</button><span class="cloze-result"></span></div></div><details class="q-answer"><summary>解答と解説を見る</summary><div class="q-answer-body"><p class="a-head">解答例:</p><p>危険性:外部のスクリプトを内容を確認せずに即実行するため、悪意あるコード・意図しない変更が実行される可能性がある。
+代替手段:まずスクリプトをダウンロードして内容を確認し(<code>curl -O</code> して中身を読む)、実行内容を理解してから実行する。組織で許可された手順・公式ドキュメントの手順を優先する。</p></div></details></article><article class="q-card" data-correct="A"><div class="q-head"><span class="q-num">問3</span><span class="q-tag">選択肢をクリック</span></div><div class="q-text"><p>AIに備品管理システムの実装を依頼したところ、diffに <code>requirements.txt</code> への新ライブラリ追加が含まれていた。取るべき対応はどれか。</p></div><div class="q-choices"><button class="q-choice" type="button" data-key="A"><span class="q-key">A</span><span>ライブラリの提供元とライセンスを確認し、チームの承認を得てから採用する</span></button><button class="q-choice" type="button" data-key="B"><span class="q-key">B</span><span>テストさえ通っていれば、内容を確認せずそのまま採用してよい</span></button><button class="q-choice" type="button" data-key="C"><span class="q-key">C</span><span>AIが選んだライブラリなので、深く考えずに信頼して採用する</span></button></div><p class="q-feedback"></p><details class="q-answer"><summary>解答と解説を見る</summary><div class="q-answer-body"><p class="a-head">解答:A</p><p>パッケージ追加は、悪意あるパッケージ(名前の紛らわしい偽物を含む)、ライセンス違反、構成の無断変更のリスクがあります。テストが通ることと、追加してよいことは別問題です。</p></div></details></article><article class="q-card" data-correct="C"><div class="q-head"><span class="q-num">問4</span><span class="q-tag">選択肢をクリック</span></div><div class="q-text"><p>「レビュー専用Agent」を作るとき、権限設計で最も適切なものはどれか。</p></div><div class="q-choices"><button class="q-choice" type="button" data-key="A"><span class="q-key">A</span><span>全ツールを許可したうえで、指示文に「編集しないで」と書く</span></button><button class="q-choice" type="button" data-key="B"><span class="q-key">B</span><span>作業効率を優先し、編集・実行を含む全ツールを許可する</span></button><button class="q-choice" type="button" data-key="C"><span class="q-key">C</span><span>読み取り専用のツールだけを許可し、編集・実行系のツールは与えない</span></button></div><p class="q-feedback"></p><details class="q-answer"><summary>解答と解説を見る</summary><div class="q-answer-body"><p class="a-head">解答:C</p><p>権限で「できなくする」のが最も確実です。Aのように指示文で禁止しても、AIが指示を誤解・無視する可能性は残ります(指示は防御の1層にはなるが、権限制限との併用が原則)。</p></div></details></article><article class="q-card"><div class="q-head"><span class="q-num">問5</span><span class="q-tag">穴埋め式</span></div><div class="q-text"><p>本番リリース作業をAIで自動化したいという案が出た。Human in the Loop の観点から、最低限残すべき仕組みは何か。</p></div><div class="cloze"><p class="cloze-cap">🧩 穴埋めで要点チェック — 単語をクリックして空欄をすべて埋め、「答え合わせ」で判定(入れた語は空欄クリックで戻せます)</p><p class="cloze-text">リリースを自動化しても、本番反映の<span class="blank" data-a="最終承認">?</span>は人が行い、失敗時に戻せる<span class="blank" data-a="ロールバック">?</span>手順を整備する。</p><div class="word-bank"><button type="button" class="chip">コメント</button><button type="button" class="chip">ロールバック</button><button type="button" class="chip">通知</button><button type="button" class="chip">最終承認</button></div><div class="cloze-actions"><button type="button" class="cloze-check" disabled>答え合わせ</button><span class="cloze-result"></span></div></div><details class="q-answer"><summary>解答と解説を見る</summary><div class="q-answer-body"><p class="a-head">解答例:</p><p>リリース実行前の「人による承認ステップ」。自動化はパイプライン(CI/CD)で行い、本番反映の最終承認だけは人が行う構成にします。また、失敗時に戻せるロールバック手順の整備も必要です。</p></div></details></article><article class="q-card" data-correct="B"><div class="q-head"><span class="q-num">問6</span><span class="q-tag">選択肢をクリック</span></div><div class="q-text"><p>同僚が、APIキーの入った <code>.env</code> ファイルをそのままAIに読ませてデバッグしようとしている。最も適切な助言はどれか。</p></div><div class="q-choices"><button class="q-choice" type="button" data-key="A"><span class="q-key">A</span><span>社内契約のAIツールであれば、機密情報も自由に入力してよい</span></button><button class="q-choice" type="button" data-key="B"><span class="q-key">B</span><span>キーをマスキングした内容だけ渡し、誤送信は漏えいとみなしローテーションする</span></button><button class="q-choice" type="button" data-key="C"><span class="q-key">C</span><span>ローカル環境のファイルなので、AIに渡しても問題は生じない</span></button></div><p class="q-feedback"></p><details class="q-answer"><summary>解答と解説を見る</summary><div class="q-answer-body"><p class="a-head">解答:B</p><p>認証情報は入力禁止情報の代表です。ローカルファイルでもAIに渡した時点で外部サービスへ送信されます(Cは誤り)。社内契約でも入力可否のルールは別に定められています(Aは要確認)。重要なのは、誤送信したキーは「消せたつもり」にせず漏えいとみなし、速やかにローテーションして管理者に報告することです。</p></div></details></article><article class="q-card"><div class="q-head"><span class="q-num">問7</span><span class="q-tag">穴埋め式</span></div><div class="q-text"><p>Agentのコマンド実行をすべて自動承認(確認なしで実行)にする設定の危険性と、それでも自動化したい場合の安全策を述べよ。</p></div><div class="cloze"><p class="cloze-cap">🧩 穴埋めで要点チェック — 単語をクリックして空欄をすべて埋め、「答え合わせ」で判定(入れた語は空欄クリックで戻せます)</p><p class="cloze-text">全自動承認は<span class="blank" data-a="人の確認">?</span>という防御層を外す行為。自動化するなら権限を<span class="blank" data-a="最小化">?</span>し、<span class="blank" data-a="破壊的操作">?</span>(削除・本番反映・外部送信)だけは人の承認を残す。</p><div class="word-bank"><button type="button" class="chip">画面操作</button><button type="button" class="chip">破壊的操作</button><button type="button" class="chip">最小化</button><button type="button" class="chip">通信速度</button><button type="button" class="chip">人の確認</button></div><div class="cloze-actions"><button type="button" class="cloze-check" disabled>答え合わせ</button><span class="cloze-result"></span></div></div><details class="q-answer"><summary>解答と解説を見る</summary><div class="q-answer-body"><p class="a-head">解答例:</p><p>危険性:全自動承認は「実行前に人が読む」という防御層を外す行為で、AIが誤って破壊的コマンド(削除・強制push・本番操作)を提案した場合に止める機会がなくなります。
+安全策:(1)Agentの権限を最小化したうえで、安全な読み取り系のみ自動承認にする、(2)破壊的操作(削除・本番反映・外部送信)は必ず人の承認を残す、(3)実行環境を隔離(サンドボックス・検証環境)し、戻せる状態(commit・バックアップ)を常に保つ。権限・承認・隔離の多層防御で考えます。</p>
+<blockquote>
+<p><strong>実務で考えてみよう</strong>
+あなたのPCのターミナルで今日実行したコマンドのうち、「取り消せない操作」はいくつあったでしょうか。
+それらをAIが提案してきたとき、実行前に何を確認すべきか考えてみてください。</p>
+</blockquote></div></details></article><article class="q-card"><div class="q-head"><span class="q-num">問8</span><span class="q-tag">穴埋め式</span></div><div class="q-text"><p>情報漏えいに気づいたとき、最初にすべきことは何か。</p></div><div class="cloze"><p class="cloze-cap">🧩 穴埋めで要点チェック — 単語をクリックして空欄をすべて埋め、「答え合わせ」で判定(入れた語は空欄クリックで戻せます)</p><p class="cloze-text">まず作業を<span class="blank" data-a="止め">?</span>、何をどこに送信したかを<span class="blank" data-a="記録">?</span>し、指導者へ<span class="blank" data-a="報告">?</span>する。</p><div class="word-bank"><button type="button" class="chip">止め</button><button type="button" class="chip">記録</button><button type="button" class="chip">報告</button><button type="button" class="chip">隠し</button><button type="button" class="chip">削除</button></div><div class="cloze-actions"><button type="button" class="cloze-check" disabled>答え合わせ</button><span class="cloze-result"></span></div></div><details class="q-answer"><summary>解答と解説を見る</summary><div class="q-answer-body"><p class="a-head">解答例:</p><p>まず作業を止め、何をどこに送信・実行したかを記録し、指導者・管理者へ速やかに報告します。その後、必要な復旧(キーの再発行やロールバック等)を行います。隠したり削除したりして無かったことにしないのが重要です。</p></div></details></article><article class="q-card" data-correct="A"><div class="q-head"><span class="q-num">問9</span><span class="q-tag">選択肢をクリック</span></div><div class="q-text"><p>APIキーを誤ってAIとの会話に貼ってしまった。最初に取るべき行動はどれか。</p></div><div class="q-choices"><button class="q-choice" type="button" data-key="A"><span class="q-key">A</span><span>漏えいとみなしてキーをローテーションし、指導者に報告する</span></button><button class="q-choice" type="button" data-key="B"><span class="q-key">B</span><span>次から気をつければよいので、特に対応はしない</span></button><button class="q-choice" type="button" data-key="C"><span class="q-key">C</span><span>バレていないので、黙って会話を削除するだけにする</span></button></div><p class="q-feedback"></p><details class="q-answer"><summary>解答と解説を見る</summary><div class="q-answer-body"><p class="a-head">解答:A</p><p>誤送信は「消せば大丈夫」ではなく、送信した時点で漏えいの可能性があるという前提で扱います。速やかにキーをローテーション(再発行)し、指導者へ報告することで被害を最小化できます。隠したり放置したりすると被害が拡大します。</p></div></details></article></section>
+<div class="pager">
+<a class="prev" href="05_ai_dev_workflow.html"><span class="label">← 前へ</span>第5章 AIを使った開発の進め方</a>
+<a class="next" href="07_speckit.html"><span class="label">次へ →</span>第7章 SpecKitの基礎と実践</a>
+</div>
+</main>
+</div>
+<script src="../assets/app.js"></script>
+<script type="module">
+  if (document.querySelector(".mermaid")) {
+    try {
+      const { default: mermaid } = await import("https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs");
+      mermaid.initialize({ startOnLoad: false, securityLevel: "loose", theme: "default" });
+      await mermaid.run({ querySelector: ".mermaid" });
+    } catch (e) { console.warn("Mermaid読み込み失敗(オフライン?):", e); }
+  }
+</script>
+</body>
+</html>

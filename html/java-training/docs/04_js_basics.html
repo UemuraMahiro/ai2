@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>第4章 JavaScriptの基本 | Java・JavaScript育成研修</title><link rel="stylesheet" href="../assets/style.css"></head>
+<body data-page="docs/04_js_basics.html" data-theme="learn" data-training-root=".."><div class="topbar"><button id="navToggle" aria-label="メニュー">☰</button><strong>Java・JavaScript育成研修</strong></div><div class="layout"><nav class="sidebar" id="sidebar" aria-label="研修メニュー"></nav><main class="page">
+<header class="hero"><span class="badge">第4章・JavaScript編</span><h1>JavaScriptの基本</h1><div class="lead"><p>値、関数、配列、オブジェクトを理解し、予測可能なデータ変換として処理を書く。</p></div></header>
+<nav class="page-chips"><a href="#goal">学習目標</a><a href="#values">値と比較</a><a href="#functions">関数</a><a href="#arrays">配列</a><a href="#closures">クロージャ・this</a><a href="#syntax">頻出構文</a><a href="#errors">エラー</a><a href="#rules">制約・ルール</a><a href="#check">理解度確認</a></nav>
+<section class="card" id="goal"><h2><span class="h-icon">🏁</span>学習目標</h2><ul class="goal-list"><li><code>const</code>と<code>let</code>を適切に使える</li><li>厳密等価、nullish coalescing、optional chainingを説明できる</li><li>関数と配列メソッドでデータ変換を表現できる</li><li>オブジェクトを破壊的に変更しない更新方法を使える</li></ul></section>
+<section class="card" id="values"><h2><span class="h-icon">🔤</span>値・変数・比較</h2><div class="table-wrap"><table><thead><tr><th>要素</th><th>例</th><th>実務の基準</th></tr></thead><tbody><tr><td>再代入しない変数</td><td><code>const name = "Aki"</code></td><td>まず<code>const</code>を選ぶ</td></tr><tr><td>再代入する変数</td><td><code>let count = 0</code></td><td>変更範囲を狭くする</td></tr><tr><td>厳密等価</td><td><code>value === 0</code></td><td><code>==</code>による暗黙変換を避ける</td></tr><tr><td>値なし</td><td><code>null</code> / <code>undefined</code></td><td>API契約で扱いを決める</td></tr></tbody></table></div><div class="code-block"><div class="code-head"><span>profile.js</span><button class="code-copy" type="button">コピー</button></div><pre><code>const profile = { name: "Aki", address: null };
+const city = profile.address?.city ?? "未登録";
+
+if (city === "未登録") {
+  console.log("住所を登録してください");
+}</code></pre></div><p><code>?.</code>は途中の値が<code>null</code>または<code>undefined</code>なら安全に評価を止め、<code>??</code>はその2値だけを既定値へ置き換えます。数値<code>0</code>や空文字を有効値として保てます。</p>
+<h3>値の型(プリミティブ型と参照型)</h3><div class="table-wrap"><table><thead><tr><th>分類</th><th>型</th><th>特徴</th></tr></thead><tbody><tr><td rowspan="6">プリミティブ型</td><td><code>string</code></td><td>不変の文字列</td></tr><tr><td><code>number</code></td><td>整数・浮動小数点数を区別しない数値</td></tr><tr><td><code>boolean</code></td><td><code>true</code> / <code>false</code></td></tr><tr><td><code>undefined</code></td><td>値が代入されていない状態</td></tr><tr><td><code>null</code></td><td>値が意図的に「無い」ことを表す</td></tr><tr><td><code>bigint</code> / <code>symbol</code></td><td>巨大整数・一意な識別子(利用頻度は低い)</td></tr><tr><td>参照型</td><td><code>object</code>(配列・関数・クラスインスタンスを含む)</td><td>変数には実体そのものではなく参照が入る</td></tr></tbody></table></div><div class="code-block"><div class="code-head"><span>value-vs-reference.js</span><button class="code-copy" type="button">コピー</button></div><pre><code>let a = 1;
+let b = a; // プリミティブは値そのものがコピーされる
+b += 1;
+console.log(a, b); // 1 2 (aは影響を受けない)
+
+const obj1 = { count: 1 };
+const obj2 = obj1; // 参照型は「同じ実体への参照」がコピーされる
+obj2.count += 1;
+console.log(obj1.count, obj2.count); // 2 2 (同じ実体を指しているため両方変わる)
+
+console.log(typeof "text", typeof 1, typeof undefined); // "string" "number" "undefined"
+console.log(typeof null, typeof [], typeof (() =&gt; {})); // "object" "object" "function"</code></pre></div><p>プリミティブ型は代入・引数渡しのたびに値そのものがコピーされますが、参照型(オブジェクト・配列・関数)は「実体への参照」がコピーされるため、複数の変数から同じ実体を書き換えられます。<code>typeof null</code>が<code>"object"</code>になる点や、配列も<code>typeof</code>では<code>"object"</code>になる点(配列判定は<code>Array.isArray()</code>を使う)には注意します。</p>
+<pre class="mermaid" role="img" aria-label="図の内容: プリミティブ型と参照型のコピー振る舞いの違い。">graph LR
+    A[プリミティブ型] -->|値をコピー| B["b = aで別の値"]
+    C[参照型] -->|参照をコピー| D["obj2 = obj1で同じ実体"]</pre><p class="viz-note">図の内容: プリミティブ型と参照型のコピー振る舞いの違い。</p>
+<h3>var・let・constのスコープの違い</h3><div class="code-block"><div class="code-head"><span>scope.js</span><button class="code-copy" type="button">コピー</button></div><pre><code>function checkScope() {
+  if (true) {
+    var oldStyle = "var";     // 関数スコープ: ifブロックの外からも参照できてしまう
+    let blockScoped = "let";  // ブロックスコープ: このifブロック内だけで有効
+  }
+  console.log(oldStyle);      // "var" が出力される
+  console.log(blockScoped);   // ReferenceError: blockScoped is not defined
+}</code></pre></div><p><code>var</code>は関数単位のスコープを持ち、ブロックの外へも値が漏れます。<code>let</code>と<code>const</code>はブロック単位のスコープを持ち、意図しない範囲からの参照を実行時エラーとして検出できます。この理由から本教材では<code>var</code>を使わず、再代入するなら<code>let</code>、しないなら<code>const</code>を使います。</p><div class="callout callout-note"><p class="co-title">ℹ️ 一時的なデッドゾーン(TDZ)</p><p><code>let</code>と<code>const</code>は宣言より前の行から参照すると<code>ReferenceError</code>になります(一時的なデッドゾーン)。<code>var</code>は宣言前に参照しても<code>undefined</code>として扱われてしまい、気づきにくい不具合の原因になります。</p></div></section>
+<section class="card" id="functions"><h2><span class="h-icon">ƒ</span>関数とオブジェクト</h2><div class="code-block"><div class="code-head"><span>task.js</span><button class="code-copy" type="button">コピー</button></div><pre><code>function createTask(title) {
+  const normalizedTitle = title.trim();
+  if (!normalizedTitle) {
+    throw new Error("title is required");
+  }
+  return { title: normalizedTitle, completed: false };
+}
+
+function completeTask(task) {
+  return { ...task, completed: true };
+}</code></pre></div><p>入力と戻り値が明確で、外部状態を書き換えない関数はテストしやすくなります。スプレッド構文で新しいオブジェクトを作り、元の値を変更しません。</p><div class="callout callout-note"><p class="co-title">ℹ️ Javaとの違い</p><p>JavaScriptは動的型付けです。型注釈はありませんが、値の形をJSDocやTypeScriptで明示できます。型が動的でも、入力検証が不要になるわけではありません。本研修でJSDocは必須ではありません。</p></div><div class="code-block"><div class="code-head"><span>任意: JSDoc</span><button class="code-copy" type="button">コピー</button></div><pre><code>/**
+ * タスクを完了状態にした新しいオブジェクトを返す。
+ * @param {{ title: string, completed: boolean }} task
+ * @returns {{ title: string, completed: boolean }}
+ */
+function completeTask(task) {
+  return { ...task, completed: true };
+}</code></pre></div></section>
+<section class="card" id="arrays"><h2><span class="h-icon">🗂️</span>配列の変換</h2><div class="code-block"><div class="code-head"><span>array-methods.js</span><button class="code-copy" type="button">コピー</button></div><pre><code>const tasks = [
+  { title: "設計", completed: true },
+  { title: "実装", completed: false },
+  { title: "テスト", completed: false }
+];
+
+const openTitles = tasks
+  .filter((task) =&gt; !task.completed)
+  .map((task) =&gt; task.title);
+
+const openCount = tasks.reduce(
+  (count, task) =&gt; count + (task.completed ? 0 : 1),
+  0
+);</code></pre></div><div class="table-wrap"><table><thead><tr><th>メソッド</th><th>目的</th><th>戻り値</th></tr></thead><tbody><tr><td><code>map</code></td><td>各要素を変換</td><td>同じ要素数の新しい配列</td></tr><tr><td><code>filter</code></td><td>条件で抽出</td><td>新しい配列</td></tr><tr><td><code>find</code></td><td>最初の1件を検索</td><td>要素または<code>undefined</code></td></tr><tr><td><code>reduce</code></td><td>1つの値へ集約</td><td>任意の集計値</td></tr></tbody></table></div><div class="callout callout-note"><p class="co-title">ℹ️ 浅いコピーと深いコピー</p><p>スプレッド構文<code>{ ...obj }</code>や<code>[...array]</code>は1階層だけをコピーする浅いコピーです。ネストしたオブジェクトや配列は参照が共有されたままになります。階層が深い値を独立させたい場合は、必要な階層だけ明示的に複製するか、<code>structuredClone(value)</code>を使います。</p></div>
+<pre class="mermaid" role="img" aria-label="図の内容: filter→mapのデータ変換パイプライン。">graph LR
+    A[tasks] -->|filter| B[未完了のみ]
+    B -->|map| C[titleのみ]</pre><p class="viz-note">図の内容: filter→mapのデータ変換パイプライン。</p></section>
+<section class="card" id="closures"><h2><span class="h-icon">🔗</span>クロージャと<code>this</code></h2>
+<h3>クロージャ</h3><p>クロージャとは、関数が定義時にあるスコープの変数を、実行後も覚えている仕組みです。カウンターや設定を保持する関数生成に使います。</p>
+<div class="code-block"><div class="code-head"><span>closure.js</span><button class="code-copy" type="button">コピー</button></div><pre><code>function createCounter(start = 0) {
+  let count = start;
+  return {
+    increment() { count += 1; return count; },
+    value() { return count; }
+  };
+}
+
+const counter = createCounter();
+counter.increment();
+counter.increment();
+console.log(counter.value()); // 2
+
+// 別のcreateCounter呼び出しは独立したcountを持つ
+const another = createCounter(100);
+console.log(another.value()); // 100</code></pre></div>
+<p><code>count</code>は<code>createCounter</code>の外から直接参照できませんが、返されたオブジェクトのメソッドを通じて読み書きできます。この性質はカプセル化や、第6章で扱うデバウンス処理の実装にも使われます。</p>
+<h4>ループとクロージャの罠</h4><div class="code-block"><div class="code-head"><span>closure-loop.js</span><button class="code-copy" type="button">コピー</button></div><pre><code>const callbacksVar = [];
+for (var i = 0; i &lt; 3; i++) {
+  callbacksVar.push(() =&gt; console.log(i));
+}
+callbacksVar.forEach((fn) =&gt; fn()); // 3, 3, 3 (varはループ全体で1つの変数を共有する)
+
+const callbacksLet = [];
+for (let j = 0; j &lt; 3; j++) {
+  callbacksLet.push(() =&gt; console.log(j));
+}
+callbacksLet.forEach((fn) =&gt; fn()); // 0, 1, 2 (letは繰り返しごとに新しい変数を作る)</code></pre></div><p><code>var</code>はループ全体で1つの変数を共有するため、後から実行するコールバックはすべて最終的な値を参照してしまいます。<code>let</code>は繰り返しのたびに新しいバインディングを作るため、各コールバックが定義された時点の値を覚えています。<code>for</code>ループで<code>let</code>を使うべき理由の一つです。</p>
+<pre class="mermaid" role="img" aria-label="図の内容: varとletのループ内クロージャ捉存の違い。">graph LR
+    A[var iループ] --> B["全コールバックが同一変数を共有 → 3,3,3"]
+    C[let jループ] --> D["各回新しい変数 → 0,1,2"]</pre><p class="viz-note">図の内容: varとletのループ内クロージャ捉存の違い。</p>
+<h3>thisの決まり方</h3><div class="table-wrap"><table><thead><tr><th>呼び出し方</th><th>thisの値</th></tr></thead><tbody><tr><td>普通の関数として呼び出す <code>fn()</code></td><td>非strictではグローバル、strict/モジュールでは<code>undefined</code></td></tr><tr><td>メソッドとして呼び出す <code>obj.fn()</code></td><td>呼び出し時のドット手前のオブジェクト(<code>obj</code>)</td></tr><tr><td>アロー関数 <code>() =&gt; {}</code></td><td>自身は持たず、定義された場所の外側の<code>this</code>を使う</td></tr><tr><td><code>fn.call(target)</code> / <code>fn.apply(target)</code></td><td>明示的に指定した<code>target</code></td></tr><tr><td><code>fn.bind(target)</code></td><td><code>target</code>に固定した新しい関数を作る</td></tr></tbody></table></div>
+<div class="code-block"><div class="code-head"><span>this-binding.js</span><button class="code-copy" type="button">コピー</button></div><pre><code>const button = { label: "追加", handleClick() { console.log(this.label); } };
+
+element.addEventListener("click", button.handleClick);
+// メソッドを値として渡すとthisの結び付きが失われ、想定外の値になる
+
+element.addEventListener("click", () =&gt; button.handleClick());
+// アロー関数でラップするか、bindで固定すると意図通りthisが渡る
+element.addEventListener("click", button.handleClick.bind(button));</code></pre></div>
+<div class="callout callout-warn"><p class="co-title">⚠️ イベントハンドラのthis</p><p>クラスやオブジェクトのメソッドをイベントハンドラとしてそのまま渡すと、<code>this</code>が期待した値にならないことがあります。アロー関数でラップするか<code>bind</code>で固定します。</p></div>
+<pre class="mermaid" role="img" aria-label="図の内容: 呼び出し方によってthisがどう決まるかの分岐。">graph TD
+    A[呼び出し方] -->|fn（）| B[非strict:グローバル / strict:undefined]
+    A -->|obj.fn（）| C[obj自体]
+    A -->|アロー関数| D[定義場所の外側this]
+    A -->|bind/call/apply| E[明示的にtarget]</pre><p class="viz-note">図の内容: 呼び出し方によってthisがどう決まるかの分岐。</p>
+<h3>クラスメソッドのthisを固定する</h3><div class="code-block"><div class="code-head"><span>class-this.js</span><button class="code-copy" type="button">コピー</button></div><pre><code>class Button {
+  label = "追加";
+
+  constructor() {
+    this.handleClick = this.handleClick.bind(this); // コンストラクタでbindして固定する方法
+  }
+
+  handleClick() { console.log(this.label); }
+}
+
+class ButtonWithField {
+  label = "追加";
+  // クラスフィールドにアロー関数を代入すると、常にインスタンスのthisを束縛できる
+  handleClick = () =&gt; { console.log(this.label); };
+}</code></pre></div><p>通常のメソッド定義はイベントハンドラとして値渡しされると<code>this</code>の結び付きを失いますが、コンストラクタで<code>bind</code>するか、クラスフィールドにアロー関数を代入すると、常にそのインスタンスの<code>this</code>を参照するようになります。</p></section>
+<section class="card" id="syntax"><h2><span class="h-icon">⌨</span>基本構文・よく使う構文</h2>
+<h3>スコープ、分割代入、残余・展開</h3><div class="code-block"><div class="code-head"><span>syntax.js</span><button class="code-copy" type="button">コピー</button></div><pre><code>const user = { id: 10, name: "Aki", role: "admin" };
+const { id, name, ...attributes } = user;
+
+const baseTasks = [{ id: 1, title: "設計" }];
+const tasks = [...baseTasks, { id: 2, title: "実装" }];
+
+function greet(target = "ゲスト") {
+  const message = `こんにちは、${target}さん`;
+  return message;
+}
+
+// let/constはブロックスコープ
+for (let index = 0; index &lt; tasks.length; index += 1) {
+  console.log(index, tasks[index].title);
+}</code></pre></div>
+<h3>短絡評価、条件式、反復</h3><div class="table-wrap"><table><thead><tr><th>構文</th><th>用途</th><th>注意</th></tr></thead><tbody><tr><td><code>condition ? a : b</code></td><td>値を選ぶ短い条件</td><td>入れ子にしない</td></tr><tr><td><code>value &amp;&amp; execute()</code></td><td>真のときだけ評価</td><td>制御処理は<code>if</code>の方が明確な場合がある</td></tr><tr><td><code>value ?? defaultValue</code></td><td>nullish時の既定値</td><td><code>0</code>と空文字を保持</td></tr><tr><td><code>for...of</code></td><td>配列などの値を反復</td><td><code>for...in</code>はプロパティ名の列挙</td></tr><tr><td><code>Object.entries(object)</code></td><td>キーと値を反復</td><td>所有する列挙可能プロパティが対象</td></tr></tbody></table></div>
+<h3>Map、Set、クラス</h3><div class="code-block"><div class="code-head"><span>collections.js</span><button class="code-copy" type="button">コピー</button></div><pre><code>const taskById = new Map(tasks.map((task) =&gt; [task.id, task]));
+const uniqueTags = new Set(["java", "test", "java"]);
+
+class Counter {
+  #value = 0; // クラス外からアクセスできないプライベートフィールド
+  static #instanceCount = 0; // クラス全体で共有される静的なプライベートフィールド
+
+  constructor(initial = 0) {
+    this.#value = initial;
+    Counter.#instanceCount += 1;
+  }
+
+  increment(amount = 1) { this.#value += amount; }
+
+  get value() { return this.#value; } // counter.value のように参照できるゲッター
+  set value(next) {                    // counter.value = 10 のように代入できるセッター
+    if (next &lt; 0) throw new RangeError("value must not be negative");
+    this.#value = next;
+  }
+
+  static get instanceCount() { return Counter.#instanceCount; } // インスタンスなしで呼べる静的アクセサ
+}
+
+class LimitedCounter extends Counter { // Counterを継承したサブクラス
+  constructor(max) {
+    super(); // 親クラス(Counter)のコンストラクタを呼び出す
+    this.max = max;
+  }
+
+  increment(amount = 1) {
+    if (this.value + amount &gt; this.max) {
+      throw new RangeError("exceeds max");
+    }
+    super.increment(amount); // 親クラスのincrementを呼び出す
+  }
+}
+
+const counter = new Counter();
+counter.increment();
+counter.value = 5;</code></pre></div><p><code>Map</code>は任意の型のキー、<code>Set</code>は重複排除に使います。<code>#value</code>はクラス外からアクセスできないプライベートフィールドで、<code>static</code>を付けるとインスタンスではなくクラス自身に紐づきます。<code>get</code>/<code>set</code>を定義すると、メソッド呼び出しではなくプロパティのように読み書きしながら検証を挟めます。<code>extends</code>で継承すると、<code>super(...)</code>で親のコンストラクタや同名メソッドを呼び出しつつ、振る舞いを追加・上書きできます。</p></section>
+<section class="card" id="errors"><h2><span class="h-icon">⚠</span>代表的なエラーと切り分け</h2><div class="table-wrap"><table><thead><tr><th>エラー</th><th>主な原因</th><th>確認と対処</th></tr></thead><tbody><tr><td><code>SyntaxError</code></td><td>構文誤り、JSON形式不正</td><td>示された行の直前も含め、括弧・引用符・カンマを確認</td></tr><tr><td><code>ReferenceError</code></td><td>未宣言変数、スコープ外、import漏れ</td><td>宣言位置と名前、大文字小文字を確認</td></tr><tr><td><code>TypeError</code></td><td>想定外の型、<code>undefined</code>のプロパティ参照</td><td>スタック先頭と入力値を確認し、境界で検証</td></tr><tr><td><code>RangeError</code></td><td>範囲外値、過剰な再帰</td><td>終了条件と値の上限・下限を確認</td></tr><tr><td><code>URIError</code></td><td>不正なURI文字列の変換</td><td>入力形式を検証</td></tr><tr><td><code>UnhandledPromiseRejection</code></td><td>Promiseの失敗を処理していない</td><td><code>await</code>と<code>try/catch</code>、または<code>.catch</code>を追加</td></tr></tbody></table></div>
+<div class="code-block"><div class="code-head"><span>error-handling.js</span><button class="code-copy" type="button">コピー</button></div><pre><code>function parseSettings(text) {
+  try {
+    return JSON.parse(text);
+  } catch (error) {
+    if (error instanceof SyntaxError) {
+      throw new Error("設定JSONの形式が不正です", { cause: error });
+    }
+    throw error;
+  }
+}</code></pre></div><p>処理できないエラーは再throwします。エラーを握りつぶして空の値を返すと、原因から離れた場所で別の障害になります。</p></section>
+<section class="card" id="rules"><h2><span class="h-icon">📏</span>JavaScriptの制約・実装ルール</h2>
+<h3>言語上の注意</h3><ul><li><code>const</code>は再代入を禁止するが、配列・オブジェクト内部の変更は禁止しない</li><li><code>typeof null</code>は歴史的理由により<code>"object"</code>を返す</li><li><code>NaN === NaN</code>は<code>false</code>。判定には<code>Number.isNaN</code>を使う</li><li><code>0.1 + 0.2</code>は厳密に<code>0.3</code>にならない。金額は最小単位の整数などで扱う</li><li>オブジェクト同士の<code>===</code>は内容ではなく参照を比較する</li><li>配列の<code>sort()</code>は元配列を変更し、既定では文字列として比較する</li><li>通常の関数とアロー関数では<code>this</code>の決まり方が異なる</li></ul>
+<h3>チームルール</h3><div class="table-wrap"><table><thead><tr><th>観点</th><th>ルール例</th></tr></thead><tbody><tr><td>変数</td><td><code>const</code>を標準とし、再代入が必要な場合だけ<code>let</code>。<code>var</code>は使わない</td></tr><tr><td>比較</td><td><code>===</code>と<code>!==</code>を使い、暗黙の型変換を避ける</td></tr><tr><td>非同期</td><td>Promiseを放置せず、失敗経路を必ず処理する</td></tr><tr><td>変更</td><td>引数や共有オブジェクトを直接変更せず、新しい値を返す</td></tr><tr><td>入力</td><td>API、フォーム、Storageから来る値を検証する</td></tr><tr><td>書式</td><td>ESLintとPrettierの設定をリポジトリで共有する</td></tr><tr><td>型情報</td><td>公開関数はJSDocまたはTypeScriptで入出力を明示する</td></tr></tbody></table></div></section>
+<section class="card" id="check"><h2><span class="h-icon">📝</span>理解度確認</h2><article class="q-card" data-correct="B"><div class="q-head"><span class="q-num">問1</span><span class="q-tag">選択肢をクリック</span></div><div class="q-text"><p><code>0</code>を有効値として残し、<code>null</code>と<code>undefined</code>だけ既定値にしたい。使う演算子はどれか。</p></div><div class="q-choices"><button class="q-choice" type="button" data-key="A"><span class="q-key">A</span><span>||</span></button><button class="q-choice" type="button" data-key="B"><span class="q-key">B</span><span>??</span></button><button class="q-choice" type="button" data-key="C"><span class="q-key">C</span><span>==</span></button></div><p class="q-feedback"></p><details class="q-answer"><summary>解答と解説を見る</summary><div class="q-answer-body"><p class="a-head">解答: B</p><p><code>??</code>はnullishな値だけを対象にします。<code>||</code>は<code>0</code>や空文字も偽として置き換えます。</p></div></details></article>
+<article class="q-card" data-correct="A"><div class="q-head"><span class="q-num">問2</span><span class="q-tag">選択肢をクリック</span></div><div class="q-text"><p>クロージャの説明として正しいものはどれか。</p></div><div class="q-choices"><button class="q-choice" type="button" data-key="A"><span class="q-key">A</span><span>関数が定義時のスコープの変数を、実行後も覚えている仕組み</span></button><button class="q-choice" type="button" data-key="B"><span class="q-key">B</span><span>配列を並び替える機能</span></button><button class="q-choice" type="button" data-key="C"><span class="q-key">C</span><span>型を厳密にチェックする仕組み</span></button></div><p class="q-feedback"></p><details class="q-answer"><summary>解答と解説を見る</summary><div class="q-answer-body"><p class="a-head">解答: A</p><p><code>createCounter</code>が返すオブジェクトは、外から見えない<code>count</code>変数を覚え続けます。これがクロージャです。</p></div></details></article>
+<article class="q-card" data-correct="A"><div class="q-head"><span class="q-num">問3</span><span class="q-tag">選択肢をクリック</span></div><div class="q-text"><p>オブジェクトのメソッドをイベントリスナーへそのまま渡すと起こりやすい問題はどれか。</p></div><div class="q-choices"><button class="q-choice" type="button" data-key="A"><span class="q-key">A</span><span><code>this</code>が期待した値にならない</span></button><button class="q-choice" type="button" data-key="B"><span class="q-key">B</span><span>常にSyntaxErrorになる</span></button><button class="q-choice" type="button" data-key="C"><span class="q-key">C</span><span>配列の要素が消える</span></button></div><p class="q-feedback"></p><details class="q-answer"><summary>解答と解説を見る</summary><div class="q-answer-body"><p class="a-head">解答: A</p><p>メソッドを値として渡すと呼び出し元の情報が失われ、<code>this</code>の結び付きが変わります。アロー関数でラップするか<code>bind</code>で固定します。</p></div></details></article>
+<article class="q-card" data-correct="B"><div class="q-head"><span class="q-num">問4</span><span class="q-tag">選択肢をクリック</span></div><div class="q-text"><p>スプレッド構文<code>{ ...obj }</code>の説明として正しいものはどれか。</p></div><div class="q-choices"><button class="q-choice" type="button" data-key="A"><span class="q-key">A</span><span>深いコピーを作り、ネストした値も独立する</span></button><button class="q-choice" type="button" data-key="B"><span class="q-key">B</span><span>1階層だけをコピーする浅いコピーである</span></button><button class="q-choice" type="button" data-key="C"><span class="q-key">C</span><span>元のオブジェクトを削除する</span></button></div><p class="q-feedback"></p><details class="q-answer"><summary>解答と解説を見る</summary><div class="q-answer-body"><p class="a-head">解答: B</p><p>ネストしたオブジェクトや配列は参照が共有されたままです。独立させたい場合は<code>structuredClone</code>などを使います。</p></div></details></article></section>
+<div class="pager"><a class="prev" href="03_java_design_test.html"><span class="label">← 前へ</span>第3章 設計・例外・テスト</a><a class="next" href="05_browser_async.html"><span class="label">次へ →</span>第5章 DOMと非同期処理</a></div>
+</main></div><script src="../assets/training-nav.js"></script><script src="../assets/app.js"></script>
+<script type="module">if(document.querySelector(".mermaid")){try{const{default:mermaid}=await import("https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs");mermaid.initialize({startOnLoad:false,securityLevel:"loose",theme:"default"});await mermaid.run({querySelector:".mermaid"});}catch(e){console.warn("Mermaid load failed",e);}}</script></body></html>

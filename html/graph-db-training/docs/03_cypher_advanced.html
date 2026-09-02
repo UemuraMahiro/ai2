@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>第4章 Cypher応用 | グラフDB(Neo4j)研修</title><link rel="stylesheet" href="../assets/style.css"></head>
+<body data-page="docs/03_cypher_advanced.html" data-theme="learn" data-training-root="..">
+<div class="topbar"><button id="navToggle" aria-label="メニュー">☰</button><strong>グラフDB(Neo4j)研修</strong></div><div class="layout"><nav class="sidebar" id="sidebar" aria-label="研修メニュー"></nav><main class="page">
+<header class="hero"><span class="badge">第4章・基礎編</span><h1>Cypher応用</h1><div class="lead"><p>可変長パス、最短経路、集計、MERGE、UNWIND、WITH/UNION/CALL、PROFILE/EXPLAINなど、実務でよく使うCypherの機能を学ぶ。</p></div></header>
+<nav class="page-chips"><a href="#sample-graph">サンプルグラフ</a><a href="#path">可変長パス</a><a href="#shortest-path">最短経路</a><a href="#aggregate">集計</a><a href="#order-limit">並び替えと件数制限</a><a href="#merge">MERGE</a><a href="#unwind">UNWIND</a><a href="#with">WITH</a><a href="#union">UNION</a><a href="#call">CALL</a><a href="#profile">PROFILE/EXPLAIN</a><a href="#check">理解度確認</a></nav>
+
+<section class="card" id="sample-graph"><h2><span class="h-icon">🕸️</span>この章で使うサンプルグラフ</h2><p>可変長パスや最短経路の例は、次のグラフを前提にしています。4件のタスクが<code>BLOCKS</code>で一直線につながっています。</p>
+<pre class="mermaid" role="img" aria-label="図の内容: 「設計する」→「実装する」→「テストする」→「リリースする」の順にBLOCKS(ブロックする)でつながっている。設計と実装は完了済み(completed: true)、テストとリリースは未完了(completed: false)。">graph LR
+    A["Task: 設計する<br/>completed: true"] -- BLOCKS --> B["Task: 実装する<br/>completed: true"]
+    B -- BLOCKS --> C["Task: テストする<br/>completed: false"]
+    C -- BLOCKS --> D["Task: リリースする<br/>completed: false"]</pre><p class="viz-note">図の内容: 「設計する」→「実装する」→「テストする」→「リリースする」の順にBLOCKS(ブロックする)でつながっている。設計と実装は完了済み(completed: true)、テストとリリースは未完了(completed: false)。</p></section>
+
+<section class="card" id="path"><h2><span class="h-icon">🛤️</span>可変長パス</h2><p>「設計する」タスクが、間に何段挟まっていてもよいので、最終的にブロックしている全タスクを知りたい場合を考えます。</p>
+<div class="code-block"><div class="code-head"><span>variable-length.cypher</span><button class="code-copy" type="button">コピー</button></div><pre><code>MATCH (start:Task {title: '設計する'})-[:BLOCKS*1..5]->(blocked:Task)
+RETURN blocked.title;</code></pre></div><p><code>[:BLOCKS*1..5]</code>は「BLOCKSというリレーションシップを1回から5回まで、何回でも辿ってよい」という意味です。SQLでこの「何段辿るか分からない連鎖」を表現しようとすると、再帰クエリなど複雑な書き方が必要になりますが、Cypherでは<code>*1..5</code>を付けるだけで表現できます。</p>
+<div class="table-wrap"><table><thead><tr><th>blocked.title</th><th>「設計する」から辿った段数</th></tr></thead><tbody><tr><td>実装する</td><td>1段</td></tr><tr><td>テストする</td><td>2段</td></tr><tr><td>リリースする</td><td>3段</td></tr></tbody></table></div><p class="viz-note">サンプルグラフに対して実行すると、1〜5段のうち実際に辿れた3件(実装する・テストする・リリースする)がすべて返ります。</p></section>
+
+<section class="card" id="shortest-path"><h2><span class="h-icon">🧭</span>最短経路</h2><div class="code-block"><div class="code-head"><span>shortest-path.cypher</span><button class="code-copy" type="button">コピー</button></div><pre><code>MATCH path = shortestPath(
+    (start:Task {title: '設計する'})-[:BLOCKS*]->(goal:Task {title: 'リリースする'})
+)
+RETURN path;</code></pre></div><p><code>shortestPath(...)</code>を使うと、2つのノードの間の最短経路を1回のクエリで求められます。「AからBまで、どの依存経路を通れば最短で到達できるか」のような分析に使います。</p>
+<div class="table-wrap"><table><thead><tr><th>path変数の内容</th><th>値</th></tr></thead><tbody><tr><td>開始ノード</td><td>設計する</td></tr><tr><td>終了ノード</td><td>リリースする</td></tr><tr><td>経由するリレーションシップ</td><td>BLOCKS → BLOCKS → BLOCKS</td></tr><tr><td>長さ(ホップ数)</td><td>3</td></tr></tbody></table></div><p class="viz-note">サンプルグラフでは経路が1本しかありませんが、複数の経路が存在する場合でもshortestPathはホップ数が最小の経路だけを1つ選んで返します。</p></section>
+
+<section class="card" id="aggregate"><h2><span class="h-icon">🧮</span>集計</h2><div class="code-block"><div class="code-head"><span>aggregate.cypher</span><button class="code-copy" type="button">コピー</button></div><pre><code>MATCH (t:Task)
+RETURN t.completed, count(*) AS task_count;
+
+MATCH (t:Task)-[:BLOCKS]->(blocked:Task)
+RETURN t.title, collect(blocked.title) AS blocked_titles;</code></pre></div><p><code>count(*)</code>はSQLと同じ考え方の集計関数です。<code>collect(...)</code>はグラフDB特有の関数で、グループ化した値をリストとしてまとめて返します。「このタスクがブロックしているタスク名の一覧」のような結果を1行で取得できます。</p>
+<div class="table-wrap"><table><thead><tr><th>t.completed</th><th>task_count</th></tr></thead><tbody><tr><td>true</td><td>2</td></tr><tr><td>false</td><td>2</td></tr></tbody></table></div><p class="viz-note">実行結果の例: サンプルグラフには完了済み(true)2件、未完了(false)2件のタスクがあるため、この2行が返ります。</p>
+<div class="table-wrap"><table><thead><tr><th>t.title</th><th>blocked_titles</th></tr></thead><tbody><tr><td>設計する</td><td>["実装する"]</td></tr><tr><td>実装する</td><td>["テストする"]</td></tr><tr><td>テストする</td><td>["リリースする"]</td></tr></tbody></table></div><p class="viz-note">実行結果の例: collect()は「このタスクが直接ブロックしているタスク」をリストにまとめます。「リリースする」は何もブロックしていないため結果には含まれません。</p></section>
+
+<section class="card" id="order-limit"><h2><span class="h-icon">↕️</span>並び替えと件数制限</h2><div class="code-block"><div class="code-head"><span>order-limit.cypher</span><button class="code-copy" type="button">コピー</button></div><pre><code>MATCH (t:Task)
+RETURN t.title
+ORDER BY t.title ASC
+SKIP 0
+LIMIT 10;</code></pre></div><p><code>ORDER BY</code>、<code>LIMIT</code>はSQLとほぼ同じ意味です。<code>SKIP</code>はSQLの<code>OFFSET</code>にあたり、先頭から指定件数だけ読み飛ばします。</p>
+<div class="table-wrap"><table><thead><tr><th>指定</th><th>取得される範囲</th><th>用途</th></tr></thead><tbody><tr><td>SKIP 0 LIMIT 10</td><td>並び替え後の先頭10件</td><td>一覧の1ページ目</td></tr><tr><td>SKIP 10 LIMIT 10</td><td>11件目〜20件目</td><td>一覧の2ページ目</td></tr><tr><td>SKIP 20 LIMIT 10</td><td>21件目〜30件目</td><td>一覧の3ページ目</td></tr></tbody></table></div><p class="viz-note">1ページ10件の一覧画面を作る場合、ページ番号pに対して<code>SKIP (p-1)*10 LIMIT 10</code>のように計算します。</p></section>
+
+<section class="card" id="merge"><h2><span class="h-icon">🔀</span>MERGE(なければ作る)</h2><p><code>CREATE</code>は毎回新しいノードを作りますが、「既に存在するなら何もせず、無ければ作る」という操作には<code>MERGE</code>を使います。</p>
+<div class="code-block"><div class="code-head"><span>merge.cypher</span><button class="code-copy" type="button">コピー</button></div><pre><code>MERGE (t:Task {title: '設計する'})
+ON CREATE SET t.completed = false, t.createdAt = datetime()
+ON MATCH SET t.updatedAt = datetime()</code></pre></div><div class="table-wrap"><table><thead><tr><th>状況</th><th>実行される処理</th><th>結果</th></tr></thead><tbody><tr><td>「設計する」がまだ存在しない</td><td><code>ON CREATE SET</code>が実行される</td><td>新規ノードが作成され、completedとcreatedAtが設定される</td></tr><tr><td>「設計する」が既に存在する</td><td><code>ON MATCH SET</code>が実行される</td><td>既存ノードのupdatedAtだけが更新される(completedは変わらない)</td></tr></tbody></table></div><p class="viz-note"><code>ON CREATE SET</code>は新規作成時だけ、<code>ON MATCH SET</code>は既存ノードが見つかったときだけ実行されます。両方を組み合わせると「初回だけ設定したい値」と「毎回更新したい値」を書き分けられます。</p><div class="callout callout-warn"><p class="co-title">⚠️ CREATEを繰り返すと重複ノードができる</p><p>同じ<code>CREATE (:Task {title: '設計する'})</code>を2回実行すると、同じtitleを持つノードが2つできてしまいます。「同じデータを重複させたくない」場面では<code>MERGE</code>を使います。</p></div></section>
+
+<section class="card" id="unwind"><h2><span class="h-icon">📋</span>UNWIND(一括登録)</h2><p>複数件のデータをまとめて登録したい場合、リストを1件ずつに展開する<code>UNWIND</code>が便利です。</p>
+<div class="code-block"><div class="code-head"><span>unwind.cypher</span><button class="code-copy" type="button">コピー</button></div><pre><code>UNWIND ['設計する', '実装する', 'テストする'] AS title
+CREATE (:Task {title: title, completed: false})</code></pre></div><p><code>UNWIND</code>はリストの各要素を1行ずつに展開し、後続の処理(ここでは<code>CREATE</code>)をその件数分だけ繰り返します。SQLの<code>INSERT ... VALUES (...), (...), (...)</code>に近い効果が得られます。</p>
+<div class="table-wrap"><table><thead><tr><th>UNWINDで展開される値(title)</th><th>実行される処理</th></tr></thead><tbody><tr><td>設計する</td><td>CREATE (:Task {title: '設計する', completed: false})</td></tr><tr><td>実装する</td><td>CREATE (:Task {title: '実装する', completed: false})</td></tr><tr><td>テストする</td><td>CREATE (:Task {title: 'テストする', completed: false})</td></tr></tbody></table></div><p class="viz-note">リストの3つの値がそれぞれ1回ずつ<code>title</code>という変数に入り、後続のCREATEが3回実行されます。</p></section>
+
+<section class="card" id="with"><h2><span class="h-icon">🔁</span>WITH(クエリをつなぐ)</h2><p><code>WITH</code>は、それまでの処理結果を次の処理へ引き継ぐための区切りです。SQLのサブクエリのように、集計した結果をさらに<code>WHERE</code>で絞り込んだり、続けて別の<code>MATCH</code>を書いたりできます。</p>
+<div class="code-block"><div class="code-head"><span>with.cypher</span><button class="code-copy" type="button">コピー</button></div><pre><code>MATCH (t:Task)-[:BLOCKS]->(blocked:Task)
+WITH t, count(blocked) AS blocked_count
+WHERE blocked_count >= 2
+RETURN t.title, blocked_count
+ORDER BY blocked_count DESC;</code></pre></div><p><code>WITH t, count(blocked) AS blocked_count</code>で、いったん集計した<code>blocked_count</code>という名前の値を後続へ渡します。<code>WHERE</code>や<code>RETURN</code>で<code>count(...)</code>を直接絞り込み条件に使うことはできないため、<code>WITH</code>で一度変数にしてから<code>WHERE</code>へ渡す、という書き方が定番です。</p>
+<div class="callout callout-tip"><p class="co-title">💡 SQLのHAVINGに近い役割</p><p>SQLでは集計後の絞り込みに<code>HAVING</code>を使いますが、Cypherには<code>HAVING</code>に相当する専用キーワードがありません。代わりに<code>WITH</code>で集計結果を変数へいったん渡してから<code>WHERE</code>で絞り込みます。</p></div>
+<h3>WITHとcollect()でリスト(配列)を作る</h3><p><code>WITH</code>の中で<code>collect()</code>を使うと、グループ化した複数の値を1つの<strong>リスト(配列)</strong>にまとめられます。</p>
+<div class="code-block"><div class="code-head"><span>with-collect.cypher</span><button class="code-copy" type="button">コピー</button></div><pre><code>MATCH (t:Task)-[:BLOCKS]->(blocked:Task)
+WITH t, collect(blocked.title) AS blocked_titles
+RETURN t.title, blocked_titles, size(blocked_titles) AS blocked_count;</code></pre></div><p><code>collect(blocked.title)</code>は、同じ<code>t</code>に対応する<code>blocked.title</code>の値をすべて集めて、<code>blocked_titles</code>という1つのリストにします。例えば「設計する」というタスクが3件のタスクをブロックしていれば、<code>blocked_titles</code>は<code>["実装する", "テストする", "リリースする"]</code>のような配列になります。リストの要素数は<code>size(blocked_titles)</code>で数えられます。</p>
+<div class="callout callout-note"><p class="co-title">ℹ️ 作ったリストは後で使い回せる</p><p><code>WITH</code>で作ったリストは、<code>blocked_titles[0]</code>のように添字で1件だけ取り出したり、<code>UNWIND blocked_titles AS bt</code>で再び1行ずつに展開したりできます。「一度まとめてから、また必要な形に戻す」という使い方はCypherでよく登場します。</p></div>
+<h3>WITH DISTINCTで重複を除いてから続ける</h3><p>複数の経路で同じノードに複数回たどり着き、行が重複してしまう場合は、<code>WITH DISTINCT</code>で重複を除いてから後続の処理へ進めます。</p>
+<div class="code-block"><div class="code-head"><span>with-distinct.cypher</span><button class="code-copy" type="button">コピー</button></div><pre><code>MATCH (t:Task)-[:BLOCKS*1..3]->(:Task)
+WITH DISTINCT t
+RETURN t.title
+ORDER BY t.title;</code></pre></div><p>可変長パスの<code>[:BLOCKS*1..3]</code>では、同じ<code>t</code>が複数の経路にマッチして重複して返ることがあります。<code>WITH DISTINCT t</code>で重複を除いてから<code>RETURN</code>すれば、タスクごとに1行だけの結果になります。</p>
+<h3>WITH ... ORDER BY ... LIMITで段階的に絞り込む</h3><p><code>WITH</code>には<code>ORDER BY</code>や<code>LIMIT</code>も付けられます。これを使うと、「まず対象を絞り込んでから、その対象についてだけ詳しく調べる」という段階的なクエリが書けます。</p>
+<div class="code-block"><div class="code-head"><span>with-order-limit.cypher</span><button class="code-copy" type="button">コピー</button></div><pre><code>MATCH (t:Task)
+WITH t
+ORDER BY t.title
+LIMIT 5
+MATCH (t)-[:BLOCKS]->(blocked:Task)
+RETURN t.title, collect(blocked.title) AS blocked_titles;</code></pre></div><p>最初の<code>MATCH (t:Task)</code>で全タスクを取得したあと、<code>WITH t ORDER BY t.title LIMIT 5</code>でタイトル順に先頭5件だけへ絞り込みます。続く<code>MATCH (t)-[:BLOCKS]->(blocked:Task)</code>は、その5件についてだけ実行されるため、「全件に対して重い処理をしてから件数を絞る」よりも効率的です。</p></section>
+
+<section class="card" id="union"><h2><span class="h-icon">➕</span>UNION(複数の結果をまとめる)</h2><p>ラベルの異なるノードから、列名をそろえた結果を1つのリストにまとめたい場合は<code>UNION</code>を使います。SQLの<code>UNION</code>とほぼ同じ考え方です。</p>
+<div class="code-block"><div class="code-head"><span>union.cypher</span><button class="code-copy" type="button">コピー</button></div><pre><code>MATCH (t:Task)
+RETURN t.title AS name, 'Task' AS kind
+UNION
+MATCH (a:Assignee)
+RETURN a.name AS name, 'Assignee' AS kind;</code></pre></div><p>2つの<code>RETURN</code>で列名(<code>name</code>、<code>kind</code>)を一致させる必要があります。<code>UNION</code>は重複する行を1つにまとめて返し、重複を残したい場合は<code>UNION ALL</code>を使います(SQLの<code>UNION</code>/<code>UNION ALL</code>と同じ区別です)。</p>
+<div class="table-wrap"><table><thead><tr><th>name</th><th>kind</th></tr></thead><tbody><tr><td>設計する</td><td>Task</td></tr><tr><td>実装する</td><td>Task</td></tr><tr><td>佐藤</td><td>Assignee</td></tr></tbody></table></div><p class="viz-note">実行結果の例: Taskのtitleと、Assigneeのnameが、name/kindという同じ列名の下に1つの結果としてまとめられます。</p></section>
+
+<section class="card" id="call"><h2><span class="h-icon">📞</span>CALL(プロシージャ・サブクエリ)</h2><p><code>CALL</code>には主に2つの使い方があります。1つは組み込み・拡張のプロシージャを呼び出す使い方です。</p>
+<div class="code-block"><div class="code-head"><span>call-procedure.cypher</span><button class="code-copy" type="button">コピー</button></div><pre><code>CALL db.labels() YIELD label
+RETURN label;</code></pre></div><p><code>db.labels()</code>はデータベースに存在するラベルの一覧を返す組み込みプロシージャです。<code>YIELD</code>でプロシージャの戻り値を後続の<code>RETURN</code>で使える変数として受け取ります。</p>
+<div class="table-wrap"><table><thead><tr><th>label</th></tr></thead><tbody><tr><td>Task</td></tr><tr><td>Assignee</td></tr></tbody></table></div><p class="viz-note">実行結果の例: これまでの例で使ってきた<code>:Task</code>、<code>:Assignee</code>など、データベース上に実際に存在するラベルが1行ずつ返ります。</p>
+<p>もう1つは<code>CALL { ... }</code>というサブクエリの使い方です。外側の<code>MATCH</code>で見つかった行ごとに、内側のクエリを1回ずつ実行します。</p>
+<div class="code-block"><div class="code-head"><span>call-subquery.cypher</span><button class="code-copy" type="button">コピー</button></div><pre><code>MATCH (t:Task)
+CALL {
+    WITH t
+    MATCH (t)-[:BLOCKS]->(blocked:Task)
+    RETURN count(blocked) AS blocked_count
+}
+RETURN t.title, blocked_count;</code></pre></div><p><code>CALL { WITH t ... }</code>の<code>WITH t</code>は、外側の変数<code>t</code>をサブクエリの内側へ持ち込むために書きます。行ごとに集計するような処理を、外側のクエリの行数を変えずに組み込みたいときに使います。</p>
+<div class="table-wrap"><table><thead><tr><th>t.title</th><th>blocked_count</th></tr></thead><tbody><tr><td>設計する</td><td>1</td></tr><tr><td>実装する</td><td>1</td></tr><tr><td>テストする</td><td>1</td></tr><tr><td>リリースする</td><td>0</td></tr></tbody></table></div><p class="viz-note">実行結果の例: CALL {}サブクエリが、外側でMATCHしたタスク1件ごとに実行され、そのタスクが直接ブロックしている件数を求めます。</p>
+<div class="callout callout-note"><p class="co-title">ℹ️ 大量データの一括更新にも使われる</p><p><code>CALL { ... } IN TRANSACTIONS OF 500 ROWS</code>のように書くと、対象の行を指定件数ごとに区切って複数のトランザクションで処理できます。大量データの一括更新・削除で、1つの巨大なトランザクションによるメモリ逼迫を避ける目的でよく使われます。</p></div></section>
+
+<section class="card" id="profile"><h2><span class="h-icon">📊</span>PROFILE/EXPLAIN(実行計画とメモリ使用量)</h2><p>クエリが遅い、あるいはメモリを使いすぎていないかを調べたいときは、クエリの先頭に<code>EXPLAIN</code>または<code>PROFILE</code>を付けます。</p>
+<div class="code-block"><div class="code-head"><span>profile.cypher</span><button class="code-copy" type="button">コピー</button></div><pre><code>PROFILE
+MATCH (t:Task)-[:BLOCKS]->(blocked:Task)
+RETURN t.title, collect(blocked.title);</code></pre></div>
+<div class="table-wrap"><table><thead><tr><th>キーワード</th><th>実際に実行するか</th><th>分かること</th></tr></thead><tbody><tr><td><code>EXPLAIN</code></td><td>しない(見積もりのみ)</td><td>想定される実行計画(オペレータの並び)だけを確認できる。データ更新クエリでも安全に確認できる</td></tr><tr><td><code>PROFILE</code></td><td>する</td><td>実行計画に加えて、各オペレータが実際に処理した行数(Rows)、DBへのアクセス回数(DB Hits)、使用メモリ量(Memory (Bytes))を確認できる</td></tr></tbody></table></div>
+<div class="callout callout-tip"><p class="co-title">💡 メモリを多く使う処理に注意する</p><p><code>collect()</code>や<code>ORDER BY</code>、<code>count(DISTINCT ...)</code>のような操作は、結果をいったんメモリ上にため込んでから処理するため、対象データが多いとメモリ使用量が急に増えることがあります。<code>PROFILE</code>の結果でMemory (Bytes)が大きいオペレータを見つけたら、絞り込み条件(<code>WHERE</code>)やインデックスを見直し、必要な行だけを早い段階で減らせないか検討します。</p></div>
+<div class="callout callout-warn"><p class="co-title">⚠️ PROFILEは実際にクエリを実行する</p><p><code>PROFILE</code>を付けたクエリは実際に実行されるため、<code>CREATE</code>や<code>DELETE</code>のような更新クエリに付けると本当にデータが変更されます。実行内容を確認したいだけの場合は、まず<code>EXPLAIN</code>を使います。</p></div></section>
+
+<section class="card" id="check"><h2><span class="h-icon">📝</span>理解度確認</h2>
+<article class="q-card" data-correct="A"><div class="q-head"><span class="q-num">問1</span><span class="q-tag">選択肢をクリック</span></div><div class="q-text"><p>「何段辿るか分からない依存関係」を1つのクエリで表現するのに使う記法はどれか。</p></div><div class="q-choices"><button class="q-choice" type="button" data-key="A"><span class="q-key">A</span><span>可変長パス(例: <code>[:BLOCKS*1..5]</code>)</span></button><button class="q-choice" type="button" data-key="B"><span class="q-key">B</span><span>ORDER BY</span></button><button class="q-choice" type="button" data-key="C"><span class="q-key">C</span><span>SET</span></button></div><p class="q-feedback"></p><details class="q-answer"><summary>解答と解説を見る</summary><div class="q-answer-body"><p class="a-head">解答: A</p><p><code>*1..5</code>のような可変長パスの記法で、決まった回数に縛られずリレーションシップを辿れます。</p></div></details></article>
+<article class="q-card" data-correct="C"><div class="q-head"><span class="q-num">問2</span><span class="q-tag">選択肢をクリック</span></div><div class="q-text"><p>「既に存在するなら何もせず、無ければ作る」という操作を行うキーワードはどれか。</p></div><div class="q-choices"><button class="q-choice" type="button" data-key="A"><span class="q-key">A</span><span>CREATE</span></button><button class="q-choice" type="button" data-key="B"><span class="q-key">B</span><span>DELETE</span></button><button class="q-choice" type="button" data-key="C"><span class="q-key">C</span><span>MERGE</span></button></div><p class="q-feedback"></p><details class="q-answer"><summary>解答と解説を見る</summary><div class="q-answer-body"><p class="a-head">解答: C</p><p>MERGEは条件に一致するノードが既にあれば何もせず、無ければ作成します。CREATEを繰り返すと重複が生じます。</p></div></details></article>
+<article class="q-card" data-correct="B"><div class="q-head"><span class="q-num">問3</span><span class="q-tag">選択肢をクリック</span></div><div class="q-text"><p>リストの各要素を1行ずつに展開し、複数件をまとめて登録する際に使うキーワードはどれか。</p></div><div class="q-choices"><button class="q-choice" type="button" data-key="A"><span class="q-key">A</span><span>shortestPath</span></button><button class="q-choice" type="button" data-key="B"><span class="q-key">B</span><span>UNWIND</span></button><button class="q-choice" type="button" data-key="C"><span class="q-key">C</span><span>SKIP</span></button></div><p class="q-feedback"></p><details class="q-answer"><summary>解答と解説を見る</summary><div class="q-answer-body"><p class="a-head">解答: B</p><p>UNWINDはリストを1行ずつに展開し、後続処理をその件数分だけ繰り返します。</p></div></details></article>
+<article class="q-card" data-correct="B"><div class="q-head"><span class="q-num">問4</span><span class="q-tag">選択肢をクリック</span></div><div class="q-text"><p>集計した値をいったん変数に渡し、その値でさらに絞り込みたいときに使うキーワードはどれか。</p></div><div class="q-choices"><button class="q-choice" type="button" data-key="A"><span class="q-key">A</span><span>UNION</span></button><button class="q-choice" type="button" data-key="B"><span class="q-key">B</span><span>WITH</span></button><button class="q-choice" type="button" data-key="C"><span class="q-key">C</span><span>DETACH DELETE</span></button></div><p class="q-feedback"></p><details class="q-answer"><summary>解答と解説を見る</summary><div class="q-answer-body"><p class="a-head">解答: B</p><p>CypherにはSQLの<code>HAVING</code>に相当するキーワードがなく、<code>WITH</code>で集計結果を変数へ渡してから<code>WHERE</code>で絞り込みます。</p></div></details></article>
+<article class="q-card" data-correct="A"><div class="q-head"><span class="q-num">問5</span><span class="q-tag">選択肢をクリック</span></div><div class="q-text"><p>列名をそろえた複数のクエリ結果を1つにまとめ、重複行を除去するキーワードはどれか。</p></div><div class="q-choices"><button class="q-choice" type="button" data-key="A"><span class="q-key">A</span><span>UNION</span></button><button class="q-choice" type="button" data-key="B"><span class="q-key">B</span><span>MERGE</span></button><button class="q-choice" type="button" data-key="C"><span class="q-key">C</span><span>CALL</span></button></div><p class="q-feedback"></p><details class="q-answer"><summary>解答と解説を見る</summary><div class="q-answer-body"><p class="a-head">解答: A</p><p>UNIONは列名をそろえた複数の結果をまとめ、重複行を除去します。重複を残す場合はUNION ALLを使います。</p></div></details></article>
+<article class="q-card" data-correct="C"><div class="q-head"><span class="q-num">問6</span><span class="q-tag">選択肢をクリック</span></div><div class="q-text"><p>クエリを実際に実行し、各オペレータが処理した行数・DBヒット数・メモリ使用量を確認できるキーワードはどれか。</p></div><div class="q-choices"><button class="q-choice" type="button" data-key="A"><span class="q-key">A</span><span>EXPLAIN(実行しない見積もりのみ)</span></button><button class="q-choice" type="button" data-key="B"><span class="q-key">B</span><span>UNWIND</span></button><button class="q-choice" type="button" data-key="C"><span class="q-key">C</span><span>PROFILE</span></button></div><p class="q-feedback"></p><details class="q-answer"><summary>解答と解説を見る</summary><div class="q-answer-body"><p class="a-head">解答: C</p><p>PROFILEはクエリを実際に実行し、行数・DB Hits・Memory (Bytes)などの実測値を確認できます。EXPLAINは実行せず見積もりの実行計画だけを確認します。</p></div></details></article>
+<article class="q-card" data-correct="A"><div class="q-head"><span class="q-num">問7</span><span class="q-tag">選択肢をクリック</span></div><div class="q-text"><p><code>WITH t, collect(blocked.title) AS blocked_titles</code>を実行すると、<code>blocked_titles</code>はどのような値になるか。</p></div><div class="q-choices"><button class="q-choice" type="button" data-key="A"><span class="q-key">A</span><span>同じtに対応するblocked.titleの値をまとめたリスト(配列)</span></button><button class="q-choice" type="button" data-key="B"><span class="q-key">B</span><span>blocked.titleの値のうち最初の1件だけの文字列</span></button><button class="q-choice" type="button" data-key="C"><span class="q-key">C</span><span>blocked.titleの合計文字数を表す整数</span></button></div><p class="q-feedback"></p><details class="q-answer"><summary>解答と解説を見る</summary><div class="q-answer-body"><p class="a-head">解答: A</p><p><code>collect()</code>はグループ化した複数の値を1つのリスト(配列)にまとめる関数です。要素数は<code>size(blocked_titles)</code>で数えられ、<code>UNWIND</code>で再び1行ずつに展開できます。</p></div></details></article>
+</section>
+<div class="pager"><a class="prev" href="02_cypher_basics.html"><span class="label">← 前へ</span>第3章 Cypherの基本</a><a class="next" href="04_modeling.html"><span class="label">次へ →</span>第5章 グラフデータモデリング</a></div>
+</main></div><script src="../assets/training-nav.js"></script><script src="../assets/app.js"></script>
+<script type="module">if(document.querySelector(".mermaid")){try{const{default:mermaid}=await import("https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs");mermaid.initialize({startOnLoad:false,securityLevel:"loose",theme:"default"});await mermaid.run({querySelector:".mermaid"});}catch(e){console.warn("Mermaid load failed",e);}}</script></body></html>

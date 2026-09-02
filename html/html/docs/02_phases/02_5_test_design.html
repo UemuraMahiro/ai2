@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2-5 テストケースの作り方 | AI開発研修</title>
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body data-page="docs/02_phases/02_5_test_design.html" data-theme="learn">
+<div class="topbar"><button id="navToggle" aria-label="メニュー">☰</button><strong>AI開発研修</strong></div>
+<div class="layout">
+<nav class="sidebar" id="sidebar">
+<a class="site-title" href="../../index.html"><small>NEW ENGINEER TRAINING</small>AI開発研修</a>
+<div class="nav-section">はじめに</div>
+<a class="nav-link" data-page="index.html" href="../../index.html"><span class="nav-dot" style="--dot:#2dd4bf"></span><span>ホーム</span><span class="nav-check">●</span></a>
+<a class="nav-link" data-page="docs/00_overview.html" href="../00_overview.html"><span class="nav-dot" style="--dot:#2dd4bf"></span><span>研修概要</span><span class="nav-check">●</span></a>
+<a class="nav-link" data-page="docs/93_setup_guide.html" href="../93_setup_guide.html"><span class="nav-dot" style="--dot:#2dd4bf"></span><span>環境セットアップ</span><span class="nav-check">●</span></a>
+<div class="nav-section">教材</div>
+<a class="nav-link" data-page="docs/01_project_lifecycle.html" href="../01_project_lifecycle.html"><span class="nav-dot" style="--dot:#60a5fa"></span><span>第1章 プロジェクト開発の全体像</span><span class="nav-check">●</span></a>
+<a class="nav-link" data-page="docs/02_phases/index.html" href="index.html"><span class="nav-dot" style="--dot:#60a5fa"></span><span>第2章 開発工程の詳細</span><span class="nav-check">●</span></a>
+<a class="nav-link nav-sub" data-page="docs/02_phases/02_1_requirements.html" href="02_1_requirements.html"><span class="nav-dot" style="--dot:#60a5fa"></span><span>2-1 要件定義</span><span class="nav-check">●</span></a>
+<a class="nav-link nav-sub" data-page="docs/02_phases/02_2_design.html" href="02_2_design.html"><span class="nav-dot" style="--dot:#60a5fa"></span><span>2-2 設計(基本・詳細)</span><span class="nav-check">●</span></a>
+<a class="nav-link nav-sub" data-page="docs/02_phases/02_3_implementation.html" href="02_3_implementation.html"><span class="nav-dot" style="--dot:#60a5fa"></span><span>2-3 実装</span><span class="nav-check">●</span></a>
+<a class="nav-link nav-sub" data-page="docs/02_phases/02_4_testing.html" href="02_4_testing.html"><span class="nav-dot" style="--dot:#60a5fa"></span><span>2-4 テストの種類</span><span class="nav-check">●</span></a>
+<a class="nav-link current nav-sub" data-page="docs/02_phases/02_5_test_design.html" href="02_5_test_design.html"><span class="nav-dot" style="--dot:#60a5fa"></span><span>2-5 テストケースの作り方</span><span class="nav-check">●</span></a>
+<a class="nav-link nav-sub" data-page="docs/02_phases/02_6_release_maintenance.html" href="02_6_release_maintenance.html"><span class="nav-dot" style="--dot:#60a5fa"></span><span>2-6 リリースと維持管理</span><span class="nav-check">●</span></a>
+<a class="nav-link" data-page="docs/03_methods/index.html" href="../03_methods/index.html"><span class="nav-dot" style="--dot:#60a5fa"></span><span>第3章 開発手法</span><span class="nav-check">●</span></a>
+<a class="nav-link nav-sub" data-page="docs/03_methods/03_1_process_models.html" href="../03_methods/03_1_process_models.html"><span class="nav-dot" style="--dot:#60a5fa"></span><span>3-1 全体の進め方</span><span class="nav-check">●</span></a>
+<a class="nav-link nav-sub" data-page="docs/03_methods/03_2_practices.html" href="../03_methods/03_2_practices.html"><span class="nav-dot" style="--dot:#60a5fa"></span><span>3-2 開発プラクティス</span><span class="nav-check">●</span></a>
+<a class="nav-link nav-sub" data-page="docs/03_methods/03_3_engineering.html" href="../03_methods/03_3_engineering.html"><span class="nav-dot" style="--dot:#60a5fa"></span><span>3-3 支える仕組み</span><span class="nav-check">●</span></a>
+<a class="nav-link" data-page="docs/04_ai_dev_basics.html" href="../04_ai_dev_basics.html"><span class="nav-dot" style="--dot:#60a5fa"></span><span>第4章 AI開発の基本的な考え方</span><span class="nav-check">●</span></a>
+<a class="nav-link" data-page="docs/05_ai_dev_workflow.html" href="../05_ai_dev_workflow.html"><span class="nav-dot" style="--dot:#60a5fa"></span><span>第5章 AIを使った開発の進め方</span><span class="nav-check">●</span></a>
+<a class="nav-link" data-page="docs/06_ai_security.html" href="../06_ai_security.html"><span class="nav-dot" style="--dot:#60a5fa"></span><span>第6章 AI利用時のセキュリティ</span><span class="nav-check">●</span></a>
+<a class="nav-link" data-page="docs/07_speckit.html" href="../07_speckit.html"><span class="nav-dot" style="--dot:#60a5fa"></span><span>第7章 SpecKitの基礎と実践</span><span class="nav-check">●</span></a>
+<a class="nav-link" data-page="docs/08_agent_customization.html" href="../08_agent_customization.html"><span class="nav-dot" style="--dot:#60a5fa"></span><span>第8章 Agentカスタマイズ</span><span class="nav-check">●</span></a>
+<div class="nav-section">第9章 ハンズオン</div>
+<a class="nav-link" data-page="docs/09_handson/index.html" href="../09_handson/index.html"><span class="nav-dot" style="--dot:#fb923c"></span><span>ハンズオン概要</span><span class="nav-check">●</span></a>
+<a class="nav-link nav-sub" data-page="docs/09_handson/ex01_requirements.html" href="../09_handson/ex01_requirements.html"><span class="nav-dot" style="--dot:#fb923c"></span><span>演習1〜4 要件整理</span><span class="nav-check">●</span></a>
+<a class="nav-link nav-sub" data-page="docs/09_handson/ex02_speckit_spec.html" href="../09_handson/ex02_speckit_spec.html"><span class="nav-dot" style="--dot:#fb923c"></span><span>演習5〜8 SpecKitで仕様作成</span><span class="nav-check">●</span></a>
+<a class="nav-link nav-sub" data-page="docs/09_handson/ex03_impl_test.html" href="../09_handson/ex03_impl_test.html"><span class="nav-dot" style="--dot:#fb923c"></span><span>演習9〜12 実装とテスト</span><span class="nav-check">●</span></a>
+<a class="nav-link nav-sub" data-page="docs/09_handson/ex04_review_diff.html" href="../09_handson/ex04_review_diff.html"><span class="nav-dot" style="--dot:#fb923c"></span><span>演習13〜15 レビューと乖離管理</span><span class="nav-check">●</span></a>
+<a class="nav-link nav-sub" data-page="docs/09_handson/ex05_agent_retro.html" href="../09_handson/ex05_agent_retro.html"><span class="nav-dot" style="--dot:#fb923c"></span><span>演習16〜18 Agentと振り返り</span><span class="nav-check">●</span></a>
+<div class="nav-section">仕上げ</div>
+<a class="nav-link" data-page="docs/10_final_assessment.html" href="../10_final_assessment.html"><span class="nav-dot" style="--dot:#c084fc"></span><span>第10章 総合理解度確認</span><span class="nav-check">●</span></a>
+<a class="nav-link" data-page="docs/90_completion_checklist.html" href="../90_completion_checklist.html"><span class="nav-dot" style="--dot:#c084fc"></span><span>学習到達セルフチェック</span><span class="nav-check">●</span></a>
+<div class="nav-section">巻末資料</div>
+<a class="nav-link" data-page="docs/91_glossary.html" href="../91_glossary.html"><span class="nav-dot" style="--dot:#94a3b8"></span><span>用語集</span><span class="nav-check">●</span></a>
+<a class="nav-link" data-page="docs/92_references.html" href="../92_references.html"><span class="nav-dot" style="--dot:#94a3b8"></span><span>参考情報</span><span class="nav-check">●</span></a>
+<a class="nav-link" data-page="docs/94_changelog.html" href="../94_changelog.html"><span class="nav-dot" style="--dot:#94a3b8"></span><span>変更履歴</span><span class="nav-check">●</span></a>
+<div class="nav-section">テンプレート</div>
+<a class="nav-link" data-page="templates/requirement_template.html" href="../../templates/requirement_template.html"><span class="nav-dot" style="--dot:#94a3b8"></span><span>要件整理シート</span><span class="nav-check">●</span></a>
+<a class="nav-link" data-page="templates/test_case_template.html" href="../../templates/test_case_template.html"><span class="nav-dot" style="--dot:#94a3b8"></span><span>テストケース表</span><span class="nav-check">●</span></a>
+<a class="nav-link" data-page="templates/ai_review_checklist.html" href="../../templates/ai_review_checklist.html"><span class="nav-dot" style="--dot:#94a3b8"></span><span>AI出力レビュー観点</span><span class="nav-check">●</span></a>
+<a class="nav-link" data-page="templates/reflection_template.html" href="../../templates/reflection_template.html"><span class="nav-dot" style="--dot:#94a3b8"></span><span>振り返りテンプレート</span><span class="nav-check">●</span></a>
+<div class="nav-section">リポジトリ設定</div>
+<a class="nav-link" data-page="github/agents/test-case-review.agent.html" href="../../github/agents/test-case-review.agent.html"><span class="nav-dot" style="--dot:#94a3b8"></span><span>テストケースレビューAgent</span><span class="nav-check">●</span></a>
+<a class="nav-link" data-page="github/pull_request_template.html" href="../../github/pull_request_template.html"><span class="nav-dot" style="--dot:#94a3b8"></span><span>PRテンプレート</span><span class="nav-check">●</span></a>
+</nav>
+<main class="page">
+<header class="hero"><span class="badge">2-5</span><h1>テストケースの作り方</h1><div class="lead"></div></header><section class="viz-band"><p class="viz-title">🗺️ テストケースの3観点</p><div class="viz-grid"><div class="vg-item"><span class="vg-ic">⭕</span><span class="vg-t">正常系</span><span class="vg-d">想定どおりの操作で正しく動く</span></div><div class="vg-item"><span class="vg-ic">⚠️</span><span class="vg-t">異常系</span><span class="vg-d">誤った入力で適切にエラー処理される</span></div><div class="vg-item"><span class="vg-ic">📏</span><span class="vg-t">境界値</span><span class="vg-d">条件の境目(0、1、上限)で正しく動く。不具合の巣</span></div></div><p class="viz-note">期待結果は「合否を機械的に判定できる具体性」で書く。</p></section>
+<nav class="page-chips"><a href="#sec-0">この工程の目的</a><a href="#sec-1">テストケースを考える3つの観点</a><a href="#sec-2">テストケースを構成する4要素</a><a href="#sec-3">要件→設計→テストケースのつながり</a><a href="#sec-4">網羅性の考え方</a><a href="#sec-5">故障(不具合)が出たときの動き方</a><a href="#sec-6">実務での利用場面</a><a href="#sec-7">ハンズオン</a><a href="#sec-8">重要ポイント</a><a href="#sec-9">発展:実践技術</a><a href="#sec-10">理解度確認</a></nav>
+<section class="card" id="sec-0"><h2><span class="h-icon">🎯</span>この工程の目的</h2><p><strong>正常系・異常系・境界値</strong>の観点でテストケースを考え、
+合否を機械的に判定できる「期待結果」を書けるようになる。</p></section><section class="card" id="sec-1"><h2><span class="h-icon">📄</span>テストケースを考える3つの観点</h2><div class="table-wrap"><table>
+<thead>
+<tr>
+<th>観点</th>
+<th>意味</th>
+<th>貸出機能での例</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>正常系</td>
+<td>想定どおりの入力・操作で、正しく動くこと</td>
+<td>在庫ありの備品IDと社員IDを指定 → 貸出が成功する</td>
+</tr>
+<tr>
+<td>異常系</td>
+<td>誤った入力・異常な状態で、適切にエラー処理されること</td>
+<td>貸出中の備品を指定 → 「貸出中です」エラーになる</td>
+</tr>
+<tr>
+<td>境界値</td>
+<td>条件の「境目」で正しく動くこと</td>
+<td>上限5件なら:4件→5件目が成功、5件→6件目がエラー</td>
+</tr>
+</tbody>
+</table></div>
+<div class="callout callout-note"><p class="co-title">ℹ️ なぜ境界値が重要か</p><p>不具合は条件の境目(0、1、最大値、最大値+1など)に集中します。
+「以上/より大きい」の実装ミス(<code>&gt;=</code> と <code>&gt;</code> の取り違え)は、境界値テストでしか見つかりません。</p>
+</div></section><section class="card" id="sec-2"><h2><span class="h-icon">📄</span>テストケースを構成する4要素</h2><div class="table-wrap"><table>
+<thead>
+<tr>
+<th>要素</th>
+<th>内容</th>
+<th>例(貸出中備品の貸出)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>前提条件</td>
+<td>テスト開始前に満たすべき状態</td>
+<td>備品ID=101が貸出中である</td>
+</tr>
+<tr>
+<td>テストデータ</td>
+<td>使用する入力データ</td>
+<td>備品ID=101、社員ID=E001</td>
+</tr>
+<tr>
+<td>手順</td>
+<td>実行する操作</td>
+<td>貸出APIに備品ID=101を指定して実行</td>
+</tr>
+<tr>
+<td>期待結果</td>
+<td>「こうなれば合格」という基準</td>
+<td>HTTPステータス409、メッセージ「この備品は貸出中です」、貸出レコードが増えていない</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>期待結果が曖昧なテストケース(例:「正しく動くこと」)は、合否を判定できないため無効です。</strong></p></section><section class="card" id="sec-3"><h2><span class="h-icon">📄</span>要件→設計→テストケースのつながり</h2><p><strong>要件</strong>:「貸出中の備品は貸出できないこと」
+<strong>設計</strong>:「貸出テーブルに対象備品IDかつ返却日NULLのレコードが存在する場合、<code>AlreadyLentError</code> を返す」
+<strong>テストケース</strong>:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>No</th>
+<th>観点</th>
+<th>前提条件</th>
+<th>入力</th>
+<th>期待結果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>正常系</td>
+<td>備品101は未貸出</td>
+<td>備品ID=101</td>
+<td>貸出成功、貸出レコード追加</td>
+</tr>
+<tr>
+<td>2</td>
+<td>異常系</td>
+<td>備品101は貸出中</td>
+<td>備品ID=101</td>
+<td><code>AlreadyLentError</code>、レコード追加なし</td>
+</tr>
+<tr>
+<td>3</td>
+<td>異常系</td>
+<td>備品999は存在しない</td>
+<td>備品ID=999</td>
+<td><code>NotFoundError</code></td>
+</tr>
+<tr>
+<td>4</td>
+<td>境界値</td>
+<td>備品101は返却済み(返却日あり)</td>
+<td>備品ID=101</td>
+<td>貸出成功(返却済みは「貸出中」ではない)</td>
+</tr>
+</tbody>
+</table></div>
+<p>このように、<strong>要件 → 設計 → テストケースが1本の線でつながる</strong>ことが品質の基本です。</p></section><section class="card" id="sec-4"><h2><span class="h-icon">📄</span>網羅性の考え方</h2><ul>
+<li>すべての機能・分岐・エラーケースがテストされているか</li>
+<li>完全な網羅は不可能なので、<strong>リスクの高い箇所(お金・個人情報・業務の中心機能)に厚く</strong>配分する</li>
+</ul></section><section class="card" id="sec-5"><h2><span class="h-icon">📄</span>故障(不具合)が出たときの動き方</h2><p>テスト工程では故障が出るのが普通です。故障を見つけることはテストの成果であり、
+<strong>故障を正しく記録し、正しい順序で潰す</strong>ことがテスト工程の仕事の半分です。</p>
+<h3>故障対応の標準フロー</h3>
+<pre class="mermaid">
+flowchart TD
+    A[故障発見] --&gt; B[再現確認&lt;br&gt;同じ手順で再現するか]
+    B --&gt; C[不具合票を起票&lt;br&gt;事実を記録]
+    C --&gt; D[トリアージ&lt;br&gt;重要度・優先度を決める]
+    D --&gt; E[原因調査&lt;br&gt;どの成果物の誤りか]
+    E --&gt; F{原因は?}
+    F --&gt;|実装ミス| G[コード修正]
+    F --&gt;|設計ミス| H[設計書修正→コード修正]
+    F --&gt;|仕様漏れ| I[仕様確認・決定は人→仕様更新→修正]
+    F --&gt;|テストの誤り| J[テストケース修正]
+    G --&gt; K[修正確認テスト&lt;br&gt;発見時と同じ手順]
+    H --&gt; K
+    I --&gt; K
+    J --&gt; K
+    K --&gt; L[回帰テスト&lt;br&gt;他が壊れていないか]
+    L --&gt; M[クローズ&lt;br&gt;記録を完結]
+</pre>
+<h3>各ステップでやること</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>ステップ</th>
+<th>やること</th>
+<th>主な担当</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>再現確認</td>
+<td>同じ手順で再現するか確かめ、<strong>再現手順を確定</strong>する。再現しない場合も発生時の環境・データを記録</td>
+<td>テスト実施者</td>
+</tr>
+<tr>
+<td>起票</td>
+<td>不具合票に<strong>事実だけ</strong>を書く(憶測・犯人探しを書かない)。期待結果と実際の結果を分けて書く</td>
+<td>テスト実施者</td>
+</tr>
+<tr>
+<td>トリアージ</td>
+<td><strong>重要度</strong>(業務への影響)と<strong>優先度</strong>(直す順番)を決める。全部を同時には直せない</td>
+<td>リーダー・QA</td>
+</tr>
+<tr>
+<td>原因調査</td>
+<td>どの工程の成果物に誤りがあるか特定する(AIの調査補助可)</td>
+<td>開発者</td>
+</tr>
+<tr>
+<td>修正</td>
+<td>原因のある成果物を修正する(下の「戻り先」参照)</td>
+<td>開発者</td>
+</tr>
+<tr>
+<td>修正確認</td>
+<td><strong>発見時と同じ手順</strong>で直ったことを確認する</td>
+<td>テスト実施者</td>
+</tr>
+<tr>
+<td>回帰テスト</td>
+<td>既存テスト一式を再実行し、修正が他を壊していないことを確認</td>
+<td>開発チーム(自動化)</td>
+</tr>
+<tr>
+<td>クローズ</td>
+<td>原因・修正内容・確認結果を記録して完結させる</td>
+<td>リーダー</td>
+</tr>
+</tbody>
+</table></div>
+<h3>原因はどの工程にあるか(戻り先)</h3>
+<p><strong>「どこを直すか」を決めてから直す</strong>ことが重要です。コードだけ直すと仕様・設計と乖離します。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>原因区分</th>
+<th>例</th>
+<th>直すもの</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>実装ミス</td>
+<td>設計は正しいがコードの条件式が誤り</td>
+<td>コード</td>
+</tr>
+<tr>
+<td>設計ミス</td>
+<td>詳細設計の判定ロジック自体が誤り</td>
+<td>詳細設計書 → コード</td>
+</tr>
+<tr>
+<td>仕様漏れ・要件誤り</td>
+<td>そもそも仕様で決まっていなかった</td>
+<td>仕様(<strong>決定は人</strong>) → 設計 → コード</td>
+</tr>
+<tr>
+<td>テストの誤り</td>
+<td>期待値が間違っていた(実装は正しい)</td>
+<td>テストケース</td>
+</tr>
+</tbody>
+</table></div>
+<h3>不具合票の記入サンプル(貸出機能)</h3>
+<p>記入済みの見本です。<a href="../../templates/test_case_template.html">テストケース表</a>の不具合票を使います。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>項目</th>
+<th>記入例</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>不具合ID</td>
+<td>BUG-023</td>
+</tr>
+<tr>
+<td>発見日 / 発見者</td>
+<td>2026-07-30 / 研修 太郎</td>
+</tr>
+<tr>
+<td>発見したテスト</td>
+<td>結合テスト IT-12(貸出中備品の二重貸出防止)</td>
+</tr>
+<tr>
+<td>重要度 / 優先度</td>
+<td>高(二重貸出は業務上の致命問題)/ 高(他テストのブロッカー)</td>
+</tr>
+<tr>
+<td>事象</td>
+<td>貸出中の備品(ID=101)を別の社員が借りられてしまう</td>
+</tr>
+<tr>
+<td>再現手順</td>
+<td>1. 社員E001で備品101を貸出登録 2. 社員E002で同じ備品101を貸出登録</td>
+</tr>
+<tr>
+<td>期待結果</td>
+<td>手順2で「この備品は貸出中です」エラーになり、登録されない</td>
+</tr>
+<tr>
+<td>実際の結果</td>
+<td>登録が成功し、貸出レコードが2件になる</td>
+</tr>
+<tr>
+<td>環境 / ビルド</td>
+<td>結合テスト環境 / build #45</td>
+</tr>
+<tr>
+<td>原因(調査後)</td>
+<td>貸出中判定が「返却日=NULL」でなく「貸出日=当日」で実装されていた(<strong>実装ミス</strong>)</td>
+</tr>
+<tr>
+<td>修正内容</td>
+<td><code>LoanService.lend()</code> の判定条件を修正(PR #67)</td>
+</tr>
+<tr>
+<td>修正確認</td>
+<td>2026-07-31 同一手順でエラー表示を確認(実施:研修 太郎)</td>
+</tr>
+<tr>
+<td>回帰テスト</td>
+<td>既存テスト82件すべて成功</td>
+</tr>
+</tbody>
+</table></div>
+<div class="callout callout-note"><p class="co-title">ℹ️ 良い不具合票の条件</p><p>「再現手順・期待結果・実際の結果」が分離して書かれていれば、<strong>誰でも再現・判定できます</strong>。
+「なんか貸出がおかしい」とだけ書かれた票は、調査する人が最初からやり直すことになります。</p>
+</div>
+<h3>AI開発での故障対応</h3>
+<ul>
+<li>AIに原因調査を依頼するときは、<strong>再現手順・ログ・期待結果をセットで渡す</strong>(症状だけ渡すと推測で答えられる)</li>
+<li>AIの修正提案も、差分確認→修正確認→回帰テストのフローは同じ(<strong>省略しない</strong>)</li>
+<li>「直ったように見える」と「直った」は別。修正確認は発見時と同じ手順で行う</li>
+</ul></section><section class="card" id="sec-6"><h2><span class="h-icon">🏢</span>実務での利用場面</h2><ul>
+<li>AIにテストコードを生成させたら、この節の観点(正常系・異常系・境界値・期待結果の明確さ)でレビューする</li>
+<li>不具合修正のタスクでは、修正確認と回帰テストまでを1セットとして見積もる</li>
+<li>テスト仕様書のレビューでは「期待結果が具体的か」「異常系・境界値があるか」を最初に見る</li>
+</ul></section><section class="card" id="sec-7"><h2><span class="h-icon">🛠️</span>ハンズオン</h2><p><strong>課題:返却機能のテストケースを作る</strong></p>
+<ol class="steps">
+<li>要件:「貸出中の備品を返却できる。返却すると貸出中一覧から消え、利用履歴に記録される。貸出中でない備品は返却できない」</li>
+<li>この要件から、正常系・異常系・境界値のテストケースを<a href="../../templates/test_case_template.html">テストケース表</a>を使って5件以上作成する</li>
+<li>作成後、Copilot Chat に「このテストケースの抜け漏れを指摘して」と依頼する</li>
+<li>AIの指摘のうち、採用するもの・しないものを理由付きで決める</li>
+<li>作ったテストケースのうち1件が失敗したと想定し、本文の記入サンプルにならって<strong>不具合票を1件書いてみる</strong>(事象・再現手順・期待/実際の結果を分離して書く)</li>
+</ol>
+<p>完了条件:各ケースに前提条件・入力・期待結果が具体的に書かれており、異常系と境界値が含まれている。不具合票が1件書けている。</p></section><section class="card" id="sec-8"><h2><span class="h-icon">⭐</span>重要ポイント</h2><ul class="key-list">
+<li>テストケースは前提条件・テストデータ・手順・期待結果で構成する</li>
+<li>期待結果は「合否を機械的に判定できる具体性」で書く</li>
+<li>異常系・境界値を必ず含める。不具合は境界に集中する</li>
+<li>故障は「再現確認→起票→トリアージ→原因調査→修正→修正確認→回帰→クローズ」の流れで潰す</li>
+<li>原因がどの工程にあるかを決めてから直す(コードだけ直すと仕様と乖離する)</li>
+<li>変更したら回帰テスト。AI開発では特に重要</li>
+</ul></section><section class="card" id="sec-9"><h2><span class="h-icon">🔍</span>発展:テスト技法(同値分割法・デシジョンテーブル)</h2>
+<h3>1. 同値分割法(Equivalence Partitioning)</h3>
+<p>境界値分析とセットでよく使われるのが<strong>同値分割法</strong>です。「同じ結果になるはずの入力」をグループ(同値クラス)にまとめ、各グループから代表値を1つずつテストすることで、無駄なく網羅します。</p>
+<div class="table-wrap"><table>
+<thead><tr><th>同値クラス</th><th>代表的な入力</th><th>期待結果</th></tr></thead>
+<tbody>
+<tr><td>有効な貸出件数(1〜5件)</td><td>3件</td><td>貸出成功</td></tr>
+<tr><td>上限を超える件数(6件以上)</td><td>7件</td><td>エラー</td></tr>
+<tr><td>無効な値(マイナス・文字列)</td><td>-1、"abc"</td><td>入力エラー</td></tr>
+</tbody>
+</table></div>
+<div class="callout callout-tip"><p class="co-title">💡 ヒント</p><p>「1件も2件も3件も同じ扱いになるはず」の入力を1件ずつ全部テストするのは非効率です。同値分割法でクラスを見極め、境界値分析でクラスの境目(2-5参照)を重点的に確認する、という組み合わせが基本の考え方です。</p></div>
+<h3>2. デシジョンテーブル(決定表)による複数条件の整理</h3>
+<p>「上長承認の要否」×「在庫の有無」のように<strong>複数の条件が組み合わさる</strong>場合、条件の組み合わせと結果を表にまとめるデシジョンテーブルが漏れの発見に役立ちます。</p>
+<div class="table-wrap"><table>
+<thead><tr><th>高額備品か</th><th>在庫あり</th><th>結果</th></tr></thead>
+<tbody>
+<tr><td>いいえ</td><td>あり</td><td>そのまま貸出成功</td></tr>
+<tr><td>いいえ</td><td>なし</td><td>在庫切れエラー</td></tr>
+<tr><td>はい</td><td>あり</td><td>上長承認待ちの状態で登録</td></tr>
+<tr><td>はい</td><td>なし</td><td>在庫切れエラー(承認より前に判定)</td></tr>
+</tbody>
+</table></div>
+<div class="callout callout-warn"><p class="co-title">⚠️ 注意</p><p>条件が2つ・3つと増えるほど、文章だけで考えると組み合わせの一部を見落としがちです。表に整理すると「このマスは考慮されているか」を機械的に確認でき、AIにテスト観点の洗い出しを依頼する際の土台にもなります。</p></div>
+</section><section class="card" id="sec-10"><h2><span class="h-icon">📝</span>理解度確認</h2><div class="callout callout-note"><p class="co-title">📝 取り組み方</p><p>選択式は選択肢をクリックすると正誤判定、穴埋め式は単語チップを順にクリックして空欄を埋めます。最後に「解答と解説を見る」で理解を深めてください。</p></div><article class="q-card"><div class="q-head"><span class="q-num">問1</span><span class="q-tag">穴埋め式</span></div><div class="q-text"><p>次のテストケースの問題点を指摘せよ。
+「手順:貸出画面で備品を借りる。期待結果:正しく動作すること」</p></div><div class="cloze"><p class="cloze-cap">🧩 穴埋めで要点チェック — 単語をクリックして空欄をすべて埋め、「答え合わせ」で判定(入れた語は空欄クリックで戻せます)</p><p class="cloze-text">このテストケースには<span class="blank" data-a="前提条件">?</span>・テストデータ・具体的な<span class="blank" data-a="期待結果">?</span>がなく、<span class="blank" data-a="合否">?</span>を判定できない。</p><div class="word-bank"><button type="button" class="chip">期待結果</button><button type="button" class="chip">前提条件</button><button type="button" class="chip">合否</button><button type="button" class="chip">実行時間</button><button type="button" class="chip">担当者名</button></div><div class="cloze-actions"><button type="button" class="cloze-check" disabled>答え合わせ</button><span class="cloze-result"></span></div></div><details class="q-answer"><summary>解答と解説を見る</summary><div class="q-answer-body"><p class="a-head">解答例:</p><p>前提条件・テストデータ・具体的な期待結果がなく、合否を判定できない点が問題です。改善例:「前提:備品101が未貸出/手順:貸出画面で備品101・社員E001を指定して登録/期待結果:完了メッセージ表示、貸出一覧に備品101が表示、DBの貸出テーブルに1件追加」。</p></div></details></article><article class="q-card"><div class="q-head"><span class="q-num">問2</span><span class="q-tag">穴埋め式</span></div><div class="q-text"><p>「備品は同時に5件まで借りられる」という仕様に対する境界値テストケースを3つ挙げよ。</p></div><div class="cloze"><p class="cloze-cap">🧩 穴埋めで要点チェック — 単語をクリックして空欄をすべて埋め、「答え合わせ」で判定(入れた語は空欄クリックで戻せます)</p><p class="cloze-text">上限5件の境界値テストでは、境界の<span class="blank" data-a="内側">?</span>(4件→5件目成功)と<span class="blank" data-a="外側">?</span>(5件→6件目エラー)、そして<span class="blank" data-a="下限">?</span>(0件→1件目)を確認する。</p><div class="word-bank"><button type="button" class="chip">外側</button><button type="button" class="chip">下限</button><button type="button" class="chip">中央値</button><button type="button" class="chip">平均値</button><button type="button" class="chip">内側</button></div><div class="cloze-actions"><button type="button" class="cloze-check" disabled>答え合わせ</button><span class="cloze-result"></span></div></div><details class="q-answer"><summary>解答と解説を見る</summary><div class="q-answer-body"><p class="a-head">解答例:</p><ul>
+<li>4件貸出中の社員が5件目を借りる → 成功する(境界の内側)</li>
+<li>5件貸出中の社員が6件目を借りる → エラーになる(境界の外側)</li>
+<li>0件貸出中の社員が1件目を借りる → 成功する(下限の境界)
+「ちょうど5件目」「5件を超えた瞬間」の両側を確認するのがポイントです。</li>
+</ul></div></details></article><article class="q-card"><div class="q-head"><span class="q-num">問3</span><span class="q-tag">穴埋め式</span></div><div class="q-text"><p>返却機能のバグを修正した。修正確認テストに合格したので、そのままリリースしてよいか。理由とともに答えよ。</p></div><div class="cloze"><p class="cloze-cap">🧩 穴埋めで要点チェック — 単語をクリックして空欄をすべて埋め、「答え合わせ」で判定(入れた語は空欄クリックで戻せます)</p><p class="cloze-text">修正確認テストの合格は<span class="blank" data-a="その不具合が直ったこと">?</span>しか保証しない。他の機能を壊していないかを<span class="blank" data-a="回帰テスト">?</span>で確認してからリリースする。</p><div class="word-bank"><button type="button" class="chip">性能が十分なこと</button><button type="button" class="chip">受入テスト</button><button type="button" class="chip">その不具合が直ったこと</button><button type="button" class="chip">回帰テスト</button></div><div class="cloze-actions"><button type="button" class="cloze-check" disabled>答え合わせ</button><span class="cloze-result"></span></div></div><details class="q-answer"><summary>解答と解説を見る</summary><div class="q-answer-body"><p class="a-head">解答:リリースすべきでない。</p><p>修正確認は「その不具合が直ったこと」しか保証しません。修正が他の機能を壊していないかを回帰テスト(既存テストの再実行)で確認してからリリースします。</p></div></details></article><article class="q-card"><div class="q-head"><span class="q-num">問4</span><span class="q-tag">穴埋め式</span></div><div class="q-text"><p>結合テスト中に故障を発見した。起票の前にやるべきことと、修正後にクローズするまでに必要な確認を2つ答えよ。</p></div><div class="cloze"><p class="cloze-cap">🧩 穴埋めで要点チェック — 単語をクリックして空欄をすべて埋め、「答え合わせ」で判定(入れた語は空欄クリックで戻せます)</p><p class="cloze-text">故障対応では、まず<span class="blank" data-a="再現手順">?</span>を確定してから起票し、<span class="blank" data-a="重要度と優先度">?</span>でトリアージする。修正後は修正確認と<span class="blank" data-a="回帰テスト">?</span>を行ってからクローズする。</p><div class="word-bank"><button type="button" class="chip">回帰テスト</button><button type="button" class="chip">犯人</button><button type="button" class="chip">リリース日</button><button type="button" class="chip">重要度と優先度</button><button type="button" class="chip">再現手順</button></div><div class="cloze-actions"><button type="button" class="cloze-check" disabled>答え合わせ</button><span class="cloze-result"></span></div></div><details class="q-answer"><summary>解答と解説を見る</summary><div class="q-answer-body"><p class="a-head">解答例:</p><p>起票前:同じ手順で再現するかを確認し、再現手順を確定する(不具合票には事実を書く)。
+クローズまでに必要な確認:(1)修正確認テスト(発見時と同じ手順で直ったことを確認)、(2)回帰テスト(修正が他の機能を壊していないことを確認)。さらに原因・修正内容・確認結果を記録して完結させます。</p></div></details></article><article class="q-card" data-correct="C"><div class="q-head"><span class="q-num">問5</span><span class="q-tag">選択肢をクリック</span></div><div class="q-text"><p>トリアージで「重要度:低(表示ずれのみ)だが、来週の経営層向けデモで必ず目立つ画面」の不具合がある。優先度の考え方として適切なものはどれか。</p></div><div class="q-choices"><button class="q-choice" type="button" data-key="A"><span class="q-key">A</span><span>重要度が低いのだから優先度も自動的に低くなる</span></button><button class="q-choice" type="button" data-key="B"><span class="q-key">B</span><span>デモの予定に合わせて重要度の記録自体を書き換える</span></button><button class="q-choice" type="button" data-key="C"><span class="q-key">C</span><span>重要度と優先度は別の軸で判断し、上げることもある</span></button></div><p class="q-feedback"></p><details class="q-answer"><summary>解答と解説を見る</summary><div class="q-answer-body"><p class="a-head">解答:C</p><p>重要度は「事象そのものの深刻さ」、優先度は「どの順に直すか」であり別の軸です。重要度は事実に基づいて付け(Bのように事情で書き換えない)、優先度はビジネス上の事情(デモ・リリース日・影響範囲)を加味してチームで判断します。この2軸を混ぜないことが、不具合管理の信頼性を保ちます。</p></div></details></article><article class="q-card"><div class="q-head"><span class="q-num">問6</span><span class="q-tag">穴埋め式</span></div><div class="q-text"><p>修正確認テストでは直ったことを確認できたが、回帰テストで別の2件が新たに失敗した。考えられる原因と取るべき行動を述べよ。</p></div><div class="cloze"><p class="cloze-cap">🧩 穴埋めで要点チェック — 単語をクリックして空欄をすべて埋め、「答え合わせ」で判定(入れた語は空欄クリックで戻せます)</p><p class="cloze-text">回帰テストの新たな失敗は、修正が<span class="blank" data-a="他の機能">?</span>に影響した可能性を示す。<span class="blank" data-a="切り分け">?</span>てから直す。失敗したテストを確認せず<span class="blank" data-a="通るよう書き換える">?</span>のは問題を隠す行為。</p><div class="word-bank"><button type="button" class="chip">他の機能</button><button type="button" class="chip">通るよう書き換える</button><button type="button" class="chip">切り分け</button><button type="button" class="chip">削除する</button><button type="button" class="chip">高速化</button></div><div class="cloze-actions"><button type="button" class="cloze-check" disabled>答え合わせ</button><span class="cloze-result"></span></div></div><details class="q-answer"><summary>解答と解説を見る</summary><div class="q-answer-body"><p class="a-head">解答例:</p><p>原因の可能性:(1)修正が他の機能に影響している(共通処理・共有データの変更によるデグレード)、(2)既存テストが修正前の仕様に依存していた(テスト側の更新漏れ)。
+行動:失敗した2件の内容を確認し、「実装の影響」なのか「テストの誤り」なのかを切り分けてから直します。失敗したテストを確認せずに通るよう書き換えるのは、問題を隠す行為です。修正したら再度回帰テストを実行します。</p>
+<blockquote>
+<p><strong>実務で考えてみよう</strong>
+AIが生成したテストコードが10件すべて成功(グリーン)でした。このとき「品質が高い」と言い切れないのはなぜでしょうか。
+ヒント:テストの網羅性と期待値の正しさは、誰が保証しているでしょうか。</p>
+</blockquote>
+<p><strong>次へ:</strong> <a href="02_6_release_maintenance.html">2-6 リリースと維持管理</a></p></div></details></article>
+<article class="q-card"><div class="q-head"><span class="q-num">問7</span><span class="q-tag">穴埋め式</span></div><div class="q-text"><p>「同じ結果になるはずの入力」をグループにまとめ、各グループから代表値だけをテストする技法を何と呼ぶか。</p></div><div class="cloze"><p class="cloze-cap">🧩 穴埋めで要点チェック — 単語をクリックして空欄をすべて埋め、「答え合わせ」で判定(入れた語は空欄クリックで戻せます)</p><p class="cloze-text">同じ結果になるはずの入力をグループ(<span class="blank" data-a="同値クラス">?</span>)にまとめ、代表値だけをテストする技法を<span class="blank" data-a="同値分割法">?</span>と呼ぶ。境界値分析と<span class="blank" data-a="組み合わせて">?</span>使うことが多い。</p><div class="word-bank"><button type="button" class="chip">組み合わせて</button><button type="button" class="chip">同値分割法</button><button type="button" class="chip">同値クラス</button><button type="button" class="chip">回帰テスト</button></div><div class="cloze-actions"><button type="button" class="cloze-check" disabled>答え合わせ</button><span class="cloze-result"></span></div></div><details class="q-answer"><summary>解答と解説を見る</summary><div class="q-answer-body"><p class="a-head">解答例:</p><p>同値分割法と呼びます。同じ結果になるはずの入力を同値クラスにまとめ、各クラスの代表値だけをテストすることで無駄なく網羅します。境界値分析と組み合わせて使うのが基本です。</p></div></details></article>
+<article class="q-card" data-correct="A"><div class="q-head"><span class="q-num">問8</span><span class="q-tag">選択肢をクリック</span></div><div class="q-text"><p>「高額備品か」×「在庫あり/なし」のように条件が複数組み合わさるテストケースを整理するとき、最も効果的な方法はどれか。</p></div><div class="q-choices"><button class="q-choice" type="button" data-key="A"><span class="q-key">A</span><span>デシジョンテーブルで条件の組み合わせを表にして漏れを確認する</span></button><button class="q-choice" type="button" data-key="B"><span class="q-key">B</span><span>思いつく順にテストケースを箇条書きで書き出す</span></button><button class="q-choice" type="button" data-key="C"><span class="q-key">C</span><span>1つの条件だけに絞ってテストし残りは省略する</span></button></div><p class="q-feedback"></p><details class="q-answer"><summary>解答と解説を見る</summary><div class="q-answer-body"><p class="a-head">解答:A</p><p>条件が複数絡む場合、文章や箇条書きだけでは組み合わせの一部を見落としがちです。デシジョンテーブルで条件×結果を表に整理すると、「このマスは考慮されているか」を機械的に確認でき、抜け漏れに気づきやすくなります。</p></div></details></article>
+</section>
+<div class="pager">
+<a class="prev" href="02_4_testing.html"><span class="label">← 前へ</span>2-4 テストの種類</a>
+<a class="next" href="02_6_release_maintenance.html"><span class="label">次へ →</span>2-6 リリースと維持管理</a>
+</div>
+</main>
+</div>
+<script src="../../assets/app.js"></script>
+<script type="module">
+  if (document.querySelector(".mermaid")) {
+    try {
+      const { default: mermaid } = await import("https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs");
+      mermaid.initialize({ startOnLoad: false, securityLevel: "loose", theme: "default" });
+      await mermaid.run({ querySelector: ".mermaid" });
+    } catch (e) { console.warn("Mermaid読み込み失敗(オフライン?):", e); }
+  }
+</script>
+</body>
+</html>

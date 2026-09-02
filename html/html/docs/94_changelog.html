@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>変更履歴 | AI開発研修</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-page="docs/94_changelog.html" data-theme="ref">
+<div class="topbar"><button id="navToggle" aria-label="メニュー">☰</button><strong>AI開発研修</strong></div>
+<div class="layout">
+<nav class="sidebar" id="sidebar">
+<a class="site-title" href="../index.html"><small>NEW ENGINEER TRAINING</small>AI開発研修</a>
+<div class="nav-section">はじめに</div>
+<a class="nav-link" data-page="index.html" href="../index.html"><span class="nav-dot" style="--dot:#2dd4bf"></span><span>ホーム</span><span class="nav-check">●</span></a>
+<a class="nav-link" data-page="docs/00_overview.html" href="00_overview.html"><span class="nav-dot" style="--dot:#2dd4bf"></span><span>研修概要</span><span class="nav-check">●</span></a>
+<a class="nav-link" data-page="docs/93_setup_guide.html" href="93_setup_guide.html"><span class="nav-dot" style="--dot:#2dd4bf"></span><span>環境セットアップ</span><span class="nav-check">●</span></a>
+<div class="nav-section">教材</div>
+<a class="nav-link" data-page="docs/01_project_lifecycle.html" href="01_project_lifecycle.html"><span class="nav-dot" style="--dot:#60a5fa"></span><span>第1章 プロジェクト開発の全体像</span><span class="nav-check">●</span></a>
+<a class="nav-link" data-page="docs/02_phases/index.html" href="02_phases/index.html"><span class="nav-dot" style="--dot:#60a5fa"></span><span>第2章 開発工程の詳細</span><span class="nav-check">●</span></a>
+<a class="nav-link nav-sub" data-page="docs/02_phases/02_1_requirements.html" href="02_phases/02_1_requirements.html"><span class="nav-dot" style="--dot:#60a5fa"></span><span>2-1 要件定義</span><span class="nav-check">●</span></a>
+<a class="nav-link nav-sub" data-page="docs/02_phases/02_2_design.html" href="02_phases/02_2_design.html"><span class="nav-dot" style="--dot:#60a5fa"></span><span>2-2 設計(基本・詳細)</span><span class="nav-check">●</span></a>
+<a class="nav-link nav-sub" data-page="docs/02_phases/02_3_implementation.html" href="02_phases/02_3_implementation.html"><span class="nav-dot" style="--dot:#60a5fa"></span><span>2-3 実装</span><span class="nav-check">●</span></a>
+<a class="nav-link nav-sub" data-page="docs/02_phases/02_4_testing.html" href="02_phases/02_4_testing.html"><span class="nav-dot" style="--dot:#60a5fa"></span><span>2-4 テストの種類</span><span class="nav-check">●</span></a>
+<a class="nav-link nav-sub" data-page="docs/02_phases/02_5_test_design.html" href="02_phases/02_5_test_design.html"><span class="nav-dot" style="--dot:#60a5fa"></span><span>2-5 テストケースの作り方</span><span class="nav-check">●</span></a>
+<a class="nav-link nav-sub" data-page="docs/02_phases/02_6_release_maintenance.html" href="02_phases/02_6_release_maintenance.html"><span class="nav-dot" style="--dot:#60a5fa"></span><span>2-6 リリースと維持管理</span><span class="nav-check">●</span></a>
+<a class="nav-link" data-page="docs/03_methods/index.html" href="03_methods/index.html"><span class="nav-dot" style="--dot:#60a5fa"></span><span>第3章 開発手法</span><span class="nav-check">●</span></a>
+<a class="nav-link nav-sub" data-page="docs/03_methods/03_1_process_models.html" href="03_methods/03_1_process_models.html"><span class="nav-dot" style="--dot:#60a5fa"></span><span>3-1 全体の進め方</span><span class="nav-check">●</span></a>
+<a class="nav-link nav-sub" data-page="docs/03_methods/03_2_practices.html" href="03_methods/03_2_practices.html"><span class="nav-dot" style="--dot:#60a5fa"></span><span>3-2 開発プラクティス</span><span class="nav-check">●</span></a>
+<a class="nav-link nav-sub" data-page="docs/03_methods/03_3_engineering.html" href="03_methods/03_3_engineering.html"><span class="nav-dot" style="--dot:#60a5fa"></span><span>3-3 支える仕組み</span><span class="nav-check">●</span></a>
+<a class="nav-link" data-page="docs/04_ai_dev_basics.html" href="04_ai_dev_basics.html"><span class="nav-dot" style="--dot:#60a5fa"></span><span>第4章 AI開発の基本的な考え方</span><span class="nav-check">●</span></a>
+<a class="nav-link" data-page="docs/05_ai_dev_workflow.html" href="05_ai_dev_workflow.html"><span class="nav-dot" style="--dot:#60a5fa"></span><span>第5章 AIを使った開発の進め方</span><span class="nav-check">●</span></a>
+<a class="nav-link" data-page="docs/06_ai_security.html" href="06_ai_security.html"><span class="nav-dot" style="--dot:#60a5fa"></span><span>第6章 AI利用時のセキュリティ</span><span class="nav-check">●</span></a>
+<a class="nav-link" data-page="docs/07_speckit.html" href="07_speckit.html"><span class="nav-dot" style="--dot:#60a5fa"></span><span>第7章 SpecKitの基礎と実践</span><span class="nav-check">●</span></a>
+<a class="nav-link" data-page="docs/08_agent_customization.html" href="08_agent_customization.html"><span class="nav-dot" style="--dot:#60a5fa"></span><span>第8章 Agentカスタマイズ</span><span class="nav-check">●</span></a>
+<div class="nav-section">第9章 ハンズオン</div>
+<a class="nav-link" data-page="docs/09_handson/index.html" href="09_handson/index.html"><span class="nav-dot" style="--dot:#fb923c"></span><span>ハンズオン概要</span><span class="nav-check">●</span></a>
+<a class="nav-link nav-sub" data-page="docs/09_handson/ex01_requirements.html" href="09_handson/ex01_requirements.html"><span class="nav-dot" style="--dot:#fb923c"></span><span>演習1〜4 要件整理</span><span class="nav-check">●</span></a>
+<a class="nav-link nav-sub" data-page="docs/09_handson/ex02_speckit_spec.html" href="09_handson/ex02_speckit_spec.html"><span class="nav-dot" style="--dot:#fb923c"></span><span>演習5〜8 SpecKitで仕様作成</span><span class="nav-check">●</span></a>
+<a class="nav-link nav-sub" data-page="docs/09_handson/ex03_impl_test.html" href="09_handson/ex03_impl_test.html"><span class="nav-dot" style="--dot:#fb923c"></span><span>演習9〜12 実装とテスト</span><span class="nav-check">●</span></a>
+<a class="nav-link nav-sub" data-page="docs/09_handson/ex04_review_diff.html" href="09_handson/ex04_review_diff.html"><span class="nav-dot" style="--dot:#fb923c"></span><span>演習13〜15 レビューと乖離管理</span><span class="nav-check">●</span></a>
+<a class="nav-link nav-sub" data-page="docs/09_handson/ex05_agent_retro.html" href="09_handson/ex05_agent_retro.html"><span class="nav-dot" style="--dot:#fb923c"></span><span>演習16〜18 Agentと振り返り</span><span class="nav-check">●</span></a>
+<div class="nav-section">仕上げ</div>
+<a class="nav-link" data-page="docs/10_final_assessment.html" href="10_final_assessment.html"><span class="nav-dot" style="--dot:#c084fc"></span><span>第10章 総合理解度確認</span><span class="nav-check">●</span></a>
+<a class="nav-link" data-page="docs/90_completion_checklist.html" href="90_completion_checklist.html"><span class="nav-dot" style="--dot:#c084fc"></span><span>学習到達セルフチェック</span><span class="nav-check">●</span></a>
+<div class="nav-section">巻末資料</div>
+<a class="nav-link" data-page="docs/91_glossary.html" href="91_glossary.html"><span class="nav-dot" style="--dot:#94a3b8"></span><span>用語集</span><span class="nav-check">●</span></a>
+<a class="nav-link" data-page="docs/92_references.html" href="92_references.html"><span class="nav-dot" style="--dot:#94a3b8"></span><span>参考情報</span><span class="nav-check">●</span></a>
+<a class="nav-link current" data-page="docs/94_changelog.html" href="94_changelog.html"><span class="nav-dot" style="--dot:#94a3b8"></span><span>変更履歴</span><span class="nav-check">●</span></a>
+<div class="nav-section">テンプレート</div>
+<a class="nav-link" data-page="templates/requirement_template.html" href="../templates/requirement_template.html"><span class="nav-dot" style="--dot:#94a3b8"></span><span>要件整理シート</span><span class="nav-check">●</span></a>
+<a class="nav-link" data-page="templates/test_case_template.html" href="../templates/test_case_template.html"><span class="nav-dot" style="--dot:#94a3b8"></span><span>テストケース表</span><span class="nav-check">●</span></a>
+<a class="nav-link" data-page="templates/ai_review_checklist.html" href="../templates/ai_review_checklist.html"><span class="nav-dot" style="--dot:#94a3b8"></span><span>AI出力レビュー観点</span><span class="nav-check">●</span></a>
+<a class="nav-link" data-page="templates/reflection_template.html" href="../templates/reflection_template.html"><span class="nav-dot" style="--dot:#94a3b8"></span><span>振り返りテンプレート</span><span class="nav-check">●</span></a>
+<div class="nav-section">リポジトリ設定</div>
+<a class="nav-link" data-page="github/agents/test-case-review.agent.html" href="../github/agents/test-case-review.agent.html"><span class="nav-dot" style="--dot:#94a3b8"></span><span>テストケースレビューAgent</span><span class="nav-check">●</span></a>
+<a class="nav-link" data-page="github/pull_request_template.html" href="../github/pull_request_template.html"><span class="nav-dot" style="--dot:#94a3b8"></span><span>PRテンプレート</span><span class="nav-check">●</span></a>
+</nav>
+<main class="page">
+<header class="hero"><h1>変更履歴</h1><div class="lead">研修資料に対する主な追加・修正内容を、バージョンごとにまとめています。</div></header>
+<nav class="page-chips"><a href="#sec-0">バージョン別の変更内容</a><a href="#sec-1">このページについて</a></nav>
+<section class="card"><p>本資料は公開後も継続的に改善しています。学習中に「以前と内容や動作が変わった」と感じた場合は、このページで該当バージョンの変更内容を確認してください。</p></section>
+<section class="card" id="sec-0"><h2><span class="h-icon">🆕</span>バージョン別の変更内容</h2><div class="table-wrap"><table>
+<thead>
+<tr>
+<th>バージョン</th>
+<th>日付</th>
+<th>変更内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>v1.7</td>
+<td>2026-08-27</td>
+<td><ul>
+<li>用語集のSpec Kit定義をv1.0.1へ更新し、基本フローと任意の品質強化コマンドの区分を明記</li>
+<li>Constitution・Specify・Plan・Tasks・Implement・Convergeの基本6コマンドと、Clarify・Checklist・Analyzeの任意3コマンドを個別に定義</li>
+</ul></td>
+</tr>
+<tr>
+<td>v1.6</td>
+<td>2026-08-26</td>
+<td><ul>
+<li>第7章のSpec Kitフロー図を、基本6コマンドの主線とClarify・Checklist・Analyzeの任意分岐に分けて表示</li>
+<li>G-10、第7章の学習目標、総合理解度確認の問48をConvergeによる収束確認まで含む内容へ統一</li>
+<li>記述式のキーワード候補確認で英字の大文字小文字を区別しないようにし、意味判定と誤認されない中立的な表示へ変更</li>
+<li>セキュリティ章の <code>--dry-run</code> 説明に、コマンドごとの対応確認が必要であることを追記</li>
+<li>第7章のコマンド詳細表に「観点」「内容」の列見出しを追加</li>
+</ul></td>
+</tr>
+<tr>
+<td>v1.5</td>
+<td>2026-08-26</td>
+<td><ul>
+<li>Spec Kit v1.0.1に合わせ、基本フローをConstitution→Specify→Plan→Tasks→Implement→Convergeへ更新し、Clarify・Checklist・Analyzeを任意の品質強化コマンドとして整理</li>
+<li>第9章ハンズオンにConvergeによる実装後の収束確認を追加し、セットアップ手順をv1.0.1固定インストールへ更新</li>
+<li>記述式の簡易キーワード確認を、単語1つの検出から複数の必須概念を組み合わせる判定へ改善</li>
+<li>総合理解度確認の「難易度」表示を、実態に合う「問題」番号表示へ変更</li>
+<li>キーワード確認メッセージの誤字を修正</li>
+</ul></td>
+</tr>
+<tr>
+<td>v1.4</td>
+<td>2026-08-26</td>
+<td><ul>
+<li>穴埋め式問題を位置一致判定に戻し、問題側で明示指定した場合だけ順不同判定を利用できるように改善</li>
+<li>第1章のV字モデルについて、結合・総合・受入テストと確認基準となる設計文書の関係を第2章と統一</li>
+<li>1:10:100ルールを固定的な法則ではなく説明用の経験則として記述し、断定表現を修正</li>
+<li>第7章に初学者向けの学習順序を追加し、SpecKitのコマンド数、ハンズオン範囲、CLI表示を整理</li>
+<li>第9章ハンズオンの軽微な表記誤りを修正</li>
+</ul></td>
+</tr>
+<tr>
+<td>v1.3</td>
+<td>2026-08-26</td>
+<td><ul>
+<li>穴埋め式(cloze)問題に、問題ごとの指定により単語の組み合わせ(セット)で採点できる<strong>順不同判定</strong>の仕組みを追加</li>
+<li>第10章 総合理解度確認の記述式問題(問2・6・9・11・12・14)に、必須観点のキーワードが回答に含まれているかをその場で表示する<strong>簡易キーワード自動チェック(参考表示)</strong>を追加。意味内容までは判定できないため、最終的な「到達/要復習」の判定は引き続き自分で行う運用</li>
+</ul></td>
+</tr>
+<tr>
+<td>v1.2</td>
+<td>2026-08-26</td>
+<td><ul>
+<li>第10章 総合理解度確認:正答の選択肢が他の選択肢より極端に長く、文字数だけで正答が推測できてしまっていた設問(問5・10・13)の文言を簡潔化し、選択肢間の文字数バイアスを是正</li>
+<li>第9章 ハンズオン(演習1〜18、全6ファイル)の各提出セクションに、演習でつまずきやすい点・レビューで指摘されやすい点を示すヒントを追加</li>
+</ul></td>
+</tr>
+<tr>
+<td>v1.1</td>
+<td>2026-08-26</td>
+<td><ul>
+<li>第5章〜第8章:選択式クイズの正答が特定の位置(B)や、他より長い選択肢に偏っていた問題を是正し、正答位置と選択肢の文字数バランスを調整</li>
+<li>第5章〜第8章:各章に新しい学習セクションを1つずつ追加(第5章:実践パターンの組み合わせと運用の注意点/第6章:よくある事故パターンと初動対応/第7章:CLI実践とFAQ/第8章:運用の落とし穴と改善)し、追加セクションに対応する新規問題を追加</li>
+<li>第7章:CLIコマンド実行結果例、よくあるエラー対応FAQ、普通のCopilot Chatとの違い、通しハンズオンの流れの4点を新規セクションに追加</li>
+</ul></td>
+</tr>
+<tr>
+<td>v1.0</td>
+<td>2026-07-30</td>
+<td>初版公開(第1〜4章、開発工程・開発手法の詳細、テンプレート、リポジトリ設定を含む)</td>
+</tr>
+</tbody>
+</table></div></section>
+<section class="card" id="sec-1"><h2><span class="h-icon">ℹ️</span>このページについて</h2><ul>
+<li>各バージョンの詳細な確認日時点の公式情報については<a href="92_references.html">参考情報</a>を参照してください</li>
+<li>記述式問題のキーワード自動チェックは、あくまで回答に必須キーワードが含まれているかを機械的に確認する簡易的な機能であり、内容の正しさそのものを判定するものではありません</li>
+</ul></section>
+<div class="pager">
+<a class="prev" href="92_references.html"><span class="label">← 前へ</span>参考情報</a>
+<a class="next" href="../templates/requirement_template.html"><span class="label">次へ →</span>要件整理シート</a>
+</div>
+</main>
+</div>
+<script src="../assets/app.js"></script>
+</body>
+</html>

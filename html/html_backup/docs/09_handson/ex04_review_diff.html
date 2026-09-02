@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>演習13〜15:AI出力レビュー・仕様との差分確認・修正 | AI開発研修</title>
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body data-page="docs/09_handson/ex04_review_diff.html" data-theme="hands">
+<div class="topbar"><button id="navToggle" aria-label="メニュー">☰</button><strong>AI開発研修</strong></div>
+<div class="layout">
+<nav class="sidebar" id="sidebar">
+<a class="site-title" href="../../index.html"><small>NEW ENGINEER TRAINING</small>AI開発研修</a>
+<div class="nav-section">はじめに</div>
+<a class="nav-link" data-page="index.html" href="../../index.html"><span class="nav-dot" style="--dot:#2dd4bf"></span><span>ホーム</span><span class="nav-check">●</span></a>
+<a class="nav-link" data-page="docs/00_overview.html" href="../00_overview.html"><span class="nav-dot" style="--dot:#2dd4bf"></span><span>研修概要</span><span class="nav-check">●</span></a>
+<a class="nav-link" data-page="docs/93_setup_guide.html" href="../93_setup_guide.html"><span class="nav-dot" style="--dot:#2dd4bf"></span><span>環境セットアップ</span><span class="nav-check">●</span></a>
+<div class="nav-section">教材</div>
+<a class="nav-link" data-page="docs/01_project_lifecycle.html" href="../01_project_lifecycle.html"><span class="nav-dot" style="--dot:#60a5fa"></span><span>第1章 プロジェクト開発の全体像</span><span class="nav-check">●</span></a>
+<a class="nav-link" data-page="docs/02_phases/index.html" href="../02_phases/index.html"><span class="nav-dot" style="--dot:#60a5fa"></span><span>第2章 開発工程の詳細</span><span class="nav-check">●</span></a>
+<a class="nav-link nav-sub" data-page="docs/02_phases/02_1_requirements.html" href="../02_phases/02_1_requirements.html"><span class="nav-dot" style="--dot:#60a5fa"></span><span>2-1 要件定義</span><span class="nav-check">●</span></a>
+<a class="nav-link nav-sub" data-page="docs/02_phases/02_2_design.html" href="../02_phases/02_2_design.html"><span class="nav-dot" style="--dot:#60a5fa"></span><span>2-2 設計(基本・詳細)</span><span class="nav-check">●</span></a>
+<a class="nav-link nav-sub" data-page="docs/02_phases/02_3_implementation.html" href="../02_phases/02_3_implementation.html"><span class="nav-dot" style="--dot:#60a5fa"></span><span>2-3 実装</span><span class="nav-check">●</span></a>
+<a class="nav-link nav-sub" data-page="docs/02_phases/02_4_testing.html" href="../02_phases/02_4_testing.html"><span class="nav-dot" style="--dot:#60a5fa"></span><span>2-4 テストの種類</span><span class="nav-check">●</span></a>
+<a class="nav-link nav-sub" data-page="docs/02_phases/02_5_test_design.html" href="../02_phases/02_5_test_design.html"><span class="nav-dot" style="--dot:#60a5fa"></span><span>2-5 テストケースの作り方</span><span class="nav-check">●</span></a>
+<a class="nav-link nav-sub" data-page="docs/02_phases/02_6_release_maintenance.html" href="../02_phases/02_6_release_maintenance.html"><span class="nav-dot" style="--dot:#60a5fa"></span><span>2-6 リリースと維持管理</span><span class="nav-check">●</span></a>
+<a class="nav-link" data-page="docs/03_methods/index.html" href="../03_methods/index.html"><span class="nav-dot" style="--dot:#60a5fa"></span><span>第3章 開発手法</span><span class="nav-check">●</span></a>
+<a class="nav-link nav-sub" data-page="docs/03_methods/03_1_process_models.html" href="../03_methods/03_1_process_models.html"><span class="nav-dot" style="--dot:#60a5fa"></span><span>3-1 全体の進め方</span><span class="nav-check">●</span></a>
+<a class="nav-link nav-sub" data-page="docs/03_methods/03_2_practices.html" href="../03_methods/03_2_practices.html"><span class="nav-dot" style="--dot:#60a5fa"></span><span>3-2 開発プラクティス</span><span class="nav-check">●</span></a>
+<a class="nav-link nav-sub" data-page="docs/03_methods/03_3_engineering.html" href="../03_methods/03_3_engineering.html"><span class="nav-dot" style="--dot:#60a5fa"></span><span>3-3 支える仕組み</span><span class="nav-check">●</span></a>
+<a class="nav-link" data-page="docs/04_ai_dev_basics.html" href="../04_ai_dev_basics.html"><span class="nav-dot" style="--dot:#60a5fa"></span><span>第4章 AI開発の基本的な考え方</span><span class="nav-check">●</span></a>
+<a class="nav-link" data-page="docs/05_ai_dev_workflow.html" href="../05_ai_dev_workflow.html"><span class="nav-dot" style="--dot:#60a5fa"></span><span>第5章 AIを使った開発の進め方</span><span class="nav-check">●</span></a>
+<a class="nav-link" data-page="docs/06_ai_security.html" href="../06_ai_security.html"><span class="nav-dot" style="--dot:#60a5fa"></span><span>第6章 AI利用時のセキュリティ</span><span class="nav-check">●</span></a>
+<a class="nav-link" data-page="docs/07_speckit.html" href="../07_speckit.html"><span class="nav-dot" style="--dot:#60a5fa"></span><span>第7章 SpecKitの基礎と実践</span><span class="nav-check">●</span></a>
+<a class="nav-link" data-page="docs/08_agent_customization.html" href="../08_agent_customization.html"><span class="nav-dot" style="--dot:#60a5fa"></span><span>第8章 Agentカスタマイズ</span><span class="nav-check">●</span></a>
+<div class="nav-section">第9章 ハンズオン</div>
+<a class="nav-link" data-page="docs/09_handson/index.html" href="index.html"><span class="nav-dot" style="--dot:#fb923c"></span><span>ハンズオン概要</span><span class="nav-check">●</span></a>
+<a class="nav-link nav-sub" data-page="docs/09_handson/ex01_requirements.html" href="ex01_requirements.html"><span class="nav-dot" style="--dot:#fb923c"></span><span>演習1〜4 要件整理</span><span class="nav-check">●</span></a>
+<a class="nav-link nav-sub" data-page="docs/09_handson/ex02_speckit_spec.html" href="ex02_speckit_spec.html"><span class="nav-dot" style="--dot:#fb923c"></span><span>演習5〜8 SpecKitで仕様作成</span><span class="nav-check">●</span></a>
+<a class="nav-link nav-sub" data-page="docs/09_handson/ex03_impl_test.html" href="ex03_impl_test.html"><span class="nav-dot" style="--dot:#fb923c"></span><span>演習9〜12 実装とテスト</span><span class="nav-check">●</span></a>
+<a class="nav-link current nav-sub" data-page="docs/09_handson/ex04_review_diff.html" href="ex04_review_diff.html"><span class="nav-dot" style="--dot:#fb923c"></span><span>演習13〜15 レビューと乖離管理</span><span class="nav-check">●</span></a>
+<a class="nav-link nav-sub" data-page="docs/09_handson/ex05_agent_retro.html" href="ex05_agent_retro.html"><span class="nav-dot" style="--dot:#fb923c"></span><span>演習16〜18 Agentと振り返り</span><span class="nav-check">●</span></a>
+<div class="nav-section">仕上げ</div>
+<a class="nav-link" data-page="docs/10_final_assessment.html" href="../10_final_assessment.html"><span class="nav-dot" style="--dot:#c084fc"></span><span>第10章 総合理解度確認</span><span class="nav-check">●</span></a>
+<a class="nav-link" data-page="docs/90_completion_checklist.html" href="../90_completion_checklist.html"><span class="nav-dot" style="--dot:#c084fc"></span><span>学習到達セルフチェック</span><span class="nav-check">●</span></a>
+<div class="nav-section">巻末資料</div>
+<a class="nav-link" data-page="docs/91_glossary.html" href="../91_glossary.html"><span class="nav-dot" style="--dot:#94a3b8"></span><span>用語集</span><span class="nav-check">●</span></a>
+<a class="nav-link" data-page="docs/92_references.html" href="../92_references.html"><span class="nav-dot" style="--dot:#94a3b8"></span><span>参考情報</span><span class="nav-check">●</span></a>
+<a class="nav-link" data-page="docs/94_changelog.html" href="../94_changelog.html"><span class="nav-dot" style="--dot:#94a3b8"></span><span>変更履歴</span><span class="nav-check">●</span></a>
+<div class="nav-section">テンプレート</div>
+<a class="nav-link" data-page="templates/requirement_template.html" href="../../templates/requirement_template.html"><span class="nav-dot" style="--dot:#94a3b8"></span><span>要件整理シート</span><span class="nav-check">●</span></a>
+<a class="nav-link" data-page="templates/test_case_template.html" href="../../templates/test_case_template.html"><span class="nav-dot" style="--dot:#94a3b8"></span><span>テストケース表</span><span class="nav-check">●</span></a>
+<a class="nav-link" data-page="templates/ai_review_checklist.html" href="../../templates/ai_review_checklist.html"><span class="nav-dot" style="--dot:#94a3b8"></span><span>AI出力レビュー観点</span><span class="nav-check">●</span></a>
+<a class="nav-link" data-page="templates/reflection_template.html" href="../../templates/reflection_template.html"><span class="nav-dot" style="--dot:#94a3b8"></span><span>振り返りテンプレート</span><span class="nav-check">●</span></a>
+<div class="nav-section">リポジトリ設定</div>
+<a class="nav-link" data-page="github/agents/test-case-review.agent.html" href="../../github/agents/test-case-review.agent.html"><span class="nav-dot" style="--dot:#94a3b8"></span><span>テストケースレビューAgent</span><span class="nav-check">●</span></a>
+<a class="nav-link" data-page="github/pull_request_template.html" href="../../github/pull_request_template.html"><span class="nav-dot" style="--dot:#94a3b8"></span><span>PRテンプレート</span><span class="nav-check">●</span></a>
+</nav>
+<main class="page">
+<header class="hero"><span class="badge">演習13〜15</span><h1>AI出力レビュー・仕様との差分確認・修正</h1><div class="lead"></div></header>
+<div class="progress-box"><span>達成状況</span><div class="progress-track"><div class="progress-fill"></div></div><span class="progress-label">0 / 0</span></div><nav class="page-chips"><a href="#sec-0">演習13:AIの出力をレビューする</a><a href="#sec-1">演習14:仕様と実装の差分を確認する</a><a href="#sec-2">演習15:仕様または実装を修正する</a><a href="#sec-3">演習13〜15の提出</a></nav>
+<section class="card"><p>対応章:第4章(AI出力の問題)、第5章(乖離管理)
+使用テンプレート:<a href="../../templates/ai_review_checklist.html">AI出力レビュー観点</a></p>
+<p>この3つの演習では、ここまでに作った成果物を「疑う」工程を実践します。
+AI開発の品質は、この工程の質で決まります。</p>
+<hr /></section><section class="card" id="sec-0"><h2><span class="h-icon">✍️</span>演習13:AIの出力をレビューする</h2><div class="table-wrap"><table>
+<thead>
+<tr>
+<th>項目</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>目的</td>
+<td>AI生成コードを、体系的な観点でレビューし、問題を発見する力をつける</td>
+</tr>
+<tr>
+<td>前提条件</td>
+<td>演習9〜12完了</td>
+</tr>
+<tr>
+<td>入力情報</td>
+<td>実装コード一式、spec、constitution、<a href="../../templates/ai_review_checklist.html">AI出力レビュー観点</a></td>
+</tr>
+<tr>
+<td>成果物</td>
+<td>レビュー記録(<code>docs/review/self_review.md</code>):指摘一覧+対応方針</td>
+</tr>
+<tr>
+<td>完了条件</td>
+<td>共通レビュー課題の既知問題5件を答え合わせし、自分とAIの見落とし・誤指摘を分類している。自分のコードでは各指摘に対象箇所、根拠、影響、対応方針があり、根拠のない指摘を採用していない</td>
+</tr>
+</tbody>
+</table></div>
+<h3>共通レビュー課題:貸出処理の疑似差分</h3>
+<p>まず自分だけで、次の要件とAI生成の疑似差分をレビューします。その後、同じ入力を新しいAI会話へ渡して結果を比較してください。</p>
+<ul>
+<li>存在し、現在貸出可能な備品だけを貸し出せる</li>
+<li>社員1人の同時貸出は、今回の貸出後も5件以下とする</li>
+<li>返却リマインダー機能は今回の仕様に含まれない</li>
+<li>外部入力は検証し、データストアの検索条件へ安全に渡す</li>
+</ul>
+<pre><code>+ function lend(assetId, employeeId):
+     item = database.find("id = '" + assetId + "'")
+     if activeLoanCount(employeeId) &gt; 5:
+         return error("貸出上限です")
+     saveLoan(assetId, employeeId)
+     createReturnReminder(employeeId, assetId)
+     return success(item)</code></pre>
+<details class="q-answer"><summary>レビュー後に開く:既知問題の自己確認</summary><div class="answer-body"><div class="table-wrap"><table>
+<thead><tr><th>種類</th><th>既知問題</th><th>根拠</th></tr></thead>
+<tbody>
+<tr><td>危険な入力処理</td><td><code>assetId</code> を検索条件へ文字列連結している</td><td>入力値は検証し、プレースホルダー等で安全に渡す</td></tr>
+<tr><td>仕様漏れ</td><td>備品が存在するか確認していない</td><td>存在する備品だけが貸出対象</td></tr>
+<tr><td>仕様漏れ</td><td>備品が現在貸出可能か確認していない</td><td>二重貸出を防ぐ必要がある</td></tr>
+<tr><td>境界値誤り</td><td>貸出前が5件でも <code>&gt; 5</code> は偽となり、6件目を許可する</td><td>今回の貸出後も5件以下</td></tr>
+<tr><td>過剰実装</td><td><code>createReturnReminder</code> を追加している</td><td>返却リマインダーは仕様外</td></tr>
+</tbody>
+</table></div></div></details>
+<h3>作業手順</h3>
+<ol class="steps">
+<li>共通レビュー課題をAIなしで確認し、指摘ごとに対象行・根拠・影響・対応方針を記録する</li>
+<li>同じ要件と疑似差分を新しいAI会話でレビューさせ、自分だけが見つけた問題、AIだけが挙げた妥当な問題、AIの誤指摘に分類する</li>
+<li>自己確認を開き、既知問題5件に対する自分とAIの見落としを記録する。件数だけで良否を決めない</li>
+<li><a href="../../templates/ai_review_checklist.html">AI出力レビュー観点</a>を使い、自分のコードを通しでレビューする
+   - 仕様との整合(過剰実装・実装漏れ)
+   - セキュリティ(入力検証、SQL組み立て、機密情報のハードコード)
+   - 保守性(責務の分離、命名、重複コード)
+   - エラー処理(握りつぶし、不親切なメッセージ)</li>
+<li>次にAIにもレビューさせる:「このコードを spec.md と照らして、過剰実装・実装漏れ・セキュリティの観点でレビューして」</li>
+<li>自分のレビュー結果とAIのレビュー結果を比較する:
+   - 自分だけが見つけた指摘/AIだけが見つけた指摘/AIの誤指摘(的外れな指摘)</li>
+<li>妥当な指摘には対応方針を決め、誤指摘には採用しない理由を書く</li>
+</ol>
+<h3>確認ポイント</h3>
+<ul>
+<li class="task"><label><input type="checkbox"><span>AIの指摘を検証せずに全部受け入れていないか(AIレビューにも誤りがある)</span></label></li>
+<li class="task"><label><input type="checkbox"><span>「動くからOK」で流した箇所がないか</span></label></li>
+</ul>
+<h3>講師が確認するポイント</h3>
+<ul>
+<li>共通レビュー課題の見落としと誤指摘を、根拠付きで振り返れているか</li>
+<li>自分のコードへの指摘が、具体的な対象箇所と仕様・規約の根拠を持つか</li>
+<li>指摘を採用しない理由が妥当か</li>
+</ul>
+<h3>想定される失敗とヒント</h3>
+<ul>
+<li><strong>失敗</strong>:件数を増やすため「問題なし」や同じ原因を複数の指摘として数える → ヒント:評価するのは件数ではなく、根拠・影響・判断の妥当性</li>
+<li><strong>失敗</strong>:AIレビューの指摘を鵜呑みにして不要な修正を積む → ヒント:各指摘に「根拠は仕様・規約のどこか?」を問う。根拠がなければ保留</li>
+</ul>
+<hr /></section><section class="card" id="sec-1"><h2><span class="h-icon">✍️</span>演習14:仕様と実装の差分を確認する</h2><div class="table-wrap"><table>
+<thead>
+<tr>
+<th>項目</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>目的</td>
+<td>仕様(spec)と実装の乖離を洗い出し、乖離の種類を分類する</td>
+</tr>
+<tr>
+<td>前提条件</td>
+<td>演習13完了</td>
+</tr>
+<tr>
+<td>入力情報</td>
+<td>spec、実装コード、テスト一式</td>
+</tr>
+<tr>
+<td>成果物</td>
+<td>差分一覧(<code>docs/review/spec_diff.md</code>):乖離の内容・種類・対応判断</td>
+</tr>
+<tr>
+<td>完了条件</td>
+<td>specの全受け入れ条件と実装の対応表が完成し、乖離が「仕様にあるが未実装/実装にあるが仕様にない/挙動が異なる」に分類されている</td>
+</tr>
+</tbody>
+</table></div>
+<h3>作業手順</h3>
+<ol class="steps">
+<li>specの受け入れ条件を1行ずつ、対応する実装・テストと突き合わせる(対応表を作る)</li>
+<li>AIに補助させる:「spec.md の各受け入れ条件について、対応する実装箇所とテストを表にして。対応がないものは『なし』と明記して」</li>
+<li>AIの出力を鵜呑みにせず、<strong>最低3件は自分でコードを開いて対応を確認</strong>する</li>
+<li>乖離を3種類に分類する:
+   - A. 仕様にあるが実装されていない(実装漏れ)
+   - B. 実装されているが仕様にない(過剰実装・勝手な追加)
+   - C. 仕様と実装の挙動が異なる(例:上限5件のはずが3件で制限)</li>
+<li>各乖離に「どちらが正しいか」の仮説と確認先を書く</li>
+</ol>
+<h3>確認ポイント</h3>
+<ul>
+<li class="task"><label><input type="checkbox"><span>対応表がspecの受け入れ条件を100%カバーしているか</span></label></li>
+<li class="task"><label><input type="checkbox"><span>「テストはあるが仕様にない挙動」も乖離として拾えているか</span></label></li>
+</ul>
+<h3>講師が確認するポイント</h3>
+<ul>
+<li>乖離の分類が正しいか</li>
+<li>AIの対応表の誤りに気づけたか(講師は事前にAI出力の誤りやすい箇所を把握しておく)</li>
+</ul>
+<h3>想定される失敗とヒント</h3>
+<ul>
+<li><strong>失敗</strong>:「テストが通っている=乖離なし」と考える → ヒント:テスト自体が仕様とずれていれば、テストが通っていても乖離はあります</li>
+<li><strong>失敗</strong>:乖離を見つけて即修正を始める → ヒント:修正は演習15。まず全体を洗い出して分類・優先度付けするのが先</li>
+</ul>
+<hr /></section><section class="card" id="sec-2"><h2><span class="h-icon">✍️</span>演習15:仕様または実装を修正する</h2><div class="table-wrap"><table>
+<thead>
+<tr>
+<th>項目</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>目的</td>
+<td>乖離ごとに「仕様と実装のどちらを直すか」を判断し、整合した状態を作る</td>
+</tr>
+<tr>
+<td>前提条件</td>
+<td>演習14完了</td>
+</tr>
+<tr>
+<td>入力情報</td>
+<td>差分一覧、spec、実装</td>
+</tr>
+<tr>
+<td>成果物</td>
+<td>修正済みのspecと実装、修正記録(<code>docs/review/fix_log.md</code>)</td>
+</tr>
+<tr>
+<td>完了条件</td>
+<td>すべての乖離が解消(または対応方針決定済み)で、修正後に全テストが成功し、仕様と実装が一致した状態でcommitされている</td>
+</tr>
+</tbody>
+</table></div>
+<h3>作業手順</h3>
+<ol class="steps">
+<li>乖離ごとに判断する:
+   - 実装漏れ(A)→ 原則、実装を追加する
+   - 過剰実装(B)→ 原則、実装を削除する。ただし業務上有用なら<strong>指導者(発注者役)に確認してから</strong>仕様に追加する
+   - 挙動の相違(C)→ どちらが正しいか要件(演習1〜4)に立ち返って判断。判断できなければ指導者に確認</li>
+<li>仕様を直す場合:specを更新し、変更理由をqa_log/fix_logに記録する</li>
+<li>実装を直す場合:該当タスクの粒度でAIに修正を依頼し、差分確認→テスト実行→commit</li>
+<li>修正後、回帰テスト(全テスト再実行)で既存機能が壊れていないことを確認する</li>
+<li>演習14の対応表を更新し、乖離ゼロ(または対応方針確定)の状態にする</li>
+</ol>
+<h3>確認ポイント</h3>
+<ul>
+<li class="task"><label><input type="checkbox"><span>「勝手に仕様へ追加」していないか(Bの扱いに承認を挟んだか)</span></label></li>
+<li class="task"><label><input type="checkbox"><span>修正のたびに回帰テストを実行したか</span></label></li>
+</ul>
+<h3>講師が確認するポイント</h3>
+<ul>
+<li>乖離への判断理由が記録されているか</li>
+<li>仕様変更が承認プロセス(発注者役への確認)を通っているか</li>
+</ul>
+<h3>想定される失敗とヒント</h3>
+<ul>
+<li><strong>失敗</strong>:過剰実装を「便利だから」と無断で仕様に取り込む → ヒント:仕様の追加はスコープ変更。実務では発注者合意が必要です(第4章:人が責任を持つ作業)</li>
+<li><strong>失敗</strong>:修正が別の機能を壊したことに気づかない → ヒント:これを検出するのが回帰テスト。修正→全テスト実行を1セットに</li>
+</ul>
+<hr /></section><section class="card" id="sec-3"><h2><span class="h-icon">✍️</span>演習13〜15の提出</h2><ol class="steps">
+<li><code>training/ex13-15-review</code> ブランチで、レビュー記録・差分一覧・修正記録・修正済みコードをcommit</li>
+<li>PR本文に「発見した乖離の件数と代表例」「仕様を直したか実装を直したか」を記載</li>
+<li>指導者レビュー後マージ</li>
+</ol>
+<div class="callout callout-tip"><p class="co-title">💡 レビューでよく指摘される点</p><p>この3演習で特に多い指摘は「AIの差分を要約だけ読んで承認している」「乖離を見つけても、どちらが正か(仕様か実装か)を決めずに直している」の2つです。提出前に、修正記録に「なぜその側を正としたか」の理由が書かれているか見直してください。</p></div>
+<p><strong>次へ:</strong> <a href="ex05_agent_retro.html">演習16〜18 Agentと振り返り</a></p></section>
+<div class="pager">
+<a class="prev" href="ex03_impl_test.html"><span class="label">← 前へ</span>演習9〜12 実装とテスト</a>
+<a class="next" href="ex05_agent_retro.html"><span class="label">次へ →</span>演習16〜18 Agentと振り返り</a>
+</div>
+</main>
+</div>
+<script src="../../assets/app.js"></script>
+<script type="module">
+  if (document.querySelector(".mermaid")) {
+    try {
+      const { default: mermaid } = await import("https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs");
+      mermaid.initialize({ startOnLoad: false, securityLevel: "loose", theme: "default" });
+      await mermaid.run({ querySelector: ".mermaid" });
+    } catch (e) { console.warn("Mermaid読み込み失敗(オフライン?):", e); }
+  }
+</script>
+</body>
+</html>

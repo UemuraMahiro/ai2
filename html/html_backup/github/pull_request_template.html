@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pull Request | AI開発研修</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-page="github/pull_request_template.html" data-theme="ref">
+<div class="topbar"><button id="navToggle" aria-label="メニュー">☰</button><strong>AI開発研修</strong></div>
+<div class="layout">
+<nav class="sidebar" id="sidebar">
+<a class="site-title" href="../index.html"><small>NEW ENGINEER TRAINING</small>AI開発研修</a>
+<div class="nav-section">はじめに</div>
+<a class="nav-link" data-page="index.html" href="../index.html"><span class="nav-dot" style="--dot:#2dd4bf"></span><span>ホーム</span><span class="nav-check">●</span></a>
+<a class="nav-link" data-page="docs/00_overview.html" href="../docs/00_overview.html"><span class="nav-dot" style="--dot:#2dd4bf"></span><span>研修概要</span><span class="nav-check">●</span></a>
+<a class="nav-link" data-page="docs/93_setup_guide.html" href="../docs/93_setup_guide.html"><span class="nav-dot" style="--dot:#2dd4bf"></span><span>環境セットアップ</span><span class="nav-check">●</span></a>
+<div class="nav-section">教材</div>
+<a class="nav-link" data-page="docs/01_project_lifecycle.html" href="../docs/01_project_lifecycle.html"><span class="nav-dot" style="--dot:#60a5fa"></span><span>第1章 プロジェクト開発の全体像</span><span class="nav-check">●</span></a>
+<a class="nav-link" data-page="docs/02_phases/index.html" href="../docs/02_phases/index.html"><span class="nav-dot" style="--dot:#60a5fa"></span><span>第2章 開発工程の詳細</span><span class="nav-check">●</span></a>
+<a class="nav-link nav-sub" data-page="docs/02_phases/02_1_requirements.html" href="../docs/02_phases/02_1_requirements.html"><span class="nav-dot" style="--dot:#60a5fa"></span><span>2-1 要件定義</span><span class="nav-check">●</span></a>
+<a class="nav-link nav-sub" data-page="docs/02_phases/02_2_design.html" href="../docs/02_phases/02_2_design.html"><span class="nav-dot" style="--dot:#60a5fa"></span><span>2-2 設計(基本・詳細)</span><span class="nav-check">●</span></a>
+<a class="nav-link nav-sub" data-page="docs/02_phases/02_3_implementation.html" href="../docs/02_phases/02_3_implementation.html"><span class="nav-dot" style="--dot:#60a5fa"></span><span>2-3 実装</span><span class="nav-check">●</span></a>
+<a class="nav-link nav-sub" data-page="docs/02_phases/02_4_testing.html" href="../docs/02_phases/02_4_testing.html"><span class="nav-dot" style="--dot:#60a5fa"></span><span>2-4 テストの種類</span><span class="nav-check">●</span></a>
+<a class="nav-link nav-sub" data-page="docs/02_phases/02_5_test_design.html" href="../docs/02_phases/02_5_test_design.html"><span class="nav-dot" style="--dot:#60a5fa"></span><span>2-5 テストケースの作り方</span><span class="nav-check">●</span></a>
+<a class="nav-link nav-sub" data-page="docs/02_phases/02_6_release_maintenance.html" href="../docs/02_phases/02_6_release_maintenance.html"><span class="nav-dot" style="--dot:#60a5fa"></span><span>2-6 リリースと維持管理</span><span class="nav-check">●</span></a>
+<a class="nav-link" data-page="docs/03_methods/index.html" href="../docs/03_methods/index.html"><span class="nav-dot" style="--dot:#60a5fa"></span><span>第3章 開発手法</span><span class="nav-check">●</span></a>
+<a class="nav-link nav-sub" data-page="docs/03_methods/03_1_process_models.html" href="../docs/03_methods/03_1_process_models.html"><span class="nav-dot" style="--dot:#60a5fa"></span><span>3-1 全体の進め方</span><span class="nav-check">●</span></a>
+<a class="nav-link nav-sub" data-page="docs/03_methods/03_2_practices.html" href="../docs/03_methods/03_2_practices.html"><span class="nav-dot" style="--dot:#60a5fa"></span><span>3-2 開発プラクティス</span><span class="nav-check">●</span></a>
+<a class="nav-link nav-sub" data-page="docs/03_methods/03_3_engineering.html" href="../docs/03_methods/03_3_engineering.html"><span class="nav-dot" style="--dot:#60a5fa"></span><span>3-3 支える仕組み</span><span class="nav-check">●</span></a>
+<a class="nav-link" data-page="docs/04_ai_dev_basics.html" href="../docs/04_ai_dev_basics.html"><span class="nav-dot" style="--dot:#60a5fa"></span><span>第4章 AI開発の基本的な考え方</span><span class="nav-check">●</span></a>
+<a class="nav-link" data-page="docs/05_ai_dev_workflow.html" href="../docs/05_ai_dev_workflow.html"><span class="nav-dot" style="--dot:#60a5fa"></span><span>第5章 AIを使った開発の進め方</span><span class="nav-check">●</span></a>
+<a class="nav-link" data-page="docs/06_ai_security.html" href="../docs/06_ai_security.html"><span class="nav-dot" style="--dot:#60a5fa"></span><span>第6章 AI利用時のセキュリティ</span><span class="nav-check">●</span></a>
+<a class="nav-link" data-page="docs/07_speckit.html" href="../docs/07_speckit.html"><span class="nav-dot" style="--dot:#60a5fa"></span><span>第7章 SpecKitの基礎と実践</span><span class="nav-check">●</span></a>
+<a class="nav-link" data-page="docs/08_agent_customization.html" href="../docs/08_agent_customization.html"><span class="nav-dot" style="--dot:#60a5fa"></span><span>第8章 Agentカスタマイズ</span><span class="nav-check">●</span></a>
+<div class="nav-section">第9章 ハンズオン</div>
+<a class="nav-link" data-page="docs/09_handson/index.html" href="../docs/09_handson/index.html"><span class="nav-dot" style="--dot:#fb923c"></span><span>ハンズオン概要</span><span class="nav-check">●</span></a>
+<a class="nav-link nav-sub" data-page="docs/09_handson/ex01_requirements.html" href="../docs/09_handson/ex01_requirements.html"><span class="nav-dot" style="--dot:#fb923c"></span><span>演習1〜4 要件整理</span><span class="nav-check">●</span></a>
+<a class="nav-link nav-sub" data-page="docs/09_handson/ex02_speckit_spec.html" href="../docs/09_handson/ex02_speckit_spec.html"><span class="nav-dot" style="--dot:#fb923c"></span><span>演習5〜8 SpecKitで仕様作成</span><span class="nav-check">●</span></a>
+<a class="nav-link nav-sub" data-page="docs/09_handson/ex03_impl_test.html" href="../docs/09_handson/ex03_impl_test.html"><span class="nav-dot" style="--dot:#fb923c"></span><span>演習9〜12 実装とテスト</span><span class="nav-check">●</span></a>
+<a class="nav-link nav-sub" data-page="docs/09_handson/ex04_review_diff.html" href="../docs/09_handson/ex04_review_diff.html"><span class="nav-dot" style="--dot:#fb923c"></span><span>演習13〜15 レビューと乖離管理</span><span class="nav-check">●</span></a>
+<a class="nav-link nav-sub" data-page="docs/09_handson/ex05_agent_retro.html" href="../docs/09_handson/ex05_agent_retro.html"><span class="nav-dot" style="--dot:#fb923c"></span><span>演習16〜18 Agentと振り返り</span><span class="nav-check">●</span></a>
+<div class="nav-section">仕上げ</div>
+<a class="nav-link" data-page="docs/10_final_assessment.html" href="../docs/10_final_assessment.html"><span class="nav-dot" style="--dot:#c084fc"></span><span>第10章 総合理解度確認</span><span class="nav-check">●</span></a>
+<a class="nav-link" data-page="docs/90_completion_checklist.html" href="../docs/90_completion_checklist.html"><span class="nav-dot" style="--dot:#c084fc"></span><span>学習到達セルフチェック</span><span class="nav-check">●</span></a>
+<div class="nav-section">巻末資料</div>
+<a class="nav-link" data-page="docs/91_glossary.html" href="../docs/91_glossary.html"><span class="nav-dot" style="--dot:#94a3b8"></span><span>用語集</span><span class="nav-check">●</span></a>
+<a class="nav-link" data-page="docs/92_references.html" href="../docs/92_references.html"><span class="nav-dot" style="--dot:#94a3b8"></span><span>参考情報</span><span class="nav-check">●</span></a>
+<a class="nav-link" data-page="docs/94_changelog.html" href="../docs/94_changelog.html"><span class="nav-dot" style="--dot:#94a3b8"></span><span>変更履歴</span><span class="nav-check">●</span></a>
+<div class="nav-section">テンプレート</div>
+<a class="nav-link" data-page="templates/requirement_template.html" href="../templates/requirement_template.html"><span class="nav-dot" style="--dot:#94a3b8"></span><span>要件整理シート</span><span class="nav-check">●</span></a>
+<a class="nav-link" data-page="templates/test_case_template.html" href="../templates/test_case_template.html"><span class="nav-dot" style="--dot:#94a3b8"></span><span>テストケース表</span><span class="nav-check">●</span></a>
+<a class="nav-link" data-page="templates/ai_review_checklist.html" href="../templates/ai_review_checklist.html"><span class="nav-dot" style="--dot:#94a3b8"></span><span>AI出力レビュー観点</span><span class="nav-check">●</span></a>
+<a class="nav-link" data-page="templates/reflection_template.html" href="../templates/reflection_template.html"><span class="nav-dot" style="--dot:#94a3b8"></span><span>振り返りテンプレート</span><span class="nav-check">●</span></a>
+<div class="nav-section">リポジトリ設定</div>
+<a class="nav-link" data-page="github/agents/test-case-review.agent.html" href="agents/test-case-review.agent.html"><span class="nav-dot" style="--dot:#94a3b8"></span><span>テストケースレビューAgent</span><span class="nav-check">●</span></a>
+<a class="nav-link current" data-page="github/pull_request_template.html" href="pull_request_template.html"><span class="nav-dot" style="--dot:#94a3b8"></span><span>PRテンプレート</span><span class="nav-check">●</span></a>
+</nav>
+<main class="page">
+<header class="hero"><h1>Pull Request</h1><div class="lead"></div></header>
+<div class="progress-box"><span>達成状況</span><div class="progress-track"><div class="progress-fill"></div></div><span class="progress-label">0 / 0</span></div><nav class="page-chips"><a href="#sec-0">対応内容</a><a href="#sec-1">関連するSpec / Issue</a><a href="#sec-2">作成・変更したもの</a><a href="#sec-3">Copilotを使った箇所</a><a href="#sec-4">自分で確認した内容</a><a href="#sec-5">テスト結果</a><a href="#sec-6">不安な点・レビューしてほしい点</a><a href="#sec-7">振り返り</a></nav>
+<section class="card" id="sec-0"><h2><span class="h-icon">📄</span>1. 対応内容</h2><!-- 何を変更したかを簡潔に書く -->
+
+<p>-</p>
+<hr /></section><section class="card" id="sec-1"><h2><span class="h-icon">📄</span>2. 関連するSpec / Issue</h2><!-- 関連するspec.md、Issue、タスクがあれば記載 -->
+
+<p>-</p>
+<hr /></section><section class="card" id="sec-2"><h2><span class="h-icon">📄</span>3. 作成・変更したもの</h2><ul>
+<li class="task"><label><input type="checkbox"><span>Spec</span></label></li>
+<li class="task"><label><input type="checkbox"><span>Plan</span></label></li>
+<li class="task"><label><input type="checkbox"><span>Tasks</span></label></li>
+<li class="task"><label><input type="checkbox"><span>テストコード</span></label></li>
+<li class="task"><label><input type="checkbox"><span>実装コード</span></label></li>
+<li class="task"><label><input type="checkbox"><span>README / ドキュメント</span></label></li>
+<li class="task"><label><input type="checkbox"><span>その他</span></label></li>
+</ul>
+<hr /></section><section class="card" id="sec-3"><h2><span class="h-icon">📄</span>4. Copilotを使った箇所</h2><!-- Copilotを何に使ったかを書く -->
+
+<p>例：
+- テスト観点の洗い出し
+- 実装方針の比較
+- エラー原因の調査
+- リファクタ案の作成</p>
+<hr /></section><section class="card" id="sec-4"><h2><span class="h-icon">☑️</span>5. 自分で確認した内容</h2><ul>
+<li class="task"><label><input type="checkbox"><span>AI出力をすべて読んだ</span></label></li>
+<li class="task"><label><input type="checkbox"><span>理解できないコードが残っていない</span></label></li>
+<li class="task"><label><input type="checkbox"><span>変更差分(diff)を1行ずつ確認した</span></label></li>
+<li class="task"><label><input type="checkbox"><span>依頼した範囲外の変更が含まれていない</span></label></li>
+<li class="task"><label><input type="checkbox"><span>テストを実行した</span></label></li>
+<li class="task"><label><input type="checkbox"><span>仕様と実装が対応している</span></label></li>
+<li class="task"><label><input type="checkbox"><span>機密情報が含まれていない</span></label></li>
+<li class="task"><label><input type="checkbox"><span>不要なログ・コメントが残っていない</span></label></li>
+</ul>
+<!-- AIの提案を棄却・修正した箇所があれば理由と合わせて書く -->
+
+<hr /></section><section class="card" id="sec-5"><h2><span class="h-icon">📄</span>6. テスト結果</h2><div class="code-block"><div class="code-head"><span>text</span><button class="code-copy" type="button">コピー</button></div><pre><code>実行したコマンド：
+結果：
+</code></pre></div>
+<hr /></section><section class="card" id="sec-6"><h2><span class="h-icon">📄</span>7. 不安な点・レビューしてほしい点</h2><!-- 自信がない箇所、重点的に見てほしい箇所を書く -->
+
+<p>-</p>
+<hr /></section><section class="card" id="sec-7"><h2><span class="h-icon">📄</span>8. 振り返り</h2><h3>AIが役立った点</h3>
+<p>-</p>
+<h3>AI出力で注意が必要だった点</h3>
+<p>-</p>
+<h3>次に改善したい点</h3>
+<p>-</p></section>
+<div class="pager">
+<a class="prev" href="agents/test-case-review.agent.html"><span class="label">← 前へ</span>テストケースレビューAgent</a>
+<span class="spacer"></span>
+</div>
+</main>
+</div>
+<script src="../assets/app.js"></script>
+<script type="module">
+  if (document.querySelector(".mermaid")) {
+    try {
+      const { default: mermaid } = await import("https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs");
+      mermaid.initialize({ startOnLoad: false, securityLevel: "loose", theme: "default" });
+      await mermaid.run({ querySelector: ".mermaid" });
+    } catch (e) { console.warn("Mermaid読み込み失敗(オフライン?):", e); }
+  }
+</script>
+</body>
+</html>

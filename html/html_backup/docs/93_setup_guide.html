@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>付録:環境セットアップ手順 | AI開発研修</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-page="docs/93_setup_guide.html" data-theme="start">
+<div class="topbar"><button id="navToggle" aria-label="メニュー">☰</button><strong>AI開発研修</strong></div>
+<div class="layout">
+<nav class="sidebar" id="sidebar">
+<a class="site-title" href="../index.html"><small>NEW ENGINEER TRAINING</small>AI開発研修</a>
+<div class="nav-section">はじめに</div>
+<a class="nav-link" data-page="index.html" href="../index.html"><span class="nav-dot" style="--dot:#2dd4bf"></span><span>ホーム</span><span class="nav-check">●</span></a>
+<a class="nav-link" data-page="docs/00_overview.html" href="00_overview.html"><span class="nav-dot" style="--dot:#2dd4bf"></span><span>研修概要</span><span class="nav-check">●</span></a>
+<a class="nav-link current" data-page="docs/93_setup_guide.html" href="93_setup_guide.html"><span class="nav-dot" style="--dot:#2dd4bf"></span><span>環境セットアップ</span><span class="nav-check">●</span></a>
+<div class="nav-section">教材</div>
+<a class="nav-link" data-page="docs/01_project_lifecycle.html" href="01_project_lifecycle.html"><span class="nav-dot" style="--dot:#60a5fa"></span><span>第1章 プロジェクト開発の全体像</span><span class="nav-check">●</span></a>
+<a class="nav-link" data-page="docs/02_phases/index.html" href="02_phases/index.html"><span class="nav-dot" style="--dot:#60a5fa"></span><span>第2章 開発工程の詳細</span><span class="nav-check">●</span></a>
+<a class="nav-link nav-sub" data-page="docs/02_phases/02_1_requirements.html" href="02_phases/02_1_requirements.html"><span class="nav-dot" style="--dot:#60a5fa"></span><span>2-1 要件定義</span><span class="nav-check">●</span></a>
+<a class="nav-link nav-sub" data-page="docs/02_phases/02_2_design.html" href="02_phases/02_2_design.html"><span class="nav-dot" style="--dot:#60a5fa"></span><span>2-2 設計(基本・詳細)</span><span class="nav-check">●</span></a>
+<a class="nav-link nav-sub" data-page="docs/02_phases/02_3_implementation.html" href="02_phases/02_3_implementation.html"><span class="nav-dot" style="--dot:#60a5fa"></span><span>2-3 実装</span><span class="nav-check">●</span></a>
+<a class="nav-link nav-sub" data-page="docs/02_phases/02_4_testing.html" href="02_phases/02_4_testing.html"><span class="nav-dot" style="--dot:#60a5fa"></span><span>2-4 テストの種類</span><span class="nav-check">●</span></a>
+<a class="nav-link nav-sub" data-page="docs/02_phases/02_5_test_design.html" href="02_phases/02_5_test_design.html"><span class="nav-dot" style="--dot:#60a5fa"></span><span>2-5 テストケースの作り方</span><span class="nav-check">●</span></a>
+<a class="nav-link nav-sub" data-page="docs/02_phases/02_6_release_maintenance.html" href="02_phases/02_6_release_maintenance.html"><span class="nav-dot" style="--dot:#60a5fa"></span><span>2-6 リリースと維持管理</span><span class="nav-check">●</span></a>
+<a class="nav-link" data-page="docs/03_methods/index.html" href="03_methods/index.html"><span class="nav-dot" style="--dot:#60a5fa"></span><span>第3章 開発手法</span><span class="nav-check">●</span></a>
+<a class="nav-link nav-sub" data-page="docs/03_methods/03_1_process_models.html" href="03_methods/03_1_process_models.html"><span class="nav-dot" style="--dot:#60a5fa"></span><span>3-1 全体の進め方</span><span class="nav-check">●</span></a>
+<a class="nav-link nav-sub" data-page="docs/03_methods/03_2_practices.html" href="03_methods/03_2_practices.html"><span class="nav-dot" style="--dot:#60a5fa"></span><span>3-2 開発プラクティス</span><span class="nav-check">●</span></a>
+<a class="nav-link nav-sub" data-page="docs/03_methods/03_3_engineering.html" href="03_methods/03_3_engineering.html"><span class="nav-dot" style="--dot:#60a5fa"></span><span>3-3 支える仕組み</span><span class="nav-check">●</span></a>
+<a class="nav-link" data-page="docs/04_ai_dev_basics.html" href="04_ai_dev_basics.html"><span class="nav-dot" style="--dot:#60a5fa"></span><span>第4章 AI開発の基本的な考え方</span><span class="nav-check">●</span></a>
+<a class="nav-link" data-page="docs/05_ai_dev_workflow.html" href="05_ai_dev_workflow.html"><span class="nav-dot" style="--dot:#60a5fa"></span><span>第5章 AIを使った開発の進め方</span><span class="nav-check">●</span></a>
+<a class="nav-link" data-page="docs/06_ai_security.html" href="06_ai_security.html"><span class="nav-dot" style="--dot:#60a5fa"></span><span>第6章 AI利用時のセキュリティ</span><span class="nav-check">●</span></a>
+<a class="nav-link" data-page="docs/07_speckit.html" href="07_speckit.html"><span class="nav-dot" style="--dot:#60a5fa"></span><span>第7章 SpecKitの基礎と実践</span><span class="nav-check">●</span></a>
+<a class="nav-link" data-page="docs/08_agent_customization.html" href="08_agent_customization.html"><span class="nav-dot" style="--dot:#60a5fa"></span><span>第8章 Agentカスタマイズ</span><span class="nav-check">●</span></a>
+<div class="nav-section">第9章 ハンズオン</div>
+<a class="nav-link" data-page="docs/09_handson/index.html" href="09_handson/index.html"><span class="nav-dot" style="--dot:#fb923c"></span><span>ハンズオン概要</span><span class="nav-check">●</span></a>
+<a class="nav-link nav-sub" data-page="docs/09_handson/ex01_requirements.html" href="09_handson/ex01_requirements.html"><span class="nav-dot" style="--dot:#fb923c"></span><span>演習1〜4 要件整理</span><span class="nav-check">●</span></a>
+<a class="nav-link nav-sub" data-page="docs/09_handson/ex02_speckit_spec.html" href="09_handson/ex02_speckit_spec.html"><span class="nav-dot" style="--dot:#fb923c"></span><span>演習5〜8 SpecKitで仕様作成</span><span class="nav-check">●</span></a>
+<a class="nav-link nav-sub" data-page="docs/09_handson/ex03_impl_test.html" href="09_handson/ex03_impl_test.html"><span class="nav-dot" style="--dot:#fb923c"></span><span>演習9〜12 実装とテスト</span><span class="nav-check">●</span></a>
+<a class="nav-link nav-sub" data-page="docs/09_handson/ex04_review_diff.html" href="09_handson/ex04_review_diff.html"><span class="nav-dot" style="--dot:#fb923c"></span><span>演習13〜15 レビューと乖離管理</span><span class="nav-check">●</span></a>
+<a class="nav-link nav-sub" data-page="docs/09_handson/ex05_agent_retro.html" href="09_handson/ex05_agent_retro.html"><span class="nav-dot" style="--dot:#fb923c"></span><span>演習16〜18 Agentと振り返り</span><span class="nav-check">●</span></a>
+<div class="nav-section">仕上げ</div>
+<a class="nav-link" data-page="docs/10_final_assessment.html" href="10_final_assessment.html"><span class="nav-dot" style="--dot:#c084fc"></span><span>第10章 総合理解度確認</span><span class="nav-check">●</span></a>
+<a class="nav-link" data-page="docs/90_completion_checklist.html" href="90_completion_checklist.html"><span class="nav-dot" style="--dot:#c084fc"></span><span>学習到達セルフチェック</span><span class="nav-check">●</span></a>
+<div class="nav-section">巻末資料</div>
+<a class="nav-link" data-page="docs/91_glossary.html" href="91_glossary.html"><span class="nav-dot" style="--dot:#94a3b8"></span><span>用語集</span><span class="nav-check">●</span></a>
+<a class="nav-link" data-page="docs/92_references.html" href="92_references.html"><span class="nav-dot" style="--dot:#94a3b8"></span><span>参考情報</span><span class="nav-check">●</span></a>
+<a class="nav-link" data-page="docs/94_changelog.html" href="94_changelog.html"><span class="nav-dot" style="--dot:#94a3b8"></span><span>変更履歴</span><span class="nav-check">●</span></a>
+<div class="nav-section">テンプレート</div>
+<a class="nav-link" data-page="templates/requirement_template.html" href="../templates/requirement_template.html"><span class="nav-dot" style="--dot:#94a3b8"></span><span>要件整理シート</span><span class="nav-check">●</span></a>
+<a class="nav-link" data-page="templates/test_case_template.html" href="../templates/test_case_template.html"><span class="nav-dot" style="--dot:#94a3b8"></span><span>テストケース表</span><span class="nav-check">●</span></a>
+<a class="nav-link" data-page="templates/ai_review_checklist.html" href="../templates/ai_review_checklist.html"><span class="nav-dot" style="--dot:#94a3b8"></span><span>AI出力レビュー観点</span><span class="nav-check">●</span></a>
+<a class="nav-link" data-page="templates/reflection_template.html" href="../templates/reflection_template.html"><span class="nav-dot" style="--dot:#94a3b8"></span><span>振り返りテンプレート</span><span class="nav-check">●</span></a>
+<div class="nav-section">リポジトリ設定</div>
+<a class="nav-link" data-page="github/agents/test-case-review.agent.html" href="../github/agents/test-case-review.agent.html"><span class="nav-dot" style="--dot:#94a3b8"></span><span>テストケースレビューAgent</span><span class="nav-check">●</span></a>
+<a class="nav-link" data-page="github/pull_request_template.html" href="../github/pull_request_template.html"><span class="nav-dot" style="--dot:#94a3b8"></span><span>PRテンプレート</span><span class="nav-check">●</span></a>
+</nav>
+<main class="page">
+<header class="hero"><span class="badge">付録</span><h1>環境セットアップ手順</h1><div class="lead"><p>研修を始める前に、GitHub / Git / VS Code / GitHub Copilot / SpecKit を利用できる状態にする。</p></div></header><section class="viz-band"><p class="viz-title">🗺️ セットアップの流れ</p><div class="viz-flow"><span class="vf-item"><span class="vf-ic">🌿</span><span>Git初期設定</span></span><span class="vf-arrow">→</span><span class="vf-item"><span class="vf-ic">📦</span><span>clone</span></span><span class="vf-arrow">→</span><span class="vf-item"><span class="vf-ic">💻</span><span>VS Code確認</span></span><span class="vf-arrow">→</span><span class="vf-item"><span class="vf-ic">🤖</span><span>Copilot確認</span></span><span class="vf-arrow">→</span><span class="vf-item"><span class="vf-ic">📐</span><span>SpecKit導入</span></span><span class="vf-arrow">→</span><span class="vf-item"><span class="vf-ic">🔀</span><span>確認PR</span><span class="vf-sub">総仕上げ</span></span></div></section>
+<nav class="page-chips"><a href="#sec-1">完了条件</a><a href="#sec-2">事前確認</a><a href="#sec-3">Git初期設定</a><a href="#sec-4">リポジトリのclone</a><a href="#sec-5">VS Code + Copilot動作確認</a><a href="#sec-6">SpecKit(Specify CLI)のセットアップ</a><a href="#sec-7">動作確認PR(README修正)</a><a href="#sec-8">詰まったときの確認ポイント</a><a href="#sec-9">指導者チェック</a></nav>
+<section class="card" id="sec-1"><h2><span class="h-icon">🏁</span>完了条件</h2><ul>
+<li>GitHubにログインし、教育用リポジトリをcloneできる</li>
+<li>VS CodeからGit操作(branch / commit / push / PR)ができる</li>
+<li>GitHub Copilot Chatが利用できる</li>
+<li>Specify CLI(SpecKit)が利用できる</li>
+<li>README修正のPull Requestを作成できる</li>
+<li>Copilotの利用ルールと入力禁止情報(第6章)を理解している</li>
+</ul>
+<hr /></section><section class="card" id="sec-2"><h2><span class="h-icon">☑️</span>1. 事前確認</h2><h3>指導者・管理者側</h3>
+<ul>
+<li class="task"><label><input type="checkbox"><span>GitHub Organizationを用意する</span></label></li>
+<li class="task"><label><input type="checkbox"><span>教育用private repositoryを作成する</span></label></li>
+<li class="task"><label><input type="checkbox"><span>新人をOrganization / Repositoryに招待する</span></label></li>
+<li class="task"><label><input type="checkbox"><span>GitHub Copilotライセンスを付与する</span></label></li>
+<li class="task"><label><input type="checkbox"><span>CopilotのOrganization Policyを確認する(Suggestions matching public code は原則Block推奨)</span></label></li>
+<li class="task"><label><input type="checkbox"><span>実案件repositoryへのアクセス権限を付与しない</span></label></li>
+<li class="task"><label><input type="checkbox"><span>教育用repositoryのブランチ保護(main直push禁止)を設定する</span></label></li>
+<li class="task"><label><input type="checkbox"><span><a href="../github/pull_request_template.html">PRテンプレートの例</a>を確認し、演習用リポジトリへ配置する</span></label></li>
+</ul>
+<h3>新人側</h3>
+<ul>
+<li class="task"><label><input type="checkbox"><span>GitHubアカウントを作成し、Organization招待を承認する</span></label></li>
+<li class="task"><label><input type="checkbox"><span>VS Codeをインストールする</span></label></li>
+<li class="task"><label><input type="checkbox"><span>Gitをインストールする</span></label></li>
+<li class="task"><label><input type="checkbox"><span>VS Codeに GitHub Copilot 拡張機能をインストールする</span></label></li>
+<li class="task"><label><input type="checkbox"><span>VS Codeに GitHub Pull Requests 拡張機能をインストールする</span></label></li>
+</ul>
+<hr /></section><section class="card" id="sec-3"><h2><span class="h-icon">🌿</span>2. Git初期設定</h2><div class="code-block"><div class="code-head"><span>bash</span><button class="code-copy" type="button">コピー</button></div><pre><code>git config --global user.name &quot;自分のGitHubユーザー名&quot;
+git config --global user.email &quot;自分のメールアドレス&quot;
+git config --global init.defaultBranch main
+</code></pre></div>
+<p>設定を確認する。</p>
+<div class="code-block"><div class="code-head"><span>bash</span><button class="code-copy" type="button">コピー</button></div><pre><code>git config --global --list
+</code></pre></div>
+<hr /></section><section class="card" id="sec-4"><h2><span class="h-icon">📁</span>3. リポジトリのclone</h2><div class="code-block"><div class="code-head"><span>bash</span><button class="code-copy" type="button">コピー</button></div><pre><code>git clone &lt;教育用リポジトリURL&gt;
+cd &lt;リポジトリ名&gt;
+git status
+</code></pre></div>
+<hr /></section><section class="card" id="sec-5"><h2><span class="h-icon">☑️</span>4. VS Code + Copilot動作確認</h2><ol class="steps">
+<li>VS Codeで教育用リポジトリを開く</li>
+<li>GitHubにサインインする(右下の通知またはアカウントアイコンから)</li>
+<li>Copilot Chatを開く(サイドバーのチャットアイコン)</li>
+<li>以下を入力し、返答があることを確認する</li>
+</ol>
+<div class="code-block"><div class="code-head"><span>text</span><button class="code-copy" type="button">コピー</button></div><pre><code>このリポジトリのREADMEを確認して、概要を簡単に説明してください。
+</code></pre></div>
+<h3>Copilot設定確認</h3>
+<ul>
+<li class="task"><label><input type="checkbox"><span>Copilot Chatが応答する</span></label></li>
+<li class="task"><label><input type="checkbox"><span>Suggestions matching public code の設定を確認した(組織ポリシーで制御されているか)</span></label></li>
+<li class="task"><label><input type="checkbox"><span>実案件リポジトリにアクセスできないことを確認した</span></label></li>
+</ul>
+<hr /></section><section class="card" id="sec-6"><h2><span class="h-icon">📐</span>5. SpecKit(Specify CLI)のセットアップ</h2><div class="callout callout-note">
+<p>Spec Kit v1.0.1を使用する2026年8月26日時点の手順です。最新情報は<a href="92_references.html">参考情報</a>にある公式リポジトリを確認してください。</p>
+</div>
+<h3>前提</h3>
+<ul>
+<li>Python 3.11以上</li>
+<li>uv(Pythonパッケージ管理ツール)</li>
+<li>Git</li>
+</ul>
+<h3>インストール</h3>
+<div class="code-block"><div class="code-head"><span>bash</span><button class="code-copy" type="button">コピー</button></div><pre><code># uv のインストール(未導入の場合。公式手順に従う)
+# Windows (PowerShell):
+# irm https://astral.sh/uv/install.ps1 | iex
+
+# 研修で使用するSpecify CLIをv1.0.1に固定してインストール
+uv tool install specify-cli --from git+https://github.com/github/spec-kit.git@v1.0.1
+
+# バージョン確認
+specify self check
+</code></pre></div>
+<h3>練習用プロジェクトの初期化</h3>
+<div class="code-block"><div class="code-head"><span>bash</span><button class="code-copy" type="button">コピー</button></div><pre><code>specify init training-project --integration copilot
+cd training-project
+</code></pre></div>
+<p>初期化後、VS CodeのCopilot Chatで <code>/speckit.constitution</code> などの
+<code>/speckit.*</code> コマンドが入力候補に表示されることを確認する。</p>
+<hr /></section><section class="card" id="sec-7"><h2><span class="h-icon">☑️</span>6. 動作確認PR(README修正)</h2><p>セットアップの総仕上げとして、PR作成までの流れを一度実施します。</p>
+<div class="code-block"><div class="code-head"><span>bash</span><button class="code-copy" type="button">コピー</button></div><pre><code># 作業ブランチ作成
+git switch -c training/setup-check
+
+# README.mdに以下を追記(エディタで編集)
+# ## セットアップ確認
+# - GitHubログイン確認済み
+# - Copilot Chat確認済み
+# - Specify CLI確認済み
+
+# commit / push
+git add README.md
+git commit -m &quot;docs: セットアップ確認を追記&quot;
+git push origin training/setup-check
+</code></pre></div>
+<p>GitHub上でPRを作成し、PRテンプレートに沿って記入して、指導者にレビューを依頼する。</p>
+<hr /></section><section class="card" id="sec-8"><h2><span class="h-icon">☑️</span>7. 詰まったときの確認ポイント</h2><div class="table-wrap"><table>
+<thead>
+<tr>
+<th>事象</th>
+<th>確認内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>cloneできない</td>
+<td>repository権限、URL、認証状態</td>
+</tr>
+<tr>
+<td>pushできない</td>
+<td>branch名、権限、認証状態</td>
+</tr>
+<tr>
+<td>Copilotが使えない</td>
+<td>ライセンス付与、拡張機能、GitHubログイン状態</td>
+</tr>
+<tr>
+<td><code>/speckit.*</code> が出ない</td>
+<td><code>specify init</code> を実行したフォルダを開いているか、統合先に copilot を指定したか</td>
+</tr>
+<tr>
+<td>specifyコマンドが見つからない</td>
+<td>uv tool のPATH設定(<code>uv tool update-shell</code> 実行後にターミナル再起動)</td>
+</tr>
+<tr>
+<td>PRが作れない</td>
+<td>branchがpush済みか、repository権限</td>
+</tr>
+</tbody>
+</table></div>
+<hr /></section><section class="card" id="sec-9"><h2><span class="h-icon">👥</span>8. 指導者チェック</h2><ul>
+<li class="task"><label><input type="checkbox"><span>GitHub / VS Code / Copilot / SpecKit が利用可能</span></label></li>
+<li class="task"><label><input type="checkbox"><span>PR作成まで完了</span></label></li>
+<li class="task"><label><input type="checkbox"><span>入力禁止情報(第6章)を説明できる</span></label></li>
+<li class="task"><label><input type="checkbox"><span>AI出力をレビューなしで採用しないと理解している</span></label></li>
+</ul>
+<p>セットアップが完了したら、<a href="00_overview.html">研修概要</a>から研修を開始してください。</p></section>
+<div class="pager">
+<a class="prev" href="00_overview.html"><span class="label">← 前へ</span>研修概要</a>
+<a class="next" href="01_project_lifecycle.html"><span class="label">次へ →</span>第1章 プロジェクト開発の全体像</a>
+</div>
+</main>
+</div>
+<script src="../assets/app.js"></script>
+<script type="module">
+  if (document.querySelector(".mermaid")) {
+    try {
+      const { default: mermaid } = await import("https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs");
+      mermaid.initialize({ startOnLoad: false, securityLevel: "loose", theme: "default" });
+      await mermaid.run({ querySelector: ".mermaid" });
+    } catch (e) { console.warn("Mermaid読み込み失敗(オフライン?):", e); }
+  }
+</script>
+</body>
+</html>

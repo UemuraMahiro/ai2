@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>演習5〜8:SpecKitによる仕様作成〜タスク分解 | AI開発研修</title>
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body data-page="docs/09_handson/ex02_speckit_spec.html" data-theme="hands">
+<div class="topbar"><button id="navToggle" aria-label="メニュー">☰</button><strong>AI開発研修</strong></div>
+<div class="layout">
+<nav class="sidebar" id="sidebar">
+<a class="site-title" href="../../index.html"><small>NEW ENGINEER TRAINING</small>AI開発研修</a>
+<div class="nav-section">はじめに</div>
+<a class="nav-link" data-page="index.html" href="../../index.html"><span class="nav-dot" style="--dot:#2dd4bf"></span><span>ホーム</span><span class="nav-check">●</span></a>
+<a class="nav-link" data-page="docs/00_overview.html" href="../00_overview.html"><span class="nav-dot" style="--dot:#2dd4bf"></span><span>研修概要</span><span class="nav-check">●</span></a>
+<a class="nav-link" data-page="docs/93_setup_guide.html" href="../93_setup_guide.html"><span class="nav-dot" style="--dot:#2dd4bf"></span><span>環境セットアップ</span><span class="nav-check">●</span></a>
+<div class="nav-section">教材</div>
+<a class="nav-link" data-page="docs/01_project_lifecycle.html" href="../01_project_lifecycle.html"><span class="nav-dot" style="--dot:#60a5fa"></span><span>第1章 プロジェクト開発の全体像</span><span class="nav-check">●</span></a>
+<a class="nav-link" data-page="docs/02_phases/index.html" href="../02_phases/index.html"><span class="nav-dot" style="--dot:#60a5fa"></span><span>第2章 開発工程の詳細</span><span class="nav-check">●</span></a>
+<a class="nav-link nav-sub" data-page="docs/02_phases/02_1_requirements.html" href="../02_phases/02_1_requirements.html"><span class="nav-dot" style="--dot:#60a5fa"></span><span>2-1 要件定義</span><span class="nav-check">●</span></a>
+<a class="nav-link nav-sub" data-page="docs/02_phases/02_2_design.html" href="../02_phases/02_2_design.html"><span class="nav-dot" style="--dot:#60a5fa"></span><span>2-2 設計(基本・詳細)</span><span class="nav-check">●</span></a>
+<a class="nav-link nav-sub" data-page="docs/02_phases/02_3_implementation.html" href="../02_phases/02_3_implementation.html"><span class="nav-dot" style="--dot:#60a5fa"></span><span>2-3 実装</span><span class="nav-check">●</span></a>
+<a class="nav-link nav-sub" data-page="docs/02_phases/02_4_testing.html" href="../02_phases/02_4_testing.html"><span class="nav-dot" style="--dot:#60a5fa"></span><span>2-4 テストの種類</span><span class="nav-check">●</span></a>
+<a class="nav-link nav-sub" data-page="docs/02_phases/02_5_test_design.html" href="../02_phases/02_5_test_design.html"><span class="nav-dot" style="--dot:#60a5fa"></span><span>2-5 テストケースの作り方</span><span class="nav-check">●</span></a>
+<a class="nav-link nav-sub" data-page="docs/02_phases/02_6_release_maintenance.html" href="../02_phases/02_6_release_maintenance.html"><span class="nav-dot" style="--dot:#60a5fa"></span><span>2-6 リリースと維持管理</span><span class="nav-check">●</span></a>
+<a class="nav-link" data-page="docs/03_methods/index.html" href="../03_methods/index.html"><span class="nav-dot" style="--dot:#60a5fa"></span><span>第3章 開発手法</span><span class="nav-check">●</span></a>
+<a class="nav-link nav-sub" data-page="docs/03_methods/03_1_process_models.html" href="../03_methods/03_1_process_models.html"><span class="nav-dot" style="--dot:#60a5fa"></span><span>3-1 全体の進め方</span><span class="nav-check">●</span></a>
+<a class="nav-link nav-sub" data-page="docs/03_methods/03_2_practices.html" href="../03_methods/03_2_practices.html"><span class="nav-dot" style="--dot:#60a5fa"></span><span>3-2 開発プラクティス</span><span class="nav-check">●</span></a>
+<a class="nav-link nav-sub" data-page="docs/03_methods/03_3_engineering.html" href="../03_methods/03_3_engineering.html"><span class="nav-dot" style="--dot:#60a5fa"></span><span>3-3 支える仕組み</span><span class="nav-check">●</span></a>
+<a class="nav-link" data-page="docs/04_ai_dev_basics.html" href="../04_ai_dev_basics.html"><span class="nav-dot" style="--dot:#60a5fa"></span><span>第4章 AI開発の基本的な考え方</span><span class="nav-check">●</span></a>
+<a class="nav-link" data-page="docs/05_ai_dev_workflow.html" href="../05_ai_dev_workflow.html"><span class="nav-dot" style="--dot:#60a5fa"></span><span>第5章 AIを使った開発の進め方</span><span class="nav-check">●</span></a>
+<a class="nav-link" data-page="docs/06_ai_security.html" href="../06_ai_security.html"><span class="nav-dot" style="--dot:#60a5fa"></span><span>第6章 AI利用時のセキュリティ</span><span class="nav-check">●</span></a>
+<a class="nav-link" data-page="docs/07_speckit.html" href="../07_speckit.html"><span class="nav-dot" style="--dot:#60a5fa"></span><span>第7章 SpecKitの基礎と実践</span><span class="nav-check">●</span></a>
+<a class="nav-link" data-page="docs/08_agent_customization.html" href="../08_agent_customization.html"><span class="nav-dot" style="--dot:#60a5fa"></span><span>第8章 Agentカスタマイズ</span><span class="nav-check">●</span></a>
+<div class="nav-section">第9章 ハンズオン</div>
+<a class="nav-link" data-page="docs/09_handson/index.html" href="index.html"><span class="nav-dot" style="--dot:#fb923c"></span><span>ハンズオン概要</span><span class="nav-check">●</span></a>
+<a class="nav-link nav-sub" data-page="docs/09_handson/ex01_requirements.html" href="ex01_requirements.html"><span class="nav-dot" style="--dot:#fb923c"></span><span>演習1〜4 要件整理</span><span class="nav-check">●</span></a>
+<a class="nav-link current nav-sub" data-page="docs/09_handson/ex02_speckit_spec.html" href="ex02_speckit_spec.html"><span class="nav-dot" style="--dot:#fb923c"></span><span>演習5〜8 SpecKitで仕様作成</span><span class="nav-check">●</span></a>
+<a class="nav-link nav-sub" data-page="docs/09_handson/ex03_impl_test.html" href="ex03_impl_test.html"><span class="nav-dot" style="--dot:#fb923c"></span><span>演習9〜12 実装とテスト</span><span class="nav-check">●</span></a>
+<a class="nav-link nav-sub" data-page="docs/09_handson/ex04_review_diff.html" href="ex04_review_diff.html"><span class="nav-dot" style="--dot:#fb923c"></span><span>演習13〜15 レビューと乖離管理</span><span class="nav-check">●</span></a>
+<a class="nav-link nav-sub" data-page="docs/09_handson/ex05_agent_retro.html" href="ex05_agent_retro.html"><span class="nav-dot" style="--dot:#fb923c"></span><span>演習16〜18 Agentと振り返り</span><span class="nav-check">●</span></a>
+<div class="nav-section">仕上げ</div>
+<a class="nav-link" data-page="docs/10_final_assessment.html" href="../10_final_assessment.html"><span class="nav-dot" style="--dot:#c084fc"></span><span>第10章 総合理解度確認</span><span class="nav-check">●</span></a>
+<a class="nav-link" data-page="docs/90_completion_checklist.html" href="../90_completion_checklist.html"><span class="nav-dot" style="--dot:#c084fc"></span><span>学習到達セルフチェック</span><span class="nav-check">●</span></a>
+<div class="nav-section">巻末資料</div>
+<a class="nav-link" data-page="docs/91_glossary.html" href="../91_glossary.html"><span class="nav-dot" style="--dot:#94a3b8"></span><span>用語集</span><span class="nav-check">●</span></a>
+<a class="nav-link" data-page="docs/92_references.html" href="../92_references.html"><span class="nav-dot" style="--dot:#94a3b8"></span><span>参考情報</span><span class="nav-check">●</span></a>
+<a class="nav-link" data-page="docs/94_changelog.html" href="../94_changelog.html"><span class="nav-dot" style="--dot:#94a3b8"></span><span>変更履歴</span><span class="nav-check">●</span></a>
+<div class="nav-section">テンプレート</div>
+<a class="nav-link" data-page="templates/requirement_template.html" href="../../templates/requirement_template.html"><span class="nav-dot" style="--dot:#94a3b8"></span><span>要件整理シート</span><span class="nav-check">●</span></a>
+<a class="nav-link" data-page="templates/test_case_template.html" href="../../templates/test_case_template.html"><span class="nav-dot" style="--dot:#94a3b8"></span><span>テストケース表</span><span class="nav-check">●</span></a>
+<a class="nav-link" data-page="templates/ai_review_checklist.html" href="../../templates/ai_review_checklist.html"><span class="nav-dot" style="--dot:#94a3b8"></span><span>AI出力レビュー観点</span><span class="nav-check">●</span></a>
+<a class="nav-link" data-page="templates/reflection_template.html" href="../../templates/reflection_template.html"><span class="nav-dot" style="--dot:#94a3b8"></span><span>振り返りテンプレート</span><span class="nav-check">●</span></a>
+<div class="nav-section">リポジトリ設定</div>
+<a class="nav-link" data-page="github/agents/test-case-review.agent.html" href="../../github/agents/test-case-review.agent.html"><span class="nav-dot" style="--dot:#94a3b8"></span><span>テストケースレビューAgent</span><span class="nav-check">●</span></a>
+<a class="nav-link" data-page="github/pull_request_template.html" href="../../github/pull_request_template.html"><span class="nav-dot" style="--dot:#94a3b8"></span><span>PRテンプレート</span><span class="nav-check">●</span></a>
+</nav>
+<main class="page">
+<header class="hero"><span class="badge">演習5〜8</span><h1>SpecKitによる仕様作成〜タスク分解</h1><div class="lead"></div></header>
+<div class="progress-box"><span>達成状況</span><div class="progress-track"><div class="progress-fill"></div></div><span class="progress-label">0 / 0</span></div><nav class="page-chips"><a href="#sec-0">演習5:SpecKitを使って仕様を作成する</a><a href="#sec-1">演習6:曖昧な仕様を洗い出す</a><a href="#sec-2">演習7:実装計画を作成する</a><a href="#sec-3">演習8:実装タスクへ分解する</a><a href="#sec-4">演習5〜8の提出</a></nav>
+<section class="card"><p>対応章:第7章(SpecKit)、第4章(不明点の扱い・タスク分割)</p>
+<p>この4つの演習では、演習1〜4の要件をもとに、SpecKitを使って
+仕様(spec)→ 曖昧さ解消 → 計画(plan)→ タスク(tasks)を作成します。</p>
+<div class="callout callout-note"><p class="co-title">ℹ️ 前提</p><p>第7章ハンズオンで constitution 作成済みであること。
+SpecKit が使えない環境の場合は、同じ構成のファイル(spec.md / plan.md / tasks.md)を
+Copilot Chat との対話で手動作成しても演習の目的は達成できます。</p>
+</div>
+<hr /></section><section class="card" id="sec-0"><h2><span class="h-icon">✍️</span>演習5:SpecKitを使って仕様を作成する</h2><div class="table-wrap"><table>
+<thead>
+<tr>
+<th>項目</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>目的</td>
+<td>要件から「何を・なぜ作るか」を定義した仕様(spec)を作成する</td>
+</tr>
+<tr>
+<td>前提条件</td>
+<td>演習1〜4完了、constitution作成済み</td>
+</tr>
+<tr>
+<td>入力情報</td>
+<td>演習1〜4の成果物(要件4ファイル)</td>
+</tr>
+<tr>
+<td>成果物</td>
+<td>spec ファイル(SpecKitが生成する仕様書。受講者が確認・修正したもの)</td>
+</tr>
+<tr>
+<td>完了条件</td>
+<td>基礎4機能と共通品質条件がspecに反映され、各機能に受け入れ条件があり、技術的な記述(DB・言語など)が含まれていない。発展3機能は基礎specの承認後に別スコープで追加する</td>
+</tr>
+</tbody>
+</table></div>
+<h3>作業手順</h3>
+<ol class="steps">
+<li>「備品一覧表示・備品登録・貸出・返却」の基礎4機能でspecを作る。入力検証・エラー表示は各機能の受け入れ条件へ含め、発展3機能は混ぜない</li>
+<li><code>/speckit.specify</code> に、演習1〜4の要件を要約して伝える(What/Whyのみ。技術の話をしない)</li>
+<li>生成されたspecを<strong>全文読む</strong></li>
+<li>次の観点で確認・修正する:
+   - 要件(演習3の業務ルール)がすべて反映されているか
+   - AIが勝手に追加した機能・条件がないか(あれば削除するか、採用理由を書く)
+   - 受け入れ条件がテスト可能な形か</li>
+<li>修正したspecをcommitする</li>
+</ol>
+<h3>確認ポイント</h3>
+<ul>
+<li class="task"><label><input type="checkbox"><span>specに「PostgreSQL」「REST API」などの技術用語が入っていないか</span></label></li>
+<li class="task"><label><input type="checkbox"><span>受け入れ条件が「〜できること」+判定条件の形になっているか</span></label></li>
+</ul>
+<h3>講師が確認するポイント</h3>
+<ul>
+<li>生成されたspecとの差分(=受講者が自分で確認・修正した痕跡)があるか</li>
+<li>AIが追加した仕様外の機能に気づけているか</li>
+</ul>
+<h3>想定される失敗とヒント</h3>
+<ul>
+<li><strong>失敗</strong>:生成されたspecを読まずにそのまま採用 → ヒント:AIは要件を「一般的な備品管理システム」の知識で膨らませます。あなたの要件との差分を探してください</li>
+<li><strong>失敗</strong>:基礎4機能と発展3機能を一度にspecifyして巨大なspecになる → ヒント:まず基礎specを承認可能な大きさで完成させる。発展機能は別の変更として追加する</li>
+</ul>
+<hr /></section><section class="card" id="sec-1"><h2><span class="h-icon">✍️</span>演習6:曖昧な仕様を洗い出す</h2><div class="table-wrap"><table>
+<thead>
+<tr>
+<th>項目</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>目的</td>
+<td>実装前に仕様の曖昧さを検出し、人の判断で解消する</td>
+</tr>
+<tr>
+<td>前提条件</td>
+<td>演習5完了</td>
+</tr>
+<tr>
+<td>入力情報</td>
+<td>spec、演習1〜4の要件</td>
+</tr>
+<tr>
+<td>成果物</td>
+<td>更新されたspec、<code>docs/requirements/qa_log.md</code>(質問と回答の記録)</td>
+</tr>
+<tr>
+<td>完了条件</td>
+<td>AIが挙げた質問すべてに回答(または「対象外」と決定)し、specへ反映済み。質問・回答・決定理由が記録されている</td>
+</tr>
+</tbody>
+</table></div>
+<h3>作業手順</h3>
+<ol class="steps">
+<li><code>/speckit.clarify</code> を実行し、AIに曖昧な点を質問させる</li>
+<li>各質問に<strong>自分で回答する</strong>。業務判断に迷うものは指導者(発注者役)に確認する
+   - 例:「同じ備品を同じ人が連続で借りられますか?」「貸出上限に達したときのメッセージは?」</li>
+<li>回答をspecへ反映させ、diffで反映内容を確認する</li>
+<li>質問・回答・理由を <code>qa_log.md</code> に記録する</li>
+<li>さらに自分でも曖昧さを探す:「上限」「同時」「重複」「空文字」「削除済み」をキーワードにspecを読み直す</li>
+</ol>
+<h3>確認ポイント</h3>
+<ul>
+<li class="task"><label><input type="checkbox"><span>「いい感じに」「一般的に」で回答した質問がないか</span></label></li>
+<li class="task"><label><input type="checkbox"><span>回答の根拠(業務上の理由)が記録されているか</span></label></li>
+</ul>
+<h3>講師が確認するポイント</h3>
+<ul>
+<li>質問への回答が業務的に妥当か(発注者役として確認)</li>
+<li>AIの質問リスト以外に、自分で曖昧さを発見できたか</li>
+</ul>
+<h3>想定される失敗とヒント</h3>
+<ul>
+<li><strong>失敗</strong>:AIの質問に「お任せします」と回答 → ヒント:それは曖昧さの先送りです。仮でも「今回は〜と決める。理由は〜」と自分で決めて記録する</li>
+<li><strong>失敗</strong>:全部に完璧に答えようとして止まる → ヒント:決められないものは「未決。演習7までに指導者へ確認」と期限付きで管理</li>
+</ul>
+<hr /></section><section class="card" id="sec-2"><h2><span class="h-icon">✍️</span>演習7:実装計画を作成する</h2><div class="table-wrap"><table>
+<thead>
+<tr>
+<th>項目</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>目的</td>
+<td>確定した仕様を実現する技術構成・実装方針を決める</td>
+</tr>
+<tr>
+<td>前提条件</td>
+<td>演習6完了、実装言語を選択済み(<a href="index.html">ハンズオン概要</a>の選択ガイド)</td>
+</tr>
+<tr>
+<td>入力情報</td>
+<td>spec、constitution、選択した言語と理由</td>
+</tr>
+<tr>
+<td>成果物</td>
+<td>plan ファイル、<code>docs/decisions.md</code>(技術選定の理由記録)</td>
+</tr>
+<tr>
+<td>完了条件</td>
+<td>言語・フレームワーク・データ保存方式・構成が決まり、選定理由が記録され、基礎specの全項目が計画でカバーされている</td>
+</tr>
+</tbody>
+</table></div>
+<h3>作業手順</h3>
+<ol class="steps">
+<li>実装言語と理由を <code>docs/decisions.md</code> に書く(例:「配属先がPython中心のため」)</li>
+<li><code>/speckit.plan</code> に技術選択を伝える(例:「Python 3.12 / FastAPI / SQLite / pytest。画面はAPIのみとしcurlで確認」)</li>
+<li>生成されたplanを読み、次を確認する:
+   - constitution(ライブラリ承認制など)に違反していないか
+   - 知らない技術・ライブラリが含まれていないか(含まれていたら調べる or 除外する)
+   - 過剰な構成になっていないか(研修題材にマイクロサービスは不要)</li>
+<li>データ保存方式(メモリ/ファイル/SQLite等)を決定し、理由を記録する</li>
+<li>planをcommitする</li>
+</ol>
+<h3>確認ポイント</h3>
+<ul>
+<li class="task"><label><input type="checkbox"><span>planに登場する技術をすべて自分の言葉で説明できるか</span></label></li>
+<li class="task"><label><input type="checkbox"><span>「なぜその技術か」が記録されているか</span></label></li>
+</ul>
+<h3>講師が確認するポイント</h3>
+<ul>
+<li>技術選定の理由が説明できるか(「AIが選んだから」はNG)</li>
+<li>受講者のスキル・研修期間に対して現実的な構成か</li>
+</ul>
+<h3>想定される失敗とヒント</h3>
+<ul>
+<li><strong>失敗</strong>:AIが提案した最新フレームワーク構成をそのまま採用 → ヒント:「自分が説明できない技術は使わない」が原則。シンプルな構成に変更させてよい</li>
+<li><strong>失敗</strong>:DB設計に凝りすぎて時間切れ → ヒント:研修のスコープではSQLite単一ファイルでも十分。判断に迷ったら小さい方を選ぶ</li>
+</ul>
+<hr /></section><section class="card" id="sec-3"><h2><span class="h-icon">✍️</span>演習8:実装タスクへ分解する</h2><div class="table-wrap"><table>
+<thead>
+<tr>
+<th>項目</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>目的</td>
+<td>計画を「AIが1回で実行でき、人がレビューしきれる」大きさのタスクへ分解する</td>
+</tr>
+<tr>
+<td>前提条件</td>
+<td>演習7完了</td>
+</tr>
+<tr>
+<td>入力情報</td>
+<td>spec、plan</td>
+</tr>
+<tr>
+<td>成果物</td>
+<td>tasks ファイル(受講者が粒度・順序を確認済みのもの)</td>
+</tr>
+<tr>
+<td>完了条件</td>
+<td>基礎トラックの全タスクが「1タスク=差分を15〜30分でレビューできる大きさ」で、依存順に並び、テスト作成タスクが含まれ、基礎4機能と共通品質条件をカバーしている</td>
+</tr>
+</tbody>
+</table></div>
+<h3>作業手順</h3>
+<ol class="steps">
+<li><code>/speckit.tasks</code> でタスクリストを生成させる</li>
+<li><code>/speckit.analyze</code> を実行し、spec・plan・tasksの矛盾・漏れレポートを確認する</li>
+<li>レポートの指摘に対応する(タスク追加・修正。どのファイルを直すべきかを判断する)</li>
+<li>自分でも次を確認する:
+   - 巨大タスクがないか(「API一式を実装」→分割する)
+   - 各機能にテストタスクがあるか
+   - タスクの順序が依存関係と合っているか(モデル→ロジック→API)</li>
+<li>完成したtasksをcommitする</li>
+</ol>
+<h3>確認ポイント</h3>
+<ul>
+<li class="task"><label><input type="checkbox"><span>各タスクの完了条件が明確か</span></label></li>
+<li class="task"><label><input type="checkbox"><span>analyzeの指摘をすべて処理したか(対応しない場合は理由を記録)</span></label></li>
+</ul>
+<h3>講師が確認するポイント</h3>
+<ul>
+<li>タスクの粒度が適切か(粒度の判断がこの演習の核心)</li>
+<li>analyzeレポートを読んで対応した痕跡があるか</li>
+</ul>
+<h3>想定される失敗とヒント</h3>
+<ul>
+<li><strong>失敗</strong>:「貸出機能を実装する」という1タスクに貸出のすべてが入っている → ヒント:「貸出中判定」「上限チェック」「API」「異常系テスト」のように、確認単位で分ける</li>
+<li><strong>失敗</strong>:analyzeの指摘を読み飛ばして実装へ進む → ヒント:実装前の指摘対応は数分、実装後の手戻りは数時間です</li>
+</ul>
+<hr /></section><section class="card" id="sec-4"><h2><span class="h-icon">✍️</span>演習5〜8の提出</h2><ol class="steps">
+<li><code>training/ex05-08-spec</code> ブランチで、spec / plan / tasks / qa_log / decisions をcommit</li>
+<li>PRを作成し、指導者(発注者役)のレビューを受ける</li>
+<li><strong>仕様が承認されるまで実装(演習9)に進まない</strong>(実務と同じ)</li>
+</ol>
+<div class="callout callout-tip"><p class="co-title">💡 レビューでよく指摘される点</p><p>この4演習で特に多い指摘は「specに技術の話(DB・フレームワーク)が混ざっている」「clarifyの回答がAI任せで曖昧なまま残っている」の2つです。提出前にspecを読み返し、Howの記述と未確定事項がないか確認してください。</p></div>
+<p><strong>次へ:</strong> <a href="ex03_impl_test.html">演習9〜12 実装とテスト</a></p></section>
+<div class="pager">
+<a class="prev" href="ex01_requirements.html"><span class="label">← 前へ</span>演習1〜4 要件整理</a>
+<a class="next" href="ex03_impl_test.html"><span class="label">次へ →</span>演習9〜12 実装とテスト</a>
+</div>
+</main>
+</div>
+<script src="../../assets/app.js"></script>
+<script type="module">
+  if (document.querySelector(".mermaid")) {
+    try {
+      const { default: mermaid } = await import("https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs");
+      mermaid.initialize({ startOnLoad: false, securityLevel: "loose", theme: "default" });
+      await mermaid.run({ querySelector: ".mermaid" });
+    } catch (e) { console.warn("Mermaid読み込み失敗(オフライン?):", e); }
+  }
+</script>
+</body>
+</html>

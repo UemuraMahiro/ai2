@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ホーム | グラフDB(Neo4j)研修</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-page="index.html" data-theme="start" data-training-root=".">
+<div class="topbar"><button id="navToggle" aria-label="メニュー">☰</button><strong>グラフDB(Neo4j)研修</strong></div>
+<div class="layout">
+<nav class="sidebar" id="sidebar" aria-label="研修メニュー"></nav>
+<main class="page">
+<header class="hero"><span class="badge">ENGINEER FOUNDATION TRAINING</span><h1>グラフデータベースを、つながりの図から学ぶ。</h1><div class="lead"><p>表(SQL)で考える発想と対比しながら、ノードとリレーションシップでデータをモデル化するNeo4j/Cypherの基礎から、設計・活用例・Java連携までを学ぶ実践型プログラム。</p></div></header>
+
+<section class="card" id="about">
+<h2><span class="h-icon">📘</span>この教材について</h2>
+<p>本教材は<a href="../sql-training/index.html">SQL・データベース研修</a>の姉妹教材です。SQLをひととおり学んだ人が、「つながり」を主役にしたグラフデータベース(代表例: Neo4j)の考え方を学ぶことを想定しています。SQLを学んでいなくても、各章でRDBとの対比を都度説明するため読み進められます。</p>
+<div class="callout callout-tip"><p class="co-title">💡 推奨する進め方</p><p>第1章でNeo4jを動かせる環境を用意し、各章のCypherを実際に実行しながら読み進めてください。図とクエリを見比べることが理解の近道です。</p></div>
+</section>
+
+<section class="card" id="route">
+<h2><span class="h-icon">🗺️</span>学習ルート</h2>
+<div class="flow-steps"><span class="fs">環境構築</span><span class="fa">→</span><span class="fs">基礎</span><span class="fa">→</span><span class="fs">Cypher</span><span class="fa">→</span><span class="fs">設計・活用</span><span class="fa">→</span><span class="fs">Java連携</span></div>
+<div class="table-wrap"><table>
+<thead><tr><th>区分</th><th>章</th><th>到達点</th></tr></thead>
+<tbody>
+<tr><td>準備</td><td>第1章</td><td>Neo4jを動かし、Neo4j BrowserでCypherを試せる</td></tr>
+<tr><td>基礎編</td><td>第2〜4章</td><td>ノード・リレーションシップの考え方と、Cypherの基本〜応用が書ける</td></tr>
+<tr><td>設計・活用編</td><td>第5〜6章</td><td>グラフとしてのデータモデリングと、代表的な活用場面を説明できる</td></tr>
+<tr><td>Java連携</td><td>第7章</td><td>Neo4j Java Driver / Spring Data Neo4jから安全に利用できる</td></tr>
+<tr><td>総仕上げ</td><td>第8章</td><td>全章の内容を四択問題40問で確認する</td></tr>
+</tbody></table></div>
+<p>各ページ下部の「次へ」で学習順に進めます。左のメニューには訪問したページに<span style="color:#16a34a;font-weight:700">●</span> が付きます。</p>
+<div class="home-visit-actions">
+<button id="resetVisited" class="utility-action" type="button"><span aria-hidden="true">↺</span> 訪問マークをリセット</button>
+<span id="resetVisitedStatus" class="utility-status" role="status" aria-live="polite"></span>
+</div>
+</section>
+
+<section class="card" id="contents">
+<h2><span class="h-icon">📚</span>コンテンツ一覧</h2>
+<h3 class="home-sec"><span class="h-icon">🚀</span>はじめに</h3>
+<div class="home-grid"><a class="home-card" style="--hc:#0d9488" href="docs/00_setup.html"><span class="hc-no">第1章</span><span class="hc-title">学習環境の準備</span></a></div>
+<h3 class="home-sec"><span class="h-icon">🕸️</span>基礎編</h3>
+<div class="home-grid">
+<a class="home-card" style="--hc:#c2410c" href="docs/01_graph_basics.html"><span class="hc-no">第2章</span><span class="hc-title">グラフDBの基礎</span></a>
+<a class="home-card" style="--hc:#c2410c" href="docs/02_cypher_basics.html"><span class="hc-no">第3章</span><span class="hc-title">Cypherの基本</span></a>
+<a class="home-card" style="--hc:#c2410c" href="docs/03_cypher_advanced.html"><span class="hc-no">第4章</span><span class="hc-title">Cypher応用</span></a>
+</div>
+<h3 class="home-sec"><span class="h-icon">🗂️</span>設計・活用編</h3>
+<div class="home-grid">
+<a class="home-card" style="--hc:#2f6fed" href="docs/04_modeling.html"><span class="hc-no">第5章</span><span class="hc-title">グラフデータモデリング</span></a>
+<a class="home-card" style="--hc:#2f6fed" href="docs/05_usecases.html"><span class="hc-no">第6章</span><span class="hc-title">活用例と使い所</span></a>
+</div>
+<h3 class="home-sec"><span class="h-icon">☕</span>Java連携</h3>
+<div class="home-grid"><a class="home-card" style="--hc:#ea580c" href="docs/06_java_integration.html"><span class="hc-no">第7章</span><span class="hc-title">JavaからNeo4jを使う</span></a></div>
+<h3 class="home-sec"><span class="h-icon">🎯</span>総仕上げ</h3>
+<div class="home-grid"><a class="home-card" style="--hc:#475569" href="docs/07_assessment.html"><span class="hc-no">第8章</span><span class="hc-title">総合理解度確認</span></a></div>
+<h3 class="home-sec"><span class="h-icon">📖</span>リファレンス</h3>
+<div class="home-grid"><a class="home-card" style="--hc:#64748b" href="docs/08_glossary.html"><span class="hc-no">用語集</span><span class="hc-title">専門用語をやさしく確認</span></a></div>
+<h3 class="home-sec"><span class="h-icon">🔗</span>関連教材</h3>
+<div class="home-grid">
+<a class="home-card" style="--hc:#a855f7" href="../java-training/index.html"><span class="hc-no">姉妹教材</span><span class="hc-title">Java・JavaScript育成研修</span></a>
+<a class="home-card" style="--hc:#a855f7" href="../sql-training/index.html"><span class="hc-no">姉妹教材</span><span class="hc-title">SQL・データベース研修</span></a>
+</div>
+</section>
+
+<section class="card" id="policy">
+<h2><span class="h-icon">✅</span>修了条件</h2>
+<ul class="goal-list"><li>ノード・リレーションシップ・プロパティ・ラベルの役割を説明できる</li><li>Cypherの基本(CREATE/MATCH/WHERE/RETURN)と応用(可変長パス、MERGE、集計、WITH/UNION/CALL、PROFILE/EXPLAIN)が書ける</li><li>RDB(表)とグラフ(つながり)、それぞれに向くデータの特徴を説明できる</li><li>グラフDBが向く代表的な活用場面を䀰つ以上挙げられる</li><li>JavaからNeo4jを安全に呼び出す方法を説明できる</li></ul>
+</section>
+
+<div class="pager"><span class="spacer"></span><a class="next" href="docs/00_setup.html"><span class="label">学習を始める →</span>第1章 学習環境の準備</a></div>
+</main>
+</div>
+<script src="assets/training-nav.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>

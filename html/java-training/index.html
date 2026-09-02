@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ホーム | Java・JavaScript育成研修</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-page="index.html" data-theme="start" data-training-root=".">
+<div class="topbar"><button id="navToggle" aria-label="メニュー">☰</button><strong>Java・JavaScript育成研修</strong></div>
+<div class="layout">
+<nav class="sidebar" id="sidebar" aria-label="研修メニュー"></nav>
+<main class="page">
+<header class="hero"><span class="badge">ENGINEER FOUNDATION TRAINING</span><h1>JavaとJavaScriptを、動く仕組みから学ぶ。</h1><div class="lead"><p>型とオブジェクト指向、ブラウザと非同期処理、テスト、API連携まで。コードを書き、実行し、説明できる状態を目指す実践型プログラム。</p></div></header>
+
+<section class="card" id="about">
+<h2><span class="h-icon">📘</span>この教材について</h2>
+<p>Javaでバックエンドの基礎を、JavaScriptでフロントエンドの基礎を学びます。文法の暗記ではなく、<strong>入力を受け取り、処理し、テストし、利用者へ結果を返す</strong>一連の流れを題材にしています。</p>
+<div class="callout callout-tip"><p class="co-title">💡 推奨する進め方</p><p>各章のサンプルを自分で入力して実行し、値を変えて挙動を確認してください。章末の確認問題を解いてから次へ進み、最後にJava APIとJavaScript画面を接続します。</p></div>
+</section>
+
+<section class="card" id="route">
+<h2><span class="h-icon">🗺️</span>学習ルート</h2>
+<div class="flow-steps"><span class="fs">事前確認</span><span class="fa">→</span><span class="fs">環境構築</span><span class="fa">→</span><span class="fs">Java</span><span class="fa">→</span><span class="fs">JavaScript</span><span class="fa">→</span><span class="fs">API連携</span><span class="fa">→</span><span class="fs">総合確認</span></div>
+<div class="table-wrap"><table>
+<thead><tr><th>区分</th><th>章</th><th>到達点</th><th>目安</th></tr></thead>
+<tbody>
+<tr><td>準備</td><td>第1章</td><td>JDK・Node.js・VS Codeで実行できる</td><td>0.5日</td></tr>
+<tr><td>Java編</td><td>第2〜3章</td><td>クラス設計、例外処理、コレクション、JUnitを使える</td><td>3日</td></tr>
+<tr><td>JavaScript編</td><td>第4〜6章</td><td>DOM、非同期通信、モジュール、テストを使える</td><td>3日</td></tr>
+<tr><td>実践編</td><td>第7〜8章</td><td>APIと画面を接続し、仕様とテストで品質を確認できる</td><td>2日</td></tr>
+</tbody></table></div>
+<p>各ページ下部の「次へ」で学習順に進めます。左のメニューには訪問したページに<span style="color:#16a34a;font-weight:700">●</span> が付きます。</p>
+<div class="home-visit-actions">
+<button id="resetVisited" class="utility-action" type="button"><span aria-hidden="true">↺</span> 訪問マークをリセット</button>
+<span id="resetVisitedStatus" class="utility-status" role="status" aria-live="polite"></span>
+</div>
+</section>
+
+<section class="card" id="contents">
+<h2><span class="h-icon">📚</span>コンテンツ一覧</h2>
+<h3 class="home-sec"><span class="h-icon">🚀</span>はじめに</h3>
+<div class="home-grid"><a class="home-card" style="--hc:#0d9488" href="docs/00_preassessment.html"><span class="hc-no">学習前</span><span class="hc-title">現状の理解度確認</span></a><a class="home-card" style="--hc:#0d9488" href="docs/01_setup.html"><span class="hc-no">第1章</span><span class="hc-title">環境構築と実行</span></a></div>
+<h3 class="home-sec"><span class="h-icon">☕</span>Java編</h3>
+<div class="home-grid">
+<a class="home-card" style="--hc:#c2410c" href="docs/02_java_basics.html"><span class="hc-no">第2章</span><span class="hc-title">Javaの基本</span></a>
+<a class="home-card" style="--hc:#c2410c" href="docs/03_java_design_test.html"><span class="hc-no">第3章</span><span class="hc-title">設計・例外・テスト</span></a>
+</div>
+<h3 class="home-sec"><span class="h-icon">JS</span>JavaScript編</h3>
+<div class="home-grid">
+<a class="home-card" style="--hc:#ca8a04" href="docs/04_js_basics.html"><span class="hc-no">第4章</span><span class="hc-title">JavaScriptの基本</span></a>
+<a class="home-card" style="--hc:#ca8a04" href="docs/05_browser_async.html"><span class="hc-no">第5章</span><span class="hc-title">DOMと非同期処理</span></a>
+<a class="home-card" style="--hc:#ca8a04" href="docs/06_js_modules_test.html"><span class="hc-no">第6章</span><span class="hc-title">モジュールとテスト</span></a>
+</div>
+<h3 class="home-sec"><span class="h-icon">🛠️</span>実践編</h3>
+<div class="home-grid">
+<a class="home-card" style="--hc:#0d9488" href="docs/07_fullstack_handson.html"><span class="hc-no">第7章</span><span class="hc-title">API連携ハンズオン</span></a>
+<a class="home-card" style="--hc:#475569" href="docs/08_assessment.html"><span class="hc-no">第8章</span><span class="hc-title">総合理解度確認</span></a>
+</div>
+<h3 class="home-sec"><span class="h-icon">📖</span>リファレンス</h3>
+<div class="home-grid"><a class="home-card" style="--hc:#64748b" href="docs/09_glossary.html"><span class="hc-no">用語集</span><span class="hc-title">専門用語をやさしく確認</span></a></div>
+<h3 class="home-sec"><span class="h-icon">🔗</span>関連教材</h3>
+<div class="home-grid">
+<a class="home-card" style="--hc:#a855f7" href="../sql-training/index.html"><span class="hc-no">姉妹教材</span><span class="hc-title">SQL・データベース研修</span></a>
+<a class="home-card" style="--hc:#a855f7" href="../graph-db-training/index.html"><span class="hc-no">姉妹教材</span><span class="hc-title">グラフDB(Neo4j)研修</span></a>
+</div>
+</section>
+
+<section class="card" id="policy">
+<h2><span class="h-icon">✅</span>修了条件</h2>
+<ul class="goal-list"><li>JavaとJavaScriptの役割と実行環境の違いを説明できる</li><li>例外系を含む小さな機能を実装し、自動テストで確認できる</li><li>ブラウザからAPIを呼び出し、通信中・成功・失敗を画面へ反映できる</li><li>入力値検証、秘密情報の管理、依存関係の更新を実践できる</li><li>総合理解度確認で80%以上を正答できる</li></ul>
+</section>
+
+<div class="pager"><span class="spacer"></span><a class="next" href="docs/00_preassessment.html"><span class="label">最初に確認 →</span>学習前の理解度確認</a></div>
+</main>
+</div>
+<script src="assets/training-nav.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>

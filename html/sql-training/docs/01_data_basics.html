@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>第2章 データとテーブルの基礎 | SQL・データベース研修</title><link rel="stylesheet" href="../assets/style.css"></head>
+<body data-page="docs/01_data_basics.html" data-theme="learn" data-training-root="..">
+<div class="topbar"><button id="navToggle" aria-label="メニュー">☰</button><strong>SQL・データベース研修</strong></div><div class="layout"><nav class="sidebar" id="sidebar" aria-label="研修メニュー"></nav><main class="page">
+<header class="hero"><span class="badge">第2章・基礎編</span><h1>データとテーブルの基礎</h1><div class="lead"><p>変数宣言と比べながら、データベースがなぜ必要か、テーブル・行・列とは何かを、ゼロから理解する。</p></div></header>
+<nav class="page-chips"><a href="#why-db">なぜデータベースか</a><a href="#table-row-column">テーブル・行・列</a><a href="#types">列の型</a><a href="#constraints">制約の基礎</a><a href="#analogy">変数宣言との対比</a><a href="#check">理解度確認</a></nav>
+
+<section class="card" id="why-db"><h2><span class="h-icon">💭</span>なぜデータベースが必要か</h2><p>Javaのプログラムで<code>String title = "設計する";</code>と書いても、この値は<strong>メモリ</strong>という一時的な場所に置かれるだけです。プログラムを終了するとメモリの内容は消え、次に起動したときには何も残っていません。</p>
+<p>値をファイルに保存すれば消えずに残せますが、複数人が同時に読み書きしたり、「完了していないタスクだけ探す」のような検索を高速に行ったりするのは、自前で作ると大変です。この「保存」「検索」「同時アクセス」を安全に行う仕組みをまとめて提供するのが<strong>データベース(DB)</strong>です。</p><pre class="mermaid" role="img" aria-label="図の内容: プログラム終了後に値がどうなるかを保存方法別に比較したもの。DBは残るし安全に同時アクセスできる点がファイルとの大きな違い。">graph LR
+    A[プログラム実行中] --> B[変数に値を入れる]
+    B --> C{プログラム終了}
+    C -->|変数のみ| D[メモリ上の値は消える]
+    C -->|ファイル保存| E[残るが同時書き込みに弱い]
+    C -->|DB保存| F[残るし安全に同時アクセスできる]</pre><p class="viz-note">図の内容: プログラム終了後に値がどうなるかを保存方法別に比較したもの。DBは残るし安全に同時アクセスできる点がファイルとの大きな違い。</p><div class="table-wrap"><table><thead><tr><th>保存方法</th><th>プログラム終了後</th><th>複数人同時アクセス</th><th>複雑な検索</th></tr></thead><tbody><tr><td>Javaの変数だけ</td><td>消える</td><td>できない(そもそもプロセスが1つ)</td><td>自分でループを書く</td></tr><tr><td>ファイル(テキスト/CSV)</td><td>残る</td><td>同時書き込みで壊れやすい</td><td>自分で解析処理が必要</td></tr><tr><td>データベース(RDBMS)</td><td>残る</td><td>安全に扱う仕組みがある</td><td>SQLで簡潔に書ける</td></tr></tbody></table></div></section>
+
+<section class="card" id="table-row-column"><h2><span class="h-icon">🗄️</span>テーブル・行・列とは</h2><p>もっとも広く使われているデータベースの方式が<strong>RDBMS(関係データベース)</strong>です。代表例にPostgreSQL、MySQLなどがあり、本教材では<strong>PostgreSQL</strong>を使います。RDBMSはデータを「表」の形で管理します。</p>
+<ul class="key-list"><li><strong>テーブル(表, Table)</strong>:同じ形のデータをまとめて入れる入れ物。例: <code>tasks</code>テーブル</li><li><strong>行(レコード, Row)</strong>:テーブルに入る1件分のデータ。例: 「設計する、未完了」という1件のタスク</li><li><strong>列(カラム, Column)</strong>:行が持つ1つ1つの値の種類。例: <code>id</code>、<code>title</code>、<code>completed</code></li></ul>
+<div class="table-wrap"><table><thead><tr><th>id</th><th>title</th><th>completed</th></tr></thead><tbody><tr><td>1</td><td>設計する</td><td>false</td></tr><tr><td>2</td><td>実装する</td><td>false</td></tr></tbody></table></div>
+<p class="viz-note">上の表がそのまみtasksテーブルの中身です。1行が1件のタスク、列が「id」「title」「completed」という3つの項目にあたります。</p>
+<pre class="mermaid" role="img" aria-label="図の内容: 1つのテーブルの中に複数の行があり、各行が共通の列構造(id/title/completed)を持つという階層関係。">graph TD
+    T[テーブル: tasks] --> R1[行1: id=1, title=設計する, completed=false]
+    T --> R2[行2: id=2, title=実装する, completed=false]
+    R1 --> C1[列 id]
+    R1 --> C2[列 title]
+    R1 --> C3[列 completed]</pre><p class="viz-note">図の内容: 1つのテーブルの中に複数の行があり、各行が共通の列構造(id/title/completed)を持つという階層関係。</p></section>
+
+<section class="card" id="types"><h2><span class="h-icon">🔤</span>列の型(データ型)</h2><p>列にはJavaの変数と同じように「型」があります。型を決めることで、その列に入れてよい値の種類が決まります。</p>
+<div class="table-wrap"><table><thead><tr><th>SQLの型(例)</th><th>意味</th><th>Javaで近い型</th></tr></thead><tbody><tr><td>INT / BIGINT</td><td>整数</td><td><code>int</code> / <code>long</code></td></tr><tr><td>VARCHAR(n)</td><td>最大n文字までの文字列</td><td><code>String</code></td></tr><tr><td>BOOLEAN</td><td>true / falseの真偽値</td><td><code>boolean</code></td></tr><tr><td>DATE / TIMESTAMP</td><td>日付 / 日時</td><td><code>LocalDate</code> / <code>LocalDateTime</code></td></tr><tr><td>DECIMAL(p, s)</td><td>誤差の出にくい小数(金額など)</td><td><code>BigDecimal</code></td></tr></tbody></table></div>
+<pre class="mermaid" role="img" aria-label="図の内容: Javaの型とSQLの型の対応関係。両者は同じ「値の種類を先に決めておく」という発想で対応する。">graph LR
+    subgraph Java
+    J1[int/long]
+    J2[String]
+    J3[boolean]
+    J4["LocalDate/LocalDateTime"]
+    J5[BigDecimal]
+    end
+    subgraph SQL
+    S1[INT/BIGINT]
+    S2["VARCHAR(n)"]
+    S3[BOOLEAN]
+    S4["DATE/TIMESTAMP"]
+    S5["DECIMAL(p,s)"]
+    end
+    J1 --- S1
+    J2 --- S2
+    J3 --- S3
+    J4 --- S4
+    J5 --- S5</pre><p class="viz-note">図の内容: Javaの型とSQLの型の対応関係。両者は同じ「値の種類を先に決めておく」という発想で対応する。</p>
+<div class="callout callout-warn"><p class="co-title">⚠️ お金の計算に浮動小数点を使わない</p><p>金額はJavaの<code>double</code>やSQLの<code>FLOAT</code>ではなく、<code>BigDecimal</code>やSQLの<code>DECIMAL</code>を使います。二進数の浮動小数点は10進の小数を正確に表せない場合があるためです。</p></div></section>
+
+<section class="card" id="constraints"><h2><span class="h-icon">🔒</span>制約の基礎</h2><p><strong>制約(Constraint)</strong>は、列に入れてよい値のルールです。テーブル定義の時点でルールを決めておくことで、不正なデータが入るのを防ぎます。</p>
+<div class="table-wrap"><table><thead><tr><th>制約</th><th>意味</th></tr></thead><tbody><tr><td>NOT NULL</td><td>値を必ず入れる(空にできない)</td></tr><tr><td>UNIQUE</td><td>同じ値の重複を許さない</td></tr><tr><td>PRIMARY KEY</td><td>行を一意に識別する主キー(NOT NULL + UNIQUEを兼ねる)</td></tr><tr><td>DEFAULT</td><td>値を指定しなかった場合の初期値</td></tr><tr><td>CHECK</td><td>列の値が指定した条件式を満たすことを要求する(範囲や許容される値の選択肢など)</td></tr><tr><td>FOREIGN KEY</td><td>別のテーブルの主キーを指す外部キー(第5章で詳しく扱います)</td></tr></tbody></table></div>
+<div class="code-block"><div class="code-head"><span>create-table.sql</span><button class="code-copy" type="button">コピー</button></div><pre><code>CREATE TABLE tasks (
+    id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    title VARCHAR(200) NOT NULL,
+    completed BOOLEAN NOT NULL DEFAULT FALSE
+);</code></pre></div><p><code>title</code>には<code>NOT NULL</code>があるため、タイトルなしの行は登録できません。<code>completed</code>は値を省略すると自動的に<code>FALSE</code>になります。<code>GENERATED ALWAYS AS IDENTITY</code>はPostgreSQLで主キーを自動採番する標準的な書き方です(古いコードでは同じ目的で<code>SERIAL</code>型が使われることもあります)。</p>
+<p>「決まった値のいずれかしか入らない」ようにしたい列には<code>CHECK</code>を使います。</p>
+<div class="code-block"><div class="code-head"><span>check-constraint.sql</span><button class="code-copy" type="button">コピー</button></div><pre><code>CREATE TABLE tasks (
+    id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    title VARCHAR(200) NOT NULL,
+    priority VARCHAR(10) NOT NULL DEFAULT 'MEDIUM' CHECK (priority IN ('LOW', 'MEDIUM', 'HIGH')),
+    completed BOOLEAN NOT NULL DEFAULT FALSE
+);</code></pre></div><p><code>CHECK (priority IN ('LOW', 'MEDIUM', 'HIGH'))</code>により、<code>priority</code>列にはこの3つ以外の値を入れようとするとエラーになります。数値の範囲を制限したい場合は<code>CHECK (quantity >= 0)</code>のような比較式も書けます。アプリケーション側のバリデーションと役割が重なりますが、CHECK制約はデータベースに直接不正な値が入ることも防げる最後の砦です。</p>
+<pre class="mermaid" role="img" aria-label="図の内容: INSERT/UPDATE時に各制約が上から順にチェックされ、どれか1つでも満たさなければ拒否されることを示す。">graph TD
+    A[INSERT/UPDATEされる値] --> B{NOT NULLを満たす?}
+    B -->|No| R1[拒否]
+    B -->|Yes| C{UNIQUE/主キーで重複しない?}
+    C -->|No| R2[拒否]
+    C -->|Yes| D{CHECK条件を満たす?}
+    D -->|No| R3[拒否]
+    D -->|Yes| E{外部キーが参照先に存在する?}
+    E -->|No| R4[拒否]
+    E -->|Yes| OK[登録成功]</pre><p class="viz-note">図の内容: INSERT/UPDATE時に各制約が上から順にチェックされ、どれか1つでも満たさなければ拒否されることを示す。</p></section>
+
+<section class="card" id="analogy"><h2><span class="h-icon">🔁</span>変数宣言との対比</h2><p>Javaでフィールドを宣言するとき、型と名前を決めます。テーブルの列定義もまったく同じ発想です。</p>
+<div class="table-wrap"><table><thead><tr><th>Java(クラスの宣言)</th><th>SQL(テーブルの定義)</th></tr></thead><tbody><tr><td><code>class Task { long id; String title; boolean completed; }</code></td><td><code>CREATE TABLE tasks(id BIGINT, title VARCHAR(200), completed BOOLEAN)</code></td></tr><tr><td>1つの<code>Task</code>インスタンス</td><td>1つの行(レコード)</td></tr><tr><td>フィールドの型($String$, $boolean$)</td><td>列の型($VARCHAR$, $BOOLEAN$)</td></tr></tbody></table></div>
+<pre class="mermaid" role="img" aria-label="図の内容: Javaのクラス宣言とSQLのテーブル定義が1対1で対応することを示す。">graph LR
+    subgraph Java
+    K["class Task { id; title; completed; }"]
+    end
+    subgraph SQL
+    L["CREATE TABLE tasks(id, title, completed)"]
+    end
+    K <--> L</pre><p class="viz-note">図の内容: Javaのクラス宣言とSQLのテーブル定義が1対1で対応することを示す。</p>
+<div class="callout callout-tip"><p class="co-title">💡 「型を決めて名前をつける」は共通言語</p><p>Javaの変数宣言もSQLの列定義も、「これから入れる値の種類を先に決めておく」という考え方は同じです。この対応関係を意識すると、テーブル設計がクラス設計の延長として理解しやすくなります。</p></div></section>
+
+<section class="card" id="check"><h2><span class="h-icon">📝</span>理解度確認</h2>
+<article class="q-card" data-correct="C"><div class="q-head"><span class="q-num">問1</span><span class="q-tag">選択肢をクリック</span></div><div class="q-text"><p>Javaの変数だけにデータを持たせた場合、プログラム終了時にどうなるか。</p></div><div class="q-choices"><button class="q-choice" type="button" data-key="A"><span class="q-key">A</span><span>自動的にファイルへ保存される</span></button><button class="q-choice" type="button" data-key="B"><span class="q-key">B</span><span>次回起動時にデータベースへ移動する</span></button><button class="q-choice" type="button" data-key="C"><span class="q-key">C</span><span>メモリ上のデータは消える</span></button></div><p class="q-feedback"></p><details class="q-answer"><summary>解答と解説を見る</summary><div class="q-answer-body"><p class="a-head">解答: C</p><p>変数の値はメモリ上にのみ存在し、プログラム終了とともに消えます。残したい場合はファイルやデータベースへ保存します。</p></div></details></article>
+<article class="q-card" data-correct="B"><div class="q-head"><span class="q-num">問2</span><span class="q-tag">選択肢をクリック</span></div><div class="q-text"><p>テーブルの1つの「行(レコード)」に対応するJavaの概念はどれか。</p></div><div class="q-choices"><button class="q-choice" type="button" data-key="A"><span class="q-key">A</span><span>クラス</span></button><button class="q-choice" type="button" data-key="B"><span class="q-key">B</span><span>インスタンス</span></button><button class="q-choice" type="button" data-key="C"><span class="q-key">C</span><span>パッケージ</span></button></div><p class="q-feedback"></p><details class="q-answer"><summary>解答と解説を見る</summary><div class="q-answer-body"><p class="a-head">解答: B</p><p>1行が1件分のデータであり、クラスから作られた1つのインスタンスに対応します。</p></div></details></article>
+<article class="q-card" data-correct="A"><div class="q-head"><span class="q-num">問3</span><span class="q-tag">選択肢をクリック</span></div><div class="q-text"><p>金額を扱う列の型として適切なものはどれか。</p></div><div class="q-choices"><button class="q-choice" type="button" data-key="A"><span class="q-key">A</span><span>DECIMAL</span></button><button class="q-choice" type="button" data-key="B"><span class="q-key">B</span><span>FLOAT</span></button><button class="q-choice" type="button" data-key="C"><span class="q-key">C</span><span>BOOLEAN</span></button></div><p class="q-feedback"></p><details class="q-answer"><summary>解答と解説を見る</summary><div class="q-answer-body"><p class="a-head">解答: A</p><p>金額のような正確さが必要な小数はDECIMALを使います。FLOATは誤差が出る場合があります。</p></div></details></article>
+<article class="q-card" data-correct="B"><div class="q-head"><span class="q-num">問4</span><span class="q-tag">選択肢をクリック</span></div><div class="q-text"><p><code>priority VARCHAR(10) CHECK (priority IN ('LOW', 'MEDIUM', 'HIGH'))</code>とした場合の動作として正しいものはどれか。</p></div><div class="q-choices"><button class="q-choice" type="button" data-key="A"><span class="q-key">A</span><span>priority列は必ず3文字以内になる</span></button><button class="q-choice" type="button" data-key="B"><span class="q-key">B</span><span>'LOW'/'MEDIUM'/'HIGH'以外の値を入れようとするとエラーになる</span></button><button class="q-choice" type="button" data-key="C"><span class="q-key">C</span><span>priority列は常に'MEDIUM'に固定される</span></button></div><p class="q-feedback"></p><details class="q-answer"><summary>解答と解説を見る</summary><div class="q-answer-body"><p class="a-head">解答: B</p><p>CHECK制約は指定した条件式を満たさない値の登録をデータベース側で拒否します。</p></div></details></article>
+</section>
+<div class="pager"><a class="prev" href="00_setup.html"><span class="label">← 前へ</span>第1章 学習環境の準備</a><a class="next" href="02_crud.html"><span class="label">次へ →</span>第3章 CRUD操作</a></div>
+</main></div><script src="../assets/training-nav.js"></script><script src="../assets/app.js"></script>
+<script type="module">if(document.querySelector(".mermaid")){try{const{default:mermaid}=await import("https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs");mermaid.initialize({startOnLoad:false,securityLevel:"loose",theme:"default"});await mermaid.run({querySelector:".mermaid"});}catch(e){console.warn("Mermaid load failed",e);}}</script></body></html>

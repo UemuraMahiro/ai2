@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2-1 要件定義 | AI開発研修</title>
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body data-page="docs/02_phases/02_1_requirements.html" data-theme="learn">
+<div class="topbar"><button id="navToggle" aria-label="メニュー">☰</button><strong>AI開発研修</strong></div>
+<div class="layout">
+<nav class="sidebar" id="sidebar">
+<a class="site-title" href="../../index.html"><small>NEW ENGINEER TRAINING</small>AI開発研修</a>
+<div class="nav-section">はじめに</div>
+<a class="nav-link" data-page="index.html" href="../../index.html"><span class="nav-dot" style="--dot:#2dd4bf"></span><span>ホーム</span><span class="nav-check">●</span></a>
+<a class="nav-link" data-page="docs/00_overview.html" href="../00_overview.html"><span class="nav-dot" style="--dot:#2dd4bf"></span><span>研修概要</span><span class="nav-check">●</span></a>
+<a class="nav-link" data-page="docs/93_setup_guide.html" href="../93_setup_guide.html"><span class="nav-dot" style="--dot:#2dd4bf"></span><span>環境セットアップ</span><span class="nav-check">●</span></a>
+<div class="nav-section">教材</div>
+<a class="nav-link" data-page="docs/01_project_lifecycle.html" href="../01_project_lifecycle.html"><span class="nav-dot" style="--dot:#60a5fa"></span><span>第1章 プロジェクト開発の全体像</span><span class="nav-check">●</span></a>
+<a class="nav-link" data-page="docs/02_phases/index.html" href="index.html"><span class="nav-dot" style="--dot:#60a5fa"></span><span>第2章 開発工程の詳細</span><span class="nav-check">●</span></a>
+<a class="nav-link current nav-sub" data-page="docs/02_phases/02_1_requirements.html" href="02_1_requirements.html"><span class="nav-dot" style="--dot:#60a5fa"></span><span>2-1 要件定義</span><span class="nav-check">●</span></a>
+<a class="nav-link nav-sub" data-page="docs/02_phases/02_2_design.html" href="02_2_design.html"><span class="nav-dot" style="--dot:#60a5fa"></span><span>2-2 設計(基本・詳細)</span><span class="nav-check">●</span></a>
+<a class="nav-link nav-sub" data-page="docs/02_phases/02_3_implementation.html" href="02_3_implementation.html"><span class="nav-dot" style="--dot:#60a5fa"></span><span>2-3 実装</span><span class="nav-check">●</span></a>
+<a class="nav-link nav-sub" data-page="docs/02_phases/02_4_testing.html" href="02_4_testing.html"><span class="nav-dot" style="--dot:#60a5fa"></span><span>2-4 テストの種類</span><span class="nav-check">●</span></a>
+<a class="nav-link nav-sub" data-page="docs/02_phases/02_5_test_design.html" href="02_5_test_design.html"><span class="nav-dot" style="--dot:#60a5fa"></span><span>2-5 テストケースの作り方</span><span class="nav-check">●</span></a>
+<a class="nav-link nav-sub" data-page="docs/02_phases/02_6_release_maintenance.html" href="02_6_release_maintenance.html"><span class="nav-dot" style="--dot:#60a5fa"></span><span>2-6 リリースと維持管理</span><span class="nav-check">●</span></a>
+<a class="nav-link" data-page="docs/03_methods/index.html" href="../03_methods/index.html"><span class="nav-dot" style="--dot:#60a5fa"></span><span>第3章 開発手法</span><span class="nav-check">●</span></a>
+<a class="nav-link nav-sub" data-page="docs/03_methods/03_1_process_models.html" href="../03_methods/03_1_process_models.html"><span class="nav-dot" style="--dot:#60a5fa"></span><span>3-1 全体の進め方</span><span class="nav-check">●</span></a>
+<a class="nav-link nav-sub" data-page="docs/03_methods/03_2_practices.html" href="../03_methods/03_2_practices.html"><span class="nav-dot" style="--dot:#60a5fa"></span><span>3-2 開発プラクティス</span><span class="nav-check">●</span></a>
+<a class="nav-link nav-sub" data-page="docs/03_methods/03_3_engineering.html" href="../03_methods/03_3_engineering.html"><span class="nav-dot" style="--dot:#60a5fa"></span><span>3-3 支える仕組み</span><span class="nav-check">●</span></a>
+<a class="nav-link" data-page="docs/04_ai_dev_basics.html" href="../04_ai_dev_basics.html"><span class="nav-dot" style="--dot:#60a5fa"></span><span>第4章 AI開発の基本的な考え方</span><span class="nav-check">●</span></a>
+<a class="nav-link" data-page="docs/05_ai_dev_workflow.html" href="../05_ai_dev_workflow.html"><span class="nav-dot" style="--dot:#60a5fa"></span><span>第5章 AIを使った開発の進め方</span><span class="nav-check">●</span></a>
+<a class="nav-link" data-page="docs/06_ai_security.html" href="../06_ai_security.html"><span class="nav-dot" style="--dot:#60a5fa"></span><span>第6章 AI利用時のセキュリティ</span><span class="nav-check">●</span></a>
+<a class="nav-link" data-page="docs/07_speckit.html" href="../07_speckit.html"><span class="nav-dot" style="--dot:#60a5fa"></span><span>第7章 SpecKitの基礎と実践</span><span class="nav-check">●</span></a>
+<a class="nav-link" data-page="docs/08_agent_customization.html" href="../08_agent_customization.html"><span class="nav-dot" style="--dot:#60a5fa"></span><span>第8章 Agentカスタマイズ</span><span class="nav-check">●</span></a>
+<div class="nav-section">第9章 ハンズオン</div>
+<a class="nav-link" data-page="docs/09_handson/index.html" href="../09_handson/index.html"><span class="nav-dot" style="--dot:#fb923c"></span><span>ハンズオン概要</span><span class="nav-check">●</span></a>
+<a class="nav-link nav-sub" data-page="docs/09_handson/ex01_requirements.html" href="../09_handson/ex01_requirements.html"><span class="nav-dot" style="--dot:#fb923c"></span><span>演習1〜4 要件整理</span><span class="nav-check">●</span></a>
+<a class="nav-link nav-sub" data-page="docs/09_handson/ex02_speckit_spec.html" href="../09_handson/ex02_speckit_spec.html"><span class="nav-dot" style="--dot:#fb923c"></span><span>演習5〜8 SpecKitで仕様作成</span><span class="nav-check">●</span></a>
+<a class="nav-link nav-sub" data-page="docs/09_handson/ex03_impl_test.html" href="../09_handson/ex03_impl_test.html"><span class="nav-dot" style="--dot:#fb923c"></span><span>演習9〜12 実装とテスト</span><span class="nav-check">●</span></a>
+<a class="nav-link nav-sub" data-page="docs/09_handson/ex04_review_diff.html" href="../09_handson/ex04_review_diff.html"><span class="nav-dot" style="--dot:#fb923c"></span><span>演習13〜15 レビューと乖離管理</span><span class="nav-check">●</span></a>
+<a class="nav-link nav-sub" data-page="docs/09_handson/ex05_agent_retro.html" href="../09_handson/ex05_agent_retro.html"><span class="nav-dot" style="--dot:#fb923c"></span><span>演習16〜18 Agentと振り返り</span><span class="nav-check">●</span></a>
+<div class="nav-section">仕上げ</div>
+<a class="nav-link" data-page="docs/10_final_assessment.html" href="../10_final_assessment.html"><span class="nav-dot" style="--dot:#c084fc"></span><span>第10章 総合理解度確認</span><span class="nav-check">●</span></a>
+<a class="nav-link" data-page="docs/90_completion_checklist.html" href="../90_completion_checklist.html"><span class="nav-dot" style="--dot:#c084fc"></span><span>学習到達セルフチェック</span><span class="nav-check">●</span></a>
+<div class="nav-section">巻末資料</div>
+<a class="nav-link" data-page="docs/91_glossary.html" href="../91_glossary.html"><span class="nav-dot" style="--dot:#94a3b8"></span><span>用語集</span><span class="nav-check">●</span></a>
+<a class="nav-link" data-page="docs/92_references.html" href="../92_references.html"><span class="nav-dot" style="--dot:#94a3b8"></span><span>参考情報</span><span class="nav-check">●</span></a>
+<a class="nav-link" data-page="docs/94_changelog.html" href="../94_changelog.html"><span class="nav-dot" style="--dot:#94a3b8"></span><span>変更履歴</span><span class="nav-check">●</span></a>
+<div class="nav-section">テンプレート</div>
+<a class="nav-link" data-page="templates/requirement_template.html" href="../../templates/requirement_template.html"><span class="nav-dot" style="--dot:#94a3b8"></span><span>要件整理シート</span><span class="nav-check">●</span></a>
+<a class="nav-link" data-page="templates/test_case_template.html" href="../../templates/test_case_template.html"><span class="nav-dot" style="--dot:#94a3b8"></span><span>テストケース表</span><span class="nav-check">●</span></a>
+<a class="nav-link" data-page="templates/ai_review_checklist.html" href="../../templates/ai_review_checklist.html"><span class="nav-dot" style="--dot:#94a3b8"></span><span>AI出力レビュー観点</span><span class="nav-check">●</span></a>
+<a class="nav-link" data-page="templates/reflection_template.html" href="../../templates/reflection_template.html"><span class="nav-dot" style="--dot:#94a3b8"></span><span>振り返りテンプレート</span><span class="nav-check">●</span></a>
+<div class="nav-section">リポジトリ設定</div>
+<a class="nav-link" data-page="github/agents/test-case-review.agent.html" href="../../github/agents/test-case-review.agent.html"><span class="nav-dot" style="--dot:#94a3b8"></span><span>テストケースレビューAgent</span><span class="nav-check">●</span></a>
+<a class="nav-link" data-page="github/pull_request_template.html" href="../../github/pull_request_template.html"><span class="nav-dot" style="--dot:#94a3b8"></span><span>PRテンプレート</span><span class="nav-check">●</span></a>
+</nav>
+<main class="page">
+<header class="hero"><span class="badge">2-1</span><h1>要件定義</h1><div class="lead"></div></header><section class="viz-band"><p class="viz-title">🗺️ 要件定義の流れ</p><div class="viz-flow"><span class="vf-item"><span class="vf-ic">💬</span><span>業務ヒアリング</span></span><span class="vf-arrow">→</span><span class="vf-item"><span class="vf-ic">🗂️</span><span>業務フロー整理</span></span><span class="vf-arrow">→</span><span class="vf-item"><span class="vf-ic">📋</span><span>機能・非機能要件</span></span><span class="vf-arrow">→</span><span class="vf-item"><span class="vf-ic">⚖️</span><span>優先順位</span></span><span class="vf-arrow">→</span><span class="vf-item"><span class="vf-ic">🤝</span><span>発注者と合意</span></span></div><p class="viz-note">ゴールは「合意」。決めるのはAIではなく人。</p></section>
+<nav class="page-chips"><a href="#sec-0">この工程の目的</a><a href="#sec-1">工程の基本情報</a><a href="#sec-2">機能要件と非機能要件</a><a href="#sec-3">貸出機能での例</a><a href="#sec-4">よくある失敗</a><a href="#sec-5">AIと人の役割</a><a href="#sec-6">重要ポイント</a><a href="#sec-7">発展:実践技術</a><a href="#sec-8">理解度確認</a></nav>
+<section class="card" id="sec-0"><h2><span class="h-icon">🎯</span>この工程の目的</h2><p>「システムで<strong>何を</strong>実現するか(What)」を発注者と合意する。
+以降のすべての工程とテストの土台になる、最も影響の大きい工程です。</p></section><section class="card" id="sec-1"><h2><span class="h-icon">📄</span>工程の基本情報</h2><div class="table-wrap"><table>
+<thead>
+<tr>
+<th>観点</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>目的</td>
+<td>システムで何を実現するか(What)を発注者と合意する</td>
+</tr>
+<tr>
+<td>主な実施内容</td>
+<td>業務ヒアリング、業務フロー整理、機能要件・非機能要件の定義、優先順位付け</td>
+</tr>
+<tr>
+<td>主な担当者</td>
+<td>発注側の業務部門、受注側のPM・SE(システムエンジニア)</td>
+</tr>
+<tr>
+<td>成果物</td>
+<td>要件定義書(機能要件一覧、非機能要件一覧、業務フロー図)</td>
+</tr>
+<tr>
+<td>次工程へ引き渡す内容</td>
+<td>実現すべき機能の一覧と条件、性能・セキュリティなどの品質条件</td>
+</tr>
+<tr>
+<td>対応するテスト</td>
+<td>受入テスト(要件定義書が確認基準になる)</td>
+</tr>
+<tr>
+<td>新人が担当する可能性</td>
+<td>議事録作成、要件一覧の整理、画面イメージの下書き</td>
+</tr>
+</tbody>
+</table></div></section><section class="card" id="sec-2"><h2><span class="h-icon">📄</span>機能要件と非機能要件</h2><div class="table-wrap"><table>
+<thead>
+<tr>
+<th></th>
+<th>機能要件</th>
+<th>非機能要件</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>意味</td>
+<td>システムが「何をするか」</td>
+<td>「どの程度の品質で動くか」</td>
+</tr>
+<tr>
+<td>例</td>
+<td>備品を登録できる/貸出中の備品は借りられない</td>
+<td>一覧表示は3秒以内/同時アクセス100人に耐える</td>
+</tr>
+<tr>
+<td>漏れると</td>
+<td>業務が回らない</td>
+<td>「動くけど遅い・危ない・使えない」システムになる</td>
+</tr>
+</tbody>
+</table></div>
+<p>非機能要件は忘れられやすく、後から直すコストが非常に大きい(性能問題はアーキテクチャに波及する)ため、この段階で数値として決めておきます。</p></section><section class="card" id="sec-3"><h2><span class="h-icon">📄</span>貸出機能での例</h2><p>ヒアリングで総務部からこんな話を聞いたとします。</p>
+<div class="callout callout-note">
+<p>「備品を借りるとき、今はExcel台帳に手書きしています。誰が何を借りているか分からなくなって、二重貸出が月に何度も起きます」</p>
+</div>
+<p>これを要件へ落とすと:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>種類</th>
+<th>要件</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>業務要件</td>
+<td>二重貸出をなくす。貸出状況を誰でも確認できるようにする</td>
+</tr>
+<tr>
+<td>機能要件</td>
+<td>社員は備品を借りられる/<strong>貸出中の備品は借りられない</strong>/貸出状況を一覧で見られる</td>
+</tr>
+<tr>
+<td>非機能要件</td>
+<td>一覧表示は3秒以内(備品1,000件時)/社員200人が利用できる</td>
+</tr>
+</tbody>
+</table></div></section><section class="card" id="sec-4"><h2><span class="h-icon">📄</span>よくある失敗</h2><ul>
+<li>「いい感じの管理画面」のような<strong>曖昧な要件のまま</strong>次工程へ進む → 設計・実装で解釈がばらつく</li>
+<li>対象外を書かない → 「これも当然やってくれると思っていた」という認識齟齬</li>
+<li>非機能要件を決めない → 完成後に「遅い」「危ない」が発覚</li>
+</ul></section><section class="card" id="sec-5"><h2><span class="h-icon">📄</span>AIと人の役割</h2><div class="table-wrap"><table>
+<thead>
+<tr>
+<th>AIに任せられる作業</th>
+<th>人が確認・判断すべきこと</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ヒアリング結果の整理・要約</td>
+<td>要件の<strong>確定</strong>(何を採用するか)</td>
+</tr>
+<tr>
+<td>要件の抜け漏れ観点の洗い出し</td>
+<td>優先順位の決定</td>
+</tr>
+<tr>
+<td>要件文書のたたき台作成</td>
+<td>発注者との<strong>合意</strong></td>
+</tr>
+</tbody>
+</table></div>
+<div class="callout callout-warn"><p class="co-title">⚠️ 注意</p><p>要件はAIには決められません。AIが提案する「一般的な要件」は、目の前の業務の実態とは限りません。
+決める・合意するのは常に人(発注者と開発側)です。</p>
+</div></section><section class="card" id="sec-6"><h2><span class="h-icon">⭐</span>重要ポイント</h2><ul class="key-list">
+<li>要件定義=What。「業務の言葉」で書く</li>
+<li>機能要件と非機能要件をセットで決める</li>
+<li>要件定義書は受入テストの確認基準。書いていないことは確認できない</li>
+<li>要件の確定・合意はAIにはできない</li>
+</ul></section><section class="card" id="sec-7"><h2><span class="h-icon">🔍</span>発展:要件定義の実践技術</h2>
+<h3>1. 要件の優先順位付け(MoSCoW法)</h3>
+<p>要件は「全部大事」になりがちですが、予算・期間は有限です。優先順位を関係者全員が同じ基準で議論できるように、<strong>MoSCoW法</strong>のような分類がよく使われます。</p>
+<div class="table-wrap"><table>
+<thead><tr><th>分類</th><th>意味</th><th>貸出システムでの例</th></tr></thead>
+<tbody>
+<tr><td>Must(必須)</td><td>無いと業務が成立しない</td><td>貸出中の備品は借りられない</td></tr>
+<tr><td>Should(重要)</td><td>無いと大きく不便だが代替可</td><td>返却期限が近い備品の通知</td></tr>
+<tr><td>Could(あれば良い)</td><td>余裕があれば対応</td><td>備品の写真登録</td></tr>
+<tr><td>Won&#39;t(今回はやらない)</td><td>今回のスコープ外と明記</td><td>他部署システムとのAPI連携</td></tr>
+</tbody>
+</table></div>
+<div class="callout callout-warn"><p class="co-title">⚠️ 注意</p><p>発注者は遠慮なく「全部Must」と言いがちです。全部Mustは優先順位が無いのと同じで、予算超過やスケジュール遅延の火種になります。「今回のリリースで外しても業務が止まらないものはどれか」を必ず問い直しましょう。</p></div>
+<h3>2. 非機能要件の定量化</h3>
+<p>「速い」「安全」「使いやすい」は人によって基準が違うため、そのままでは合意にも受入テストにも使えません。数値・条件に分解して合意します。</p>
+<div class="table-wrap"><table>
+<thead><tr><th>あいまいな要望</th><th>定量化した非機能要件の例</th></tr></thead>
+<tbody>
+<tr><td>速い</td><td>備品1,000件登録時、一覧表示は3秒以内</td></tr>
+<tr><td>安全</td><td>パスワードは8文字以上・ハッシュ化して保存</td></tr>
+<tr><td>いつでも使える</td><td>平日9-18時の稼働率99%以上、月1回までの計画停止を許容</td></tr>
+</tbody>
+</table></div>
+<p>性能・セキュリティ・可用性・保守性など、非機能要件には複数の観点があります(ISO/IEC 25010などの品質モデルが観点の抜け漏れ確認に役立ちます)。全部を厳密に数値化する必要はありませんが、「後で揉めそうな観点」だけは必ず数値で残しておきます。</p>
+<h3>3. 要件のトレーサビリティ(要求ID管理)</h3>
+<p>要件定義書の各項目にID(例: REQ-01)を振っておくと、後工程の設計書・テストケースから「この設計・このテストはどの要件のためのものか」を逆引きできます。これを<strong>トレーサビリティ(追跡可能性)</strong>と呼びます。</p>
+<div class="table-wrap"><table>
+<thead><tr><th>要求ID</th><th>要件</th><th>対応する設計</th><th>対応するテストケース</th></tr></thead>
+<tbody>
+<tr><td>REQ-01</td><td>貸出中の備品は借りられない</td><td>貸出テーブルのステータス設計</td><td>TC-05: 貸出中の備品を借りようとするとエラーになる</td></tr>
+<tr><td>REQ-02</td><td>一覧表示は3秒以内</td><td>インデックス設計・ページング</td><td>TC-12: 1,000件登録時の表示時間計測</td></tr>
+</tbody>
+</table></div>
+<div class="callout callout-tip"><p class="co-title">💡 ヒント</p><p>「このテストケースは何のためにあるか説明できない」状態は、トレーサビリティが切れているサインです。要件変更が起きたとき、影響範囲(どの設計・どのテストを直すべきか)を素早く特定するためにも、IDでの紐付けは役立ちます。</p></div>
+</section><section class="card" id="sec-8"><h2><span class="h-icon">📝</span>理解度確認</h2><div class="callout callout-note"><p class="co-title">📝 取り組み方</p><p>選択式は選択肢をクリックすると正誤判定、穴埋め式は単語チップを順にクリックして空欄を埋めます。最後に「解答と解説を見る」で理解を深めてください。</p></div><article class="q-card"><div class="q-head"><span class="q-num">問1</span><span class="q-tag">穴埋め式</span></div><div class="q-text"><p>機能要件と非機能要件の違いを、貸出機能を例に説明せよ。</p></div><div class="cloze"><p class="cloze-cap">🧩 穴埋めで要点チェック — 単語をクリックして空欄をすべて埋め、「答え合わせ」で判定(入れた語は空欄クリックで戻せます)</p><p class="cloze-text">要件定義はシステムで<span class="blank" data-a="何を">?</span>実現するか(What)を決める。「備品を登録できる」は<span class="blank" data-a="機能要件">?</span>、「3秒以内に応答する」は<span class="blank" data-a="非機能要件">?</span>。</p><div class="word-bank"><button type="button" class="chip">非機能要件</button><button type="button" class="chip">どうやって</button><button type="button" class="chip">何を</button><button type="button" class="chip">機能要件</button></div><div class="cloze-actions"><button type="button" class="cloze-check" disabled>答え合わせ</button><span class="cloze-result"></span></div></div><details class="q-answer"><summary>解答と解説を見る</summary><div class="q-answer-body"><p class="a-head">解答例:</p><p>要件定義はシステムで何を(What)実現するかを決める工程です。「備品を登録できる」のようにシステムが何をするかが機能要件、「一覧表示は3秒以内」のようにどの程度の品質で動くかが非機能要件です。</p></div></details></article><article class="q-card" data-correct="C"><div class="q-head"><span class="q-num">問2</span><span class="q-tag">選択肢をクリック</span></div><div class="q-text"><p>機能要件を最終的に決定するのは誰か。</p></div><div class="q-choices"><button class="q-choice" type="button" data-key="A"><span class="q-key">A</span><span>実装担当者(作りながら決めるのが速いため)</span></button><button class="q-choice" type="button" data-key="B"><span class="q-key">B</span><span>AI(過去の類似事例から自動的に最適化するため)</span></button><button class="q-choice" type="button" data-key="C"><span class="q-key">C</span><span>発注者(開発側と合意した内容として)</span></button></div><p class="q-feedback"></p><details class="q-answer"><summary>解答と解説を見る</summary><div class="q-answer-body"><p class="a-head">解答:C</p><p>要件の決定は発注者(と開発側の合意)によって行われます。AIは整理やたたき台作成の補助はできますが、業務の実態に基づく決定と合意はできません。Aは認識齟齬と手戻りの典型的な原因です。</p></div></details></article><article class="q-card" data-correct="A"><div class="q-head"><span class="q-num">問3</span><span class="q-tag">選択肢をクリック</span></div><div class="q-text"><p>ヒアリングで、総務部長は「貸出には上長承認を必須にしたい」と言い、現場担当者は「承認なしですぐ借りたい。承認待ちでは業務が回らない」と言っている。要件定義担当として適切な対応はどれか。</p></div><div class="q-choices"><button class="q-choice" type="button" data-key="A"><span class="q-key">A</span><span>双方の背景を確認し、合意形成の場を設ける</span></button><button class="q-choice" type="button" data-key="B"><span class="q-key">B</span><span>役職が上の部長の要望だけをそのまま採用して進める</span></button><button class="q-choice" type="button" data-key="C"><span class="q-key">C</span><span>両モードを実装して両立させる方向で設計を進める</span></button></div><p class="q-feedback"></p><details class="q-answer"><summary>解答と解説を見る</summary><div class="q-answer-body"><p class="a-head">解答:A</p><p>要望の衝突は要件定義でよく起きます。役職で決める(B)と現場が使えないシステムになり、両モード実装(C)は複雑化とコスト増を招く安易な逃げです。背景(紛失防止なのか、監査対応なのか、スピード重視なのか)を確認すると、「高額備品のみ承認必須」のような両立案が見つかることも多いです。決めるのは発注側ですが、決められる状態を作るのが要件定義の仕事です。</p></div></details></article><article class="q-card"><div class="q-head"><span class="q-num">問4</span><span class="q-tag">穴埋め式</span></div><div class="q-text"><p>発注者が「貸出上限は常識的な数でいいですよ」と言っている。このまま進めてはいけない理由を、受入テストとの関係から説明せよ。</p></div><div class="cloze"><p class="cloze-cap">🧩 穴埋めで要点チェック — 単語をクリックして空欄をすべて埋め、「答え合わせ」で判定(入れた語は空欄クリックで戻せます)</p><p class="cloze-text">「常識的な数」は人によって<span class="blank" data-a="解釈">?</span>が異なり、受入テストで<span class="blank" data-a="合否を判定する基準">?</span>にならない。要件は<span class="blank" data-a="測定可能な形">?</span>で合意する。</p><div class="word-bank"><button type="button" class="chip">測定可能な形</button><button type="button" class="chip">法律</button><button type="button" class="chip">口頭</button><button type="button" class="chip">合否を判定する基準</button><button type="button" class="chip">解釈</button></div><div class="cloze-actions"><button type="button" class="cloze-check" disabled>答え合わせ</button><span class="cloze-result"></span></div></div><details class="q-answer"><summary>解答と解説を見る</summary><div class="q-answer-body"><p class="a-head">解答例:</p><p>「常識的な数」は人によって解釈が異なり、受入テストで合否を判定する基準になりません。「5件まで」のように測定可能な形で合意して初めて、境界値テストも検収判断も可能になります。曖昧なまま進むと、実装者(やAI)が推測で決めた値が「仕様」になってしまい、受入時に「思っていたのと違う」が発生します。
+<strong>次へ:</strong> <a href="02_2_design.html">2-2 設計</a></p></div></details></article>
+<article class="q-card"><div class="q-head"><span class="q-num">問5</span><span class="q-tag">穴埋め式</span></div><div class="q-text"><p>要件に優先順位をつける代表的な方法を、貸出システムの例とあわせて説明せよ。</p></div><div class="cloze"><p class="cloze-cap">🧩 穴埋めで要点チェック — 単語をクリックして空欄をすべて埋め、「答え合わせ」で判定(入れた語は空欄クリックで戻せます)</p><p class="cloze-text">要件の優先順位付けでよく使われる方法の一つが<span class="blank" data-a="MoSCoW法">?</span>である。「貸出中の備品は借りられない」のように無いと業務が成立しない要件は<span class="blank" data-a="Must">?</span>に分類され、「他部署システムとのAPI連携」のように今回は対応しない要件は<span class="blank" data-a="Won&#39;t">?</span>に分類される。</p><div class="word-bank"><button type="button" class="chip">Won&#39;t</button><button type="button" class="chip">MoSCoW法</button><button type="button" class="chip">Must</button><button type="button" class="chip">ウォーターフォール法</button></div><div class="cloze-actions"><button type="button" class="cloze-check" disabled>答え合わせ</button><span class="cloze-result"></span></div></div><details class="q-answer"><summary>解答と解説を見る</summary><div class="q-answer-body"><p class="a-head">解答例:</p><p>要件の優先順位付けにはMoSCoW法がよく使われます。無いと業務が成立しない要件はMust、今回のスコープ外とする要件はWon&#39;tに分類し、関係者全員が同じ基準で優先順位を議論できるようにします。</p></div></details></article>
+<article class="q-card" data-correct="A"><div class="q-head"><span class="q-num">問6</span><span class="q-tag">選択肢をクリック</span></div><div class="q-text"><p>要件定義書の各項目にID(REQ-01など)を振り、設計書やテストケースと紐付けておく最大の目的はどれか。</p></div><div class="q-choices"><button class="q-choice" type="button" data-key="A"><span class="q-key">A</span><span>要件変更時の影響範囲をすぐ特定できるようにするため</span></button><button class="q-choice" type="button" data-key="B"><span class="q-key">B</span><span>要件定義書のページ数を増やして見た目を充実させるため</span></button><button class="q-choice" type="button" data-key="C"><span class="q-key">C</span><span>発注者に要件定義の作業量の多さをアピールするため</span></button></div><p class="q-feedback"></p><details class="q-answer"><summary>解答と解説を見る</summary><div class="q-answer-body"><p class="a-head">解答:A</p><p>要件にIDを振って設計・テストと紐付けておくと(トレーサビリティ)、後から要件が変わったときに「どの設計とどのテストケースを見直すべきか」を素早く洗い出せます。BやCのような書類作成自体を目的にすると、実務での役立ち度は上がりません。</p></div></details></article>
+</section>
+<div class="pager">
+<a class="prev" href="index.html"><span class="label">← 前へ</span>第2章 開発工程の詳細</a>
+<a class="next" href="02_2_design.html"><span class="label">次へ →</span>2-2 設計(基本・詳細)</a>
+</div>
+</main>
+</div>
+<script src="../../assets/app.js"></script>
+<script type="module">
+  if (document.querySelector(".mermaid")) {
+    try {
+      const { default: mermaid } = await import("https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs");
+      mermaid.initialize({ startOnLoad: false, securityLevel: "loose", theme: "default" });
+      await mermaid.run({ querySelector: ".mermaid" });
+    } catch (e) { console.warn("Mermaid読み込み失敗(オフライン?):", e); }
+  }
+</script>
+</body>
+</html>

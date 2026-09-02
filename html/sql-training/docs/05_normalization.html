@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>第6章 正規化 | SQL・データベース研修</title><link rel="stylesheet" href="../assets/style.css"></head>
+<body data-page="docs/05_normalization.html" data-theme="learn" data-training-root="..">
+<div class="topbar"><button id="navToggle" aria-label="メニュー">☰</button><strong>SQL・データベース研修</strong></div><div class="layout"><nav class="sidebar" id="sidebar" aria-label="研修メニュー"></nav><main class="page">
+<header class="hero"><span class="badge">第6章・設計・運用編</span><h1>正規化</h1><div class="lead"><p>データの重複や矛盾が起きにくいテーブル構成にするための考え方、正規化を学ぶ。</p></div></header>
+<nav class="page-chips"><a href="#why-normalize">なぜ正規化するか</a><a href="#1nf">第1正規形</a><a href="#2nf">第2正規形</a><a href="#3nf">第3正規形</a><a href="#denormalize">非正規化との兼ね合い</a><a href="#check">理解度確認</a></nav>
+
+<section class="card" id="why-normalize"><h2><span class="h-icon">🧩</span>なぜ正規化するか</h2><p>次のような、担当者名をタスクの中に直接書いてしまったテーブルを考えます。</p>
+<div class="table-wrap"><table><thead><tr><th>id</th><th>title</th><th>assignee_name</th><th>assignee_email</th></tr></thead><tbody><tr><td>1</td><td>設計する</td><td>山田</td><td>yamada@example.com</td></tr><tr><td>2</td><td>実装する</td><td>山田</td><td>yamada@example.com</td></tr></tbody></table></div>
+<p>このテーブルには次のような問題があります。</p>
+<ul class="key-list"><li><strong>更新異常</strong>:山田さんのメールアドレスが変わったとき、山田さんが担当する全行を漏れなく更新しなければならない</li><li><strong>重複</strong>:同じ担当者の名前とメールが何度も繰り返し保存される</li><li><strong>矛盾の可能性</strong>:1行だけ更新し忘れると、同じ「山田」なのにメールアドレスが違う行ができてしまう</li></ul>
+<pre class="mermaid" role="img" aria-label="図の内容: 重複データを持つ設計では、更新漏れが矛盾の直接の原因になることを示す。">graph TD
+    A[山田さんのメール変更] --> B{関連する全行を更新した?}
+    B -->|一部だけ更新| C[⚠️ 矛盾: 同じ山田なのにメールが違う行が発生]
+    B -->|漏れなく更新| D[整合性は保てるが手間]</pre><p class="viz-note">図の内容: 重複データを持つ設計では、更新漏れが矛盾の直接の原因になることを示す。</p>
+<p><strong>正規化(Normalization)</strong>とは、こうした問題が起きにくいように、テーブルを適切に分割していく設計手法です。第5章で見た「担当者をassigneesテーブルに分ける」設計は、まさに正規化の結果です。</p></section>
+
+<section class="card" id="1nf"><h2><span class="h-icon">1️⃣</span>第1正規形</h2><p>1つの列に複数の値を詰め込まず、1つの値だけを入れる状態を<strong>第1正規形</strong>と呼びます。</p>
+<div class="table-wrap"><table><thead><tr><th>id</th><th>title</th><th>tag_names(1つの列に複数値、NG)</th></tr></thead><tbody><tr><td>1</td><td>設計する</td><td>緊急, バックエンド</td></tr></tbody></table></div>
+<p>上のように<code>tag_names</code>列にカンマ区切りで複数のタグを詰め込むと、「緊急のタグが付いたタスクだけ検索する」といった操作がSQLで書きにくくなります。第5章の<code>task_tags</code>中間テーブルのように、1つの値だけを持つ行へ分割するのが第1正規形です。</p>
+<pre class="mermaid" role="img" aria-label="図の内容: 1列に複数値を詰め込む状態から、1値1行へ分解する流れ。">graph LR
+    A["tag_names: '緊急, バックエンド'(1列に複数値)"] -->|第1正規形| B["task_tags: 緊急/バックエンド を別々の行へ"]</pre><p class="viz-note">図の内容: 1列に複数値を詰め込む状態から、1値1行へ分解する流れ。</p></section>
+
+<section class="card" id="2nf"><h2><span class="h-icon">2️⃣</span>第2正規形</h2><p>主キーが複数の列の組み合わせ(複合主キー)である場合に関係する規則です。主キーの<strong>一部だけ</strong>で決まってしまう列(部分関数従属)を、別テーブルへ分けます。</p>
+<div class="table-wrap"><table><thead><tr><th>task_id</th><th>tag_id</th><th>task_title(NG: task_idだけで決まる)</th><th>tag_name(NG: tag_idだけで決まる)</th></tr></thead><tbody><tr><td>1</td><td>10</td><td>設計する</td><td>緊急</td></tr></tbody></table></div>
+<p>この<code>task_tags</code>テーブルの主キーは<code>(task_id, tag_id)</code>の組み合わせです。しかし<code>task_title</code>は<code>task_id</code>だけで決まり、<code>tag_name</code>は<code>tag_id</code>だけで決まってしまっています。これらは主キー全体ではなく一部だけに依存しているため、それぞれ<code>tasks</code>テーブル、<code>tags</code>テーブルへ分けます。結果として第5章の設計(<code>tasks</code>・<code>tags</code>・<code>task_tags</code>の3テーブル)にたどり着きます。</p>
+<pre class="mermaid" role="img" aria-label="図の内容: 複合主キーの一部だけで決まる列を、それぞれ別テーブルへ分離する。">graph TD
+    TT["task_tags(task_id, tag_id, task_title, tag_name)"] -->|task_idだけで決まる| T[tasksテーブルへ分離]
+    TT -->|tag_idだけで決まる| G[tagsテーブルへ分離]</pre><p class="viz-note">図の内容: 複合主キーの一部だけで決まる列を、それぞれ別テーブルへ分離する。</p></section>
+
+<section class="card" id="3nf"><h2><span class="h-icon">3️⃣</span>第3正規形</h2><p>主キー以外の列同士が、さらに別の列を決めてしまう関係(推移的関数従属)を取り除きます。</p>
+<div class="table-wrap"><table><thead><tr><th>id</th><th>title</th><th>assignee_id</th><th>assignee_email(NG: assignee_idで決まる)</th></tr></thead><tbody><tr><td>1</td><td>設計する</td><td>100</td><td>yamada@example.com</td></tr></tbody></table></div>
+<p><code>assignee_email</code>は主キーの<code>id</code>ではなく、<code>assignee_id</code>によって決まってしまっています(「山田さんのidが分かれば、メールも一意に決まる」)。この<code>assignee_email</code>を<code>assignees</code>テーブル側へ移すのが第3正規形です。</p>
+<pre class="mermaid" role="img" aria-label="図の内容: 主キー以外の列がさらに別の列を決めてしまう推移的依存を解消する。">graph TD
+    TA["tasks(id, title, assignee_id, assignee_email)"] -->|assignee_idで決まる| E[assigneesテーブルへ分離]</pre><p class="viz-note">図の内容: 主キー以外の列がさらに別の列を決めてしまう推移的依存を解消する。</p>
+<div class="table-wrap"><table><thead><tr><th>正規形</th><th>解消する問題</th></tr></thead><tbody><tr><td>第1正規形</td><td>1つの列に複数の値が入っている</td></tr><tr><td>第2正規形</td><td>複合主キーの一部だけで決まる列がある</td></tr><tr><td>第3正規形</td><td>主キー以外の列が、別の主キー以外の列を決めてしまっている</td></tr></tbody></table></div>
+<pre class="mermaid" role="img" aria-label="図の内容: 第1～第3正規形を段階的に適用していく全体の流れ。">graph LR
+    N0[非正規化テーブル] -->|第1正規形| N1[1列1値]
+    N1 -->|第2正規形| N2[複合主キーの一部依存を分離]
+    N2 -->|第3正規形| N3[主キー以外への依存を分離]</pre><p class="viz-note">図の内容: 第1～第3正規形を段階的に適用していく全体の流れ。</p></section>
+
+<section class="card" id="denormalize"><h2><span class="h-icon">⚖️</span>非正規化とのトレードオフ</h2><p>正規化を進めるほどテーブル数が増え、データの矛盾は起きにくくなりますが、その分検索時に<code>JOIN</code>が増えて複雑になったり、性能面で不利になったりする場合があります。</p>
+<pre class="mermaid" role="img" aria-label="図の内容: 非正規化は例外的な選択であり、まず正規化を基準とするという方針を示す。">graph TD
+    A[まず正規化した設計にする] --> B{性能上の問題が実際に確認された?}
+    B -->|No| C[正規化のまま運用]
+    B -->|Yes、明確な理由あり| D[意図的に非正規化を検討]</pre><p class="viz-note">図の内容: 非正規化は例外的な選択であり、まず正規化を基準とするという方針を示す。</p>
+<div class="callout callout-note"><p class="co-title">ℹ️ あえて非正規化する場合</p><p>集計処理を高速化したい、参照だけの一覧画面で毎回JOINするコストを避けたい、といった明確な理由がある場合に限り、意図的に重複を許す「非正規化」を行うことがあります。理由がないまま最初から非正規化するのではなく、<strong>まず正規化した設計を基準にし、性能上の問題が実際に確認できてから検討する</strong>のが基本方針です。</p></div></section>
+
+<section class="card" id="check"><h2><span class="h-icon">📝</span>理解度確認</h2>
+<article class="q-card" data-correct="A"><div class="q-head"><span class="q-num">問1</span><span class="q-tag">選択肢をクリック</span></div><div class="q-text"><p>担当者名をタスクの各行に直接書き込む設計の問題点として適切なものはどれか。</p></div><div class="q-choices"><button class="q-choice" type="button" data-key="A"><span class="q-key">A</span><span>担当者の情報を更新するとき、関連する全行を漏れなく更新する必要がある</span></button><button class="q-choice" type="button" data-key="B"><span class="q-key">B</span><span>SQLの文法上、担当者名を列に入れることはできない</span></button><button class="q-choice" type="button" data-key="C"><span class="q-key">C</span><span>主キーが自動的に重複してしまう</span></button></div><p class="q-feedback"></p><details class="q-answer"><summary>解答と解説を見る</summary><div class="q-answer-body"><p class="a-head">解答: A</p><p>同じ情報が複数行に重複すると、更新漏れによる矛盾(更新異常)が起きやすくなります。</p></div></details></article>
+<article class="q-card" data-correct="C"><div class="q-head"><span class="q-num">問2</span><span class="q-tag">選択肢をクリック</span></div><div class="q-text"><p>1つの列にカンマ区切りで複数のタグ名を入れる設計は、どの正規形の観点で問題になるか。</p></div><div class="q-choices"><button class="q-choice" type="button" data-key="A"><span class="q-key">A</span><span>第3正規形</span></button><button class="q-choice" type="button" data-key="B"><span class="q-key">B</span><span>第2正規形</span></button><button class="q-choice" type="button" data-key="C"><span class="q-key">C</span><span>第1正規形</span></button></div><p class="q-feedback"></p><details class="q-answer"><summary>解答と解説を見る</summary><div class="q-answer-body"><p class="a-head">解答: C</p><p>1つの列に複数の値を入れないというルールは第1正規形にあたります。</p></div></details></article>
+<article class="q-card" data-correct="B"><div class="q-head"><span class="q-num">問3</span><span class="q-tag">選択肢をクリック</span></div><div class="q-text"><p>非正規化についての考え方として適切なものはどれか。</p></div><div class="q-choices"><button class="q-choice" type="button" data-key="A"><span class="q-key">A</span><span>正規化は不要なので、最初から重複を許す設計にする</span></button><button class="q-choice" type="button" data-key="B"><span class="q-key">B</span><span>まず正規化した設計を基準にし、性能上の理由が確認できてから検討する</span></button><button class="q-choice" type="button" data-key="C"><span class="q-key">C</span><span>正規化と非正規化は同時には使えない</span></button></div><p class="q-feedback"></p><details class="q-answer"><summary>解答と解説を見る</summary><div class="q-answer-body"><p class="a-head">解答: B</p><p>非正規化は明確な理由がある場合の例外的な選択であり、正規化した設計をまず基準にします。</p></div></details></article>
+</section>
+<div class="pager"><a class="prev" href="04_keys_join.html"><span class="label">← 前へ</span>第5章 主キー・外部キーとJOIN</a><a class="next" href="06_transaction.html"><span class="label">次へ →</span>第7章 トランザクション</a></div>
+</main></div><script src="../assets/training-nav.js"></script><script src="../assets/app.js"></script>
+<script type="module">if(document.querySelector(".mermaid")){try{const{default:mermaid}=await import("https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs");mermaid.initialize({startOnLoad:false,securityLevel:"loose",theme:"default"});await mermaid.run({querySelector:".mermaid"});}catch(e){console.warn("Mermaid load failed",e);}}</script></body></html>

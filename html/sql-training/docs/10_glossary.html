@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>専門用語集 | SQL・データベース研修</title><link rel="stylesheet" href="../assets/style.css"></head>
+<body data-page="docs/10_glossary.html" data-theme="ref" data-training-root="..">
+<div class="topbar"><button id="navToggle" aria-label="メニュー">☰</button><strong>SQL・データベース研修</strong></div><div class="layout"><nav class="sidebar" id="sidebar" aria-label="研修メニュー"></nav><main class="page">
+<header class="hero"><span class="badge">REFERENCE</span><h1>専門用語集</h1><div class="lead"><p>教材で使う言葉を、初めて学ぶ人向けの説明と具体例で確認する。</p></div></header>
+<nav class="page-chips"><a href="#sec-0">あ行</a><a href="#sec-1">か行</a><a href="#sec-2">さ行</a><a href="#sec-3">た行</a><a href="#sec-4">な行</a><a href="#sec-5">は行</a><a href="#sec-6">ま行・や行・ら行</a><a href="#sec-7">アルファベット</a></nav><section class="card"><p>教材に登場する用語を五十音・アルファベット順に整理しています。初めて出てきた用語はここで確認してください。</p></section><section class="card" id="sec-0"><h2><span class="h-icon">📄</span>あ行</h2><div class="table-wrap"><table>
+<thead>
+<tr>
+<th>用語</th>
+<th>説明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>エイリアス(Alias)</td>
+<td>ASを使って列や表に付ける別名です。COUNT(*) AS totalのように使います。</td>
+</tr>
+<tr>
+<td>インデックス(Index)</td>
+<td>特定の列の検索を高速化するための索引データです。本の索引と同じ発想です。</td>
+</tr>
+</tbody>
+</table></div></section><section class="card" id="sec-1"><h2><span class="h-icon">📄</span>か行</h2><div class="table-wrap"><table>
+<thead>
+<tr>
+<th>用語</th>
+<th>説明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>行・レコード(Row / Record)</td>
+<td>テーブルに格納された1件分のデータです。1件のタスクが1行に対応します。</td>
+</tr>
+<tr>
+<td>外部キー(Foreign Key)</td>
+<td>別テーブルの主キーを指し示し、行同士を関連づける列です。tasksのassignee_idがassigneesのidを指す例があります。</td>
+</tr>
+</tbody>
+</table></div></section><section class="card" id="sec-2"><h2><span class="h-icon">📄</span>さ行</h2><div class="table-wrap"><table>
+<thead>
+<tr>
+<th>用語</th>
+<th>説明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>スキーマ(Schema)</td>
+<td>テーブルなどをグループ化する名前空間です。1つのデータベース内に複数のスキーマを持てます。</td>
+</tr>
+<tr>
+<td>制約(Constraint)</td>
+<td>列に入れてよい値のルールです。NOT NULL、UNIQUE、PRIMARY KEY、DEFAULT、CHECK、FOREIGN KEYなどがあります。</td>
+</tr>
+<tr>
+<td>集計関数</td>
+<td>複数行の値をまとめて1つの値にする関数です。COUNT、SUM、AVG、MAX、MINなどがあります。</td>
+</tr>
+<tr>
+<td>主キー(Primary Key)</td>
+<td>行を一意に識別する値です。重複や空を許しません。tasksテーブルのidが該当します。</td>
+</tr>
+<tr>
+<td>参照整合性</td>
+<td>外部キーの値が、参照先に実在する値と一致していることを保証する制約です。存在しないassignee_idは登録できません。</td>
+</tr>
+<tr>
+<td>正規化(Normalization)</td>
+<td>データの重複や更新時の矛盾が起きにくいよう、テーブルを分割していく設計手法です。担当者情報をassigneesテーブルへ分離する例があります。</td>
+</tr>
+</tbody>
+</table></div></section><section class="card" id="sec-3"><h2><span class="h-icon">📄</span>た行</h2><div class="table-wrap"><table>
+<thead>
+<tr>
+<th>用語</th>
+<th>説明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>テーブル(Table)</td>
+<td>同じ形のデータをまとめて格納する表です。tasksテーブルが該当します。</td>
+</tr>
+<tr>
+<td>中間テーブル</td>
+<td>2つのテーブルの主キーの組を持ち、多対多の関係を表現するテーブルです。task_tagsがtasksとtagsを仲介します。</td>
+</tr>
+<tr>
+<td>第1〜3正規形</td>
+<td>正規化の段階を表す基準です。段階が進むほど重複や矛盾の起きにくい設計になり、第1正規形は「1列に複数値を入れない」というルールです。</td>
+</tr>
+<tr>
+<td>トランザクション(Transaction)</td>
+<td>複数のSQL文を「すべて成功」か「すべて失敗」のどちらかにまとめる仕組みです。振込処理で2つのUPDATEをまとめる例があります。</td>
+</tr>
+</tbody>
+</table></div></section><section class="card" id="sec-4"><h2><span class="h-icon">📄</span>な行</h2><div class="table-wrap"><table>
+<thead>
+<tr>
+<th>用語</th>
+<th>説明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ネイティブクエリ(Native Query)</td>
+<td>Spring Data JPAで、素のSQLをそのまま書くための機能です。@Query(value = "...", nativeQuery = true)のように使います。</td>
+</tr>
+</tbody>
+</table></div></section><section class="card" id="sec-5"><h2><span class="h-icon">📄</span>は行</h2><div class="table-wrap"><table>
+<thead>
+<tr>
+<th>用語</th>
+<th>説明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>複合主キー(Composite Primary Key)</td>
+<td>複数の列を組み合わせて1つの主キーにしたものです。組み合わせの値はUNIQUEも兼ね、PRIMARY KEY (task_id, tag_id)のように書きます。</td>
+</tr>
+<tr>
+<td>非正規化</td>
+<td>性能などの明確な理由があり、意図的に重複を許す設計です。まず正規化した設計を基準にし、必要な場合のみ検討します。</td>
+</tr>
+<tr>
+<td>分離レベル(Isolation Level)</td>
+<td>複数のトランザクションが同時に動くときの見え方を制御する設定です。READ COMMITTED、SERIALIZABLEなどがあります。</td>
+</tr>
+<tr>
+<td>フルスキャン(全表走査)</td>
+<td>インデックスを使わず、テーブルの行を先頭から順に確認する検索方法です。行数が多いほど時間がかかります。</td>
+</tr>
+</tbody>
+</table></div></section><section class="card" id="sec-6"><h2><span class="h-icon">📄</span>ま行・や行・ら行</h2><div class="table-wrap"><table>
+<thead>
+<tr>
+<th>用語</th>
+<th>説明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>列・カラム(Column)</td>
+<td>行が持つ1つ1つの値と、その型です。id、title、completedなどが該当します。</td>
+</tr>
+</tbody>
+</table></div></section><section class="card" id="sec-7"><h2><span class="h-icon">📄</span>アルファベット</h2><div class="table-wrap"><table>
+<thead>
+<tr>
+<th>用語</th>
+<th>説明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ACID</td>
+<td>トランザクションが満たすべき4つの性質(原子性・一貫性・独立性・永続性)です。Atomicity・Consistency・Isolation・Durabilityの頭文字です。</td>
+</tr>
+<tr>
+<td>CHECK制約</td>
+<td>列の値が指定した条件式を満たすことを要求する制約です。CHECK (priority IN ('LOW', 'MEDIUM', 'HIGH'))のように書きます。</td>
+</tr>
+<tr>
+<td>COMMIT</td>
+<td>トランザクション内の変更をすべて確定する命令です。COMMIT後、他の利用者からも変更が見えます。</td>
+</tr>
+<tr>
+<td>CRUD</td>
+<td>登録(Create)・参照(Read)・更新(Update)・削除(Delete)の頭文字です。INSERT/SELECT/UPDATE/DELETEに対応します。</td>
+</tr>
+<tr>
+<td>EXPLAIN</td>
+<td>SQL文がどのように実行されるか(実行計画)を確認するための命令です。インデックスが使われているかを調べられます。</td>
+</tr>
+<tr>
+<td>GENERATED ALWAYS AS IDENTITY</td>
+<td>行を追加するたびに値を自動的に1つずつ増やして採番する、PostgreSQLの標準的な仕組みです。主キーのid列によく使い、古いコードでは同様の目的でSERIAL型が使われることもあります。</td>
+</tr>
+<tr>
+<td>GROUP BY</td>
+<td>指定した列の値ごとに行をグループ分けする句です。「担当者ごとの件数」を求める際に使います。</td>
+</tr>
+<tr>
+<td>HAVING</td>
+<td>GROUP BYでまとめた後の集計結果を絞り込む句です。HAVING COUNT(*) &gt;= 3のように使います。</td>
+</tr>
+<tr>
+<td>JDBC(Java Database Connectivity)</td>
+<td>JavaからRDBMSへ接続・命令するための標準APIです。DriverManager.getConnectionが該当します。</td>
+</tr>
+<tr>
+<td>JOIN</td>
+<td>複数のテーブルを列の一致条件でつなげて取得するSQLの機能です。INNER JOIN、LEFT JOIN、RIGHT JOINなどがあります。</td>
+</tr>
+<tr>
+<td>JPQL</td>
+<td>テーブルではなくEntity(クラス)を対象に書く、オブジェクト指向的なSQLに近い言語です。@Query("SELECT t FROM Task t WHERE ...")のように書きます。</td>
+</tr>
+<tr>
+<td>LIKE</td>
+<td>文字列の部分一致を調べる演算子です。LIKE '%設計%'は「設計」を含む文字列を意味します。</td>
+</tr>
+<tr>
+<td>LIMIT / OFFSET</td>
+<td>取得する件数と、開始位置を指定します。一覧のページングに使います。</td>
+</tr>
+<tr>
+<td>NULL</td>
+<td>値が存在しないことを表す特別な状態です。比較には= NULLではなくIS NULLを使います。</td>
+</tr>
+<tr>
+<td>ON DELETE CASCADE / SET NULL / RESTRICT</td>
+<td>参照先の行が削除されたときの外部キーの挙動を指定する句です。CASCADEは連動削除、SET NULLはNULLに戻す、RESTRICT(既定)は削除自体を拒否します。</td>
+</tr>
+<tr>
+<td>ORDER BY</td>
+<td>結果の並び順を指定する句です。指定しないと順序は保証されません。</td>
+</tr>
+<tr>
+<td>PreparedStatement</td>
+<td>?という穴あきのSQL文を用意し、後から値を安全にバインドする仕組みです。SQLインジェクション対策の基本です。</td>
+</tr>
+<tr>
+<td>RDBMS(関係データベース)</td>
+<td>データを表(テーブル)の形で管理するデータベースの方式です。PostgreSQL、MySQLなどがあり、本教材ではPostgreSQLを使用します。</td>
+</tr>
+<tr>
+<td>ROLLBACK</td>
+<td>トランザクション内の変更をすべて取り消す命令です。例外発生時にSpringが自動的に実行します。</td>
+</tr>
+<tr>
+<td>SQLインジェクション</td>
+<td>入力値をSQLへ文字列連結で埋め込むことで、想定外のSQLが実行される脆弱性です。プレースホルダとバインド機構で防ぎます。</td>
+</tr>
+<tr>
+<td>Spring Data JPA</td>
+<td>Repositoryインターフェースの定義から、SQLの生成・実行を肩代わりするフレームワークです。findByCompletedFalse()のようなメソッド名からクエリを生成します。</td>
+</tr>
+<tr>
+<td>WHERE</td>
+<td>取得・更新・削除する行を絞り込む条件を指定する句です。WHERE completed = FALSEのように使います。</td>
+</tr>
+</tbody>
+</table></div></section>
+<div class="pager"><a class="prev" href="09_assessment.html"><span class="label">← 前へ</span>第10章 総合理解度確認</a><a class="next" href="../index.html"><span class="label">ホームへ →</span>コンテンツ一覧</a></div>
+</main></div><script src="../assets/training-nav.js"></script><script src="../assets/app.js"></script></body></html>

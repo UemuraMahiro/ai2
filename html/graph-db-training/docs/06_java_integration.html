@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>第7章 JavaからNeo4jを使う | グラフDB(Neo4j)研修</title><link rel="stylesheet" href="../assets/style.css"></head>
+<body data-page="docs/06_java_integration.html" data-theme="learn" data-training-root="..">
+<div class="topbar"><button id="navToggle" aria-label="メニュー">☰</button><strong>グラフDB(Neo4j)研修</strong></div><div class="layout"><nav class="sidebar" id="sidebar" aria-label="研修メニュー"></nav><main class="page">
+<header class="hero"><span class="badge">第7章・実装編</span><h1>JavaからNeo4jを使う</h1><div class="lead"><p>Neo4j Java Driverでの直接操作と、Spring Data Neo4jによるRepository経由の操作、両方の基本を確認する。</p></div></header>
+<nav class="page-chips"><a href="#driver">Neo4j Java Driver</a><a href="#params">パラメータ化クエリ</a><a href="#spring-data-neo4j">Spring Data Neo4j</a><a href="#secrets">接続情報の扱い</a><a href="#check">理解度確認</a></nav>
+
+<section class="card" id="driver"><h2><span class="h-icon">🔌</span>Neo4j Java Driverの基本</h2><p>JDBCがRDBへの標準的な接続方法であるように、Neo4jには公式の<strong>Neo4j Java Driver</strong>があります。</p>
+<div class="code-block"><div class="code-head"><span>NodeExample.java</span><button class="code-copy" type="button">コピー</button></div><pre><code>try (Driver driver = GraphDatabase.driver(
+        "neo4j://localhost:7687",
+        AuthTokens.basic("neo4j", System.getenv("NEO4J_PASSWORD")))) {
+
+    try (Session session = driver.session()) {
+        session.run(
+            "CREATE (:Task {title: $title, completed: false})",
+            Map.of("title", "設計する")
+        );
+    }
+}</code></pre></div><p><code>Driver</code>が接続全体を管理し、<code>Session</code>が1回のやり取り単位です。JDBCの<code>Connection</code>に近い役割です。</p>
+<pre class="mermaid" role="img" aria-label="図の内容: DriverからSessionを介してNeo4jへクエリを実行する流れ。">sequenceDiagram
+    participant J as Javaコード
+    participant D as Driver
+    participant S as Session
+    participant N as Neo4j
+    J->>D: GraphDatabase.driver(...)
+    J->>D: driver.session()
+    D->>S: Session生成
+    J->>S: session.run(cypher, params)
+    S->>N: クエリ実行
+    N-->>S: 結果</pre><p class="viz-note">図の内容: DriverからSessionを介してNeo4jへクエリを実行する流れ。</p></section>
+
+<section class="card" id="params"><h2><span class="h-icon">🛡️</span>パラメータ化クエリ</h2><p>Cypherも文字列連結で組み立てるとSQLインジェクションと同様の脆弱性(Cypherインジェクション)につながります。必ずパラメータを使います。</p>
+<div class="code-block"><div class="code-head"><span>bad-vs-good.java</span><button class="code-copy" type="button">コピー</button></div><pre><code>// NG: 文字列連結でCypherを組み立てる
+String bad = "MATCH (t:Task {title: '" + userInput + "'}) RETURN t";
+
+// OK: パラメータとしてバインドする
+session.run(
+    "MATCH (t:Task {title: $title}) RETURN t",
+    Map.of("title", userInput)
+);</code></pre></div><div class="callout callout-warn"><p class="co-title">⚠️ Cypherインジェクションにも注意</p><p>JDBCの<code>PreparedStatement</code>と同様、Neo4j Driverの<code>$パラメータ名</code>による値の受け渡しは、値をSQL/Cypherの構文として解釈させないための重要な対策です。ユーザー入力を文字列連結でクエリに組み込まないようにします。</p></div>
+<pre class="mermaid" role="img" aria-label="図の内容: 文字列連結とパラメータバインドの安全性の違い。">graph LR
+    A[文字列連結] -->|NG| B[Cypherインジェクションの危険]
+    C["$title でバインド"] -->|OK| D[値として安全に渡す]</pre><p class="viz-note">図の内容: 文字列連結とパラメータバインドの安全性の違い。</p></section>
+
+<section class="card" id="spring-data-neo4j"><h2><span class="h-icon">🌱</span>Spring Data Neo4j</h2><p>Spring Data JPAがRepositoryインターフェースだけでSQLを肩代わりしてくれたように、<strong>Spring Data Neo4j</strong>も同様の使い方ができます。</p>
+<div class="code-block"><div class="code-head"><span>Task.java</span><button class="code-copy" type="button">コピー</button></div><pre><code>@Node("Task")
+public class Task {
+    @Id @GeneratedValue
+    private Long id;
+    private String title;
+    private boolean completed;
+
+    @Relationship(type = "BLOCKS", direction = Relationship.Direction.OUTGOING)
+    private List&lt;Task&gt; blocks = new ArrayList&lt;&gt;();
+    // getter/setterは省略
+}</code></pre></div>
+<div class="code-block"><div class="code-head"><span>TaskRepository.java</span><button class="code-copy" type="button">コピー</button></div><pre><code>public interface TaskRepository extends Neo4jRepository&lt;Task, Long&gt; {
+    List&lt;Task&gt; findByCompletedFalse();
+
+    @Query("MATCH (t:Task {title: $title})-[:BLOCKS*1..3]->(blocked:Task) RETURN blocked")
+    List&lt;Task&gt; findBlockedTasks(@Param("title") String title);
+}</code></pre></div><p><code>@Node</code>はEntityに近い役割、<code>@Relationship</code>はリレーションシップをフィールドとして表現するアノテーションです。<code>Neo4jRepository</code>は<code>JpaRepository</code>に近い立ち位置で、独自のCypherを書きたい場合は<code>@Query</code>を使います。パラメータには<code>org.springframework.data.repository.query.Param</code>の<code>@Param</code>を明示することを推奨します(コンパイラオプションに依存せず安全にパラメータ名を解決できます)。</p>
+<pre class="mermaid" role="img" aria-label="図の内容: Spring Data Neo4jのアノテーションとRepositoryの関係。">graph LR
+    A["@Node(Task)"] --> B[Task Entity]
+    B -->|"@Relationship(BLOCKS)"| C[Task blocks]
+    D[TaskRepository] -->|extends| E[Neo4jRepository]</pre><p class="viz-note">図の内容: Spring Data Neo4jのアノテーションとRepositoryの関係。</p></section>
+
+<section class="card" id="secrets"><h2><span class="h-icon">🔑</span>接続情報の扱い</h2><ul class="key-list"><li>接続URL・ユーザー名・パスワードはソースコードへ直接書かず、環境変数や設定ファイル(Gitにコミットしないもの)から読み込む</li><li>本番環境と学習・開発環境の接続先を明確に分ける</li><li>アプリケーションが必要とする最小限の権限を持つユーザーで接続する</li></ul>
+<pre class="mermaid" role="img" aria-label="図の内容: 接続情報の保管方針と環境の分離。">graph LR
+    A[接続URL/パスワード] -->|環境変数・設定ファイル| B[Gitにコミットしない]
+    C[本番環境] -.分離.-> D[学習・開発環境]</pre><p class="viz-note">図の内容: 接続情報の保管方針と環境の分離。</p></section>
+
+<section class="card" id="check"><h2><span class="h-icon">📝</span>理解度確認</h2>
+<article class="q-card" data-correct="C"><div class="q-head"><span class="q-num">問1</span><span class="q-tag">選択肢をクリック</span></div><div class="q-text"><p>ユーザー入力をCypherへ安全に渡す方法として適切なものはどれか。</p></div><div class="q-choices"><button class="q-choice" type="button" data-key="A"><span class="q-key">A</span><span>文字列連結でクエリ文字列に埋め込む</span></button><button class="q-choice" type="button" data-key="B"><span class="q-key">B</span><span>入力値を毎回そのままログに出力する</span></button><button class="q-choice" type="button" data-key="C"><span class="q-key">C</span><span><code>$パラメータ名</code>を使ってバインドする</span></button></div><p class="q-feedback"></p><details class="q-answer"><summary>解答と解説を見る</summary><div class="q-answer-body"><p class="a-head">解答: C</p><p>パラメータとしてバインドすることで、Cypherインジェクションを防げます。</p></div></details></article>
+<article class="q-card" data-correct="A"><div class="q-head"><span class="q-num">問2</span><span class="q-tag">選択肢をクリック</span></div><div class="q-text"><p>Spring Data Neo4jで、ノードに対応するクラスへ付けるアノテーションはどれか。</p></div><div class="q-choices"><button class="q-choice" type="button" data-key="A"><span class="q-key">A</span><span>@Node</span></button><button class="q-choice" type="button" data-key="B"><span class="q-key">B</span><span>@Table</span></button><button class="q-choice" type="button" data-key="C"><span class="q-key">C</span><span>@Column</span></button></div><p class="q-feedback"></p><details class="q-answer"><summary>解答と解説を見る</summary><div class="q-answer-body"><p class="a-head">解答: A</p><p>@NodeはSpring Data Neo4jでノードに対応するクラスに付けるアノテーションです。@Tableや@ColumnはJPA(RDB)側のものです。</p></div></details></article>
+<article class="q-card" data-correct="B"><div class="q-head"><span class="q-num">問3</span><span class="q-tag">選択肢をクリック</span></div><div class="q-text"><p>Neo4jの接続パスワードの扱いとして適切なものはどれか。</p></div><div class="q-choices"><button class="q-choice" type="button" data-key="A"><span class="q-key">A</span><span>ソースコードへ直接書き、Gitで管理する</span></button><button class="q-choice" type="button" data-key="B"><span class="q-key">B</span><span>環境変数など、Gitにコミットしない場所から読み込む</span></button><button class="q-choice" type="button" data-key="C"><span class="q-key">C</span><span>チーム全員が同じ管理者パスワードを使い回す</span></button></div><p class="q-feedback"></p><details class="q-answer"><summary>解答と解説を見る</summary><div class="q-answer-body"><p class="a-head">解答: B</p><p>接続情報は環境変数や、Gitにコミットしない設定ファイルから読み込むようにします。</p></div></details></article>
+</section>
+<div class="pager"><a class="prev" href="05_usecases.html"><span class="label">← 前へ</span>第6章 活用例と使い所</a><a class="next" href="07_assessment.html"><span class="label">次へ →</span>第8章 総合理解度確認</a></div>
+</main></div><script src="../assets/training-nav.js"></script><script src="../assets/app.js"></script>
+<script type="module">if(document.querySelector(".mermaid")){try{const{default:mermaid}=await import("https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs");mermaid.initialize({startOnLoad:false,securityLevel:"loose",theme:"default"});await mermaid.run({querySelector:".mermaid"});}catch(e){console.warn("Mermaid load failed",e);}}</script></body></html>

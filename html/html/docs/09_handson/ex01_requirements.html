@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>演習1〜4:要件整理 | AI開発研修</title>
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body data-page="docs/09_handson/ex01_requirements.html" data-theme="hands">
+<div class="topbar"><button id="navToggle" aria-label="メニュー">☰</button><strong>AI開発研修</strong></div>
+<div class="layout">
+<nav class="sidebar" id="sidebar">
+<a class="site-title" href="../../index.html"><small>NEW ENGINEER TRAINING</small>AI開発研修</a>
+<div class="nav-section">はじめに</div>
+<a class="nav-link" data-page="index.html" href="../../index.html"><span class="nav-dot" style="--dot:#2dd4bf"></span><span>ホーム</span><span class="nav-check">●</span></a>
+<a class="nav-link" data-page="docs/00_overview.html" href="../00_overview.html"><span class="nav-dot" style="--dot:#2dd4bf"></span><span>研修概要</span><span class="nav-check">●</span></a>
+<a class="nav-link" data-page="docs/93_setup_guide.html" href="../93_setup_guide.html"><span class="nav-dot" style="--dot:#2dd4bf"></span><span>環境セットアップ</span><span class="nav-check">●</span></a>
+<div class="nav-section">教材</div>
+<a class="nav-link" data-page="docs/01_project_lifecycle.html" href="../01_project_lifecycle.html"><span class="nav-dot" style="--dot:#60a5fa"></span><span>第1章 プロジェクト開発の全体像</span><span class="nav-check">●</span></a>
+<a class="nav-link" data-page="docs/02_phases/index.html" href="../02_phases/index.html"><span class="nav-dot" style="--dot:#60a5fa"></span><span>第2章 開発工程の詳細</span><span class="nav-check">●</span></a>
+<a class="nav-link nav-sub" data-page="docs/02_phases/02_1_requirements.html" href="../02_phases/02_1_requirements.html"><span class="nav-dot" style="--dot:#60a5fa"></span><span>2-1 要件定義</span><span class="nav-check">●</span></a>
+<a class="nav-link nav-sub" data-page="docs/02_phases/02_2_design.html" href="../02_phases/02_2_design.html"><span class="nav-dot" style="--dot:#60a5fa"></span><span>2-2 設計(基本・詳細)</span><span class="nav-check">●</span></a>
+<a class="nav-link nav-sub" data-page="docs/02_phases/02_3_implementation.html" href="../02_phases/02_3_implementation.html"><span class="nav-dot" style="--dot:#60a5fa"></span><span>2-3 実装</span><span class="nav-check">●</span></a>
+<a class="nav-link nav-sub" data-page="docs/02_phases/02_4_testing.html" href="../02_phases/02_4_testing.html"><span class="nav-dot" style="--dot:#60a5fa"></span><span>2-4 テストの種類</span><span class="nav-check">●</span></a>
+<a class="nav-link nav-sub" data-page="docs/02_phases/02_5_test_design.html" href="../02_phases/02_5_test_design.html"><span class="nav-dot" style="--dot:#60a5fa"></span><span>2-5 テストケースの作り方</span><span class="nav-check">●</span></a>
+<a class="nav-link nav-sub" data-page="docs/02_phases/02_6_release_maintenance.html" href="../02_phases/02_6_release_maintenance.html"><span class="nav-dot" style="--dot:#60a5fa"></span><span>2-6 リリースと維持管理</span><span class="nav-check">●</span></a>
+<a class="nav-link" data-page="docs/03_methods/index.html" href="../03_methods/index.html"><span class="nav-dot" style="--dot:#60a5fa"></span><span>第3章 開発手法</span><span class="nav-check">●</span></a>
+<a class="nav-link nav-sub" data-page="docs/03_methods/03_1_process_models.html" href="../03_methods/03_1_process_models.html"><span class="nav-dot" style="--dot:#60a5fa"></span><span>3-1 全体の進め方</span><span class="nav-check">●</span></a>
+<a class="nav-link nav-sub" data-page="docs/03_methods/03_2_practices.html" href="../03_methods/03_2_practices.html"><span class="nav-dot" style="--dot:#60a5fa"></span><span>3-2 開発プラクティス</span><span class="nav-check">●</span></a>
+<a class="nav-link nav-sub" data-page="docs/03_methods/03_3_engineering.html" href="../03_methods/03_3_engineering.html"><span class="nav-dot" style="--dot:#60a5fa"></span><span>3-3 支える仕組み</span><span class="nav-check">●</span></a>
+<a class="nav-link" data-page="docs/04_ai_dev_basics.html" href="../04_ai_dev_basics.html"><span class="nav-dot" style="--dot:#60a5fa"></span><span>第4章 AI開発の基本的な考え方</span><span class="nav-check">●</span></a>
+<a class="nav-link" data-page="docs/05_ai_dev_workflow.html" href="../05_ai_dev_workflow.html"><span class="nav-dot" style="--dot:#60a5fa"></span><span>第5章 AIを使った開発の進め方</span><span class="nav-check">●</span></a>
+<a class="nav-link" data-page="docs/06_ai_security.html" href="../06_ai_security.html"><span class="nav-dot" style="--dot:#60a5fa"></span><span>第6章 AI利用時のセキュリティ</span><span class="nav-check">●</span></a>
+<a class="nav-link" data-page="docs/07_speckit.html" href="../07_speckit.html"><span class="nav-dot" style="--dot:#60a5fa"></span><span>第7章 SpecKitの基礎と実践</span><span class="nav-check">●</span></a>
+<a class="nav-link" data-page="docs/08_agent_customization.html" href="../08_agent_customization.html"><span class="nav-dot" style="--dot:#60a5fa"></span><span>第8章 Agentカスタマイズ</span><span class="nav-check">●</span></a>
+<div class="nav-section">第9章 ハンズオン</div>
+<a class="nav-link" data-page="docs/09_handson/index.html" href="index.html"><span class="nav-dot" style="--dot:#fb923c"></span><span>ハンズオン概要</span><span class="nav-check">●</span></a>
+<a class="nav-link current nav-sub" data-page="docs/09_handson/ex01_requirements.html" href="ex01_requirements.html"><span class="nav-dot" style="--dot:#fb923c"></span><span>演習1〜4 要件整理</span><span class="nav-check">●</span></a>
+<a class="nav-link nav-sub" data-page="docs/09_handson/ex02_speckit_spec.html" href="ex02_speckit_spec.html"><span class="nav-dot" style="--dot:#fb923c"></span><span>演習5〜8 SpecKitで仕様作成</span><span class="nav-check">●</span></a>
+<a class="nav-link nav-sub" data-page="docs/09_handson/ex03_impl_test.html" href="ex03_impl_test.html"><span class="nav-dot" style="--dot:#fb923c"></span><span>演習9〜12 実装とテスト</span><span class="nav-check">●</span></a>
+<a class="nav-link nav-sub" data-page="docs/09_handson/ex04_review_diff.html" href="ex04_review_diff.html"><span class="nav-dot" style="--dot:#fb923c"></span><span>演習13〜15 レビューと乖離管理</span><span class="nav-check">●</span></a>
+<a class="nav-link nav-sub" data-page="docs/09_handson/ex05_agent_retro.html" href="ex05_agent_retro.html"><span class="nav-dot" style="--dot:#fb923c"></span><span>演習16〜18 Agentと振り返り</span><span class="nav-check">●</span></a>
+<div class="nav-section">仕上げ</div>
+<a class="nav-link" data-page="docs/10_final_assessment.html" href="../10_final_assessment.html"><span class="nav-dot" style="--dot:#c084fc"></span><span>第10章 総合理解度確認</span><span class="nav-check">●</span></a>
+<a class="nav-link" data-page="docs/90_completion_checklist.html" href="../90_completion_checklist.html"><span class="nav-dot" style="--dot:#c084fc"></span><span>学習到達セルフチェック</span><span class="nav-check">●</span></a>
+<div class="nav-section">巻末資料</div>
+<a class="nav-link" data-page="docs/91_glossary.html" href="../91_glossary.html"><span class="nav-dot" style="--dot:#94a3b8"></span><span>用語集</span><span class="nav-check">●</span></a>
+<a class="nav-link" data-page="docs/92_references.html" href="../92_references.html"><span class="nav-dot" style="--dot:#94a3b8"></span><span>参考情報</span><span class="nav-check">●</span></a>
+<a class="nav-link" data-page="docs/94_changelog.html" href="../94_changelog.html"><span class="nav-dot" style="--dot:#94a3b8"></span><span>変更履歴</span><span class="nav-check">●</span></a>
+<div class="nav-section">テンプレート</div>
+<a class="nav-link" data-page="templates/requirement_template.html" href="../../templates/requirement_template.html"><span class="nav-dot" style="--dot:#94a3b8"></span><span>要件整理シート</span><span class="nav-check">●</span></a>
+<a class="nav-link" data-page="templates/test_case_template.html" href="../../templates/test_case_template.html"><span class="nav-dot" style="--dot:#94a3b8"></span><span>テストケース表</span><span class="nav-check">●</span></a>
+<a class="nav-link" data-page="templates/ai_review_checklist.html" href="../../templates/ai_review_checklist.html"><span class="nav-dot" style="--dot:#94a3b8"></span><span>AI出力レビュー観点</span><span class="nav-check">●</span></a>
+<a class="nav-link" data-page="templates/reflection_template.html" href="../../templates/reflection_template.html"><span class="nav-dot" style="--dot:#94a3b8"></span><span>振り返りテンプレート</span><span class="nav-check">●</span></a>
+<div class="nav-section">リポジトリ設定</div>
+<a class="nav-link" data-page="github/agents/test-case-review.agent.html" href="../../github/agents/test-case-review.agent.html"><span class="nav-dot" style="--dot:#94a3b8"></span><span>テストケースレビューAgent</span><span class="nav-check">●</span></a>
+<a class="nav-link" data-page="github/pull_request_template.html" href="../../github/pull_request_template.html"><span class="nav-dot" style="--dot:#94a3b8"></span><span>PRテンプレート</span><span class="nav-check">●</span></a>
+</nav>
+<main class="page">
+<header class="hero"><span class="badge">演習1〜4</span><h1>要件整理</h1><div class="lead"></div></header>
+<div class="progress-box"><span>達成状況</span><div class="progress-track"><div class="progress-fill"></div></div><span class="progress-label">0 / 0</span></div><nav class="page-chips"><a href="#sec-0">演習1:利用者と利用目的を整理する</a><a href="#sec-1">演習2:業務要件を整理する</a><a href="#sec-2">演習3:機能要件を整理する</a><a href="#sec-3">演習4:非機能要件を整理する</a><a href="#sec-4">演習1〜4の提出</a></nav>
+<section class="card"><p>対応章:第1章(工程)、第2章(要件と設計の違い)
+使用テンプレート:<a href="../../templates/requirement_template.html">要件整理シート</a></p>
+<p>この4つの演習では、備品管理システムの「要件定義」を行います。
+コードはまだ書きません。<strong>ここで作る要件が、以降すべての演習のインプット</strong>になります。</p>
+<hr /></section><section class="card" id="sec-0"><h2><span class="h-icon">✍️</span>演習1:利用者と利用目的を整理する</h2><div class="table-wrap"><table>
+<thead>
+<tr>
+<th>項目</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>目的</td>
+<td>「誰が・何のために使うシステムか」を明確にし、要件の判断基準を作る</td>
+</tr>
+<tr>
+<td>前提条件</td>
+<td><a href="index.html">ハンズオン概要</a>の背景ストーリーを読んでいること</td>
+</tr>
+<tr>
+<td>入力情報</td>
+<td>背景ストーリー、下記のヒアリングメモ</td>
+</tr>
+<tr>
+<td>成果物</td>
+<td><code>docs/requirements/users.md</code>(利用者一覧と利用目的)</td>
+</tr>
+<tr>
+<td>完了条件</td>
+<td>利用者が3種類以上整理され、それぞれの利用目的・利用頻度・ITスキルが記載されている</td>
+</tr>
+</tbody>
+</table></div>
+<h3>ヒアリングメモ(総務部への聞き取り結果)</h3>
+<div class="code-block"><div class="code-head"><span>text</span><button class="code-copy" type="button">コピー</button></div><pre><code>・備品を借りるのは一般社員。月に1〜2回程度の人が大半
+・貸出の管理をしているのは総務部の備品担当2名。毎日使う
+・棚卸のとき、部門長が自部門の貸出状況を確認したいと言っていた
+・総務部の担当者はExcelは得意だが、システムには詳しくない
+・社員は約200名
+</code></pre></div>
+<h3>作業手順</h3>
+<ol class="steps">
+<li>ヒアリングメモから利用者(アクター)を洗い出す</li>
+<li>利用者ごとに「利用目的」「利用頻度」「ITスキル」を表に整理する</li>
+<li>Copilot Chat にメモを渡し「見落としている利用者はいないか」を確認させる</li>
+<li>AIの指摘を検証し、採用するものだけ反映する(例:「システム管理者」は今回のスコープに入れるか自分で判断)</li>
+</ol>
+<h3>確認ポイント(受講者セルフチェック)</h3>
+<ul>
+<li class="task"><label><input type="checkbox"><span>利用者ごとに目的が具体的に書けているか(「便利にする」はNG)</span></label></li>
+<li class="task"><label><input type="checkbox"><span>利用頻度・スキルが後の画面設計・非機能要件の判断材料になる形か</span></label></li>
+</ul>
+<h3>講師が確認するポイント</h3>
+<ul>
+<li>「借りる人」と「管理する人」を区別できているか</li>
+<li>AIの提案を無批判に全部入れていないか(スコープ判断をしているか)</li>
+</ul>
+<h3>想定される失敗とヒント</h3>
+<ul>
+<li><strong>失敗</strong>:利用者を「社員」の1種類だけにしてしまう → ヒント:同じ画面でも「借りる人」と「貸す側の管理者」では見たい情報が違います</li>
+<li><strong>失敗</strong>:AIが提案した利用者(経営層、監査部門など)を全部採用して肥大化 → ヒント:背景ストーリーの課題(紛失・二重貸出)の解決に必要な利用者だけに絞る</li>
+</ul>
+<hr /></section><section class="card" id="sec-1"><h2><span class="h-icon">✍️</span>演習2:業務要件を整理する</h2><div class="table-wrap"><table>
+<thead>
+<tr>
+<th>項目</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>目的</td>
+<td>システム化する業務の流れ(現状と今後)を整理し、業務要件としてまとめる</td>
+</tr>
+<tr>
+<td>前提条件</td>
+<td>演習1完了</td>
+</tr>
+<tr>
+<td>入力情報</td>
+<td>演習1の成果物、背景ストーリー</td>
+</tr>
+<tr>
+<td>成果物</td>
+<td><code>docs/requirements/business.md</code>(業務フローと業務要件)</td>
+</tr>
+<tr>
+<td>完了条件</td>
+<td>貸出・返却の業務フロー(As-Is/To-Be)と業務要件5件以上が文書化されている</td>
+</tr>
+</tbody>
+</table></div>
+<h3>作業手順</h3>
+<ol class="steps">
+<li>現状(As-Is)の業務フローを書く:「借りたい人が総務部に行く → 台帳に記入 → …」</li>
+<li>システム導入後(To-Be)の業務フローを書く</li>
+<li>「業務として実現したいこと」を要件として列挙する(例:「二重貸出が発生しないこと」「誰が借りているか即座に分かること」)</li>
+<li>AIに「このAs-Is/To-Beで考慮漏れの業務シーンはないか」を確認させる(例:紛失時、退職者の未返却、備品の廃棄)</li>
+<li>指摘のうちスコープに含めるものを判断し、含めないものは「対象外リスト」に明記する</li>
+</ol>
+<h3>確認ポイント</h3>
+<ul>
+<li class="task"><label><input type="checkbox"><span>業務要件が「システムの機能」ではなく「業務で実現したいこと」の言葉で書かれているか</span></label></li>
+<li class="task"><label><input type="checkbox"><span>対象外にしたことが明記されているか</span></label></li>
+</ul>
+<h3>講師が確認するポイント</h3>
+<ul>
+<li>As-Is/To-Beの差分が、背景の課題(紛失・二重貸出)の解決になっているか</li>
+<li>対象外の判断に理由が書かれているか</li>
+</ul>
+<h3>想定される失敗とヒント</h3>
+<ul>
+<li><strong>失敗</strong>:いきなり「貸出ボタンを押すと…」と機能の話になる → ヒント:業務要件は「誰が何をできるようになるか」。機能は演習3で</li>
+<li><strong>失敗</strong>:例外業務(紛失・修理中)をすべて取り込んで発散する → ヒント:初版のスコープを絞るのは正しい判断。「対象外」に書けばよい</li>
+</ul>
+<hr /></section><section class="card" id="sec-2"><h2><span class="h-icon">✍️</span>演習3:機能要件を整理する</h2><div class="table-wrap"><table>
+<thead>
+<tr>
+<th>項目</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>目的</td>
+<td>業務要件を実現するための機能を、一覧として定義する</td>
+</tr>
+<tr>
+<td>前提条件</td>
+<td>演習2完了</td>
+</tr>
+<tr>
+<td>入力情報</td>
+<td>演習1・2の成果物、<a href="index.html">ハンズオン概要</a>の対象機能一覧</td>
+</tr>
+<tr>
+<td>成果物</td>
+<td><code>docs/requirements/functional.md</code>(機能要件一覧)</td>
+</tr>
+<tr>
+<td>完了条件</td>
+<td>基礎4機能について、機能ID・概要・主な入力・主な出力・業務ルールが表で整理され、入力検証・エラー表示が各機能の共通品質条件として定義されている。発展3機能は基礎と分けて任意で整理する</td>
+</tr>
+</tbody>
+</table></div>
+<h3>作業手順</h3>
+<ol class="steps">
+<li><a href="../../templates/requirement_template.html">要件整理シート</a>の機能要件表を使い、基礎4機能を整理する</li>
+<li>各機能に業務ルールを書く(例:貸出「貸出中の備品は貸出できない」「1人あたり同時貸出は5件まで」)</li>
+<li>入力検証・エラー表示は「どの基礎機能の、どの条件に、どう応答するか」を具体化する</li>
+<li>発展3機能に取り組む場合は、基礎機能と区別した「発展」欄へ追記する</li>
+<li>AIに「この機能一覧で、業務要件を実現できるか。漏れはないか」をレビューさせる</li>
+<li>基礎機能同士の関係(登録⇔一覧、貸出⇔返却)を確認する</li>
+</ol>
+<h3>確認ポイント</h3>
+<ul>
+<li class="task"><label><input type="checkbox"><span>各機能の業務ルールが具体的か(数値・条件が入っているか)</span></label></li>
+<li class="task"><label><input type="checkbox"><span>「エラー表示」が、どの機能のどのエラーを対象にするか明確か</span></label></li>
+</ul>
+<h3>講師が確認するポイント</h3>
+<ul>
+<li>業務要件と機能要件の対応が取れているか(トレーサビリティ)</li>
+<li>業務ルールに「あとで揉める曖昧さ」が残っていないか(残っていてよいが、演習6で拾えるか見る)</li>
+</ul>
+<h3>想定される失敗とヒント</h3>
+<ul>
+<li><strong>失敗</strong>:業務ルールが「適切にチェックする」など曖昧 → ヒント:「必須」「最大50文字」「重複不可」のように判定可能な形で</li>
+<li><strong>失敗</strong>:基礎機能・発展機能・共通品質条件を同じ粒度で並べる → ヒント:機能は利用者の操作、品質条件は各操作に共通する判定・表示として分ける</li>
+</ul>
+<hr /></section><section class="card" id="sec-3"><h2><span class="h-icon">✍️</span>演習4:非機能要件を整理する</h2><div class="table-wrap"><table>
+<thead>
+<tr>
+<th>項目</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>目的</td>
+<td>性能・使いやすさ・セキュリティなどの品質条件を定義する</td>
+</tr>
+<tr>
+<td>前提条件</td>
+<td>演習3完了</td>
+</tr>
+<tr>
+<td>入力情報</td>
+<td>演習1〜3の成果物(特に利用者数・利用頻度)</td>
+</tr>
+<tr>
+<td>成果物</td>
+<td><code>docs/requirements/non_functional.md</code>(非機能要件一覧)</td>
+</tr>
+<tr>
+<td>完了条件</td>
+<td>性能・可用性・セキュリティ・保守性・使いやすさの5分類で、測定可能な要件が各1件以上ある</td>
+</tr>
+</tbody>
+</table></div>
+<h3>作業手順</h3>
+<ol class="steps">
+<li>演習1の情報(社員200名、総務2名が毎日使用)から、必要な性能レベルを考える</li>
+<li>5分類(性能/可用性/セキュリティ/保守性/使いやすさ)で要件を書く</li>
+<li>各要件を「測定できる形」にする(例:「一覧表示は1,000件登録時でも3秒以内」)</li>
+<li>AIに「この規模の社内システムとして過剰・不足な非機能要件はないか」を確認させる</li>
+<li>研修用として現実的な範囲に調整する(過剰品質はコスト)</li>
+</ol>
+<h3>確認ポイント</h3>
+<ul>
+<li class="task"><label><input type="checkbox"><span>各要件が測定・確認可能か(「速い」「使いやすい」だけになっていないか)</span></label></li>
+<li class="task"><label><input type="checkbox"><span>利用者情報(演習1)と整合しているか(200名の社内システムに10万人対応は過剰)</span></label></li>
+</ul>
+<h3>講師が確認するポイント</h3>
+<ul>
+<li>非機能要件が総合テスト(演習12)で確認可能な形になっているか</li>
+<li>AIが提案しがちな過剰要件(冗長構成、99.99%可用性など)を自分で調整できたか</li>
+</ul>
+<h3>想定される失敗とヒント</h3>
+<ul>
+<li><strong>失敗</strong>:Webで見つけたテンプレートの非機能要件を全部書き写す → ヒント:このシステムの利用者・規模から必要なものを選ぶ。理由を説明できない要件は書かない</li>
+<li><strong>失敗</strong>:測定不能な要件(「セキュリティを確保する」) → ヒント:「社員IDなしでは貸出操作ができない」「入力値はすべて検証する」のように確認可能に</li>
+</ul>
+<hr /></section><section class="card" id="sec-4"><h2><span class="h-icon">✍️</span>演習1〜4の提出</h2><ol class="steps">
+<li><code>training/ex01-04-requirements</code> ブランチで成果物4ファイルをcommit</li>
+<li>PRを作成し、PRテンプレートに従って記入(AIを使った箇所を明記)</li>
+<li>指導者のレビューを受け、指摘対応後にマージ</li>
+</ol>
+<div class="callout callout-tip"><p class="co-title">💡 レビューでよく指摘される点</p><p>4演習を通して特に多い指摘は「業務要件と機能要件が混ざっている」「非機能要件が測定不能」の2つです。提出前に、各成果物が対応する演習の目的(誰が・何を・どう測定するか)に絞られているかを見直してから提出すると、差し戻しが減ります。</p></div>
+<p><strong>次へ:</strong> <a href="ex02_speckit_spec.html">演習5〜8 SpecKitで仕様作成</a></p></section>
+<div class="pager">
+<a class="prev" href="index.html"><span class="label">← 前へ</span>ハンズオン概要</a>
+<a class="next" href="ex02_speckit_spec.html"><span class="label">次へ →</span>演習5〜8 SpecKitで仕様作成</a>
+</div>
+</main>
+</div>
+<script src="../../assets/app.js"></script>
+<script type="module">
+  if (document.querySelector(".mermaid")) {
+    try {
+      const { default: mermaid } = await import("https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs");
+      mermaid.initialize({ startOnLoad: false, securityLevel: "loose", theme: "default" });
+      await mermaid.run({ querySelector: ".mermaid" });
+    } catch (e) { console.warn("Mermaid読み込み失敗(オフライン?):", e); }
+  }
+</script>
+</body>
+</html>

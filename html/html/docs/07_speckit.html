@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第7章 SpecKitの基礎と実践 | AI開発研修</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-page="docs/07_speckit.html" data-theme="learn">
+<div class="topbar"><button id="navToggle" aria-label="メニュー">☰</button><strong>AI開発研修</strong></div>
+<div class="layout">
+<nav class="sidebar" id="sidebar">
+<a class="site-title" href="../index.html"><small>NEW ENGINEER TRAINING</small>AI開発研修</a>
+<div class="nav-section">はじめに</div>
+<a class="nav-link" data-page="index.html" href="../index.html"><span class="nav-dot" style="--dot:#2dd4bf"></span><span>ホーム</span><span class="nav-check">●</span></a>
+<a class="nav-link" data-page="docs/00_overview.html" href="00_overview.html"><span class="nav-dot" style="--dot:#2dd4bf"></span><span>研修概要</span><span class="nav-check">●</span></a>
+<a class="nav-link" data-page="docs/93_setup_guide.html" href="93_setup_guide.html"><span class="nav-dot" style="--dot:#2dd4bf"></span><span>環境セットアップ</span><span class="nav-check">●</span></a>
+<div class="nav-section">教材</div>
+<a class="nav-link" data-page="docs/01_project_lifecycle.html" href="01_project_lifecycle.html"><span class="nav-dot" style="--dot:#60a5fa"></span><span>第1章 プロジェクト開発の全体像</span><span class="nav-check">●</span></a>
+<a class="nav-link" data-page="docs/02_phases/index.html" href="02_phases/index.html"><span class="nav-dot" style="--dot:#60a5fa"></span><span>第2章 開発工程の詳細</span><span class="nav-check">●</span></a>
+<a class="nav-link nav-sub" data-page="docs/02_phases/02_1_requirements.html" href="02_phases/02_1_requirements.html"><span class="nav-dot" style="--dot:#60a5fa"></span><span>2-1 要件定義</span><span class="nav-check">●</span></a>
+<a class="nav-link nav-sub" data-page="docs/02_phases/02_2_design.html" href="02_phases/02_2_design.html"><span class="nav-dot" style="--dot:#60a5fa"></span><span>2-2 設計(基本・詳細)</span><span class="nav-check">●</span></a>
+<a class="nav-link nav-sub" data-page="docs/02_phases/02_3_implementation.html" href="02_phases/02_3_implementation.html"><span class="nav-dot" style="--dot:#60a5fa"></span><span>2-3 実装</span><span class="nav-check">●</span></a>
+<a class="nav-link nav-sub" data-page="docs/02_phases/02_4_testing.html" href="02_phases/02_4_testing.html"><span class="nav-dot" style="--dot:#60a5fa"></span><span>2-4 テストの種類</span><span class="nav-check">●</span></a>
+<a class="nav-link nav-sub" data-page="docs/02_phases/02_5_test_design.html" href="02_phases/02_5_test_design.html"><span class="nav-dot" style="--dot:#60a5fa"></span><span>2-5 テストケースの作り方</span><span class="nav-check">●</span></a>
+<a class="nav-link nav-sub" data-page="docs/02_phases/02_6_release_maintenance.html" href="02_phases/02_6_release_maintenance.html"><span class="nav-dot" style="--dot:#60a5fa"></span><span>2-6 リリースと維持管理</span><span class="nav-check">●</span></a>
+<a class="nav-link" data-page="docs/03_methods/index.html" href="03_methods/index.html"><span class="nav-dot" style="--dot:#60a5fa"></span><span>第3章 開発手法</span><span class="nav-check">●</span></a>
+<a class="nav-link nav-sub" data-page="docs/03_methods/03_1_process_models.html" href="03_methods/03_1_process_models.html"><span class="nav-dot" style="--dot:#60a5fa"></span><span>3-1 全体の進め方</span><span class="nav-check">●</span></a>
+<a class="nav-link nav-sub" data-page="docs/03_methods/03_2_practices.html" href="03_methods/03_2_practices.html"><span class="nav-dot" style="--dot:#60a5fa"></span><span>3-2 開発プラクティス</span><span class="nav-check">●</span></a>
+<a class="nav-link nav-sub" data-page="docs/03_methods/03_3_engineering.html" href="03_methods/03_3_engineering.html"><span class="nav-dot" style="--dot:#60a5fa"></span><span>3-3 支える仕組み</span><span class="nav-check">●</span></a>
+<a class="nav-link" data-page="docs/04_ai_dev_basics.html" href="04_ai_dev_basics.html"><span class="nav-dot" style="--dot:#60a5fa"></span><span>第4章 AI開発の基本的な考え方</span><span class="nav-check">●</span></a>
+<a class="nav-link" data-page="docs/05_ai_dev_workflow.html" href="05_ai_dev_workflow.html"><span class="nav-dot" style="--dot:#60a5fa"></span><span>第5章 AIを使った開発の進め方</span><span class="nav-check">●</span></a>
+<a class="nav-link" data-page="docs/06_ai_security.html" href="06_ai_security.html"><span class="nav-dot" style="--dot:#60a5fa"></span><span>第6章 AI利用時のセキュリティ</span><span class="nav-check">●</span></a>
+<a class="nav-link current" data-page="docs/07_speckit.html" href="07_speckit.html"><span class="nav-dot" style="--dot:#60a5fa"></span><span>第7章 SpecKitの基礎と実践</span><span class="nav-check">●</span></a>
+<a class="nav-link" data-page="docs/08_agent_customization.html" href="08_agent_customization.html"><span class="nav-dot" style="--dot:#60a5fa"></span><span>第8章 Agentカスタマイズ</span><span class="nav-check">●</span></a>
+<div class="nav-section">第9章 ハンズオン</div>
+<a class="nav-link" data-page="docs/09_handson/index.html" href="09_handson/index.html"><span class="nav-dot" style="--dot:#fb923c"></span><span>ハンズオン概要</span><span class="nav-check">●</span></a>
+<a class="nav-link nav-sub" data-page="docs/09_handson/ex01_requirements.html" href="09_handson/ex01_requirements.html"><span class="nav-dot" style="--dot:#fb923c"></span><span>演習1〜4 要件整理</span><span class="nav-check">●</span></a>
+<a class="nav-link nav-sub" data-page="docs/09_handson/ex02_speckit_spec.html" href="09_handson/ex02_speckit_spec.html"><span class="nav-dot" style="--dot:#fb923c"></span><span>演習5〜8 SpecKitで仕様作成</span><span class="nav-check">●</span></a>
+<a class="nav-link nav-sub" data-page="docs/09_handson/ex03_impl_test.html" href="09_handson/ex03_impl_test.html"><span class="nav-dot" style="--dot:#fb923c"></span><span>演習9〜12 実装とテスト</span><span class="nav-check">●</span></a>
+<a class="nav-link nav-sub" data-page="docs/09_handson/ex04_review_diff.html" href="09_handson/ex04_review_diff.html"><span class="nav-dot" style="--dot:#fb923c"></span><span>演習13〜15 レビューと乖離管理</span><span class="nav-check">●</span></a>
+<a class="nav-link nav-sub" data-page="docs/09_handson/ex05_agent_retro.html" href="09_handson/ex05_agent_retro.html"><span class="nav-dot" style="--dot:#fb923c"></span><span>演習16〜18 Agentと振り返り</span><span class="nav-check">●</span></a>
+<div class="nav-section">仕上げ</div>
+<a class="nav-link" data-page="docs/10_final_assessment.html" href="10_final_assessment.html"><span class="nav-dot" style="--dot:#c084fc"></span><span>第10章 総合理解度確認</span><span class="nav-check">●</span></a>
+<a class="nav-link" data-page="docs/90_completion_checklist.html" href="90_completion_checklist.html"><span class="nav-dot" style="--dot:#c084fc"></span><span>学習到達セルフチェック</span><span class="nav-check">●</span></a>
+<div class="nav-section">巻末資料</div>
+<a class="nav-link" data-page="docs/91_glossary.html" href="91_glossary.html"><span class="nav-dot" style="--dot:#94a3b8"></span><span>用語集</span><span class="nav-check">●</span></a>
+<a class="nav-link" data-page="docs/92_references.html" href="92_references.html"><span class="nav-dot" style="--dot:#94a3b8"></span><span>参考情報</span><span class="nav-check">●</span></a>
+<a class="nav-link" data-page="docs/94_changelog.html" href="94_changelog.html"><span class="nav-dot" style="--dot:#94a3b8"></span><span>変更履歴</span><span class="nav-check">●</span></a>
+<div class="nav-section">テンプレート</div>
+<a class="nav-link" data-page="templates/requirement_template.html" href="../templates/requirement_template.html"><span class="nav-dot" style="--dot:#94a3b8"></span><span>要件整理シート</span><span class="nav-check">●</span></a>
+<a class="nav-link" data-page="templates/test_case_template.html" href="../templates/test_case_template.html"><span class="nav-dot" style="--dot:#94a3b8"></span><span>テストケース表</span><span class="nav-check">●</span></a>
+<a class="nav-link" data-page="templates/ai_review_checklist.html" href="../templates/ai_review_checklist.html"><span class="nav-dot" style="--dot:#94a3b8"></span><span>AI出力レビュー観点</span><span class="nav-check">●</span></a>
+<a class="nav-link" data-page="templates/reflection_template.html" href="../templates/reflection_template.html"><span class="nav-dot" style="--dot:#94a3b8"></span><span>振り返りテンプレート</span><span class="nav-check">●</span></a>
+<div class="nav-section">リポジトリ設定</div>
+<a class="nav-link" data-page="github/agents/test-case-review.agent.html" href="../github/agents/test-case-review.agent.html"><span class="nav-dot" style="--dot:#94a3b8"></span><span>テストケースレビューAgent</span><span class="nav-check">●</span></a>
+<a class="nav-link" data-page="github/pull_request_template.html" href="../github/pull_request_template.html"><span class="nav-dot" style="--dot:#94a3b8"></span><span>PRテンプレート</span><span class="nav-check">●</span></a>
+</nav>
+<main class="page">
+<header class="hero"><span class="badge">第7章</span><h1>SpecKitの基礎と実践</h1><div class="lead"><p>SpecKitを「仕様を中心にAI開発を進めるための仕組み」として理解し、
+Constitution から Converge までの基本フローと、任意の品質強化コマンドを、人の確認を挟みながら進められるようになる。</p>
+<blockquote>
+<p><strong>SpecKitとは</strong>
+GitHubが公開しているオープンソースの仕様駆動開発(SDD)ツールキットです。
+仕様(spec)・計画(plan)・タスク(tasks)をAIと共同で段階的に作成し、
+仕様を「正」として実装まで進める一連のコマンド(<code>/speckit.*</code>)を提供します。
+本章の内容は Spec Kit v1.0.1(2026年8月26日確認)に基づきます。最新情報は<a href="92_references.html">参考情報</a>の公式リポジトリを確認してください。</p>
+</blockquote></div></header><section class="viz-band">
+<p class="viz-title">🗺️ SpecKit v1.0.1の基本フロー＋任意の品質強化(この章の地図)</p>
+<div class="viz-branch">
+<div class="viz-lane"><span class="viz-lane-label">基本フロー</span><div class="viz-flow">
+<span class="vf-item"><span class="vf-ic">📜</span><span>constitution</span><span class="vf-sub">原則</span></span><span class="vf-arrow">→</span>
+<span class="vf-item"><span class="vf-ic">📝</span><span>specify</span><span class="vf-sub">何を・なぜ</span></span><span class="vf-arrow">→</span>
+<span class="vf-item"><span class="vf-ic">📐</span><span>plan</span><span class="vf-sub">技術・設計</span></span><span class="vf-arrow">→</span>
+<span class="vf-item"><span class="vf-ic">🧩</span><span>tasks</span><span class="vf-sub">分解</span></span><span class="vf-arrow">→</span>
+<span class="vf-item"><span class="vf-ic">💻</span><span>implement</span><span class="vf-sub">実装</span></span><span class="vf-arrow">→</span>
+<span class="vf-item"><span class="vf-ic">🔄</span><span>converge</span><span class="vf-sub">仕様へ収束</span></span>
+</div></div>
+<div class="viz-lane viz-lane-optional"><span class="viz-lane-label">任意の品質強化</span><div class="viz-flow">
+<span class="vf-item vf-optional"><span class="vf-ic">❓</span><span>clarify</span><span class="vf-sub">曖昧さを解消</span></span><span class="vf-plus">＋</span>
+<span class="vf-item vf-optional"><span class="vf-ic">☑️</span><span>checklist</span><span class="vf-sub">仕様品質を点検</span></span><span class="vf-plus">＋</span>
+<span class="vf-item vf-optional"><span class="vf-ic">🔎</span><span>analyze</span><span class="vf-sub">成果物間を分析</span></span>
+</div></div>
+</div>
+<p class="viz-note">任意コマンドは直列の必須工程ではありません。ClarifyとChecklistは主に仕様作成後、Analyzeは主にTasks作成後に、必要に応じて実行します。</p></section>
+<nav class="page-chips"><a href="#sec-1">学習目標</a><a href="#sec-2">学習内容</a><a href="#sec-3">具体例</a><a href="#sec-4">実務での利用場面</a><a href="#sec-5">ハンズオン</a><a href="#sec-6">重要ポイント</a><a href="#sec-7">CLI実践とFAQ</a><a href="#sec-8">理解度確認</a></nav>
+<section class="card" id="sec-1"><h2><span class="h-icon">🏁</span>学習目標</h2><ul class="goal-list">
+<li>SpecKitの各ステップの目的・入力・出力を説明できる</li>
+<li>各ステップで「人が確認すること」と「AIに任せること」を区別できる</li>
+<li>SpecKitを使って仕様作成から実装・収束確認までの流れを実行できる</li>
+<li>各ステップのよくある失敗と完了判断基準を説明できる</li>
+</ul></section><section class="card" id="sec-2"><h2><span class="h-icon">📖</span>学習内容</h2><h3>1. SpecKitの全体像</h3>
+<p>SpecKitは「一発のプロンプトでコードを出す」のではなく、
+<strong>多段階の成果物を人が確認しながら育てていく</strong> 流れを型として提供します。</p>
+<div class="callout callout-note"><p class="co-title">ℹ️ 初めて学ぶ方へ</p><p>最初から全コマンドを暗記する必要はありません。まずは <strong>Specify(何を・なぜ) → Plan(どう作るか) → Tasks(作業へ分割) → Implement(実装) → Converge(仕様へ収束)</strong> の基本フローをつかみます。Constitutionはプロジェクト共通原則、Clarify・Checklist・Analyzeは必要に応じて品質を強化するコマンドとして重ねて理解してください。</p></div>
+<pre class="mermaid">
+flowchart TD
+    A[&quot;/speckit.constitution&lt;br&gt;プロジェクト共通ルール&quot;] --&gt; B[&quot;/speckit.specify&lt;br&gt;何を・なぜ作るか&quot;]
+  B --&gt; C[&quot;/speckit.plan&lt;br&gt;技術的な実装方針&quot;]
+  C --&gt; D[&quot;/speckit.tasks&lt;br&gt;実行可能なタスクへ分割&quot;]
+  D --&gt; E[&quot;/speckit.implement&lt;br&gt;タスク単位で実装&quot;]
+  E --&gt; F[&quot;/speckit.converge&lt;br&gt;仕様へ収束&quot;]
+  F -.残作業をtasksへ追加.-&gt; E
+  B -.任意:曖昧さを解消.-&gt; G[&quot;/speckit.clarify&quot;]
+  B -.任意:仕様品質を点検.-&gt; H[&quot;/speckit.checklist&quot;]
+  D -.任意:成果物間を分析.-&gt; I[&quot;/speckit.analyze&quot;]
+</pre>
+<div class="callout callout-note"><p class="co-title">ℹ️ セットアップ(概要)</p><p>Specify CLI をインストールし、プロジェクトを初期化すると、<code>/speckit.*</code> コマンドがAIエージェント(GitHub Copilot等)で使えるようになります。</p>
+<div class="code-block"><div class="code-head"><span>bash</span><button class="code-copy" type="button">コピー</button></div><pre><code>uv tool install specify-cli --from git+https://github.com/github/spec-kit.git@v1.0.1
+specify init my-project --integration copilot</code></pre></div>
+<p>前提:Python 3.11+、uv、Git。詳細手順は<a href="93_setup_guide.html">環境セットアップ</a>を参照してください。</p>
+</div>
+<h3>2. 各ステップの詳細</h3>
+<p>各ステップは同じ形式で整理しています。<strong>「👤 人が必ず確認」と「⚠️ よくある失敗」を最優先で読んでください。</strong> Spec Kit v1.0.1ではConstitution・Specify・Plan・Tasks・Implement・Convergeが基本コマンド、Clarify・Checklist・Analyzeが任意の品質強化コマンドです。</p>
+<h4>2.1 <code>/speckit.constitution</code> — プロジェクト共通ルール</h4>
+<p><strong>目的</strong>:プロジェクト全体で守る原則(品質基準・テスト方針・禁止事項)を定義する。<strong>以降のすべてのステップの判断基準</strong>になる。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th scope="col">観点</th>
+<th scope="col">内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>📥 入力 → 📤 出力</td>
+<td>チームの開発標準・組織ルール・制約 → constitutionファイル(憲法)</td>
+</tr>
+<tr>
+<td>👤 人が必ず確認</td>
+<td>原則が組織ルールと矛盾しないか。<strong>迷ったとき判断が決まる具体性があるか</strong></td>
+</tr>
+<tr>
+<td>🤖 AIに任せる</td>
+<td>原則の文書化・構成の整理</td>
+</tr>
+<tr>
+<td>⚠️ よくある失敗</td>
+<td>「良いコードを書く」だけの<strong>空虚な憲法</strong>(判断基準として機能しない)</td>
+</tr>
+<tr>
+<td>✅ 完了の基準</td>
+<td>「新規ライブラリ追加は承認必須」「カバレッジ80%以上」のように<strong>判断が決まる</strong>具体性がある</td>
+</tr>
+</tbody>
+</table></div>
+<h4>2.2 <code>/speckit.specify</code> — 仕様作成</h4>
+<p><strong>目的</strong>:技術ではなく<strong>「何を作るか」「なぜ作るか」</strong>を整理する。このspecが以降のすべての「正」になる。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th scope="col">観点</th>
+<th scope="col">内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>📥 入力 → 📤 出力</td>
+<td>要件(利用者・目的・実現したい業務) → specファイル(ユーザーストーリー、機能要件、受け入れ条件)</td>
+</tr>
+<tr>
+<td>👤 人が必ず確認</td>
+<td>要件の過不足、業務として正しいか、<strong>受け入れ条件がテスト可能か</strong></td>
+</tr>
+<tr>
+<td>🤖 AIに任せる</td>
+<td>要件の構造化、ユーザーストーリー・受け入れ条件のドラフト</td>
+</tr>
+<tr>
+<td>⚠️ よくある失敗</td>
+<td><strong>技術の話(DB・フレームワーク)を書いてしまう</strong>。HowはPlanの仕事</td>
+</tr>
+<tr>
+<td>✅ 完了の基準</td>
+<td>利用者・目的・機能・受け入れ条件が書かれ、実装技術に依存した記述がない</td>
+</tr>
+</tbody>
+</table></div>
+<h4>2.3 <code>/speckit.clarify</code> — 曖昧さの解消</h4>
+<p><strong>目的</strong>:仕様の曖昧な箇所を<strong>実装前に</strong>解消する。曖昧なままplanへ進むと、AIが技術計画の中で勝手に仕様を「決めて」しまう(公式はplan前の実行を推奨)。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th scope="col">観点</th>
+<th scope="col">内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>📥 入力 → 📤 出力</td>
+<td>spec → 更新されたspec(曖昧箇所が確定値に置き換わる)</td>
+</tr>
+<tr>
+<td>👤 人が必ず確認</td>
+<td><strong>すべての質問に人が回答する</strong>。業務判断は有識者・発注者に確認</td>
+</tr>
+<tr>
+<td>🤖 AIに任せる</td>
+<td>曖昧箇所の検出、質問の生成、回答の仕様への反映</td>
+</tr>
+<tr>
+<td>⚠️ よくある失敗</td>
+<td>AIの質問に<strong>「いい感じにして」と答える</strong>(=AIに決めさせる=曖昧さの先送り)</td>
+</tr>
+<tr>
+<td>✅ 完了の基準</td>
+<td>未回答の質問ゼロ。「後で決める」項目には期限と決定者が明記されている</td>
+</tr>
+</tbody>
+</table></div>
+<h4>2.4 <code>/speckit.plan</code> — 実装計画</h4>
+<p><strong>目的</strong>:確定した仕様を<strong>どの技術で・どんな構成で</strong>実現するかを整理する。planがタスク分割の元になる。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th scope="col">観点</th>
+<th scope="col">内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>📥 入力 → 📤 出力</td>
+<td>spec+constitution+技術制約 → planファイル(技術構成、データモデル、実装アプローチ)</td>
+</tr>
+<tr>
+<td>👤 人が必ず確認</td>
+<td><strong>技術選定が制約・チームスキルに合うか</strong>、constitutionに違反していないか</td>
+</tr>
+<tr>
+<td>🤖 AIに任せる</td>
+<td>計画のドラフト、構成案の比較材料の提示</td>
+</tr>
+<tr>
+<td>⚠️ よくある失敗</td>
+<td>AIが提案した技術をそのまま採用(<strong>チームが保守できない技術が混入</strong>)</td>
+</tr>
+<tr>
+<td>✅ 完了の基準</td>
+<td>仕様の全項目が計画でカバーされ、使用技術・構成が明記され、<strong>人が承認済み</strong></td>
+</tr>
+</tbody>
+</table></div>
+<h4>2.5 <code>/speckit.checklist</code> — 品質チェックリスト</h4>
+<p><strong>目的</strong>:仕様・計画の品質(完全性・明確さ・一貫性)を確認する。<strong>「仕様の単体テスト」</strong>に相当する。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th scope="col">観点</th>
+<th scope="col">内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>📥 入力 → 📤 出力</td>
+<td>spec+plan → チェックリスト</td>
+</tr>
+<tr>
+<td>👤 人が必ず確認</td>
+<td>チェック項目自体の妥当性と、<strong>各項目の合否を1つずつ</strong></td>
+</tr>
+<tr>
+<td>🤖 AIに任せる</td>
+<td>チェックリストの生成、機械的に判定できる項目の一次チェック</td>
+</tr>
+<tr>
+<td>⚠️ よくある失敗</td>
+<td><strong>生成しただけで満足し、実際に確認しない</strong></td>
+</tr>
+<tr>
+<td>✅ 完了の基準</td>
+<td>全項目確認済みで、NG項目の仕様修正が完了している</td>
+</tr>
+</tbody>
+</table></div>
+<h4>2.6 <code>/speckit.tasks</code> — タスク分割</h4>
+<p><strong>目的</strong>:計画を、<strong>AIが1回で実行可能な大きさ</strong>のタスクへ分割する。implementはこのリストに沿って進む。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th scope="col">観点</th>
+<th scope="col">内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>📥 入力 → 📤 出力</td>
+<td>plan(+spec) → tasksファイル(順序付きタスクリスト)</td>
+</tr>
+<tr>
+<td>👤 人が必ず確認</td>
+<td><strong>1タスク=人がレビューしきれる大きさか</strong>、依存関係と順序、テストタスクの有無</td>
+</tr>
+<tr>
+<td>🤖 AIに任せる</td>
+<td>タスクへの分解、依存関係の整理</td>
+</tr>
+<tr>
+<td>⚠️ よくある失敗</td>
+<td>巨大タスク(「バックエンド一式を実装」)が残る/<strong>テストタスクがない</strong></td>
+</tr>
+<tr>
+<td>✅ 完了の基準</td>
+<td>各タスクが独立して完了確認でき、全タスクの合計が仕様全体をカバーしている</td>
+</tr>
+</tbody>
+</table></div>
+<h4>2.7 <code>/speckit.analyze</code> — 整合性分析</h4>
+<p><strong>目的</strong>:spec・plan・tasksの間の<strong>矛盾・漏れ・重複を実装前に検出</strong>する。ここが実装前の最後の関門(公式はtasks後・implement前を推奨)。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th scope="col">観点</th>
+<th scope="col">内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>📥 入力 → 📤 出力</td>
+<td>spec+plan+tasks → 分析レポート(矛盾点、カバレッジの漏れ)</td>
+</tr>
+<tr>
+<td>👤 人が必ず確認</td>
+<td>指摘の妥当性、<strong>修正先の判断(spec/plan/tasksのどれを直すか)</strong></td>
+</tr>
+<tr>
+<td>🤖 AIに任せる</td>
+<td>矛盾・漏れの検出</td>
+</tr>
+<tr>
+<td>⚠️ よくある失敗</td>
+<td>レポートを読まずimplementへ進む/<strong>「実装中に直せばいい」と先送り</strong>する</td>
+</tr>
+<tr>
+<td>✅ 完了の基準</td>
+<td>重大な矛盾・漏れがゼロ。軽微な指摘は対応方針が決まっている</td>
+</tr>
+</tbody>
+</table></div>
+<h4>2.8 <code>/speckit.implement</code> — 実装</h4>
+<p><strong>目的</strong>:タスクリストに沿って実装を進める。<strong>一度にすべて実装させず、タスク単位で進めて都度確認する。</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th scope="col">観点</th>
+<th scope="col">内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>📥 入力 → 📤 出力</td>
+<td>tasks+plan+spec+constitution → ソースコード、テストコード</td>
+</tr>
+<tr>
+<td>👤 人が必ず確認</td>
+<td><strong>タスクごとの差分レビュー</strong>、テスト結果、仕様との整合</td>
+</tr>
+<tr>
+<td>🤖 AIに任せる</td>
+<td>タスク単位のコード生成、テスト実行</td>
+</tr>
+<tr>
+<td>⚠️ よくある失敗</td>
+<td><strong>全タスク一括実行で差分が巨大化</strong>しレビュー不能になる/テスト失敗を放置して次へ進む</td>
+</tr>
+<tr>
+<td>✅ 完了の基準</td>
+<td>全タスク完了、全テスト成功、差分レビュー済み</td>
+</tr>
+</tbody>
+</table></div>
+<h4>2.9 <code>/speckit.converge</code> — 仕様への収束</h4>
+<p><strong>目的</strong>:実装をspec・plan・tasksと照合し、残作業をtasksへ追加する。ConvergedになるまでImplementとConvergeを繰り返す。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th scope="col">観点</th>
+<th scope="col">内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>📥 入力 → 📤 出力</td>
+<td>spec+plan+tasks+実装一式+テスト結果 → 収束判定、tasksへ追加された残作業</td>
+</tr>
+<tr>
+<td>👤 人が必ず確認</td>
+<td>受け入れ条件の充足、<strong>過剰実装の有無</strong>、ドキュメントの最新化</td>
+</tr>
+<tr>
+<td>🤖 AIに任せる</td>
+<td>仕様・計画・タスクと実装の差分洗い出し、残作業のtasksへの追加</td>
+</tr>
+<tr>
+<td>⚠️ よくある失敗</td>
+<td><strong>「動いたから完了」にしてConvergeを省略</strong>し、仕様との乖離や残作業を見落とす</td>
+</tr>
+<tr>
+<td>✅ 完了の基準</td>
+<td>Convergedと判定され、受け入れ条件が満たされ、<strong>仕様と実装が一致した状態</strong>で保存されている</td>
+</tr>
+</tbody>
+</table></div>
+<h3>3. 全ステップ共通の原則</h3>
+<ol>
+<li><strong>各ステップで人が内容を確認してから次へ進む</strong>(SpecKitは自動運転装置ではない)</li>
+<li>成果物(constitution/spec/plan/tasks)はGitで管理し、変更履歴を残す</li>
+<li>後工程で問題を見つけたら、該当する前工程の成果物へ戻って直す</li>
+<li>AIの生成物は常に「ドラフト」。承認するのは人</li>
+</ol></section><section class="card" id="sec-3"><h2><span class="h-icon">💡</span>具体例</h2><p>備品管理システムの「貸出機能」でのSpecKit利用イメージ:</p>
+<div class="code-block"><div class="code-head"><span>text</span><button class="code-copy" type="button">コピー</button></div><pre><code>/speckit.constitution 品質原則:テスト必須(正常系・異常系・境界値)、
+新規ライブラリ追加は承認必須、機密情報のハードコード禁止
+
+/speckit.specify 社員が備品を借りられる機能。総務部が貸出状況を
+把握できるようにしたい。貸出中の備品は借りられない。履歴を残す。
+
+/speckit.clarify
+→ AI:「1人あたりの貸出上限はありますか?」→ 人:「5件まで」
+→ AI:「貸出期限はありますか?」→ 人:「今回は期限なし。将来対応」
+
+/speckit.plan 言語はPython、FastAPI、SQLite。既存のitemsテーブルを使用。
+
+/speckit.checklist → 生成された観点で仕様を点検(「上限5件の境界動作が明記されているか」等)
+
+/speckit.tasks → T-01 モデル作成 / T-02 貸出中判定 / T-03 上限チェック /
+T-04 API実装 / T-05 異常系テスト …
+
+/speckit.analyze → 「spec の FR-4(履歴記録)に対応するタスクがありません」
+→ 人が確認し、T-06 履歴記録タスクを追加
+
+/speckit.implement → タスク単位で実装し、都度テスト・差分確認
+
+/speckit.converge → spec・plan・tasksと実装を照合し、残作業があればtasksへ追加
+→ Convergedになるまでimplementとconvergeを繰り返す
+</code></pre></div></section><section class="card" id="sec-4"><h2><span class="h-icon">🏢</span>実務での利用場面</h2><ul>
+<li>新機能開発の立ち上げ時に、いきなり実装せずspecify→clarifyで仕様を固めてから着手する</li>
+<li>「仕様がない既存改修」でも、変更部分だけの小さなspecを書いてから進めると、AIへの指示とレビュー基準が明確になる</li>
+<li>チーム開発では、constitution にチームのルールを集約し、メンバー全員のAIが同じ原則に従うようにする</li>
+</ul></section><section class="card" id="sec-5"><h2><span class="h-icon">🛠️</span>ハンズオン</h2><p>第9章の演習5〜8で、備品管理システムを題材にSpecKitの一連の流れを実際に体験します。
+ここでは準備として以下を行ってください。</p>
+<ol class="steps">
+<li><a href="93_setup_guide.html">環境セットアップ</a>に従い、Specify CLI をインストールして練習用プロジェクトを初期化する</li>
+<li><code>/speckit.constitution</code> で、この研修用の憲法(テスト必須・ライブラリ追加承認制・機密情報禁止など5項目以上)を作成する</li>
+<li>生成された constitution を読み、曖昧な原則を1つ以上、具体的な基準に書き直す</li>
+</ol>
+<p>完了条件:constitution がGitにcommitされ、各原則を自分の言葉で説明できる。</p></section><section class="card" id="sec-6"><h2><span class="h-icon">⭐</span>重要ポイント</h2><ul class="key-list">
+<li>SpecKitの基本フローはConstitution→Specify→Plan→Tasks→Implement→Converge。Clarify・Checklist・Analyzeは必要に応じて品質を強化する</li>
+<li>Specifyでは技術を書かない(What/Why)。技術はPlanで(How)</li>
+<li>Clarifyの質問に答えるのは人。AIに決めさせたら曖昧さの先送り</li>
+<li>必要に応じてAnalyzeで矛盾を潰してから実装へ進む。Implement後はConvergeで仕様との一致を確認する</li>
+<li>各ステップの成果物を人が確認・承認してから次へ進む</li>
+</ul></section><section class="card" id="sec-7"><h2><span class="h-icon">📄</span>CLI実践とFAQ</h2><h3>CLIコマンド実行結果例</h3><p>実際の画面ではおおよそ次のような流れになります(出力は環境により異なります)。</p><div class="code-block"><div class="code-head"><span>text</span><button class="code-copy" type="button">コピー</button></div><pre><code>$ uv tool install specify-cli
+Installed specify-cli
+
+$ specify init loan-app --integration copilot
+Initializing project 'loan-app'...
+Created .github/prompts/speckit.constitution.prompt.md
+Created .github/prompts/speckit.specify.prompt.md
+Created .github/prompts/speckit.clarify.prompt.md
+... (以下 plan/tasks/implement/converge と任意の clarify/checklist/analyze も生成)
+Done. Open the folder in VS Code and run /speckit.constitution in Copilot Chat.
+</code></pre></div><p>VS Codeでプロジェクトフォルダを開き、Copilot Chatの入力欄で <code>/speckit.constitution</code> のように入力すると、候補として表示され実行できます。実行後は <code>.specify/</code> 配下にconstitution・spec・plan等のファイルが作成され、Chatにも要約が返ります。</p><h3>よくあるエラーと対処(FAQ)</h3><div class="table-wrap"><table><thead><tr><th>症状</th><th>原因</th><th>対処</th></tr></thead><tbody><tr><td><code>uv: command not found</code></td><td>uv(パッケージ実行ツール)が未インストール</td><td><a href="93_setup_guide.html">環境セットアップ</a>の手順でuvを先にインストールする</td></tr><tr><td>「有効なCopilot連携が見つかりません」</td><td><code>--integration copilot</code> の指定漏れ、またはCopilot拡張機能が未導入・無効</td><td>拡張機能を有効化してから、<code>--integration copilot</code> を付けて再初期化する</td></tr><tr><td><code>/speckit.specify</code> が入力候補に出ない</td><td>プロジェクトのルートフォルダ以外をワークスペースとして開いている</td><td>初期化したフォルダ自体をVS Codeで開き直す(ウィンドウの再読み込みも有効)</td></tr><tr><td>生成されたspecが期待と大きく違う</td><td>最初の指示が曖昧すぎた</td><td>clarifyの質問に具体的に回答する、またはspecifyへ渡す説明を詳しく書き直す</td></tr></tbody></table></div><h3>普通のCopilot Chatとの違い</h3><p>通常のChatは1回の会話の中でコードや説明を得るのに向きますが、会話が終わると文脈は失われ、決定事項は会話ログの中に埋もれます。SpecKitは、spec・plan・tasksという<strong>Gitで管理できるファイル</strong>として成果物を残すため、チーム全員が同じ「正」を参照でき、後から経緯も追えます。「思いつきで一気に作る」チャットに対し、SpecKitは「決めたことを文書に残しながら段階的に進める」ための型です。</p><h3>通しハンズオンの流れ(要約)</h3><p>第9章の演習5〜8では、備品管理システムの1機能を題材に、演習1〜4で整理した要件と第7章で作成したconstitutionを基に、specify→clarify→plan→tasksの流れを実行します。AnalyzeとImplementは後続の演習で扱います。</p><div class="callout callout-tip"><p class="co-title">💡 ヒント</p><p>エラーが出たら、まず「どのステップの、何のコマンドで」起きたかを特定してから対処します。焦って別のコマンドを試すと、原因の切り分けが難しくなります。</p></div></section><section class="card" id="sec-8"><h2><span class="h-icon">📝</span>理解度確認</h2><div class="callout callout-note"><p class="co-title">📝 取り組み方</p><p>選択式は選択肢をクリックすると正誤判定、穴埋め式は単語チップを順にクリックして空欄を埋めます。最後に「解答と解説を見る」で理解を深めてください。</p></div><article class="q-card"><div class="q-head"><span class="q-num">問1</span><span class="q-tag">穴埋め式</span></div><div class="q-text"><p>Specifyのステップで「DBはPostgreSQLを使い、REST APIで実装する」と書いた。何が問題か。</p></div><div class="cloze"><p class="cloze-cap">🧩 穴埋めで要点チェック — 単語をクリックして空欄をすべて埋め、「答え合わせ」で判定(入れた語は空欄クリックで戻せます)</p><p class="cloze-text">Specifyは<span class="blank" data-a="何を・なぜ">?</span>作るかを定義するステップ。DBやAPIなどの<span class="blank" data-a="技術選定">?</span>は<span class="blank" data-a="Plan">?</span>の役割。</p><div class="word-bank"><button type="button" class="chip">Plan</button><button type="button" class="chip">誰が・いつ</button><button type="button" class="chip">何を・なぜ</button><button type="button" class="chip">技術選定</button><button type="button" class="chip">Tasks</button></div><div class="cloze-actions"><button type="button" class="cloze-check" disabled>答え合わせ</button><span class="cloze-result"></span></div></div><details class="q-answer"><summary>解答と解説を見る</summary><div class="q-answer-body"><p class="a-head">解答例:</p><p>Specifyは「何を・なぜ作るか」を定義するステップであり、技術選定(How)はPlanの役割です。仕様に技術を書き込むと、技術の変更が仕様の変更に波及し、また業務要件の確認(発注者レビュー)に不要な情報が混ざります。</p></div></details></article><article class="q-card" data-correct="C"><div class="q-head"><span class="q-num">問2</span><span class="q-tag">選択肢をクリック</span></div><div class="q-text"><p>Clarifyで、AIから「削除された備品の貸出履歴はどう扱いますか?」と質問された。適切な対応はどれか。</p></div><div class="q-choices"><button class="q-choice" type="button" data-key="A"><span class="q-key">A</span><span>AIに「一般的な方法で」と回答してそのまま進める</span></button><button class="q-choice" type="button" data-key="B"><span class="q-key">B</span><span>実装時に考えることにして、この質問への回答を後回しにする</span></button><button class="q-choice" type="button" data-key="C"><span class="q-key">C</span><span>業務担当者や指導者に確認し、決定内容をspecへ反映する</span></button></div><p class="q-feedback"></p><details class="q-answer"><summary>解答と解説を見る</summary><div class="q-answer-body"><p class="a-head">解答:C</p><p>Clarifyの質問は「業務上の決定事項」を問うものが多く、決定は人の役割です。AIに委ねると推測で仕様が決まり、後で発注者との認識齟齬になります。</p></div></details></article><article class="q-card"><div class="q-head"><span class="q-num">問3</span><span class="q-tag">穴埋め式</span></div><div class="q-text"><p>Analyzeの実行タイミングとして公式が推奨するのはどこか。また、そこで行う目的は何か。</p></div><div class="cloze"><p class="cloze-cap">🧩 穴埋めで要点チェック — 単語をクリックして空欄をすべて埋め、「答え合わせ」で判定(入れた語は空欄クリックで戻せます)</p><p class="cloze-text">Analyzeは<span class="blank" data-a="tasksの後、implementの前">?</span>に実行し、spec・plan・tasks間の<span class="blank" data-a="矛盾・漏れ">?</span>を実装前に検出する。</p><div class="word-bank"><button type="button" class="chip">constitutionの前</button><button type="button" class="chip">矛盾・漏れ</button><button type="button" class="chip">コスト</button><button type="button" class="chip">tasksの後、implementの前</button></div><div class="cloze-actions"><button type="button" class="cloze-check" disabled>答え合わせ</button><span class="cloze-result"></span></div></div><details class="q-answer"><summary>解答と解説を見る</summary><div class="q-answer-body"><p class="a-head">解答:tasksの後、implementの前。</p><p>spec・plan・tasksの3つの成果物間の矛盾・漏れ(仕様にあるのにタスクがない等)を、実装開始前の最後の関門として検出することが目的です。実装後に見つかると手戻りが大きくなります。</p></div></details></article><article class="q-card"><div class="q-head"><span class="q-num">問4</span><span class="q-tag">穴埋め式</span></div><div class="q-text"><p>Implementで全タスクを一括実行したところ、2,000行の差分が生成された。この進め方の問題点と、正しい進め方を述べよ。</p></div><div class="cloze"><p class="cloze-cap">🧩 穴埋めで要点チェック — 単語をクリックして空欄をすべて埋め、「答え合わせ」で判定(入れた語は空欄クリックで戻せます)</p><p class="cloze-text">2,000行の差分は人が<span class="blank" data-a="レビューしきれない">?</span>。<span class="blank" data-a="タスク単位">?</span>で実装させ、差分確認・テスト・<span class="blank" data-a="commit">?</span>を積み重ねる。</p><div class="word-bank"><button type="button" class="chip">タスク単位</button><button type="button" class="chip">commit</button><button type="button" class="chip">章単位</button><button type="button" class="chip">高速処理できる</button><button type="button" class="chip">レビューしきれない</button></div><div class="cloze-actions"><button type="button" class="cloze-check" disabled>答え合わせ</button><span class="cloze-result"></span></div></div><details class="q-answer"><summary>解答と解説を見る</summary><div class="q-answer-body"><p class="a-head">解答例:</p><p>問題点:2,000行の差分は人がレビューしきれず、誤り・過剰実装・範囲外変更が混ざっても発見できない。テスト失敗時の原因切り分けも困難になる。
+正しい進め方:タスク単位で実装させ、タスクごとに差分レビュー・テスト実行・commitを行い、確認済みの状態を積み重ねる。</p></div></details></article><article class="q-card"><div class="q-head"><span class="q-num">問5</span><span class="q-tag">穴埋め式</span></div><div class="q-text"><p>Constitutionに「良いコードを書くこと」という原則だけが書かれている。この憲法の問題点を説明せよ。</p></div><div class="cloze"><p class="cloze-cap">🧩 穴埋めで要点チェック — 単語をクリックして空欄をすべて埋め、「答え合わせ」で判定(入れた語は空欄クリックで戻せます)</p><p class="cloze-text">「良いコード」では人・AIにより<span class="blank" data-a="解釈">?</span>が分かれる。憲法には「カバレッジ80%以上」のように<span class="blank" data-a="判断が決まる具体性">?</span>が必要。</p><div class="word-bank"><button type="button" class="chip">抽象性</button><button type="button" class="chip">判断が決まる具体性</button><button type="button" class="chip">解釈</button><button type="button" class="chip">費用</button></div><div class="cloze-actions"><button type="button" class="cloze-check" disabled>答え合わせ</button><span class="cloze-result"></span></div></div><details class="q-answer"><summary>解答と解説を見る</summary><div class="q-answer-body"><p class="a-head">解答例:</p><p>「良いコード」の基準が人・AIによって解釈が異なるため、判断基準として機能しません。「テストカバレッジ80%以上」「新規ライブラリ追加は承認必須」「関数は50行以内」のように、迷ったときに判断が決まる具体性が必要です。</p></div></details></article><article class="q-card" data-correct="A"><div class="q-head"><span class="q-num">問6</span><span class="q-tag">選択肢をクリック</span></div><div class="q-text"><p>analyzeで「specのFR-5に対応するタスクがない」と指摘された。しかしFR-5は直前の打合せで「今回のリリースでは不要」と決定済みだった。正しい対応はどれか。</p></div><div class="q-choices"><button class="q-choice" type="button" data-key="A"><span class="q-key">A</span><span>specからFR-5を削除(または対象外へ移動)し、決定の記録を残して再度analyzeで確認する</span></button><button class="q-choice" type="button" data-key="B"><span class="q-key">B</span><span>指摘のとおり、そのままFR-5のタスクを追加する</span></button><button class="q-choice" type="button" data-key="C"><span class="q-key">C</span><span>決定済みだからと、指摘を無視してimplementへ進む</span></button></div><p class="q-feedback"></p><details class="q-answer"><summary>解答と解説を見る</summary><div class="q-answer-body"><p class="a-head">解答:A</p><p>analyzeの指摘は「specとtasksが食い違っている」という事実を示しています。今回の正は「FR-5不要」という打合せの決定なので、直すべきはspec側です。Bは不要な機能を実装してしまい、Cは「specが正」という前提を崩したまま進むため、以降の工程で同じ矛盾が再発します。成果物間の矛盾は「どれが正か」を決めて正しい側を直すのが原則です。</p></div></details></article><article class="q-card"><div class="q-head"><span class="q-num">問7</span><span class="q-tag">穴埋め式</span></div><div class="q-text"><p>SpecKitを使っていても「仕様と実装の乖離」は起きうる。どのような運用の緩みが乖離を生むか、2つ挙げよ。</p></div><div class="cloze"><p class="cloze-cap">🧩 穴埋めで要点チェック — 単語をクリックして空欄をすべて埋め、「答え合わせ」で判定(入れた語は空欄クリックで戻せます)</p><p class="cloze-text">乖離は、実装中の変更を<span class="blank" data-a="specに反映しない">?</span>、<span class="blank" data-a="実装後の確認">?</span>を省略する、といった運用の緩みで起きる。SpecKitは型を提供するだけで、守るのは<span class="blank" data-a="人">?</span>。</p><div class="word-bank"><button type="button" class="chip">高速化しない</button><button type="button" class="chip">実装後の確認</button><button type="button" class="chip">specに反映しない</button><button type="button" class="chip">人</button><button type="button" class="chip">AI</button></div><div class="cloze-actions"><button type="button" class="cloze-check" disabled>答え合わせ</button><span class="cloze-result"></span></div></div><details class="q-answer"><summary>解答と解説を見る</summary><div class="q-answer-body"><p class="a-head">解答例:</p><ol>
+<li>実装中に発生した変更・決定をspecに反映しない(コードだけ直して進む)</li>
+<li>実装後の確認(受け入れ条件との突き合わせ・乖離チェック)を省略する
+ほかに、clarifyの回答をspecに反映しない、constitutionを更新せず実態と乖離させる、なども原因になります。SpecKitは「仕様を正とする運用」を型にしただけで、型を守るのは人です。</li>
+</ol>
+<blockquote>
+<p><strong>実務で考えてみよう</strong>
+あなたのチームに「暗黙のルール」(命名規則、レビューの習慣、使ってはいけない技術など)はないでしょうか。
+それをconstitutionとして文書化したら、何項目になるか書き出してみてください。</p>
+</blockquote></div></details></article><article class="q-card"><div class="q-head"><span class="q-num">問8</span><span class="q-tag">穴埋め式</span></div><div class="q-text"><p>SpecKitと普通のCopilot Chatとの最大の違いは何か。</p></div><div class="cloze"><p class="cloze-cap">🧩 穴埋めで要点チェック — 単語をクリックして空欄をすべて埋め、「答え合わせ」で判定(入れた語は空欄クリックで戻せます)</p><p class="cloze-text">SpecKitはspec・plan・tasksという<span class="blank" data-a="ファイル">?</span>として成果物が残り、チームで<span class="blank" data-a="共有">?</span>できる。普通のChatは会話が終わるとコンテキストが<span class="blank" data-a="消える">?</span>。</p><div class="word-bank"><button type="button" class="chip">ファイル</button><button type="button" class="chip">共有</button><button type="button" class="chip">消える</button><button type="button" class="chip">高速化</button><button type="button" class="chip">匿名化</button></div><div class="cloze-actions"><button type="button" class="cloze-check" disabled>答え合わせ</button><span class="cloze-result"></span></div></div><details class="q-answer"><summary>解答と解説を見る</summary><div class="q-answer-body"><p class="a-head">解答例:</p><p>SpecKitはspec・plan・tasksといったGitで管理できるファイルとして成果物が残り、チーム全員が同じ「正」を参照できます。普通のChatは会話が終わるとコンテキストが失われ、決定事項が個人の会話ログの中に埋もれてしまいます。</p></div></details></article><article class="q-card" data-correct="B"><div class="q-head"><span class="q-num">問9</span><span class="q-tag">選択肢をクリック</span></div><div class="q-text"><p><code>specify init</code> 実行時に「有効なCopilot連携が見つかりません」というエラーが出た。最も適切な対処はどれか。</p></div><div class="q-choices"><button class="q-choice" type="button" data-key="A"><span class="q-key">A</span><span>エラーを無視して、そのまま次のステップ(implement)へ進む</span></button><button class="q-choice" type="button" data-key="B"><span class="q-key">B</span><span>Copilot拡張機能が有効かを確認し、--integration copilot を指定して再初期化する</span></button><button class="q-choice" type="button" data-key="C"><span class="q-key">C</span><span>constitutionファイルだけ手動で作成し、エラーを回避する</span></button></div><p class="q-feedback"></p><details class="q-answer"><summary>解答と解説を見る</summary><div class="q-answer-body"><p class="a-head">解答:B</p><p>このエラーはCopilot拡張機能が未導入・無効、または <code>--integration copilot</code> の指定漏れが原因です。エラーを無視しても以降のコマンドが機能しません。原因を特定してから再初期化します。</p></div></details></article></section>
+<div class="pager">
+<a class="prev" href="06_ai_security.html"><span class="label">← 前へ</span>第6章 AI利用時のセキュリティ</a>
+<a class="next" href="08_agent_customization.html"><span class="label">次へ →</span>第8章 Agentカスタマイズ</a>
+</div>
+</main>
+</div>
+<script src="../assets/app.js"></script>
+<script type="module">
+  if (document.querySelector(".mermaid")) {
+    try {
+      const { default: mermaid } = await import("https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs");
+      mermaid.initialize({ startOnLoad: false, securityLevel: "loose", theme: "default" });
+      await mermaid.run({ querySelector: ".mermaid" });
+    } catch (e) { console.warn("Mermaid読み込み失敗(オフライン?):", e); }
+  }
+</script>
+</body>
+</html>

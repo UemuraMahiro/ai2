@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>第5章 主キー・外部キーとJOIN | SQL・データベース研修</title><link rel="stylesheet" href="../assets/style.css"></head>
+<body data-page="docs/04_keys_join.html" data-theme="learn" data-training-root="..">
+<div class="topbar"><button id="navToggle" aria-label="メニュー">☰</button><strong>SQL・データベース研修</strong></div><div class="layout"><nav class="sidebar" id="sidebar" aria-label="研修メニュー"></nav><main class="page">
+<header class="hero"><span class="badge">第5章・設計・運用編</span><h1>主キー・外部キーとJOIN</h1><div class="lead"><p>テーブルを分けて関連づける方法と、複数のテーブルをまたいで検索するJOINを理解する。</p></div></header>
+<nav class="page-chips"><a href="#pk">主キーの役割</a><a href="#fk">外部キーと参照整合性</a><a href="#join-inner">INNER JOIN</a><a href="#join-outer">LEFT/RIGHT JOIN</a><a href="#multi-join">3テーブルのJOIN</a><a href="#check">理解度確認</a></nav>
+
+<section class="card" id="pk"><h2><span class="h-icon">🔑</span>主キーの役割</h2><p><strong>主キー(Primary Key)</strong>は、テーブルの中で1つの行を一意に特定するための値です。第2章で見た<code>id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY</code>がこれにあたります。</p>
+<ul class="key-list"><li>同じ値が2行に存在してはいけない(重複禁止)</li><li>値を空にできない(<code>NOT NULL</code>を兵ねる)</li><li><code>GENERATED ALWAYS AS IDENTITY</code>を付けると、登録のたびに1,2,3...と自動的に採番される</li></ul>
+<pre class="mermaid" role="img" aria-label="図の内容: 主キー列が持ど3つの性質を示す。">graph LR
+    T[tasksテーブル] --> ID[id列]
+    ID --> U1[重複禁止]
+    ID --> U2[NOT NULL]
+    ID --> U3[自動採番: GENERATED ALWAYS AS IDENTITY]</pre><p class="viz-note">図の内容: 主キー列が持ど3つの性質を示す。</p>
+<div class="callout callout-tip"><p class="co-title">💡 意味を持たないIDを使う</p><p>主キーには「タイトル」のような意味のある値ではなく、<code>id</code>のような機械的に採番される値を使うのが基本です。タイトルは後から変わる可能性がありますが、idは変わりません。</p></div></section>
+
+<section class="card" id="fk"><h2><span class="h-icon">🔗</span>外部キーと参照整合性</h2><p>「担当者」を持つタスクを考えます。担当者の情報を<code>tasks</code>テーブルに直接書き込まず、別の<code>assignees</code>テーブルへ分け、idで関連づけます。</p>
+<div class="code-block"><div class="code-head"><span>foreign-key.sql</span><button class="code-copy" type="button">コピー</button></div><pre><code>CREATE TABLE assignees (
+    id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    name VARCHAR(100) NOT NULL
+);
+
+ALTER TABLE tasks
+    ADD COLUMN assignee_id BIGINT REFERENCES assignees(id);</code></pre></div><p><code>assignee_id BIGINT REFERENCES assignees(id)</code>が<strong>外部キー(Foreign Key)</strong>です。「この列の値は、必ずassigneesテーブルのidのどれかと一致する」という制約(参照整合性)を表します。</p>
+<div class="callout callout-warn"><p class="co-title">⚠️ 参照されている行は簡単に消せない</p><p>ある担当者を参照しているタスクが残っている状態で、その担当者を<code>assignees</code>から削除しようとすると、データベースはエラーで拒否します(デフォルトの<code>ON DELETE RESTRICT</code>相当の動作)。先にタスク側の関連を解消するか、<code>ON DELETE</code>で削除時の挙動をあらかじめ設計時に決めておく必要があります。</p></div>
+<p>参照先の行が削除されたときにどう振る舞うかは、外部キー定義に<code>ON DELETE</code>句を付けて指定します。</p>
+<div class="table-wrap"><table><thead><tr><th>ON DELETE の指定</th><th>参照先の行が削除されたときの動作</th></tr></thead><tbody><tr><td>指定なし(既定値)/ <code>RESTRICT</code> / <code>NO ACTION</code></td><td>参照している行が残っている限り、削除自体をエラーで拒否する</td></tr><tr><td><code>CASCADE</code></td><td>参照している行(タスク側)も一緒に削除する</td></tr><tr><td><code>SET NULL</code></td><td>参照している行の外部キー列(<code>assignee_id</code>)を<code>NULL</code>にする</td></tr></tbody></table></div>
+<div class="code-block"><div class="code-head"><span>on-delete.sql</span><button class="code-copy" type="button">コピー</button></div><pre><code>ALTER TABLE tasks
+    ADD COLUMN assignee_id BIGINT REFERENCES assignees(id) ON DELETE SET NULL;</code></pre></div><p>「担当者が退職してもタスク自体は残したい(担当者未設定に戻すだけでよい)」場合は<code>ON DELETE SET NULL</code>を使います。逆に「担当者が消えたら関連するタスクも不要」という場合は<code>ON DELETE CASCADE</code>を使いますが、意図しない大量削除につながりやすいため、業務要件をよく確認してから選びます。</p>
+<pre class="mermaid" role="img" aria-label="図の内容: ON DELETEの指定によって、参照先削除時の挙動が3通りに分かれることを示す。">graph TD
+    A[assigneesから行を削除] --> B{ON DELETEの指定は?}
+    B -->|RESTRICT/既定| C[エラーで拒否]
+    B -->|CASCADE| D[参照しているtasksも削除]
+    B -->|SET NULL| E[tasksのassignee_idをNULLに]</pre><p class="viz-note">図の内容: ON DELETEの指定によって、参照先削除時の挙動が3通りに分かれることを示す。</p></section>
+
+<section class="card" id="join-inner"><h2><span class="h-icon">🧩</span>INNER JOIN</h2><p><code>JOIN</code>(<code>INNER JOIN</code>)は、2つのテーブルを列の一致条件でつなげて1つの結果として取得します。</p>
+<div class="code-block"><div class="code-head"><span>inner-join.sql</span><button class="code-copy" type="button">コピー</button></div><pre><code>SELECT tasks.title, assignees.name
+FROM tasks
+INNER JOIN assignees ON tasks.assignee_id = assignees.id;</code></pre></div><p><code>ON tasks.assignee_id = assignees.id</code>が一致条件です。<code>INNER JOIN</code>は<strong>両方のテーブルに対応する行が存在する場合だけ</strong>結果に含まれます。担当者が未設定(<code>assignee_id</code>が<code>NULL</code>)のタスクは、この結果には出てきません。</p>
+<pre class="mermaid" role="img" aria-label="図の内容: 両テーブルに共通する行だけがINNER JOINの結果に残る。assignee_idがNULLの行は除外される。">graph TD
+    T[tasks: assignee_idあり] -->|一致| M[INNER JOIN結果]
+    A[assignees] -->|一致| M
+    T2[tasks: assignee_idがNULL] -.->|一致しないため除外| M</pre><p class="viz-note">図の内容: 両テーブルに共通する行だけがINNER JOINの結果に残る。assignee_idがNULLの行は除外される。</p></section>
+
+<section class="card" id="join-outer"><h2><span class="h-icon">🌗</span>LEFT JOIN / RIGHT JOIN</h2><p>「担当者が未設定のタスクも含めて、全タスクを一覧にしたい」場合は<code>LEFT JOIN</code>を使います。</p>
+<div class="code-block"><div class="code-head"><span>left-join.sql</span><button class="code-copy" type="button">コピー</button></div><pre><code>SELECT tasks.title, assignees.name
+FROM tasks
+LEFT JOIN assignees ON tasks.assignee_id = assignees.id;</code></pre></div><p><code>LEFT JOIN</code>は「左側(<code>FROM</code>で先に書いた<code>tasks</code>)の行はすべて残し、対応する右側(<code>assignees</code>)の行が無ければ<code>NULL</code>で埋める」という意味です。<code>RIGHT JOIN</code>はその逆で、右側のテーブルをすべて残します。</p>
+<div class="table-wrap"><table><thead><tr><th>JOINの種類</th><th>残る行</th></tr></thead><tbody><tr><td>INNER JOIN</td><td>両方に一致する行だけ</td></tr><tr><td>LEFT JOIN</td><td>左側の全行(右が無ければNULL)</td></tr><tr><td>RIGHT JOIN</td><td>右側の全行(左が無ければNULL)</td></tr></tbody></table></div>
+<pre class="mermaid" role="img" aria-label="図の内容: INNER JOINは一致する行だけを、LEFT JOINは左側の全行を保持する違いを対比。">graph TD
+    subgraph INNER_JOIN[INNER JOIN]
+    I1[一致する行のみ]
+    end
+    subgraph LEFT_JOIN[LEFT JOIN]
+    L1[tasks全行を保持]
+    L2[一致なしはNULLで埋める]
+    end</pre><p class="viz-note">図の内容: INNER JOINは一致する行だけを、LEFT JOINは左側の全行を保持する違いを対比。</p></section>
+
+<section class="card" id="multi-join"><h2><span class="h-icon">🧱</span>3テーブル以上のJOIN</h2><p>タスクにタグを複数付けられるようにする場合、<code>tasks</code>と<code>tags</code>の間に「中間テーブル」を挟みます。</p>
+<div class="code-block"><div class="code-head"><span>many-to-many.sql</span><button class="code-copy" type="button">コピー</button></div><pre><code>CREATE TABLE tags (
+    id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    name VARCHAR(50) NOT NULL
+);
+
+CREATE TABLE task_tags (
+    task_id BIGINT REFERENCES tasks(id),
+    tag_id BIGINT REFERENCES tags(id),
+    PRIMARY KEY (task_id, tag_id)
+);
+
+SELECT tasks.title, tags.name
+FROM tasks
+JOIN task_tags ON tasks.id = task_tags.task_id
+JOIN tags ON task_tags.tag_id = tags.id;</code></pre></div><p><code>task_tags</code>のように、2つのテーブルの主キーの組み合わせを持つテーブルを<strong>中間テーブル(多対多の関連テーブル)</strong>と呼びます。1件のタスクに複数のタグ、1つのタグに複数のタスクという「多対多」の関係は、間にもう1つテーブルを挟むことで表現します。</p>
+<pre class="mermaid" role="img" aria-label="図の内容: task_tags中間テーブルを介して、tasksとtagsが多対多で結ばれていることを示す。">erDiagram
+    TASKS ||--o{ TASK_TAGS : has
+    TAGS ||--o{ TASK_TAGS : has</pre><p class="viz-note">図の内容: task_tags中間テーブルを介して、tasksとtagsが多対多で結ばれていることを示す。</p>
+<div class="callout callout-tip"><p class="co-title">💡 複合主キーはUNIQUE制約も兼ねる</p><p><code>PRIMARY KEY (task_id, tag_id)</code>のように複数の列をまとめて主キーにしたものを<strong>複合主キー(Composite Primary Key)</strong>と呼びます。この2列の組み合わせは自動的にUNIQUE(重複禁止)になるため、「同じタスクに同じタグを2回付ける」ような重複登録は、アプリケーション側でチェックしなくてもデータベースがエラーで拒否してくれます。</p></div></section>
+
+<section class="card" id="check"><h2><span class="h-icon">📝</span>理解度確認</h2>
+<article class="q-card" data-correct="B"><div class="q-head"><span class="q-num">問1</span><span class="q-tag">選択肢をクリック</span></div><div class="q-text"><p>主キーとして意味のある文字列(タイトルなど)を使わない方がよい理由は何か。</p></div><div class="q-choices"><button class="q-choice" type="button" data-key="A"><span class="q-key">A</span><span>文字列は主キーに設定できないから</span></button><button class="q-choice" type="button" data-key="B"><span class="q-key">B</span><span>タイトルなど意味のある値は後から変わる可能性があるから</span></button><button class="q-choice" type="button" data-key="C"><span class="q-key">C</span><span>主キーは常に自動採番でなければならない仕様だから</span></button></div><p class="q-feedback"></p><details class="q-answer"><summary>解答と解説を見る</summary><div class="q-answer-body"><p class="a-head">解答: B</p><p>意味を持つ値は変更される可能性があるため、変わらない機械的なidを主キーにするのが基本です。</p></div></details></article>
+<article class="q-card" data-correct="C"><div class="q-head"><span class="q-num">問2</span><span class="q-tag">選択肢をクリック</span></div><div class="q-text"><p>担当者未設定(NULL)のタスクも含めて全件一覧を取得したい場合に使うJOINはどれか。</p></div><div class="q-choices"><button class="q-choice" type="button" data-key="A"><span class="q-key">A</span><span>INNER JOIN</span></button><button class="q-choice" type="button" data-key="B"><span class="q-key">B</span><span>CROSS JOIN</span></button><button class="q-choice" type="button" data-key="C"><span class="q-key">C</span><span>LEFT JOIN(tasks側を左に)</span></button></div><p class="q-feedback"></p><details class="q-answer"><summary>解答と解説を見る</summary><div class="q-answer-body"><p class="a-head">解答: C</p><p>LEFT JOINは左側のテーブルの行をすべて残すため、対応するassigneesの行が無くても結果に含まれます。</p></div></details></article>
+<article class="q-card" data-correct="A"><div class="q-head"><span class="q-num">問3</span><span class="q-tag">選択肢をクリック</span></div><div class="q-text"><p>1件のタスクに複数のタグ、1つのタグに複数のタスクという関係を表現する方法はどれか。</p></div><div class="q-choices"><button class="q-choice" type="button" data-key="A"><span class="q-key">A</span><span>両者の主キーを持つ中間テーブルを間に挟む</span></button><button class="q-choice" type="button" data-key="B"><span class="q-key">B</span><span>tasksテーブルにtag名の列を1つだけ追加する</span></button><button class="q-choice" type="button" data-key="C"><span class="q-key">C</span><span>tagsテーブルは使わずJOINなしで表現する</span></button></div><p class="q-feedback"></p><details class="q-answer"><summary>解答と解説を見る</summary><div class="q-answer-body"><p class="a-head">解答: A</p><p>多対多の関係は、双方の主キーを持つ中間テーブル(task_tagsなど)を挟んで表現します。</p></div></details></article>
+<article class="q-card" data-correct="C"><div class="q-head"><span class="q-num">問4</span><span class="q-tag">選択肢をクリック</span></div><div class="q-text"><p>「担当者が削除されたら、その担当者を参照しているタスクのassignee_idをNULLに戻したい」場合に指定するものはどれか。</p></div><div class="q-choices"><button class="q-choice" type="button" data-key="A"><span class="q-key">A</span><span>ON DELETE CASCADE</span></button><button class="q-choice" type="button" data-key="B"><span class="q-key">B</span><span>ON DELETE RESTRICT(既定値)</span></button><button class="q-choice" type="button" data-key="C"><span class="q-key">C</span><span>ON DELETE SET NULL</span></button></div><p class="q-feedback"></p><details class="q-answer"><summary>解答と解説を見る</summary><div class="q-answer-body"><p class="a-head">解答: C</p><p>ON DELETE SET NULLは、参照先の行が削除されたときに参照している外部キー列をNULLにします。CASCADEは参照している行ごと削除するため、タスクまで消えてしまいます。</p></div></details></article>
+<article class="q-card" data-correct="B"><div class="q-head"><span class="q-num">問5</span><span class="q-tag">選択肢をクリック</span></div><div class="q-text"><p><code>task_tags</code>テーブルで<code>PRIMARY KEY (task_id, tag_id)</code>と定義する主な目的はどれか。</p></div><div class="q-choices"><button class="q-choice" type="button" data-key="A"><span class="q-key">A</span><span>task_idとtag_idの両方をNULLにできるようにするため</span></button><button class="q-choice" type="button" data-key="B"><span class="q-key">B</span><span>同じタスクに同じタグを重複して登録できないようにするため</span></button><button class="q-choice" type="button" data-key="C"><span class="q-key">C</span><span>JOINの速度を上げるためだけの指定であり、他に意味はない</span></button></div><p class="q-feedback"></p><details class="q-answer"><summary>解答と解説を見る</summary><div class="q-answer-body"><p class="a-head">解答: B</p><p>複合主キーは指定した列の組み合わせにUNIQUE制約を課すため、同じtask_idとtag_idの組が2行登録されることを防げます。</p></div></details></article>
+</section>
+<div class="pager"><a class="prev" href="03_query.html"><span class="label">← 前へ</span>第4章 検索・並び替え・集計</a><a class="next" href="05_normalization.html"><span class="label">次へ →</span>第6章 正規化</a></div>
+</main></div><script src="../assets/training-nav.js"></script><script src="../assets/app.js"></script>
+<script type="module">if(document.querySelector(".mermaid")){try{const{default:mermaid}=await import("https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs");mermaid.initialize({startOnLoad:false,securityLevel:"loose",theme:"default"});await mermaid.run({querySelector:".mermaid"});}catch(e){console.warn("Mermaid load failed",e);}}</script></body></html>

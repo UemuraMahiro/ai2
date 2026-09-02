@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>第1章 学習環境の準備 | グラフDB(Neo4j)研修</title><link rel="stylesheet" href="../assets/style.css"></head>
+<body data-page="docs/00_setup.html" data-theme="start" data-training-root="..">
+<div class="topbar"><button id="navToggle" aria-label="メニュー">☰</button><strong>グラフDB(Neo4j)研修</strong></div><div class="layout"><nav class="sidebar" id="sidebar" aria-label="研修メニュー"></nav><main class="page">
+<header class="hero"><span class="badge">第1章</span><h1>学習環境の準備</h1><div class="lead"><p>Neo4jを実際に動かし、Cypherを打って結果を確認できる環境を用意する。</p></div></header>
+<nav class="page-chips"><a href="#why">なぜ環境構築から</a><a href="#options">環境の選択肢</a><a href="#docker-setup">Dockerで動かす</a><a href="#browser">Neo4j Browserの使い方</a><a href="#rules">注意点</a><a href="#check">理解度確認</a></nav>
+
+<section class="card" id="why"><h2><span class="h-icon">🎯</span>なぜまず環境構築から始めるか</h2><p>グラフデータベースは、ノードとリレーションシップの図を見ながらクエリを書くことで理解が進みます。文章だけで読むより、実際に自分でノードを作り、つないでみる方がずっと早く感覚がつかめます。まずはNeo4jを動かせる環境を用意します。</p>
+<div class="callout callout-note"><p class="co-title">ℹ️ SQL・データベース研修との関係</p><p>本教材は<a href="../../sql-training/index.html">SQL・データベース研修</a>の姉妹教材です。SQL側を先に学んでいると、随所で行う「表(SQL)ならこう、グラフならこう」という対比が理解しやすくなりますが、必須ではありません。</p></div></section>
+
+<section class="card" id="options"><h2><span class="h-icon">🧭</span>Neo4jを試す方法の選択肢</h2><div class="table-wrap"><table><thead><tr><th>方法</th><th>特徴</th><th>向いている場面</th></tr></thead><tbody><tr><td>Neo4j Desktop</td><td>GUIアプリでローカルにデータベースを作成・管理できる</td><td>普段づかいのPCでじっくり学びたい場合</td></tr><tr><td>Docker</td><td>コマンド1つでコンテナとして起動できる。後片付けも簡単</td><td>環境を汚さず、すぐに試したい場合(本教材はこちらを想定)</td></tr><tr><td>Neo4j Aura Free</td><td>クラウド上の無料果でインストール不要</td><td>ローカルに何もインストールしたくない場合</td></tr><tr><td>Neo4j Sandbox</td><td>ブラウザだけで一定時間試せるオンライン環境</td><td>少しだけ触って感触をつかみたい場合</td></tr></tbody></table></div>
+<pre class="mermaid" role="img" aria-label="図の内容: Neo4jを試す4つの方法の選択肢。">graph LR
+    A[Neo4jを試す] --> B[Neo4j Desktop]
+    A --> C[Docker]
+    A --> D[Neo4j Aura Free]
+    A --> E[Neo4j Sandbox]</pre><p class="viz-note">図の内容: Neo4jを試す4つの方法の選択肢。</p></section>
+
+<section class="card" id="docker-setup"><h2><span class="h-icon">🐳</span>Dockerで動かす</h2><div class="callout callout-note"><p class="co-title">ℹ️ 本教材の前提バージョン</p><p>Neo4j 5.xを前提とします。<code>CALL { ... } IN TRANSACTIONS</code>など一部の構文はNeo4j 5.0以降でのみ利用できます(4.x系ではエラーになります)。</p></div><div class="code-block"><div class="code-head"><span>terminal</span><button class="code-copy" type="button">コピー</button></div><pre><code>docker run --publish=7474:7474 --publish=7687:7687 \
+  --env NEO4J_AUTH=neo4j/your_password \
+  neo4j:5</code></pre></div><ul class="key-list"><li><code>7474</code>:Neo4j Browser(管理画面)用のポート</li><li><code>7687</code>:アプリからの接続(Bolt Protocol)用のポート</li><li><code>NEO4J_AUTH=neo4j/your_password</code>:初期ユーザー名<code>neo4j</code>と、任意のパスワードを設定する</li></ul>
+<pre class="mermaid" role="img" aria-label="図の内容: Docker起動時の2つのポートの役割。">graph LR
+    A[docker run] --> B["7474: Browser管理画面"]
+    A --> C["7687: Bolt Protocol(アプリ接続)"]</pre><p class="viz-note">図の内容: Docker起動時の2つのポートの役割。</p>
+<div class="callout callout-warn"><p class="co-title">⚠️ パスワードは自分で決めた値に置き換える</p><p><code>your_password</code>は例です。実際に実行するときは、他人に推測されない自分だけのパスワードに置き換えてください。学習用でも共有PCなどでは特に注意します。</p></div></section>
+
+<section class="card" id="browser"><h2><span class="h-icon">🖥️</span>Neo4j Browserの使い方</h2><ol class="step-list"><li>ブラウザで<code>http://localhost:7474</code>を開く</li><li>「Connect URL」に<code>neo4j://localhost:7687</code>、ユーザー名<code>neo4j</code>、先ほど設定したパスワードを入力して接続する</li><li>画面上部の入力欄にCypher文を入力し、実行(▷ボタンまたはCtrl+Enter)する</li><li>結果はノードとリレーションシップの図、または表形式で表示される</li></ol>
+<pre class="mermaid" role="img" aria-label="図の内容: Neo4j Browserの接続から結果確認までの手順。">graph TD
+    A[localhost:7474を開く] --> B[Connect URLとパスワードで接続]
+    B --> C[Cypher文を入力・実行]
+    C --> D[図または表で結果確認]</pre><p class="viz-note">図の内容: Neo4j Browserの接続から結果確認までの手順。</p>
+<div class="callout callout-tip"><p class="co-title">💡 図表示と表表示を切り替えられる</p><p>Neo4j Browserは結果を「グラフの図」と「表」の両方で確認できます。関係性を把握したいときは図、具体的な値を確認したいときは表に切り替えると分かりやすくなります。</p></div></section>
+
+<section class="card" id="rules"><h2><span class="h-icon">📏</span>注意点</h2><ul class="key-list"><li>学習用データベースに実在する個人情報・機密情報を入れない</li><li>接続用のパスワードをソースコードやリポジトリへ直接書かない</li><li>本番のグラフデータベースへ、練習のつもりでCypherを実行しない</li></ul></section>
+
+<section class="card" id="check"><h2><span class="h-icon">📝</span>理解度確認</h2>
+<article class="q-card" data-correct="B"><div class="q-head"><span class="q-num">問1</span><span class="q-tag">選択肢をクリック</span></div><div class="q-text"><p>Neo4jのDocker起動で<code>7687</code>ポートの役割はどれか。</p></div><div class="q-choices"><button class="q-choice" type="button" data-key="A"><span class="q-key">A</span><span>Neo4j Browser(管理画面)へのアクセス</span></button><button class="q-choice" type="button" data-key="B"><span class="q-key">B</span><span>アプリからの接続(Bolt Protocol)</span></button><button class="q-choice" type="button" data-key="C"><span class="q-key">C</span><span>OSのファイル共有</span></button></div><p class="q-feedback"></p><details class="q-answer"><summary>解答と解説を見る</summary><div class="q-answer-body"><p class="a-head">解答: B</p><p>7687はBolt Protocolという、アプリケーションからNeo4jへ接続するためのポートです。7474はBrowser用です。</p></div></details></article>
+<article class="q-card" data-correct="C"><div class="q-head"><span class="q-num">問2</span><span class="q-tag">選択肢をクリック</span></div><div class="q-text"><p>Neo4j Browserで実行結果を確認する際、関係性を把握したい場合に向く表示はどれか。</p></div><div class="q-choices"><button class="q-choice" type="button" data-key="A"><span class="q-key">A</span><span>テキストログのみ</span></button><button class="q-choice" type="button" data-key="B"><span class="q-key">B</span><span>表形式のみ</span></button><button class="q-choice" type="button" data-key="C"><span class="q-key">C</span><span>ノードとリレーションシップの図</span></button></div><p class="q-feedback"></p><details class="q-answer"><summary>解答と解説を見る</summary><div class="q-answer-body"><p class="a-head">解答: C</p><p>Neo4j Browserは図表示にも対応しており、関係性を視覚的に把握するのに向いています。</p></div></details></article>
+<article class="q-card" data-correct="A"><div class="q-head"><span class="q-num">問3</span><span class="q-tag">選択肢をクリック</span></div><div class="q-text"><p>学習用のNeo4j環境の扱いとして適切なものはどれか。</p></div><div class="q-choices"><button class="q-choice" type="button" data-key="A"><span class="q-key">A</span><span>ダミーデータのみを使い、本番環境とは分離する</span></button><button class="q-choice" type="button" data-key="B"><span class="q-key">B</span><span>本番の顧客データをそのまま入れて練習する</span></button><button class="q-choice" type="button" data-key="C"><span class="q-key">C</span><span>パスワードをソースコードへ直接書き込む</span></button></div><p class="q-feedback"></p><details class="q-answer"><summary>解答と解説を見る</summary><div class="q-answer-body"><p class="a-head">解答: A</p><p>学習環境には実データを入れず、パスワードもコードへ直書きしないようにします。</p></div></details></article>
+</section>
+<div class="pager"><span class="spacer"></span><a class="next" href="01_graph_basics.html"><span class="label">次へ →</span>第2章 グラフDBの基礎</a></div>
+</main></div><script src="../assets/training-nav.js"></script><script src="../assets/app.js"></script>
+<script type="module">if(document.querySelector(".mermaid")){try{const{default:mermaid}=await import("https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs");mermaid.initialize({startOnLoad:false,securityLevel:"loose",theme:"default"});await mermaid.run({querySelector:".mermaid"});}catch(e){console.warn("Mermaid load failed",e);}}</script></body></html>

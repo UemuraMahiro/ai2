@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2-3 実装 | AI開発研修</title>
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body data-page="docs/02_phases/02_3_implementation.html" data-theme="learn">
+<div class="topbar"><button id="navToggle" aria-label="メニュー">☰</button><strong>AI開発研修</strong></div>
+<div class="layout">
+<nav class="sidebar" id="sidebar">
+<a class="site-title" href="../../index.html"><small>NEW ENGINEER TRAINING</small>AI開発研修</a>
+<div class="nav-section">はじめに</div>
+<a class="nav-link" data-page="index.html" href="../../index.html"><span class="nav-dot" style="--dot:#2dd4bf"></span><span>ホーム</span><span class="nav-check">●</span></a>
+<a class="nav-link" data-page="docs/00_overview.html" href="../00_overview.html"><span class="nav-dot" style="--dot:#2dd4bf"></span><span>研修概要</span><span class="nav-check">●</span></a>
+<a class="nav-link" data-page="docs/93_setup_guide.html" href="../93_setup_guide.html"><span class="nav-dot" style="--dot:#2dd4bf"></span><span>環境セットアップ</span><span class="nav-check">●</span></a>
+<div class="nav-section">教材</div>
+<a class="nav-link" data-page="docs/01_project_lifecycle.html" href="../01_project_lifecycle.html"><span class="nav-dot" style="--dot:#60a5fa"></span><span>第1章 プロジェクト開発の全体像</span><span class="nav-check">●</span></a>
+<a class="nav-link" data-page="docs/02_phases/index.html" href="index.html"><span class="nav-dot" style="--dot:#60a5fa"></span><span>第2章 開発工程の詳細</span><span class="nav-check">●</span></a>
+<a class="nav-link nav-sub" data-page="docs/02_phases/02_1_requirements.html" href="02_1_requirements.html"><span class="nav-dot" style="--dot:#60a5fa"></span><span>2-1 要件定義</span><span class="nav-check">●</span></a>
+<a class="nav-link nav-sub" data-page="docs/02_phases/02_2_design.html" href="02_2_design.html"><span class="nav-dot" style="--dot:#60a5fa"></span><span>2-2 設計(基本・詳細)</span><span class="nav-check">●</span></a>
+<a class="nav-link current nav-sub" data-page="docs/02_phases/02_3_implementation.html" href="02_3_implementation.html"><span class="nav-dot" style="--dot:#60a5fa"></span><span>2-3 実装</span><span class="nav-check">●</span></a>
+<a class="nav-link nav-sub" data-page="docs/02_phases/02_4_testing.html" href="02_4_testing.html"><span class="nav-dot" style="--dot:#60a5fa"></span><span>2-4 テストの種類</span><span class="nav-check">●</span></a>
+<a class="nav-link nav-sub" data-page="docs/02_phases/02_5_test_design.html" href="02_5_test_design.html"><span class="nav-dot" style="--dot:#60a5fa"></span><span>2-5 テストケースの作り方</span><span class="nav-check">●</span></a>
+<a class="nav-link nav-sub" data-page="docs/02_phases/02_6_release_maintenance.html" href="02_6_release_maintenance.html"><span class="nav-dot" style="--dot:#60a5fa"></span><span>2-6 リリースと維持管理</span><span class="nav-check">●</span></a>
+<a class="nav-link" data-page="docs/03_methods/index.html" href="../03_methods/index.html"><span class="nav-dot" style="--dot:#60a5fa"></span><span>第3章 開発手法</span><span class="nav-check">●</span></a>
+<a class="nav-link nav-sub" data-page="docs/03_methods/03_1_process_models.html" href="../03_methods/03_1_process_models.html"><span class="nav-dot" style="--dot:#60a5fa"></span><span>3-1 全体の進め方</span><span class="nav-check">●</span></a>
+<a class="nav-link nav-sub" data-page="docs/03_methods/03_2_practices.html" href="../03_methods/03_2_practices.html"><span class="nav-dot" style="--dot:#60a5fa"></span><span>3-2 開発プラクティス</span><span class="nav-check">●</span></a>
+<a class="nav-link nav-sub" data-page="docs/03_methods/03_3_engineering.html" href="../03_methods/03_3_engineering.html"><span class="nav-dot" style="--dot:#60a5fa"></span><span>3-3 支える仕組み</span><span class="nav-check">●</span></a>
+<a class="nav-link" data-page="docs/04_ai_dev_basics.html" href="../04_ai_dev_basics.html"><span class="nav-dot" style="--dot:#60a5fa"></span><span>第4章 AI開発の基本的な考え方</span><span class="nav-check">●</span></a>
+<a class="nav-link" data-page="docs/05_ai_dev_workflow.html" href="../05_ai_dev_workflow.html"><span class="nav-dot" style="--dot:#60a5fa"></span><span>第5章 AIを使った開発の進め方</span><span class="nav-check">●</span></a>
+<a class="nav-link" data-page="docs/06_ai_security.html" href="../06_ai_security.html"><span class="nav-dot" style="--dot:#60a5fa"></span><span>第6章 AI利用時のセキュリティ</span><span class="nav-check">●</span></a>
+<a class="nav-link" data-page="docs/07_speckit.html" href="../07_speckit.html"><span class="nav-dot" style="--dot:#60a5fa"></span><span>第7章 SpecKitの基礎と実践</span><span class="nav-check">●</span></a>
+<a class="nav-link" data-page="docs/08_agent_customization.html" href="../08_agent_customization.html"><span class="nav-dot" style="--dot:#60a5fa"></span><span>第8章 Agentカスタマイズ</span><span class="nav-check">●</span></a>
+<div class="nav-section">第9章 ハンズオン</div>
+<a class="nav-link" data-page="docs/09_handson/index.html" href="../09_handson/index.html"><span class="nav-dot" style="--dot:#fb923c"></span><span>ハンズオン概要</span><span class="nav-check">●</span></a>
+<a class="nav-link nav-sub" data-page="docs/09_handson/ex01_requirements.html" href="../09_handson/ex01_requirements.html"><span class="nav-dot" style="--dot:#fb923c"></span><span>演習1〜4 要件整理</span><span class="nav-check">●</span></a>
+<a class="nav-link nav-sub" data-page="docs/09_handson/ex02_speckit_spec.html" href="../09_handson/ex02_speckit_spec.html"><span class="nav-dot" style="--dot:#fb923c"></span><span>演習5〜8 SpecKitで仕様作成</span><span class="nav-check">●</span></a>
+<a class="nav-link nav-sub" data-page="docs/09_handson/ex03_impl_test.html" href="../09_handson/ex03_impl_test.html"><span class="nav-dot" style="--dot:#fb923c"></span><span>演習9〜12 実装とテスト</span><span class="nav-check">●</span></a>
+<a class="nav-link nav-sub" data-page="docs/09_handson/ex04_review_diff.html" href="../09_handson/ex04_review_diff.html"><span class="nav-dot" style="--dot:#fb923c"></span><span>演習13〜15 レビューと乖離管理</span><span class="nav-check">●</span></a>
+<a class="nav-link nav-sub" data-page="docs/09_handson/ex05_agent_retro.html" href="../09_handson/ex05_agent_retro.html"><span class="nav-dot" style="--dot:#fb923c"></span><span>演習16〜18 Agentと振り返り</span><span class="nav-check">●</span></a>
+<div class="nav-section">仕上げ</div>
+<a class="nav-link" data-page="docs/10_final_assessment.html" href="../10_final_assessment.html"><span class="nav-dot" style="--dot:#c084fc"></span><span>第10章 総合理解度確認</span><span class="nav-check">●</span></a>
+<a class="nav-link" data-page="docs/90_completion_checklist.html" href="../90_completion_checklist.html"><span class="nav-dot" style="--dot:#c084fc"></span><span>学習到達セルフチェック</span><span class="nav-check">●</span></a>
+<div class="nav-section">巻末資料</div>
+<a class="nav-link" data-page="docs/91_glossary.html" href="../91_glossary.html"><span class="nav-dot" style="--dot:#94a3b8"></span><span>用語集</span><span class="nav-check">●</span></a>
+<a class="nav-link" data-page="docs/92_references.html" href="../92_references.html"><span class="nav-dot" style="--dot:#94a3b8"></span><span>参考情報</span><span class="nav-check">●</span></a>
+<a class="nav-link" data-page="docs/94_changelog.html" href="../94_changelog.html"><span class="nav-dot" style="--dot:#94a3b8"></span><span>変更履歴</span><span class="nav-check">●</span></a>
+<div class="nav-section">テンプレート</div>
+<a class="nav-link" data-page="templates/requirement_template.html" href="../../templates/requirement_template.html"><span class="nav-dot" style="--dot:#94a3b8"></span><span>要件整理シート</span><span class="nav-check">●</span></a>
+<a class="nav-link" data-page="templates/test_case_template.html" href="../../templates/test_case_template.html"><span class="nav-dot" style="--dot:#94a3b8"></span><span>テストケース表</span><span class="nav-check">●</span></a>
+<a class="nav-link" data-page="templates/ai_review_checklist.html" href="../../templates/ai_review_checklist.html"><span class="nav-dot" style="--dot:#94a3b8"></span><span>AI出力レビュー観点</span><span class="nav-check">●</span></a>
+<a class="nav-link" data-page="templates/reflection_template.html" href="../../templates/reflection_template.html"><span class="nav-dot" style="--dot:#94a3b8"></span><span>振り返りテンプレート</span><span class="nav-check">●</span></a>
+<div class="nav-section">リポジトリ設定</div>
+<a class="nav-link" data-page="github/agents/test-case-review.agent.html" href="../../github/agents/test-case-review.agent.html"><span class="nav-dot" style="--dot:#94a3b8"></span><span>テストケースレビューAgent</span><span class="nav-check">●</span></a>
+<a class="nav-link" data-page="github/pull_request_template.html" href="../../github/pull_request_template.html"><span class="nav-dot" style="--dot:#94a3b8"></span><span>PRテンプレート</span><span class="nav-check">●</span></a>
+</nav>
+<main class="page">
+<header class="hero"><span class="badge">2-3</span><h1>実装</h1><div class="lead"></div></header><section class="viz-band"><p class="viz-title">🗺️ 実装の基本サイクル</p><div class="viz-flow"><span class="vf-item"><span class="vf-ic">📖</span><span>設計書を読む</span></span><span class="vf-arrow">→</span><span class="vf-item"><span class="vf-ic">💻</span><span>コーディング</span><span class="vf-sub">AI活用可</span></span><span class="vf-arrow">→</span><span class="vf-item"><span class="vf-ic">🔍</span><span>セルフチェック</span><span class="vf-sub">diff確認</span></span><span class="vf-arrow">→</span><span class="vf-item"><span class="vf-ic">👀</span><span>コードレビュー</span></span><span class="vf-arrow">→</span><span class="vf-item"><span class="vf-ic">✅</span><span>マージ</span></span></div><p class="viz-note">AIが書いたコードも提出したら自分の責任。説明できないコードは採用しない。</p></section>
+<nav class="page-chips"><a href="#sec-0">この工程の目的</a><a href="#sec-1">工程の基本情報</a><a href="#sec-2">実装の品質を支える活動</a><a href="#sec-3">貸出機能での例</a><a href="#sec-4">AIと人の役割</a><a href="#sec-5">重要ポイント</a><a href="#sec-6">発展:実践技術</a><a href="#sec-7">理解度確認</a></nav>
+<section class="card" id="sec-0"><h2><span class="h-icon">🎯</span>この工程の目的</h2><p>詳細設計をもとに、<strong>動作するプログラム</strong>を作成する。
+新人が最も長く関わる工程であり、AIの支援を最も受けやすい工程でもあります。</p></section><section class="card" id="sec-1"><h2><span class="h-icon">📄</span>工程の基本情報</h2><div class="table-wrap"><table>
+<thead>
+<tr>
+<th>観点</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>目的</td>
+<td>詳細設計をもとに、動作するプログラムを作成する</td>
+</tr>
+<tr>
+<td>主な実施内容</td>
+<td>コーディング、コードレビュー、静的解析、リファクタリング</td>
+</tr>
+<tr>
+<td>主な担当者</td>
+<td>プログラマ(新人が最も関わる工程)</td>
+</tr>
+<tr>
+<td>成果物</td>
+<td>ソースコード、コードレビュー記録</td>
+</tr>
+<tr>
+<td>次工程へ引き渡す内容</td>
+<td>テスト可能な状態のプログラム</td>
+</tr>
+<tr>
+<td>新人が担当する可能性</td>
+<td>機能の実装、バグ修正、テストコード作成</td>
+</tr>
+</tbody>
+</table></div></section><section class="card" id="sec-2"><h2><span class="h-icon">📄</span>実装の品質を支える活動</h2><div class="table-wrap"><table>
+<thead>
+<tr>
+<th>活動</th>
+<th>内容</th>
+<th>効果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>コーディング規約</td>
+<td>命名・書式・書き方のチームルールに従う</td>
+<td>誰が書いても読めるコードになる</td>
+</tr>
+<tr>
+<td>コードレビュー</td>
+<td>本人以外がPR単位で確認する</td>
+<td>不具合の早期発見、知識共有</td>
+</tr>
+<tr>
+<td>静的解析</td>
+<td>ツールでコードの問題を自動検出</td>
+<td>規約違反・バグの兆候を機械的に検出</td>
+</tr>
+<tr>
+<td>リファクタリング</td>
+<td>動作を変えずに内部構造を改善</td>
+<td>保守性の維持(テストがあることが前提)</td>
+</tr>
+</tbody>
+</table></div></section><section class="card" id="sec-3"><h2><span class="h-icon">📄</span>貸出機能での例</h2><p>詳細設計「<code>LoanService.lend()</code>:①備品存在チェック → ②貸出中チェック → ③貸出レコード登録」に従い、
+<code>LoanService</code> クラスを実装します。実装が設計の手順・エラー仕様と一致していることがレビューの確認点になります。</p></section><section class="card" id="sec-4"><h2><span class="h-icon">📄</span>AIと人の役割</h2><div class="table-wrap"><table>
+<thead>
+<tr>
+<th>AIに任せられる作業</th>
+<th>人が確認・判断すべきこと</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>コードのたたき台生成</td>
+<td>コードが設計・規約に沿っているかの確認</td>
+</tr>
+<tr>
+<td>リファクタリング案の提示</td>
+<td>セキュリティ問題がないかの確認</td>
+</tr>
+<tr>
+<td>既存コードの説明</td>
+<td><strong>AI生成コードのレビューと採用判断</strong></td>
+</tr>
+<tr>
+<td>テストコードの生成補助</td>
+<td>理解できないコードを採用しない判断</td>
+</tr>
+</tbody>
+</table></div>
+<div class="callout callout-warn"><p class="co-title">⚠️ 注意:AIが書いたコードも「自分のコード」</p><p>PRを出した時点で、そのコードの責任は提出者にあります。
+「AIが書いたので分かりません」は通用しません。説明できないコードは採用しないでください。
+AIとの協働の詳細は第4〜5章で扱います。</p>
+</div></section><section class="card" id="sec-5"><h2><span class="h-icon">⭐</span>重要ポイント</h2><ul class="key-list">
+<li>実装のインプットは詳細設計。設計なしの実装は解釈のばらつきを生む</li>
+<li>規約・レビュー・静的解析・リファクタリングが実装品質を支える</li>
+<li>AI生成コードは必ず差分を読み、説明できる状態にしてから採用する</li>
+<li>設計の矛盾に気づいたら勝手に直さず、設計へフィードバックする</li>
+</ul></section><section class="card" id="sec-6"><h2><span class="h-icon">🔍</span>発展:実装の実践技術</h2>
+<h3>1. テスト駆動開発(TDD)の基礎:Red-Green-Refactor</h3>
+<p>実装の進め方には、先にテストコードを書いてから実装する<strong>テスト駆動開発(TDD)</strong>という手法があります。「失敗するテストを書く(Red)→最小限の実装で通す(Green)→コードを整理する(Refactor)」を繰り返します。</p>
+<div class="table-wrap"><table>
+<thead><tr><th>段階</th><th>やること</th><th>目的</th></tr></thead>
+<tbody>
+<tr><td>Red</td><td>まだ実装がない状態で、期待する動きをテストとして書き、失敗させる</td><td>「何ができれば正しいか」を先に明確にする</td></tr>
+<tr><td>Green</td><td>そのテストが通る最小限の実装をする</td><td>過剰な作り込みを避ける</td></tr>
+<tr><td>Refactor</td><td>テストが通る状態を保ったまま、コードを整理する</td><td>保守性を上げる(動作は変えない)</td></tr>
+</tbody>
+</table></div>
+<div class="callout callout-tip"><p class="co-title">💡 ヒント</p><p>AIにコードを生成させる場合も、先にテスト(期待する入出力)を用意しておくと、AIの出力が「動くだけ」で終わらず、意図どおりかを機械的に確認できます。詳しい進め方は第5章のTDDハンズオンで扱います。</p></div>
+<h3>2. コミットとブランチ運用の基本</h3>
+<p>1つのコミット・1つのPRに複数の目的を混ぜないことが、レビューのしやすさと問題発生時の切り分けやすさにつながります。</p>
+<div class="table-wrap"><table>
+<thead><tr><th>やること</th><th>理由</th></tr></thead>
+<tbody>
+<tr><td>1コミット=1つの論理的な変更にまとめる</td><td>後から特定の変更だけを戻す(revert)ことができる</td></tr>
+<tr><td>作業前に最新のブランチを取り込んでから作業する</td><td>他の変更との衝突(コンフリクト)を早期に発見できる</td></tr>
+<tr><td>コミットメッセージに「何を・なぜ」変更したか書く</td><td>後から履歴を読む人(自分を含む)が意図を追える</td></tr>
+</tbody>
+</table></div>
+<h3>3. 実装時に踏みがちなセキュリティの基本的な落とし穴</h3>
+<p>実装段階で作り込まれやすい脆弱性は、設計や仕様のレビューだけでは見つけにくく、コードそのものの確認が必要です。</p>
+<div class="table-wrap"><table>
+<thead><tr><th>落とし穴</th><th>何が起きるか</th><th>基本的な対策</th></tr></thead>
+<tbody>
+<tr><td>ユーザー入力をそのままSQL文に連結する</td><td>SQLインジェクション(不正なデータ操作・漏えい)</td><td>プレースホルダ(パラメータ化クエリ)を使う</td></tr>
+<tr><td>ユーザー入力をそのまま画面に表示する</td><td>クロスサイトスクリプティング(不正なスクリプトの実行)</td><td>出力時に適切にエスケープする</td></tr>
+</tbody>
+</table></div>
+<div class="callout callout-warn"><p class="co-title">⚠️ 注意</p><p>AIが生成したコードにも、上記のような典型的な脆弱性パターンが含まれることがあります。「動く」ことと「安全である」ことは別の観点であり、レビューで両方を確認します(詳細は第6章)。</p></div>
+</section><section class="card" id="sec-7"><h2><span class="h-icon">📝</span>理解度確認</h2><div class="callout callout-note"><p class="co-title">📝 取り組み方</p><p>選択式は選択肢をクリックすると正誤判定、穴埋め式は単語チップを順にクリックして空欄を埋めます。最後に「解答と解説を見る」で理解を深めてください。</p></div><article class="q-card"><div class="q-head"><span class="q-num">問1</span><span class="q-tag">穴埋め式</span></div><div class="q-text"><p>実装中に詳細設計の矛盾に気づいた。どう行動すべきか。</p></div><div class="cloze"><p class="cloze-cap">🧩 穴埋めで要点チェック — 単語をクリックして空欄をすべて埋め、「答え合わせ」で判定(入れた語は空欄クリックで戻せます)</p><p class="cloze-text">実装者(またはAI)は<span class="blank" data-a="設計書">?</span>に従ってコードを書く。設計の矛盾に気づいたら<span class="blank" data-a="勝手に判断せず">?</span>、設計へ<span class="blank" data-a="フィードバック">?</span>する。</p><div class="word-bank"><button type="button" class="chip">フィードバック</button><button type="button" class="chip">会話履歴</button><button type="button" class="chip">設計書</button><button type="button" class="chip">こっそり修正</button><button type="button" class="chip">勝手に判断せず</button></div><div class="cloze-actions"><button type="button" class="cloze-check" disabled>答え合わせ</button><span class="cloze-result"></span></div></div><details class="q-answer"><summary>解答と解説を見る</summary><div class="q-answer-body"><p class="a-head">解答例:</p><p>実装者(またはAI)は設計書に従ってコードを書くのが原則です。矛盾に気づいたら勝手に判断して直すのではなく、設計へフィードバックし、設計側の判断(修正)を経てから実装します。勝手な判断は「設計書と実装の乖離」を生み、後工程の混乱につながります。</p></div></details></article><article class="q-card" data-correct="A"><div class="q-head"><span class="q-num">問2</span><span class="q-tag">選択肢をクリック</span></div><div class="q-text"><p>AIが生成したコードの扱いとして正しいものはどれか。</p></div><div class="q-choices"><button class="q-choice" type="button" data-key="A"><span class="q-key">A</span><span>差分を読み設計と照らして確認してから採用する</span></button><button class="q-choice" type="button" data-key="B"><span class="q-key">B</span><span>動作確認できていれば内容を読まずに採用してよい</span></button><button class="q-choice" type="button" data-key="C"><span class="q-key">C</span><span>テストが通っていればレビューを省略してよい</span></button></div><p class="q-feedback"></p><details class="q-answer"><summary>解答と解説を見る</summary><div class="q-answer-body"><p class="a-head">解答:A</p><p>動作確認・テスト成功は「動くこと」しか保証しません。設計との整合、セキュリティ、保守性、範囲外の変更の有無はコードを読まないと確認できません(詳細は第4章)。</p></div></details></article><article class="q-card" data-correct="C"><div class="q-head"><span class="q-num">問3</span><span class="q-tag">選択肢をクリック</span></div><div class="q-text"><p>AIに貸出機能の実装を依頼したところ、依頼した機能に加えて「ついでに見つけた既存バグの修正」が同じ差分に混在していた。適切な対応はどれか。</p></div><div class="q-choices"><button class="q-choice" type="button" data-key="A"><span class="q-key">A</span><span>どちらも有用なのでまとめて1つのPRにして提出する</span></button><button class="q-choice" type="button" data-key="B"><span class="q-key">B</span><span>バグ修正部分は黙って破棄し報告せず先に進める</span></button><button class="q-choice" type="button" data-key="C"><span class="q-key">C</span><span>バグ修正を差分から分離し、別タスクとして起票し対応する</span></button></div><p class="q-feedback"></p><details class="q-answer"><summary>解答と解説を見る</summary><div class="q-answer-body"><p class="a-head">解答:C</p><p>1つのPRに目的の違う変更を混ぜると、レビューの精度が落ち、問題発生時の切り分け・巻き戻しも難しくなります。また既存バグの修正は影響範囲の確認と回帰テストが別途必要です。Bは発見された問題を隠す行為で、バグは報告・起票してチームで対応を決めます。</p></div></details></article><article class="q-card"><div class="q-head"><span class="q-num">問4</span><span class="q-tag">穴埋め式</span></div><div class="q-text"><p>コードレビューを「動いているからOK」で通す文化の問題点を、AI開発の文脈で説明せよ。</p></div><div class="cloze"><p class="cloze-cap">🧩 穴埋めで要点チェック — 単語をクリックして空欄をすべて埋め、「答え合わせ」で判定(入れた語は空欄クリックで戻せます)</p><p class="cloze-text">「動いているか」しか見ないレビューでは、<span class="blank" data-a="仕様との整合">?</span>や<span class="blank" data-a="範囲外の変更">?</span>を検出できない。AI出力は動くことより<span class="blank" data-a="意図どおりか">?</span>の確認が重要。</p><div class="word-bank"><button type="button" class="chip">意図どおりか</button><button type="button" class="chip">実行速度</button><button type="button" class="chip">行数</button><button type="button" class="chip">範囲外の変更</button><button type="button" class="chip">仕様との整合</button></div><div class="cloze-actions"><button type="button" class="cloze-check" disabled>答え合わせ</button><span class="cloze-result"></span></div></div><details class="q-answer"><summary>解答と解説を見る</summary><div class="q-answer-body"><p class="a-head">解答例:</p><p>「動いているか」しか見ないレビューでは、仕様との整合・範囲外の変更・セキュリティ問題・保守性の問題を検出できません。AIは「もっともらしく動くが意図と違う」コードを量産できるため、人のレビューが最後の防線です。動くことより「意図どおりか」の確認がレビューの本質です。</p>
+<p><strong>次へ:</strong> <a href="02_4_testing.html">2-4 テストの種類</a></p></div></details></article>
+<article class="q-card"><div class="q-head"><span class="q-num">問5</span><span class="q-tag">穴埋め式</span></div><div class="q-text"><p>テスト駆動開発(TDD)の3段階の進め方を説明せよ。</p></div><div class="cloze"><p class="cloze-cap">🧩 穴埋めで要点チェック — 単語をクリックして空欄をすべて埋め、「答え合わせ」で判定(入れた語は空欄クリックで戻せます)</p><p class="cloze-text">TDDではまず失敗するテストを書く<span class="blank" data-a="Red">?</span>、次にそのテストが通る最小限の実装をする<span class="blank" data-a="Green">?</span>、最後に動作を変えずにコードを整理する<span class="blank" data-a="Refactor">?</span>を繰り返す。</p><div class="word-bank"><button type="button" class="chip">Refactor</button><button type="button" class="chip">Red</button><button type="button" class="chip">Green</button><button type="button" class="chip">Deploy</button></div><div class="cloze-actions"><button type="button" class="cloze-check" disabled>答え合わせ</button><span class="cloze-result"></span></div></div><details class="q-answer"><summary>解答と解説を見る</summary><div class="q-answer-body"><p class="a-head">解答例:</p><p>Red(失敗するテストを書く)→Green(テストが通る最小限の実装をする)→Refactor(動作を変えずにコードを整理する)を繰り返します。</p></div></details></article>
+<article class="q-card" data-correct="B"><div class="q-head"><span class="q-num">問6</span><span class="q-tag">選択肢をクリック</span></div><div class="q-text"><p>ユーザー入力を文字列としてそのままSQL文に連結して実行するコードの最大のリスクはどれか。</p></div><div class="q-choices"><button class="q-choice" type="button" data-key="A"><span class="q-key">A</span><span>処理速度がわずかに遅くなる可能性がある</span></button><button class="q-choice" type="button" data-key="B"><span class="q-key">B</span><span>SQLインジェクションで不正なデータ操作をされる恐れがある</span></button><button class="q-choice" type="button" data-key="C"><span class="q-key">C</span><span>コードの行数がわずかに増えてしまう</span></button></div><p class="q-feedback"></p><details class="q-answer"><summary>解答と解説を見る</summary><div class="q-answer-body"><p class="a-head">解答:B</p><p>ユーザー入力をそのままSQL文に連結すると、入力内容次第で意図しないSQLが実行される(SQLインジェクション)危険があります。プレースホルダ(パラメータ化クエリ)を使うことで防げます。AとCは実際には問題の本質ではありません。</p></div></details></article>
+</section>
+<div class="pager">
+<a class="prev" href="02_2_design.html"><span class="label">← 前へ</span>2-2 設計(基本・詳細)</a>
+<a class="next" href="02_4_testing.html"><span class="label">次へ →</span>2-4 テストの種類</a>
+</div>
+</main>
+</div>
+<script src="../../assets/app.js"></script>
+<script type="module">
+  if (document.querySelector(".mermaid")) {
+    try {
+      const { default: mermaid } = await import("https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs");
+      mermaid.initialize({ startOnLoad: false, securityLevel: "loose", theme: "default" });
+      await mermaid.run({ querySelector: ".mermaid" });
+    } catch (e) { console.warn("Mermaid読み込み失敗(オフライン?):", e); }
+  }
+</script>
+</body>
+</html>

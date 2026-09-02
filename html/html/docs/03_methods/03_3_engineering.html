@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3-3 開発を支える仕組み(Git・コードレビュー・CI/CD) | AI開発研修</title>
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body data-page="docs/03_methods/03_3_engineering.html" data-theme="learn">
+<div class="topbar"><button id="navToggle" aria-label="メニュー">☰</button><strong>AI開発研修</strong></div>
+<div class="layout">
+<nav class="sidebar" id="sidebar">
+<a class="site-title" href="../../index.html"><small>NEW ENGINEER TRAINING</small>AI開発研修</a>
+<div class="nav-section">はじめに</div>
+<a class="nav-link" data-page="index.html" href="../../index.html"><span class="nav-dot" style="--dot:#2dd4bf"></span><span>ホーム</span><span class="nav-check">●</span></a>
+<a class="nav-link" data-page="docs/00_overview.html" href="../00_overview.html"><span class="nav-dot" style="--dot:#2dd4bf"></span><span>研修概要</span><span class="nav-check">●</span></a>
+<a class="nav-link" data-page="docs/93_setup_guide.html" href="../93_setup_guide.html"><span class="nav-dot" style="--dot:#2dd4bf"></span><span>環境セットアップ</span><span class="nav-check">●</span></a>
+<div class="nav-section">教材</div>
+<a class="nav-link" data-page="docs/01_project_lifecycle.html" href="../01_project_lifecycle.html"><span class="nav-dot" style="--dot:#60a5fa"></span><span>第1章 プロジェクト開発の全体像</span><span class="nav-check">●</span></a>
+<a class="nav-link" data-page="docs/02_phases/index.html" href="../02_phases/index.html"><span class="nav-dot" style="--dot:#60a5fa"></span><span>第2章 開発工程の詳細</span><span class="nav-check">●</span></a>
+<a class="nav-link nav-sub" data-page="docs/02_phases/02_1_requirements.html" href="../02_phases/02_1_requirements.html"><span class="nav-dot" style="--dot:#60a5fa"></span><span>2-1 要件定義</span><span class="nav-check">●</span></a>
+<a class="nav-link nav-sub" data-page="docs/02_phases/02_2_design.html" href="../02_phases/02_2_design.html"><span class="nav-dot" style="--dot:#60a5fa"></span><span>2-2 設計(基本・詳細)</span><span class="nav-check">●</span></a>
+<a class="nav-link nav-sub" data-page="docs/02_phases/02_3_implementation.html" href="../02_phases/02_3_implementation.html"><span class="nav-dot" style="--dot:#60a5fa"></span><span>2-3 実装</span><span class="nav-check">●</span></a>
+<a class="nav-link nav-sub" data-page="docs/02_phases/02_4_testing.html" href="../02_phases/02_4_testing.html"><span class="nav-dot" style="--dot:#60a5fa"></span><span>2-4 テストの種類</span><span class="nav-check">●</span></a>
+<a class="nav-link nav-sub" data-page="docs/02_phases/02_5_test_design.html" href="../02_phases/02_5_test_design.html"><span class="nav-dot" style="--dot:#60a5fa"></span><span>2-5 テストケースの作り方</span><span class="nav-check">●</span></a>
+<a class="nav-link nav-sub" data-page="docs/02_phases/02_6_release_maintenance.html" href="../02_phases/02_6_release_maintenance.html"><span class="nav-dot" style="--dot:#60a5fa"></span><span>2-6 リリースと維持管理</span><span class="nav-check">●</span></a>
+<a class="nav-link" data-page="docs/03_methods/index.html" href="index.html"><span class="nav-dot" style="--dot:#60a5fa"></span><span>第3章 開発手法</span><span class="nav-check">●</span></a>
+<a class="nav-link nav-sub" data-page="docs/03_methods/03_1_process_models.html" href="03_1_process_models.html"><span class="nav-dot" style="--dot:#60a5fa"></span><span>3-1 全体の進め方</span><span class="nav-check">●</span></a>
+<a class="nav-link nav-sub" data-page="docs/03_methods/03_2_practices.html" href="03_2_practices.html"><span class="nav-dot" style="--dot:#60a5fa"></span><span>3-2 開発プラクティス</span><span class="nav-check">●</span></a>
+<a class="nav-link current nav-sub" data-page="docs/03_methods/03_3_engineering.html" href="03_3_engineering.html"><span class="nav-dot" style="--dot:#60a5fa"></span><span>3-3 支える仕組み</span><span class="nav-check">●</span></a>
+<a class="nav-link" data-page="docs/04_ai_dev_basics.html" href="../04_ai_dev_basics.html"><span class="nav-dot" style="--dot:#60a5fa"></span><span>第4章 AI開発の基本的な考え方</span><span class="nav-check">●</span></a>
+<a class="nav-link" data-page="docs/05_ai_dev_workflow.html" href="../05_ai_dev_workflow.html"><span class="nav-dot" style="--dot:#60a5fa"></span><span>第5章 AIを使った開発の進め方</span><span class="nav-check">●</span></a>
+<a class="nav-link" data-page="docs/06_ai_security.html" href="../06_ai_security.html"><span class="nav-dot" style="--dot:#60a5fa"></span><span>第6章 AI利用時のセキュリティ</span><span class="nav-check">●</span></a>
+<a class="nav-link" data-page="docs/07_speckit.html" href="../07_speckit.html"><span class="nav-dot" style="--dot:#60a5fa"></span><span>第7章 SpecKitの基礎と実践</span><span class="nav-check">●</span></a>
+<a class="nav-link" data-page="docs/08_agent_customization.html" href="../08_agent_customization.html"><span class="nav-dot" style="--dot:#60a5fa"></span><span>第8章 Agentカスタマイズ</span><span class="nav-check">●</span></a>
+<div class="nav-section">第9章 ハンズオン</div>
+<a class="nav-link" data-page="docs/09_handson/index.html" href="../09_handson/index.html"><span class="nav-dot" style="--dot:#fb923c"></span><span>ハンズオン概要</span><span class="nav-check">●</span></a>
+<a class="nav-link nav-sub" data-page="docs/09_handson/ex01_requirements.html" href="../09_handson/ex01_requirements.html"><span class="nav-dot" style="--dot:#fb923c"></span><span>演習1〜4 要件整理</span><span class="nav-check">●</span></a>
+<a class="nav-link nav-sub" data-page="docs/09_handson/ex02_speckit_spec.html" href="../09_handson/ex02_speckit_spec.html"><span class="nav-dot" style="--dot:#fb923c"></span><span>演習5〜8 SpecKitで仕様作成</span><span class="nav-check">●</span></a>
+<a class="nav-link nav-sub" data-page="docs/09_handson/ex03_impl_test.html" href="../09_handson/ex03_impl_test.html"><span class="nav-dot" style="--dot:#fb923c"></span><span>演習9〜12 実装とテスト</span><span class="nav-check">●</span></a>
+<a class="nav-link nav-sub" data-page="docs/09_handson/ex04_review_diff.html" href="../09_handson/ex04_review_diff.html"><span class="nav-dot" style="--dot:#fb923c"></span><span>演習13〜15 レビューと乖離管理</span><span class="nav-check">●</span></a>
+<a class="nav-link nav-sub" data-page="docs/09_handson/ex05_agent_retro.html" href="../09_handson/ex05_agent_retro.html"><span class="nav-dot" style="--dot:#fb923c"></span><span>演習16〜18 Agentと振り返り</span><span class="nav-check">●</span></a>
+<div class="nav-section">仕上げ</div>
+<a class="nav-link" data-page="docs/10_final_assessment.html" href="../10_final_assessment.html"><span class="nav-dot" style="--dot:#c084fc"></span><span>第10章 総合理解度確認</span><span class="nav-check">●</span></a>
+<a class="nav-link" data-page="docs/90_completion_checklist.html" href="../90_completion_checklist.html"><span class="nav-dot" style="--dot:#c084fc"></span><span>学習到達セルフチェック</span><span class="nav-check">●</span></a>
+<div class="nav-section">巻末資料</div>
+<a class="nav-link" data-page="docs/91_glossary.html" href="../91_glossary.html"><span class="nav-dot" style="--dot:#94a3b8"></span><span>用語集</span><span class="nav-check">●</span></a>
+<a class="nav-link" data-page="docs/92_references.html" href="../92_references.html"><span class="nav-dot" style="--dot:#94a3b8"></span><span>参考情報</span><span class="nav-check">●</span></a>
+<a class="nav-link" data-page="docs/94_changelog.html" href="../94_changelog.html"><span class="nav-dot" style="--dot:#94a3b8"></span><span>変更履歴</span><span class="nav-check">●</span></a>
+<div class="nav-section">テンプレート</div>
+<a class="nav-link" data-page="templates/requirement_template.html" href="../../templates/requirement_template.html"><span class="nav-dot" style="--dot:#94a3b8"></span><span>要件整理シート</span><span class="nav-check">●</span></a>
+<a class="nav-link" data-page="templates/test_case_template.html" href="../../templates/test_case_template.html"><span class="nav-dot" style="--dot:#94a3b8"></span><span>テストケース表</span><span class="nav-check">●</span></a>
+<a class="nav-link" data-page="templates/ai_review_checklist.html" href="../../templates/ai_review_checklist.html"><span class="nav-dot" style="--dot:#94a3b8"></span><span>AI出力レビュー観点</span><span class="nav-check">●</span></a>
+<a class="nav-link" data-page="templates/reflection_template.html" href="../../templates/reflection_template.html"><span class="nav-dot" style="--dot:#94a3b8"></span><span>振り返りテンプレート</span><span class="nav-check">●</span></a>
+<div class="nav-section">リポジトリ設定</div>
+<a class="nav-link" data-page="github/agents/test-case-review.agent.html" href="../../github/agents/test-case-review.agent.html"><span class="nav-dot" style="--dot:#94a3b8"></span><span>テストケースレビューAgent</span><span class="nav-check">●</span></a>
+<a class="nav-link" data-page="github/pull_request_template.html" href="../../github/pull_request_template.html"><span class="nav-dot" style="--dot:#94a3b8"></span><span>PRテンプレート</span><span class="nav-check">●</span></a>
+</nav>
+<main class="page">
+<header class="hero"><span class="badge">3-3</span><h1>開発を支える仕組み(Git・コードレビュー・CI/CD)</h1><div class="lead"></div></header><section class="viz-band"><p class="viz-title">🗺️ 安全なAI開発の流れ</p><div class="viz-flow"><span class="vf-item"><span class="vf-ic">💾</span><span>commit</span><span class="vf-sub">戻り地点</span></span><span class="vf-arrow">→</span><span class="vf-item"><span class="vf-ic">🤖</span><span>AIに依頼</span></span><span class="vf-arrow">→</span><span class="vf-item"><span class="vf-ic">👀</span><span>diff確認</span></span><span class="vf-arrow">→</span><span class="vf-item"><span class="vf-ic">🔀</span><span>PR+レビュー</span></span><span class="vf-arrow">→</span><span class="vf-item"><span class="vf-ic">⚙️</span><span>CI自動テスト</span></span><span class="vf-arrow">→</span><span class="vf-item"><span class="vf-ic">🚀</span><span>CD</span></span></div><p class="viz-note">Git・レビュー・CI/CDがあるからAIに思い切って任せられる。</p></section>
+<nav class="page-chips"><a href="#sec-0">この節の目的</a><a href="#sec-1">Gitを使ったバージョン管理</a><a href="#sec-2">コードレビュー</a><a href="#sec-3">CI/CD</a><a href="#sec-4">3つの仕組みが作る「安全なAI開発の流れ」</a><a href="#sec-5">重要ポイント</a><a href="#sec-6">実務でのブランチ運用とCI/CDの型</a><a href="#sec-7">理解度確認</a></nav>
+<section class="card" id="sec-0"><h2><span class="h-icon">🎯</span>この節の目的</h2><p>どの進め方・プラクティスを選んでも共通で使う「土台の仕組み」を理解する。
+これらは <strong>AIと開発するうえでの安全装置</strong> でもあります。</p></section><section class="card" id="sec-1"><h2><span class="h-icon">🌿</span>Gitを使ったバージョン管理</h2><div class="table-wrap"><table>
+<thead>
+<tr>
+<th>観点</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>基本的な考え方</td>
+<td>ソースコードの変更履歴を記録し、いつでも過去の状態に戻せるようにする</td>
+</tr>
+<tr>
+<td>開発の進め方</td>
+<td>ブランチを切って作業→commit(変更を記録)→push→Pull Request(PR)でレビュー→mainへマージ</td>
+</tr>
+<tr>
+<td>メリット</td>
+<td>変更理由が履歴に残る/安全に並行作業できる/問題があれば戻せる</td>
+</tr>
+<tr>
+<td>注意点</td>
+<td>mainブランチへ直接pushしない/コミットは意味のある単位で行う</td>
+</tr>
+<tr>
+<td>AI開発との相性</td>
+<td><strong>必須</strong>。AIに作業させる前にcommitしておけば、AIが誤った変更をしてもすぐ戻せる。AIの変更はdiff(差分)で確認する</td>
+</tr>
+</tbody>
+</table></div></section><section class="card" id="sec-2"><h2><span class="h-icon">📄</span>コードレビュー</h2><div class="table-wrap"><table>
+<thead>
+<tr>
+<th>観点</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>基本的な考え方</td>
+<td>書いた本人以外の人がコードを確認し、品質を高める</td>
+</tr>
+<tr>
+<td>開発の進め方</td>
+<td>PR単位でレビュー。仕様との整合・可読性・セキュリティ・テストの有無を確認する</td>
+</tr>
+<tr>
+<td>メリット</td>
+<td>不具合の早期発見/知識の共有/属人化の防止</td>
+</tr>
+<tr>
+<td>注意点</td>
+<td>「動くからOK」で通さない/レビュー範囲が大きすぎると精度が落ちる(小さなPRにする)</td>
+</tr>
+<tr>
+<td>AI開発との相性</td>
+<td><strong>人のレビューは省略不可</strong>。AIによるレビュー支援は活用できるが、最終判断は人が行う(第5章)</td>
+</tr>
+</tbody>
+</table></div></section><section class="card" id="sec-3"><h2><span class="h-icon">📄</span>CI/CD</h2><div class="table-wrap"><table>
+<thead>
+<tr>
+<th>観点</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>正式名称</td>
+<td>CI:Continuous Integration(継続的インテグレーション)/CD:Continuous Delivery・Deployment(継続的デリバリー/デプロイ)</td>
+</tr>
+<tr>
+<td>基本的な考え方</td>
+<td>コードの統合・テスト・配布を自動化し、小さな変更を頻繁に安全に反映する</td>
+</tr>
+<tr>
+<td>開発の進め方</td>
+<td>pushやPRをきっかけに、ビルド・テスト・静的解析を自動実行(CI)。合格したものを自動でリリース可能な状態にする(CD)</td>
+</tr>
+<tr>
+<td>メリット</td>
+<td>不具合の早期発見/回帰テストの自動化/リリース作業のミス削減</td>
+</tr>
+<tr>
+<td>注意点</td>
+<td>テストが整備されていないとCIの効果が薄い/パイプラインの保守が必要</td>
+</tr>
+<tr>
+<td>AI開発との相性</td>
+<td><strong>必須級</strong>。AI生成コードを人のレビュー+自動テストの二重チェックにかけられる</td>
+</tr>
+</tbody>
+</table></div></section><section class="card" id="sec-4"><h2><span class="h-icon">📄</span>3つの仕組みが作る「安全なAI開発の流れ」</h2><ol>
+<li>AIに依頼する前に <strong>commit</strong>(戻り地点を作る)</li>
+<li>AIの変更を <strong>diff</strong> で確認する</li>
+<li><strong>PR</strong> を作り、人のレビューを受ける</li>
+<li><strong>CI</strong> が自動テスト・静的解析で回帰を検知する</li>
+<li>問題があれば <strong>戻す</strong>(revert / restore)</li>
+</ol>
+<p>この流れがあるからこそ、AIに思い切って作業を任せられます。</p></section><section class="card" id="sec-5"><h2><span class="h-icon">⭐</span>重要ポイント</h2><ul class="key-list">
+<li>Git=いつでも戻せる状態を作る。AI依頼の前にcommit、変更はdiffで確認</li>
+<li>コードレビューはどの手法でも省略不可。小さなPRが精度を上げる</li>
+<li>CI/CDは回帰テストの自動化装置。AIの「ついでの変更」を検知する網になる</li>
+</ul></section><section class="card" id="sec-6"><h2><span class="h-icon">📄</span>実務でのブランチ運用とCI/CDの型</h2><h3>ブランチ運用の型(GitHub Flow / Git Flow / Trunk-Based)</h3><p>現場でよく使われる型は主に3つあります。<strong>GitHub Flow</strong>はmainからブランチを切り、PRを経てマージするシンプルな型で、頻繁なリリースに向きます。<strong>Git Flow</strong>はrelease/hotfixなど複数のブランチを使う伝統的な型で、複数バージョンを並行して保守する場合に使われます。<strong>Trunk-Based Development</strong>は小さな変更を頻繁にmainへ統合する型です。プロジェクトのリリース頻度や体制に応じて選びます。</p><h3>良いコードレビューの視点</h3><p>「動くか」だけでなく、仕様との整合性・可読性・テストの有無・セキュリティ上の懸念(入力値検証やシークレットの扱いなど)を確認します。AIが生成したコードは、特に「依頼した範囲外の意図しない変更」が紛れていないかを重点的に見ます。</p><h3>CI/CDパイプラインの典型的な流れ</h3><p>一般的には lint(静的解析) → test(自動テスト) → build(ビルド) → deploy(配布) の順に自動実行されます。前段階で失敗した場合は後段階に進めない設計にすることで、問題のあるコードが利用者に届くのを防ぎます。</p><div class="callout callout-tip"><p class="co-title">💡 ヒント</p><p>どの型を選んでも、「mainは常にデプロイ可能な状態を保つ」という原則は共通です。AIに変更を任せるときほど、この原則を支える仕組み(レビュー・CI)が効いてきます。</p></div></section><section class="card" id="sec-7"><h2><span class="h-icon">📝</span>理解度確認</h2><div class="callout callout-note"><p class="co-title">📝 取り組み方</p><p>選択式は選択肢をクリックすると正誤判定、穴埋め式は単語チップを順にクリックして空欄を埋めます。最後に「解答と解説を見る」で理解を深めてください。</p></div><article class="q-card"><div class="q-head"><span class="q-num">問1</span><span class="q-tag">穴埋め式</span></div><div class="q-text"><p>AIにリファクタリングを依頼する前に、Gitでやっておくべきことは何か。また、AIの変更内容は何で確認するか。</p></div><div class="cloze"><p class="cloze-cap">🧩 穴埋めで要点チェック — 単語をクリックして空欄をすべて埋め、「答え合わせ」で判定(入れた語は空欄クリックで戻せます)</p><p class="cloze-text">AIに作業させる前に<span class="blank" data-a="commit">?</span>して戻り地点を作る。AIの変更内容は<span class="blank" data-a="diff(差分)">?</span>で確認する。</p><div class="word-bank"><button type="button" class="chip">commit</button><button type="button" class="chip">diff(差分)</button><button type="button" class="chip">印刷</button><button type="button" class="chip">削除</button></div><div class="cloze-actions"><button type="button" class="cloze-check" disabled>答え合わせ</button><span class="cloze-result"></span></div></div><details class="q-answer"><summary>解答と解説を見る</summary><div class="q-answer-body"><p class="a-head">解答例:</p><p>依頼前にcommitして「戻り地点」を作っておきます。こうすればAIが誤った変更をしてもすぐ元に戻せます。AIの変更内容はdiff(差分)で1行ずつ確認し、依頼範囲外の変更が含まれていないかをチェックします。</p></div></details></article><article class="q-card" data-correct="A"><div class="q-head"><span class="q-num">問2</span><span class="q-tag">選択肢をクリック</span></div><div class="q-text"><p>mainブランチへの変更の反映方法として適切なものはどれか。</p></div><div class="q-choices"><button class="q-choice" type="button" data-key="A"><span class="q-key">A</span><span>ブランチで作業してPRを作成し、レビューを経てからmainへマージする</span></button><button class="q-choice" type="button" data-key="B"><span class="q-key">B</span><span>動作確認が取れた時点でmainへ直接pushして反映する</span></button><button class="q-choice" type="button" data-key="C"><span class="q-key">C</span><span>AIが生成した変更はレビューを省略してそのままマージする</span></button></div><p class="q-feedback"></p><details class="q-answer"><summary>解答と解説を見る</summary><div class="q-answer-body"><p class="a-head">解答:A</p><p>mainは常に動く状態を保つべきブランチです。直接pushでは人のレビューという安全装置が働きません。ブランチ+PR+レビューが基本の流れです。</p></div></details></article><article class="q-card" data-correct="C"><div class="q-head"><span class="q-num">問3</span><span class="q-tag">選択肢をクリック</span></div><div class="q-text"><p>納期直前、CIの回帰テストが1件失敗しているが、今回の変更とは無関係に見える。適切な対応はどれか。</p></div><div class="q-choices"><button class="q-choice" type="button" data-key="A"><span class="q-key">A</span><span>急ぎの納期のため、失敗しているテストを一時的にスキップしてマージする</span></button><button class="q-choice" type="button" data-key="B"><span class="q-key">B</span><span>原因を確認せずに、失敗しているテストを削除してCIをパスさせる</span></button><button class="q-choice" type="button" data-key="C"><span class="q-key">C</span><span>失敗原因を切り分け、コードの不具合かテスト側の誤りかを判断してから修正してマージする</span></button></div><p class="q-feedback"></p><details class="q-answer"><summary>解答と解説を見る</summary><div class="q-answer-body"><p class="a-head">解答:C</p><p>回帰テストの失敗は「何かが壊れた」シグナルです。「無関係に見える」は確認するまで分かりません。スキップ(A)や削除(B)は検知の網を自ら外す行為で、後により大きな障害として返ってきます。切り分けの結果「テスト側の誤り」と判明した場合も、テストを修正してから(削除ではなく)マージします。</p></div></details></article><article class="q-card"><div class="q-head"><span class="q-num">問4</span><span class="q-tag">穴埋め式</span></div><div class="q-text"><p>「AIがコードを書くのだから、commitの粒度は気にしなくてよい(1日分まとめてcommitでよい)」という意見の問題点を、戻し方(ロールバック)の観点から述べよ。</p></div><div class="cloze"><p class="cloze-cap">🧩 穴埋めで要点チェック — 単語をクリックして空欄をすべて埋め、「答え合わせ」で判定(入れた語は空欄クリックで戻せます)</p><p class="cloze-text">コミットが大きいと<span class="blank" data-a="戻れる地点">?</span>が粗くなり、原因の<span class="blank" data-a="切り分け">?</span>も難しくなる。AI開発こそ<span class="blank" data-a="タスク単位の小さなcommit">?</span>で安全地点を細かく作る。</p><div class="word-bank"><button type="button" class="chip">切り分け</button><button type="button" class="chip">1日ごとのcommit</button><button type="button" class="chip">ブランチ名</button><button type="button" class="chip">タスク単位の小さなcommit</button><button type="button" class="chip">戻れる地点</button></div><div class="cloze-actions"><button type="button" class="cloze-check" disabled>答え合わせ</button><span class="cloze-result"></span></div></div><details class="q-answer"><summary>解答と解説を見る</summary><div class="q-answer-body"><p class="a-head">解答例:</p><p>commitが大きいと、問題発生時に戻れる地点が粗くなり、「どの変更が原因か」の切り分けも困難になります。1日分をまとめて戻すと、正常な変更まで巻き戻されます。AIは短時間に大量の変更を生成するからこそ、タスク単位の小さなcommitで「確認済みの安全地点」を細かく作ることが、むしろ重要になります。</p></div></details></article><article class="q-card"><div class="q-head"><span class="q-num">問5</span><span class="q-tag">穴埋め式</span></div><div class="q-text"><p>小規模チームで頻繁にリリースしたい場合と、複数バージョンを長期間並行して保守したい場合とで、向いているブランチ運用の型はどう違うか。</p></div><div class="cloze"><p class="cloze-cap">🧩 穴埋めで要点チェック — 単語をクリックして空欄をすべて埋め、「答え合わせ」で判定(入れた語は空欄クリックで戻せます)</p><p class="cloze-text">小規模チームで頻繁にリリースしたい場合は<span class="blank" data-a="GitHub Flow">?</span>のようなシンプルな型が向いている。複数バージョンを長期間並行して保守する場合は<span class="blank" data-a="Git Flow">?</span>のような分岐の多い型が使われることもある。どちらの型でも、mainブランチは常に<span class="blank" data-a="デプロイ可能な状態">?</span>に保つのが基本である。</p><div class="word-bank"><button type="button" class="chip">GitHub Flow</button><button type="button" class="chip">Git Flow</button><button type="button" class="chip">デプロイ可能な状態</button><button type="button" class="chip">誰も確認しない状態</button><button type="button" class="chip">リリース後にテストする状態</button></div><div class="cloze-actions"><button type="button" class="cloze-check" disabled>答え合わせ</button><span class="cloze-result"></span></div></div><details class="q-answer"><summary>解答と解説を見る</summary><div class="q-answer-body"><p class="a-head">解答例:</p><p>小規模チームで頻繁にリリースしたい場合はGitHub Flowのようなシンプルな型が、複数バージョンを長期間並行して保守したい場合はGit Flowのような分岐の多い型が向いています。どちらを選んでも、mainブランチは常にデプロイ可能な状態に保つのが共通の原則です。</p></div></details></article><article class="q-card" data-correct="B"><div class="q-head"><span class="q-num">問6</span><span class="q-tag">選択肢をクリック</span></div><div class="q-text"><p>CI/CDパイプラインの一般的な実行順序として適切なものはどれか。</p></div><div class="q-choices"><button class="q-choice" type="button" data-key="A"><span class="q-key">A</span><span>先にデプロイしてから、動作確認のためにテストを実行する</span></button><button class="q-choice" type="button" data-key="B"><span class="q-key">B</span><span>ビルドしてから静的解析とテストを行い、合格したものだけをデプロイする</span></button><button class="q-choice" type="button" data-key="C"><span class="q-key">C</span><span>コードレビューが完了してから、実装作業を開始する</span></button></div><p class="q-feedback"></p><details class="q-answer"><summary>解答と解説を見る</summary><div class="q-answer-body"><p class="a-head">解答:B</p><p>CI/CDは変更を早く安全に届けるための仕組みです。ビルド→静的解析/テストという検証を経てから、合格したものだけを次の段階(デプロイ)に進めます。順序を逆にする(先にデプロイ)と、問題のあるコードが利用者にそのまま届いてしまいます。</p><p><strong>次へ:</strong> <a href="../04_ai_dev_basics.html">第4章 AI開発の基本的な考え方</a></p></div></details></article></section>
+<div class="pager">
+<a class="prev" href="03_2_practices.html"><span class="label">← 前へ</span>3-2 開発プラクティス</a>
+<a class="next" href="../04_ai_dev_basics.html"><span class="label">次へ →</span>第4章 AI開発の基本的な考え方</a>
+</div>
+</main>
+</div>
+<script src="../../assets/app.js"></script>
+<script type="module">
+  if (document.querySelector(".mermaid")) {
+    try {
+      const { default: mermaid } = await import("https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs");
+      mermaid.initialize({ startOnLoad: false, securityLevel: "loose", theme: "default" });
+      await mermaid.run({ querySelector: ".mermaid" });
+    } catch (e) { console.warn("Mermaid読み込み失敗(オフライン?):", e); }
+  }
+</script>
+</body>
+</html>
