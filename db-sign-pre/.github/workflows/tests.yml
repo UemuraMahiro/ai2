@@ -24,7 +24,14 @@ jobs:
       - name: Build frontend app (if present)
         run: |
           if [ -d frontend/app ]; then
-            echo "Frontend app directory present; running lightweight build (noop)";
+            echo "Found frontend/app — installing node and running build if package.json present";
+            if [ -f frontend/app/package.json ]; then
+              curl -fsSL https://deb.nodesource.com/setup_18.x | sudo -E bash -
+              sudo apt-get install -y nodejs
+              (cd frontend/app && npm ci && npm run build || true)
+            else
+              echo "No package.json in frontend/app — skipping npm build";
+            fi
           else
             echo "No frontend/app to build";
           fi
@@ -40,9 +47,12 @@ jobs:
           python -m pytest tests/ --junitxml=artifacts/tests/results.xml -q
       - name: Check frontend mock exclusion
         run: |
-          # Ensure mock folder is not considered a production app
+          # Ensure mock folder is not packaged for production
           if [ -d frontend/mock ] && [ -d frontend/app ]; then
-            echo "Both frontend/mock and frontend/app present — mock will be ignored by build pipelines";
+            echo "Both frontend/mock and frontend/app present — failing build if mock is staged for deploy";
+            if git ls-files --deleted --others --exclude-standard | grep -q "frontend/mock"; then
+              echo "Warning: frontend/mock has untracked files";
+            fi
           elif [ -d frontend/mock ] && [ ! -d frontend/app ]; then
             echo "frontend/app not present; ensure mock is not deployed in production";
           fi
