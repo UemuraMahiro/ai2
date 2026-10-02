@@ -133,19 +133,19 @@ def index():
     return send_from_directory(mock_dir, 'index.html')
 
 
-@app.route('/<path:filename>')
-def mock_static(filename):
-    # serve moved mock under frontend/mock
-    mock_dir = os.path.join(os.path.dirname(__file__), 'frontend', 'mock')
-    return send_from_directory(mock_dir, filename)
-
-
 # Serve frontend app static files under /frontend/app/
 @app.route('/frontend/app/')
 @app.route('/frontend/app/<path:filename>')
 def frontend_app_static(filename='index.html'):
     app_dir = os.path.join(os.path.dirname(__file__), 'frontend', 'app')
     return send_from_directory(app_dir, filename)
+
+
+@app.route('/<path:filename>')
+def mock_static(filename):
+    # serve moved mock under frontend/mock
+    mock_dir = os.path.join(os.path.dirname(__file__), 'frontend', 'mock')
+    return send_from_directory(mock_dir, filename)
 
 
 @app.route('/api/orders/<order_id>/undo', methods=['POST'])
