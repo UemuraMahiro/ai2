@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>F4 - 月次容量残量一覧 (モック)</title>
+  <link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+  <header><h1>月次容量残量一覧（モック）</h1></header>
+  <main>
+    <button id="refreshUsage">最新値を再取得(ダミー)</button>
+    <table style="margin-top:12px">
+      <thead><tr><th>SIM</th><th>当月上限</th><th>残量</th></tr></thead>
+      <tbody>
+        <tr><td>SIM-0002</td><td>1GB</td><td class="usage">200MB</td></tr>
+      </tbody>
+    </table>
+    <div id="usageLog" class="log" style="margin-top:12px"><strong>ログ</strong><ul id="uLog"></ul></div>
+  </main>
+  <script src="./js/app.js"></script>
+  <link rel="stylesheet" href="./css/undo-toast.css">
+  <div id="undo-toast-root" aria-live="polite"></div>
+  <script src="./js/undo-toast.js"></script>
+</body>
+</html>

@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>DB-SIGHN-PRE モック一覧</title>
+  <link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+  <header>
+    <h1>DB-SIGHN-PRE モック一覧</h1>
+  </header>
+  <main style="padding:16px">
+    <ul>
+      <li><a href="./f1-workspace.html">F1: ワークスペース切替</a></li>
+      <li><a href="./f2-sim-list.html">F2: SIM一覧 & ステータス変更</a></li>
+      <li><a href="./f3-share-groups.html">F3: 容量シェアグループ管理</a></li>
+      <li><a href="./f4-monthly-usage.html">F4: 月次容量残量一覧</a></li>
+      <li><a href="./f5-usage-detail.html">F5: 使用量詳細(表/グラフ)</a></li>
+      <li><a href="./f6-orders.html">F6: 処理状況(オーダー履歴)</a></li>
+      <li><a href="./f7-csv-download.html">F7: SIM一覧CSVダウンロード</a></li>
+      <li><a href="./f8-alert-mail.html">F8: アラートメール設定</a></li>
+      <li><a href="./f9-plan-cancel.html">F9: プラン変更キャンセル</a></li>
+    </ul>
+  </main>
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DB-SIGHN-PRE (モック)</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar">
+    <div class="logo">DB-SIGHN-PRE</div>
+    <nav id="nav">
+      <button class="nav-item active" data-target="f1">F1 コンソール切替</button>
+      <button class="nav-item" data-target="f2">F2 SIMステータス変更</button>
+      <button class="nav-item" data-target="f3">F3 容量シェアグループ</button>
+      <button class="nav-item" data-target="f4">F4 月次容量残量確認</button>
+      <button class="nav-item" data-target="f5">F5 使用量確認</button>
+      <button class="nav-item" data-target="f6">F6 処理状況表示</button>
+      <button class="nav-item" data-target="f7">F7 SIM一覧ダウンロード</button>
+      <button class="nav-item" data-target="f8">F8 アラートメール設定</button>
+      <button class="nav-item" data-target="f9">F9 プラン変更キャンセル</button>
+    </nav>
+  </aside>
+
+  <div class="main">
+    <header class="topbar">
+      <div>現在のワークスペース: <strong id="current-workspace">ワークスペースA</strong></div>
+      <div class="badge-local">ローカル動作 / 外部通信なし</div>
+    </header>
+
+    <main class="content">
+
+      <!-- F1: コンソール切替 -->
+      <section id="f1" class="page active">
+        <h2>F1. コンソール/ワークスペース切替</h2>
+        <p class="desc">保有するワークスペース一覧から、操作対象を切り替えます。</p>
+        <table class="table" id="f1-table">
+          <thead><tr><th>ワークスペース名</th><th>契約種別</th><th>操作</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </section>
+
+      <!-- F2: SIMステータス変更 -->
+      <section id="f2" class="page">
+        <h2>F2. SIMステータス変更</h2>
+        <p class="desc">対象SIMを選択し、休止/休止解除を申し込みます。</p>
+        <div class="toolbar">
+          <button class="btn btn-primary" id="f2-submit">休止/休止解除</button>
+        </div>
+        <table class="table" id="f2-table">
+          <thead><tr><th></th><th>SIM ID</th><th>回線名</th><th>グループ</th><th>プラン</th><th>現在の状態</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </section>
+
+      <!-- F3: 容量シェアグループ -->
+      <section id="f3" class="page">
+        <h2>F3. 容量シェアグループ管理</h2>
+        <p class="desc">複数SIMで通信容量を共有するグループを管理します。</p>
+        <div class="toolbar">
+          <button class="btn btn-primary" id="f3-add">グループ追加</button>
+          <button class="btn" id="f3-edit">名称編集</button>
+          <button class="btn btn-danger" id="f3-delete">削除</button>
+        </div>
+        <table class="table" id="f3-table">
+          <thead><tr><th></th><th>グループ名</th><th>プラン</th><th>接続先</th><th>所属SIM数</th></tr></thead>
+          <tbody></tbody>
+        </table>
+
+        <div id="f3-detail" class="detail hidden">
+          <h3 id="f3-detail-title">グループ詳細</h3>
+          <div class="toolbar">
+            <button class="btn btn-primary" id="f3-add-sim">SIMを追加</button>
+            <button class="btn btn-danger" id="f3-remove-sim">選択したSIMを削除</button>
+            <button class="btn" id="f3-detail-close">閉じる</button>
+          </div>
+          <table class="table" id="f3-detail-table">
+            <thead><tr><th></th><th>SIM ID</th><th>回線名</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- F4: 月次容量残量確認 -->
+      <section id="f4" class="page">
+        <h2>F4. 月次容量残量確認</h2>
+        <div class="tabs">
+          <button class="tab active" data-tab="f4-sim">SIM別</button>
+          <button class="tab" data-tab="f4-group">シェアグループ別</button>
+        </div>
+        <div id="f4-sim" class="tab-panel active">
+          <table class="table" id="f4-sim-table">
+            <thead><tr><th>SIM ID</th><th>利用量上限</th><th>残量</th><th></th><th>最新化</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <div id="f4-group" class="tab-panel">
+          <table class="table" id="f4-group-table">
+            <thead><tr><th>グループ名</th><th>利用量上限</th><th>残量</th><th></th><th>最新化</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- F5: 使用量確認 -->
+      <section id="f5" class="page">
+        <h2>F5. 使用量確認</h2>
+        <div class="toolbar">
+          <label>集計単位:
+            <select id="f5-period">
+              <option value="monthly">月別</option>
+              <option value="daily">日別</option>
+            </select>
+          </label>
+          <label>表示形式:
+            <select id="f5-view">
+              <option value="table">表</option>
+              <option value="graph">グラフ</option>
+            </select>
+          </label>
+        </div>
+        <div id="f5-table-view">
+          <table class="table" id="f5-table">
+            <thead><tr><th>期間</th><th>使用量(MB)</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <div id="f5-graph-view" class="hidden">
+          <svg id="f5-chart" width="100%" height="240" viewBox="0 0 640 240"></svg>
+        </div>
+      </section>
+
+      <!-- F6: 処理状況表示 -->
+      <section id="f6" class="page">
+        <h2>F6. 処理状況表示</h2>
+        <div class="toolbar">
+          <input type="text" id="f6-search" placeholder="オーダーIDで検索">
+          <select id="f6-status-filter">
+            <option value="">すべてのステータス</option>
+            <option value="受付済">受付済</option>
+            <option value="処理中">処理中</option>
+            <option value="完了">完了</option>
+            <option value="キャンセル済">キャンセル済</option>
+          </select>
+        </div>
+        <table class="table" id="f6-table">
+          <thead><tr><th>オーダーID</th><th>種別</th><th>対象</th><th>ステータス</th><th>申込日時</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </section>
+
+      <!-- F7: SIM一覧ダウンロード -->
+      <section id="f7" class="page">
+        <h2>F7. SIM一覧情報ダウンロード</h2>
+        <p class="desc">保有する全SIMの一覧情報をCSV形式でダウンロードします(ローカルファイル生成のみ、外部送信なし)。</p>
+        <button class="btn btn-primary" id="f7-download">CSVダウンロード</button>
+      </section>
+
+      <!-- F8: アラートメール設定 -->
+      <section id="f8" class="page">
+        <h2>F8. アラートメール設定</h2>
+        <p class="desc">月次容量が80%/100%に到達した際の通知先メールアドレスを管理します。</p>
+        <div class="toolbar">
+          <input type="email" id="f8-email-input" placeholder="通知先メールアドレス">
+          <button class="btn btn-primary" id="f8-add">登録</button>
+        </div>
+        <table class="table" id="f8-table">
+          <thead><tr><th>メールアドレス</th><th></th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </section>
+
+      <!-- F9: プラン変更キャンセル -->
+      <section id="f9" class="page">
+        <h2>F9. プラン変更キャンセル</h2>
+        <p class="desc">申込み済みのプラン変更を、適用開始前であればキャンセルします。</p>
+        <table class="table" id="f9-table">
+          <thead><tr><th>SIM ID</th><th>変更後プラン</th><th>適用予定日</th><th>ステータス</th><th></th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </section>
+
+    </main>
+  </div>
+</div>
+
+<div id="modal-overlay" class="modal-overlay hidden">
+  <div class="modal">
+    <div id="modal-body"></div>
+    <div class="modal-actions">
+      <button class="btn" id="modal-cancel">キャンセル</button>
+      <button class="btn btn-primary" id="modal-confirm">確定</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast" class="toast hidden"></div>
+
+<script src="js/app.js"></script>
+<link rel="stylesheet" href="./css/undo-toast.css">
+<div id="undo-toast-root" aria-live="polite"></div>
+<script src="./js/undo-toast.js"></script>
+</body>
+</html>

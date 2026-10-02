@@ -7,6 +7,8 @@ import time
 import os
 import json
 from scripts.atomic_write import atomic_write, file_lock
+from services import store as store_svc
+from services import audit as audit_svc
 
 # Do not use Flask's automatic static handler (avoid root conflicts).
 # Serve files from `mock/` via explicit routes so paths like `/css/...` work.
@@ -19,10 +21,7 @@ STORE_FILE = os.path.join(DATA_DIR, 'store.json')
 os.makedirs(DATA_DIR, exist_ok=True)
 
 def _read_store(path=STORE_FILE):
-    if not os.path.exists(path):
-        return {'orders': [], 'idempotency': []}
-    with open(path, 'r', encoding='utf-8') as f:
-        return json.load(f)
+    return store_svc.read_store(path)
 
 
 def _ensure_audit_key(key_path=None):
@@ -136,7 +135,8 @@ def index():
 
 @app.route('/<path:filename>')
 def mock_static(filename):
-    mock_dir = os.path.join(os.path.dirname(__file__), 'mock')
+    # serve moved mock under frontend/mock
+    mock_dir = os.path.join(os.path.dirname(__file__), 'frontend', 'mock')
     return send_from_directory(mock_dir, filename)
 
 
@@ -175,9 +175,127 @@ def undo_order(order_id):
         atomic_write(STORE_FILE, json.dumps(store, ensure_ascii=False, indent=2).encode('utf-8'), use_lock=False)
 
     # Write audit log for the undo request
-    _write_audit({'action': 'undo_requested', 'orderId': order_id, 'requestedBy': requested_by, 'reason': reason})
+    audit_svc.write_audit({'action': 'undo_requested', 'orderId': order_id, 'requestedBy': requested_by, 'reason': reason})
 
     return jsonify({'status': 'undo_recorded', 'undoId': undo_entry['orderId']}), 201
+
+
+@app.route('/api/sims', methods=['GET'])
+def list_sims():
+    store = _read_store(STORE_FILE)
+    sims = store.get('sims', [])
+    return jsonify(sims)
+
+
+def _change_sim_status(sim_id, new_status, requested_by='system'):
+    with file_lock(STORE_FILE, lock_timeout=5.0):
+        store = _read_store(STORE_FILE)
+        sims = store.get('sims', [])
+        target = None
+        for s in sims:
+            if s.get('id') == sim_id:
+                target = s
+                break
+        if not target:
+            abort(404, 'sim not found')
+        target['status'] = new_status
+        # append an order representing the request
+        orders = store.get('orders', [])
+        order_id = f"order-{len(orders)+1}"
+        orders.append({'orderId': order_id, 'payload': {'type': f'SIM_{new_status.upper()}', 'simId': sim_id, 'requestedBy': requested_by}})
+        store['orders'] = orders
+        store['sims'] = sims
+        store_svc.write_store(store)
+
+    audit_svc.write_audit({'action': 'sim_status_change', 'simId': sim_id, 'newStatus': new_status, 'requestedBy': requested_by})
+    return order_id
+
+
+@app.route('/api/sims/<sim_id>/suspend', methods=['POST'])
+def suspend_sim(sim_id):
+    body = request.get_json() or {}
+    requested_by = body.get('requestedBy', 'unknown')
+    order_id = _change_sim_status(sim_id, 'suspended', requested_by=requested_by)
+    return jsonify({'status': 'accepted', 'orderId': order_id}), 202
+
+
+@app.route('/api/sims/<sim_id>/resume', methods=['POST'])
+def resume_sim(sim_id):
+    body = request.get_json() or {}
+    requested_by = body.get('requestedBy', 'unknown')
+    order_id = _change_sim_status(sim_id, 'active', requested_by=requested_by)
+    return jsonify({'status': 'accepted', 'orderId': order_id}), 202
+
+
+@app.route('/api/groups', methods=['GET'])
+def list_groups():
+    store = _read_store(STORE_FILE)
+    groups = store.get('groups', [])
+    return jsonify(groups)
+
+
+@app.route('/api/groups', methods=['POST'])
+def create_group():
+    body = request.get_json() or {}
+    name = body.get('name')
+    plan = body.get('plan')
+    if not isinstance(name, str) or not name.strip():
+        abort(400, 'invalid name')
+
+    with file_lock(STORE_FILE, lock_timeout=5.0):
+        store = _read_store(STORE_FILE)
+        groups = store.get('groups', [])
+        gid = f'group-{len(groups)+1}'
+        g = {'id': gid, 'name': name, 'plan': plan}
+        groups.append(g)
+        store['groups'] = groups
+        store_svc.write_store(store)
+
+    audit_svc.write_audit({'action': 'group_created', 'groupId': gid, 'name': name, 'plan': plan})
+    return jsonify({'groupId': gid}), 201
+
+
+@app.route('/api/groups/<group_id>', methods=['PUT'])
+def update_group(group_id):
+    body = request.get_json() or {}
+    name = body.get('name')
+    plan = body.get('plan')
+    with file_lock(STORE_FILE, lock_timeout=5.0):
+        store = _read_store(STORE_FILE)
+        groups = store.get('groups', [])
+        target = next((g for g in groups if g.get('id') == group_id), None)
+        if not target:
+            abort(404, 'group not found')
+        if isinstance(name, str) and name.strip():
+            target['name'] = name
+        if plan is not None:
+            target['plan'] = plan
+        store['groups'] = groups
+        store_svc.write_store(store)
+
+    audit_svc.write_audit({'action': 'group_updated', 'groupId': group_id, 'name': target.get('name'), 'plan': target.get('plan')})
+    return jsonify({'status': 'updated'})
+
+
+@app.route('/api/groups/<group_id>', methods=['DELETE'])
+def delete_group(group_id):
+    with file_lock(STORE_FILE, lock_timeout=5.0):
+        store = _read_store(STORE_FILE)
+        groups = store.get('groups', [])
+        new_groups = [g for g in groups if g.get('id') != group_id]
+        if len(new_groups) == len(groups):
+            abort(404, 'group not found')
+        # clear group association from sims
+        sims = store.get('sims', [])
+        for s in sims:
+            if s.get('groupId') == group_id:
+                s['groupId'] = None
+        store['groups'] = new_groups
+        store['sims'] = sims
+        store_svc.write_store(store)
+
+    audit_svc.write_audit({'action': 'group_deleted', 'groupId': group_id})
+    return jsonify({'status': 'deleted'})
 
 if __name__ == '__main__':
     # When run directly, serve the mock UI on the same origin

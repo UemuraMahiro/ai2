@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>F9 - プラン変更キャンセル (モック)</title>
+  <link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+  <header><h1>プラン変更キャンセル（モック）</h1></header>
+  <main>
+    <table id="planTable"><thead><tr><th>申込みID</th><th>プラン</th><th>開始日</th><th>操作</th></tr></thead>
+      <tbody>
+        <tr><td>PLN-001</td><td>プランA</td><td>2026-09-15</td><td><button class="cancelBtn">キャンセル</button></td></tr>
+        <tr><td>PLN-002</td><td>プランB</td><td>2026-10-01</td><td><button class="cancelBtn">キャンセル</button></td></tr>
+      </tbody>
+    </table>
+    <div id="pcLog" class="log" style="margin-top:12px"><strong>ログ</strong><ul id="pcList"></ul></div>
+  </main>
+  <script src="./js/app.js"></script>
+  <link rel="stylesheet" href="./css/undo-toast.css">
+  <div id="undo-toast-root" aria-live="polite"></div>
+  <script src="./js/undo-toast.js"></script>
+</body>
+</html>

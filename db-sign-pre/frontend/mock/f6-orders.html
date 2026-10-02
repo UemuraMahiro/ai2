@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>F6 - 処理状況(オーダー履歴) (モック)</title>
+  <link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+  <header><h1>処理状況(オーダー履歴)（モック）</h1></header>
+  <main>
+    <label>検索: <input id="orderSearch"></label>
+    <button id="searchBtn">検索</button>
+    <table style="margin-top:12px" id="orderTable">
+      <thead><tr><th>オーダーID</th><th>種別</th><th>ステータス</th></tr></thead>
+      <tbody>
+        <tr><td>ORD-001</td><td>休止</td><td>完了</td></tr>
+        <tr><td>ORD-002</td><td>シェア作成</td><td>処理中</td></tr>
+      </tbody>
+    </table>
+    <p style="margin-top:12px">
+      <button id="demoUndoBtn">デモ: Undo を表示</button>
+    </p>
+  </main>
+  <script src="./js/app.js"></script>
+  <script>
+    // demo hook for Undo toast
+    document.addEventListener('DOMContentLoaded', function(){
+      var btn = document.getElementById('demoUndoBtn');
+      if(btn && window.UndoToast){
+        btn.addEventListener('click', function(){
+          UndoToast.show({ message: 'ORD-002 を取り消し可能な状態にしました。', orderId: 'ORD-002', seconds: 30 });
+        });
+      }
+    });
+  </script>
+  <link rel="stylesheet" href="./css/undo-toast.css">
+  <div id="undo-toast-root" aria-live="polite"></div>
+  <script src="./js/undo-toast.js"></script>
+</body>
+</html>

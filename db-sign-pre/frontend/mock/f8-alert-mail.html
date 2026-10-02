@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>F8 - アラートメール設定 (モック)</title>
+  <link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+  <header><h1>アラートメール設定（モック）</h1></header>
+  <main>
+    <form id="mailForm">
+      <label>通知先メールアドレス: <input id="mailAddr" placeholder="example@domain.test"></label>
+      <label>閾値: <select id="threshold"><option>80%</option><option>100%</option></select></label>
+      <button type="submit">登録</button>
+    </form>
+    <div id="mailList" style="margin-top:12px"><strong>登録済み</strong><ul id="mList"></ul></div>
+    <div class="log" style="margin-top:12px"><strong>注意</strong><div>参照先に記載された実在のメールアドレスは使用しません。全てダミーで管理します。</div></div>
+  </main>
+  <script src="./js/app.js"></script>
+  <link rel="stylesheet" href="./css/undo-toast.css">
+  <div id="undo-toast-root" aria-live="polite"></div>
+  <script src="./js/undo-toast.js"></script>
+</body>
+</html>
