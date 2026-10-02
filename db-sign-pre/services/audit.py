@@ -37,7 +37,8 @@ def write_audit(entry: dict) -> str:
     key = _ensure_key()
     # Protect read-modify-write of the audit chain with a file lock to
     # ensure prevHash is computed consistently under concurrency.
-    lock_path = LOGS_DIR / '.audit.lock'
+    # Use a stable lock basename so the resulting lockfile is predictable
+    lock_path = LOGS_DIR / 'audit_chain'
     with file_lock(str(lock_path), lock_timeout=5.0):
         # compute prevHash from last file
         files = sorted([p for p in LOGS_DIR.iterdir() if p.suffix == '.json'])

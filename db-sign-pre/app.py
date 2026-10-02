@@ -1,4 +1,5 @@
 from flask import Flask, jsonify, request, abort, send_from_directory
+import logging
 import hmac as _hmac
 import hashlib
 import secrets
@@ -13,6 +14,7 @@ from services import audit as audit_svc
 # Do not use Flask's automatic static handler (avoid root conflicts).
 # Serve files from `mock/` via explicit routes so paths like `/css/...` work.
 app = Flask(__name__)
+logging.basicConfig(level=logging.INFO)
 DATA_DIR = os.path.join(os.path.dirname(__file__), 'data')
 ORDERS_FILE = os.path.join(DATA_DIR, 'orders.json')
 IDEMP_FILE = os.path.join(DATA_DIR, 'idempotency.json')
@@ -22,6 +24,23 @@ os.makedirs(DATA_DIR, exist_ok=True)
 
 def _read_store(path=STORE_FILE):
     return store_svc.read_store(path)
+
+
+@app.before_request
+def _log_request():
+    logging.info('REQ %s %s', request.method, request.path)
+
+
+@app.errorhandler(404)
+def _handle_404(err):
+    # Provide diagnostic JSON for easier local debugging
+    routes = sorted([r.rule for r in app.url_map.iter_rules()])
+    return jsonify({
+        'error': 'not_found',
+        'path': request.path,
+        'method': request.method,
+        'available_routes': routes
+    }), 404
 
 
 def _ensure_audit_key(key_path=None):
@@ -59,17 +78,8 @@ def _write_audit(entry):
     payload['prevHash'] = last_hash
     payload['ts'] = time.time()
 
-    # HMAC key
-    key = _ensure_audit_key()
-    # compute hmac over canonical JSON (without hmac field)
-    body = json.dumps(payload, ensure_ascii=False, sort_keys=True).encode('utf-8')
-    hm = _hmac.new(key, body, hashlib.sha256).hexdigest()
-    payload['hmac'] = hm
-
-    fname = f'audit_{int(time.time()*1000)}_{secrets.token_hex(6)}.json'
-    path = os.path.join(logs_dir, fname)
-    atomic_write(path, json.dumps(payload, ensure_ascii=False, indent=2).encode('utf-8'))
-    return path
+    # Delegate to services.audit which centralizes locking and key handling
+    return audit_svc.write_audit(payload)
 
 @app.route('/api/orders', methods=['POST'])
 def create_order():
@@ -141,7 +151,67 @@ def frontend_app_static(filename='index.html'):
     return send_from_directory(app_dir, filename)
 
 
-@app.route('/<path:filename>')
+@app.route('/_debug_files')
+def _debug_files():
+    base = os.path.dirname(__file__)
+    app_dir = os.path.join(base, 'frontend', 'app')
+    mock_dir = os.path.join(base, 'frontend', 'mock')
+    res = {
+        'cwd': os.getcwd(),
+        'app_exists': os.path.exists(app_dir),
+        'app_list': [] ,
+        'mock_exists': os.path.exists(mock_dir),
+        'mock_list': []
+    }
+    try:
+        if res['app_exists']:
+            res['app_list'] = sorted(os.listdir(app_dir))
+    except Exception as e:
+        res['app_list_err'] = str(e)
+    try:
+        if res['mock_exists']:
+            res['mock_list'] = sorted(os.listdir(mock_dir))
+    except Exception as e:
+        res['mock_list_err'] = str(e)
+    return jsonify(res)
+
+
+@app.route('/debug-files')
+def debug_files_alias():
+    # Alias endpoint: some clients/tools may handle underscores oddly.
+    base = os.path.dirname(__file__)
+    app_dir = os.path.join(base, 'frontend', 'app')
+    mock_dir = os.path.join(base, 'frontend', 'mock')
+    res = {
+        'cwd': os.getcwd(),
+        'app_exists': os.path.exists(app_dir),
+        'app_list': sorted(os.listdir(app_dir)) if os.path.exists(app_dir) else [],
+        'mock_exists': os.path.exists(mock_dir),
+        'mock_list': sorted(os.listdir(mock_dir)) if os.path.exists(mock_dir) else []
+    }
+    return jsonify(res)
+
+
+@app.route('/__debug_files__')
+def debug_files_double():
+    base = os.path.dirname(__file__)
+    app_dir = os.path.join(base, 'frontend', 'app')
+    mock_dir = os.path.join(base, 'frontend', 'mock')
+    res = {
+        'cwd': os.getcwd(),
+        'app_exists': os.path.exists(app_dir),
+        'app_list': sorted(os.listdir(app_dir)) if os.path.exists(app_dir) else [],
+        'mock_exists': os.path.exists(mock_dir),
+        'mock_list': sorted(os.listdir(mock_dir)) if os.path.exists(mock_dir) else []
+    }
+    return jsonify(res)
+
+
+@app.route('/health')
+def health_check():
+    return jsonify({'status': 'ok'})
+
+
 def mock_static(filename):
     # serve moved mock under frontend/mock
     mock_dir = os.path.join(os.path.dirname(__file__), 'frontend', 'mock')
@@ -307,4 +377,6 @@ def delete_group(group_id):
 
 if __name__ == '__main__':
     # When run directly, serve the mock UI on the same origin
+    # register catch-all mock static route last so it doesn't shadow API routes
+    app.add_url_rule('/<path:filename>', 'mock_static', mock_static)
     app.run(port=5000)
