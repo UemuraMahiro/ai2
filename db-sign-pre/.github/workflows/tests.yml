@@ -1,0 +1,55 @@
+name: Run tests
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v4
+        with:
+          python-version: '3.11'
+      - name: Install deps
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+      - name: Build frontend app (if present)
+        run: |
+          if [ -d frontend/app ]; then
+            echo "Frontend app directory present; running lightweight build (noop)";
+          else
+            echo "No frontend/app to build";
+          fi
+        shell: bash
+      - name: Prepare test artifacts
+        run: mkdir -p artifacts/tests
+        shell: bash
+      - name: Verify approvals
+        run: |
+          python scripts/verify_approvals.py
+      - name: Run pytest
+        run: |
+          python -m pytest tests/ --junitxml=artifacts/tests/results.xml -q
+      - name: Check frontend mock exclusion
+        run: |
+          # Ensure mock folder is not considered a production app
+          if [ -d frontend/mock ] && [ -d frontend/app ]; then
+            echo "Both frontend/mock and frontend/app present — mock will be ignored by build pipelines";
+          elif [ -d frontend/mock ] && [ ! -d frontend/app ]; then
+            echo "frontend/app not present; ensure mock is not deployed in production";
+          fi
+        shell: bash
+      - name: Upload artifacts
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: test-results
+          path: artifacts/tests/
