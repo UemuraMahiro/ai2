@@ -140,6 +140,14 @@ def mock_static(filename):
     return send_from_directory(mock_dir, filename)
 
 
+# Serve frontend app static files under /frontend/app/
+@app.route('/frontend/app/')
+@app.route('/frontend/app/<path:filename>')
+def frontend_app_static(filename='index.html'):
+    app_dir = os.path.join(os.path.dirname(__file__), 'frontend', 'app')
+    return send_from_directory(app_dir, filename)
+
+
 @app.route('/api/orders/<order_id>/undo', methods=['POST'])
 def undo_order(order_id):
     # Record an undo request for the given order id. This is a server-side
