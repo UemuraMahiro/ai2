@@ -24,8 +24,14 @@ jobs:
       - name: Build frontend app (if present)
         run: |
           if [ -d frontend/app ]; then
-            echo "Found frontend/app — installing node and running build if package.json present";
+            echo "Found frontend/app — running lightweight build on Linux runners only";
+            if [[ "${{ matrix.os }}" != "ubuntu-latest" ]]; then
+              echo "Skipping frontend build on non-Linux runner: ${{ matrix.os }}";
+              exit 0
+            fi
             if [ -f frontend/app/package.json ]; then
+              # install node and build only on linux (ubuntu) runners
+              sudo apt-get update && sudo apt-get install -y curl
               curl -fsSL https://deb.nodesource.com/setup_18.x | sudo -E bash -
               sudo apt-get install -y nodejs
               (cd frontend/app && npm ci && npm run build || true)
