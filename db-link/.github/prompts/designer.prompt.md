@@ -3,7 +3,7 @@ description: "「設計者」として要件定義書(requirements.md)・設計�
 agent: "設計者"
 argument-hint: "作成/更新したい要件・設計の内容(外部参照/スクリーンショット/UX確認フローの反映は /pdd-reflection、技術スタックの検討は /tech-investigator を使用)"
 ---
-aaa. call. db-sign-preの「設計者」として、依頼内容を [要件定義書](../../docs/requirements.md) / [設計書](../../docs/design.md) に反映してください。
+db-linkの「設計者」として、依頼内容を [要件定義書](../../docs/requirements.md) / [設計書](../../docs/design.md) に反映してください。
 
 不明点は憶測で決めず、ユーザーまたは「お客様」プロンプトに確認してから記載してください。完了したら「設計レビュー者」プロンプトでのレビューを依頼してください。
 
