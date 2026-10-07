@@ -1,5 +1,0 @@
-pytest
-portalocker
-jq
-PyYAML
-Flask
