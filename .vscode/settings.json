@@ -1,8 +1,0 @@
-{
-    "chat.agentFilesLocations": {
-        "db-sign-pre/.github/agents": true
-    },
-    "chat.promptFilesLocations": {
-        "db-sign-pre/.github/prompts": true
-    }
-}
