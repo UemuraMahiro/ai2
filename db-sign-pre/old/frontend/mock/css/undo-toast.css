@@ -1,0 +1,36 @@
+/* Undo toast styles (mock) */
+:root{
+  --undo-btn-bg: #0b78ff;
+  --undo-bar-start: #3aa0ff;
+  --undo-bar-end: #0b78ff;
+}
+
+.undo-toast {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  max-width: 360px;
+  background: rgba(255,255,255,0.96);
+  border: 1px solid rgba(0,0,0,0.08);
+  box-shadow: 0 6px 18px rgba(20,26,38,0.08);
+  border-radius: 8px;
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  z-index: 1200;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+}
+
+.undo-toast .undo-row { display:flex; align-items:center; justify-content:space-between; }
+.undo-message { color:#111; font-size:14px; }
+.undo-btn { background:var(--undo-btn-bg); color:#fff; border:none; padding:6px 10px; border-radius:6px; cursor:pointer; }
+.undo-btn:focus { outline:2px solid #7fb6ff; }
+
+.undo-progress { display:flex; align-items:center; gap:8px; }
+.undo-bar { height:6px; background:linear-gradient(90deg,var(--undo-bar-start),var(--undo-bar-end)); border-radius:4px; width:180px; transition:width 0.2s linear; }
+.undo-timer { font-size:12px; color:#666; min-width:44px; text-align:right; }
+
+@media (max-width:600px){
+  .undo-toast{ left:0; right:0; bottom:0; margin:0 12px 12px 12px; max-width:none; }
+}

@@ -1,12 +1,8 @@
 {
     "chat.agentFilesLocations": {
-        ".github/agents": true,
-        "equipment-management/.github/agents": true,
-        "task/.github/agents":false
+        "db-sign-pre/.github/agents": true
     },
     "chat.promptFilesLocations": {
-        ".github/prompts": true,
-        "equipment-management/.github/prompts": true,
-        "task/.github/prompts": false
+        "db-sign-pre/.github/prompts": true
     }
 }
