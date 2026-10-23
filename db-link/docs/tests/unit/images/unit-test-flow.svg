@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="780" viewBox="0 0 1100 780" role="img" aria-labelledby="title description">
+  <title id="title">単体試験の手順イメージ</title>
+  <desc id="description">入力・検証、JSON保存、画面設定と通信制御の3種類について、試験データの準備、対象処理の呼出し、結果比較の順を示す。実ブラウザーや実通信を使わず、保存試験だけは一時フォルダーのJSONを使用する。</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#466482"/></marker>
+    <style>
+      text { font-family: "Yu Gothic", "Meiryo", sans-serif; fill: #172d44; font-size: 19px; }
+      .title { font-size: 28px; font-weight: bold; }
+      .heading { font-size: 22px; font-weight: bold; }
+      .small { font-size: 17px; }
+      .box { fill: #fff; stroke: #7891a8; stroke-width: 2; rx: 12; }
+      .arrow { stroke: #466482; stroke-width: 3; marker-end: url(#arrow); }
+    </style>
+  </defs>
+  <rect width="1100" height="780" fill="#f4f7fb"/>
+  <text x="35" y="46" class="title">単体試験：データ準備 → 処理の呼出し → 結果の比較</text>
+  <text x="35" y="79" class="small">自作の説明図。製品画面の操作手順や、試験を実行した証跡ではありません。</text>
+  <text x="40" y="122" class="heading">A　文字列・モデル・検索・応答検証</text>
+  <rect x="35" y="142" width="310" height="135" class="box"/>
+  <text x="52" y="172">① 試験データを準備</text>
+  <text x="52" y="205" class="small">例：page=0（ページ番号0）</text>
+  <text x="52" y="236" class="small">指定箇所だけを変更する</text>
+  <path d="M 355 209 L 386 209" class="arrow"/>
+  <rect x="395" y="142" width="310" height="135" class="box"/>
+  <text x="412" y="172">② 検証関数を直接呼ぶ</text>
+  <text x="412" y="205" class="small">例：parsePageQuery("page=0")</text>
+  <text x="412" y="236" class="small">DB・HTTP接続は使わない</text>
+  <path d="M 715 209 L 746 209" class="arrow"/>
+  <rect x="755" y="142" width="310" height="135" class="box"/>
+  <text x="772" y="172">③ 合格条件と比較</text>
+  <text x="772" y="205" class="small">例：エラーを返すこと</text>
+  <text x="772" y="236" class="small">正常値は戻り値も比較する</text>
+  <text x="40" y="324" class="heading">B　申込・取り下げ・JSON保存</text>
+  <rect x="35" y="344" width="310" height="135" class="box"/>
+  <text x="52" y="374">① 架空の台帳・申込を準備</text>
+  <text x="52" y="407" class="small">テスト用の日時と要求を設定</text>
+  <text x="52" y="438" class="small">保存先は一時フォルダー</text>
+  <path d="M 355 411 L 386 411" class="arrow"/>
+  <rect x="395" y="344" width="310" height="135" class="box"/>
+  <text x="412" y="374">② サービス関数を呼ぶ</text>
+  <text x="412" y="407" class="small">成功時：一時JSONへ実際に保存</text>
+  <text x="412" y="438" class="small">失敗時：保存先不在などを再現</text>
+  <path d="M 715 411 L 746 411" class="arrow"/>
+  <rect x="755" y="344" width="310" height="135" class="box"/>
+  <text x="772" y="374">③ 対象項目の値を比較</text>
+  <text x="772" y="407" class="small">戻り値・メモリ・保存JSONなど</text>
+  <text x="772" y="438" class="small">製品の保存ファイルは使わない</text>
+  <text x="40" y="526" class="heading">C　画面設定・通信制御（実ブラウザー・実通信なし）</text>
+  <rect x="35" y="546" width="310" height="135" class="box"/>
+  <text x="52" y="576">① 代替の処理を準備</text>
+  <text x="52" y="609" class="small">保存値・通信応答・例外を設定</text>
+  <text x="52" y="640" class="small">必要な試験だけ偽タイマー使用</text>
+  <path d="M 355 613 L 386 613" class="arrow"/>
+  <rect x="395" y="546" width="310" height="135" class="box"/>
+  <text x="412" y="576">② テストから処理を呼ぶ</text>
+  <text x="412" y="609" class="small">選択／保存イベント、要求関数</text>
+  <text x="412" y="640" class="small">タイマーの処理も直接呼び出す</text>
+  <path d="M 715 613 L 746 613" class="arrow"/>
+  <rect x="755" y="546" width="310" height="135" class="box"/>
+  <text x="772" y="576">③ 観測値を比較</text>
+  <text x="772" y="609" class="small">設定値・通知文・通信引数</text>
+  <text x="772" y="640" class="small">例外コード・回数・中止フラグ</text>
+  <text x="35" y="731">異常系も「想定したエラーを返し、合格条件を満たす」なら試験として成功です。</text>
+  <text x="35" y="761" class="small">具体的な値と比較対象は、項目表の「試験データ」「手順」「合格条件」を参照してください。</text>
+</svg>

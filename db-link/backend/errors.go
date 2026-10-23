@@ -1,4 +1,4 @@
-package main
+﻿package main
 
 import (
 	"encoding/json"
@@ -19,7 +19,9 @@ func (e *AppError) Error() string { return e.Code }
 var messages = map[string]string{
 	"INVALID_INPUT":                      "入力内容を確認してください。",
 	"ORDER_NOT_FOUND":                    "指定されたオーダーは見つかりません。",
+	"RESOURCE_NOT_FOUND":                 "指定されたリソースは見つかりません。",
 	"ORDER_NOT_WITHDRAWABLE":             "完了したオーダーは取り下げできません。",
+	"IDEMPOTENCY_KEY_CONFLICT":           "同じ送信識別子で異なる申込内容は送信できません。",
 	"CLOCK_INCONSISTENT":                 "PCの現在時刻が最終履歴日時より前です。時刻を確認してから再度お試しください。状態は変更されていません。",
 	"DATA_READ_FAILED":                   "データを読み込めませんでした。",
 	"DATA_WRITE_FAILED":                  "保存できませんでした。状態は変更されていません。",

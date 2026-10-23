@@ -16,13 +16,18 @@ button, select { cursor: pointer; }
 button:disabled { cursor: not-allowed; color: #606a75; background: #e5e9ed; border-color: #bcc4cb; }
 .skip-link { position: absolute; top: -80px; left: 20px; background: white; padding: 12px; z-index: 5; }
 .skip-link:focus { top: 10px; }
-.site-header { background: #15344e; color: white; padding: 22px max(24px, calc((100% - 1280px) / 2)); }
+.site-header { background: #15344e; color: white; padding: 18px max(24px, calc((100% - 1400px) / 2)); }
 .brand { font-size: 1.5rem; font-weight: 700; letter-spacing: .03em; }
-.site-header p { margin: 4px 0 18px; color: #d2e4ef; }
-nav { display: flex; gap: 12px; flex-wrap: wrap; }
-.menu-button { color: white; background: transparent; border: 1px solid #92aabd; border-radius: 6px; padding: 10px 18px; }
-.menu-button[aria-current="page"] { color: #15344e; background: #fff; font-weight: 700; border-color: #fff; }
-main { max-width: 1328px; margin: 0 auto; padding: 30px 24px 64px; }
+.site-header p { margin: 4px 0 0; color: #d2e4ef; }
+.app-shell { display: flex; align-items: flex-start; max-width: 1440px; margin: 0 auto; min-height: calc(100vh - 88px); }
+.site-nav { flex: 0 0 248px; padding: 26px 16px 40px 24px; }
+nav { display: flex; flex-direction: column; gap: 20px; }
+.nav-group { display: grid; gap: 5px; }
+.nav-group h2 { margin: 0 0 5px; padding: 0 10px; color: #53687b; font-size: .84rem; letter-spacing: .04em; }
+.menu-button { width: 100%; text-align: left; color: #24445f; background: transparent; border: 1px solid transparent; border-radius: 6px; padding: 9px 12px; }
+.menu-button:hover:not(:disabled) { background: #e5edf4; }
+.menu-button[aria-current="page"] { color: #123c5d; background: #dceaf5; border-color: #b3c8d9; font-weight: 700; }
+main { flex: 1; min-width: 0; max-width: 1192px; margin: 0 auto; padding: 30px 24px 64px; }
 h1 { font-size: 1.7rem; margin: 0 0 10px; line-height: 1.5; overflow-wrap: anywhere; }
 h2 { font-size: 1.15rem; margin: 0 0 16px; }
 .lead { margin: 0 0 24px; color: #4b5f72; }
@@ -37,6 +42,19 @@ legend { padding: 0 6px; font-weight: 700; }
 .check-label { display: inline-flex; align-items: center; gap: 8px; padding: 5px 16px 5px 0; }
 input[type="checkbox"] { width: 18px; height: 18px; margin: 0; accent-color: var(--primary); }
 .actions { display: flex; gap: 12px; flex-wrap: wrap; margin: 16px 0; }
+.screen-action { margin: 0 0 16px; }
+.application-form > label { display: block; margin: 16px 0 5px; font-weight: 700; }
+.application-form > input[type="text"] { margin-bottom: 14px; }
+.application-form section > label { display: block; margin: 16px 0 5px; font-weight: 700; }
+input[type="radio"] { width: 18px; height: 18px; margin: 0 4px 0 0; accent-color: var(--primary); vertical-align: middle; }
+.application-form .facts { margin-bottom: 16px; }
+.dashboard-counts { display: grid; grid-template-columns: repeat(2, minmax(180px, 1fr)); gap: 16px; }
+.count-card { margin: 20px 0; }
+.count-card h2 { margin-bottom: 4px; color: #40586d; }
+.count-value { margin: 0; font-size: 2rem; font-weight: 700; }
+.count-value.received { color: #164f80; }
+.count-value.processing { color: #72510b; }
+.settings-panel fieldset { max-width: 560px; }
 .button { border: 1px solid #71899e; border-radius: 5px; padding: 9px 18px; min-height: 44px; color: #173e60; background: white; }
 .button:hover:not(:disabled) { background: #e8f1f8; }
 .primary { color: white; background: var(--primary); border-color: var(--primary); }
@@ -72,12 +90,18 @@ td { max-width: 320px; }
 .confirm-dialog::backdrop { background: #10223499; }
 .confirm-dialog .actions { justify-content: flex-end; }
 @media (max-width: 700px) {
+  .app-shell { display: block; }
+  .site-nav { padding: 12px 14px 0; }
+  nav { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .nav-group { align-content: start; }
+  .nav-group h2 { grid-column: 1 / -1; }
   main { padding: 22px 14px 40px; }
   .panel { padding: 16px; }
   .site-header { padding: 18px 14px; }
   .facts { grid-template-columns: 1fr; }
   .facts dt { padding-bottom: 0; }
   .facts dd { padding-top: 4px; border-top: 0; }
+  .dashboard-counts { grid-template-columns: 1fr; gap: 0; }
 }
 @media (prefers-reduced-motion: reduce) {
   * { scroll-behavior: auto; }

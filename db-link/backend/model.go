@@ -14,6 +14,7 @@ import (
 )
 
 var idPattern = regexp.MustCompile(`^[A-Za-z0-9_-]{1,64}$`)
+var idempotencyKeyPattern = regexp.MustCompile(`(?i)^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$`)
 
 type Attributes map[string]string
 
@@ -123,10 +124,39 @@ func (r Resource) MarshalJSON() ([]byte, error) {
 	return json.Marshal(resourceFields(r))
 }
 
+type Submission struct {
+	Key     string `json:"key"`
+	OrderID string `json:"order_id"`
+}
+
 type Envelope struct {
-	Version   int        `json:"schema_version"`
-	Orders    []Order    `json:"orders"`
-	Resources []Resource `json:"resources"`
+	Version     int          `json:"schema_version"`
+	Orders      []Order      `json:"orders"`
+	Resources   []Resource   `json:"resources"`
+	Submissions []Submission `json:"submissions"`
+}
+
+func (e Envelope) MarshalJSON() ([]byte, error) {
+	switch e.Version {
+	case 1:
+		return json.Marshal(struct {
+			Version int     `json:"schema_version"`
+			Orders  []Order `json:"orders"`
+		}{e.Version, e.Orders})
+	case 2:
+		return json.Marshal(struct {
+			Version   int        `json:"schema_version"`
+			Orders    []Order    `json:"orders"`
+			Resources []Resource `json:"resources"`
+		}{e.Version, e.Orders, e.Resources})
+	default:
+		return json.Marshal(struct {
+			Version     int          `json:"schema_version"`
+			Orders      []Order      `json:"orders"`
+			Resources   []Resource   `json:"resources"`
+			Submissions []Submission `json:"submissions"`
+		}{e.Version, e.Orders, e.Resources, e.Submissions})
+	}
 }
 
 func utcInstant(value string) (time.Time, error) {
@@ -246,19 +276,23 @@ func validateOrder(o Order) error {
 }
 
 func validateEnvelope(e Envelope) error {
-	if e.Version != 1 && e.Version != 2 {
+	if e.Version != 1 && e.Version != 2 && e.Version != 3 {
 		return errors.New("unsupported schema_version")
 	}
-	if e.Orders == nil || (e.Version == 2 && e.Resources == nil) {
+	if e.Orders == nil || (e.Version != 1 && e.Resources == nil) {
 		return errors.New("missing data arrays")
 	}
-	ids := make(map[string]bool)
+	if e.Version == 3 && e.Submissions == nil {
+		return errors.New("missing submissions array")
+	}
+
+	orderIDs := make(map[string]bool)
 	historyTypes := make(map[string]map[string]bool)
 	for _, o := range e.Orders {
-		if ids[o.ID] {
+		if orderIDs[o.ID] {
 			return errors.New("duplicate order ID")
 		}
-		ids[o.ID] = true
+		orderIDs[o.ID] = true
 		if err := validateOrder(o); err != nil {
 			return err
 		}
@@ -269,12 +303,13 @@ func validateEnvelope(e Envelope) error {
 			historyTypes[*o.ResourceID][o.ResourceType] = true
 		}
 	}
-	ids = make(map[string]bool)
+
+	resourceIDs := make(map[string]bool)
 	for _, r := range e.Resources {
-		if !idPattern.MatchString(r.ID) || ids[r.ID] || !validText(r.Name) || !validText(r.Location) {
+		if !idPattern.MatchString(r.ID) || resourceIDs[r.ID] || !validText(r.Name) || !validText(r.Location) {
 			return errors.New("invalid or duplicate inventory resource")
 		}
-		ids[r.ID] = true
+		resourceIDs[r.ID] = true
 		if r.ResourceType == "line" {
 			if r.PlanName == nil || !validText(*r.PlanName) || r.ModelName != nil {
 				return errors.New("invalid line attributes")
@@ -290,6 +325,27 @@ func validateEnvelope(e Envelope) error {
 			if kind != r.ResourceType {
 				return errors.New("inventory and history type differ")
 			}
+		}
+	}
+
+	if e.Version == 3 {
+		keys := make(map[string]bool)
+		assignedOrder := make(map[string]bool)
+		for _, submission := range e.Submissions {
+			if !idempotencyKeyPattern.MatchString(submission.Key) {
+				return errors.New("invalid submission key")
+			}
+			if keys[submission.Key] {
+				return errors.New("duplicate submission key")
+			}
+			keys[submission.Key] = true
+			if !orderIDs[submission.OrderID] {
+				return errors.New("submission order not found")
+			}
+			if assignedOrder[submission.OrderID] {
+				return errors.New("duplicate submission order")
+			}
+			assignedOrder[submission.OrderID] = true
 		}
 	}
 	return nil

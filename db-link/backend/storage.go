@@ -1,4 +1,4 @@
-package main
+﻿package main
 
 import (
 	"bytes"
@@ -56,7 +56,7 @@ func (s *Store) load() error {
 			}
 		}
 		orders := seedOrders()
-		e := Envelope{2, orders, seedResources(orders)}
+		e := Envelope{Version: 3, Orders: orders, Resources: seedResources(orders), Submissions: []Submission{}}
 		if err := validateEnvelope(e); err != nil {
 			return &AppError{"STORAGE_DATA_INVALID", 0, err}
 		}
@@ -72,6 +72,7 @@ func (s *Store) load() error {
 	if !utf8.Valid(body) {
 		return &AppError{"STORAGE_DATA_INVALID", 0, errors.New("invalid UTF-8 JSON")}
 	}
+
 	var e Envelope
 	if err := json.Unmarshal(body, &e); err != nil {
 		return &AppError{"STORAGE_DATA_INVALID", 0, errors.New("invalid JSON field structure")}
@@ -81,6 +82,16 @@ func (s *Store) load() error {
 	}
 	if e.Version == 1 {
 		e.Version, e.Resources = 2, seedResources(e.Orders)
+		if err := validateEnvelope(e); err != nil {
+			return &AppError{"STORAGE_DATA_INVALID", 0, err}
+		}
+		if err := s.save(e); err != nil {
+			return &AppError{"MIGRATION_WRITE_FAILED", 0, err}
+		}
+	}
+	if e.Version == 2 {
+		e.Version = 3
+		e.Submissions = []Submission{}
 		if err := validateEnvelope(e); err != nil {
 			return &AppError{"STORAGE_DATA_INVALID", 0, err}
 		}

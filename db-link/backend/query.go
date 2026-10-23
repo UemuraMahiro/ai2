@@ -1,4 +1,4 @@
-package main
+﻿package main
 
 import (
 	"errors"
@@ -31,40 +31,87 @@ func asciiLower(s string) string {
 	}, s)
 }
 
+func parsePaging(values url.Values) (int64, int, error) {
+	for _, key := range []string{"page", "page_size"} {
+		if len(values[key]) > 1 {
+			return 0, 0, errors.New("duplicate query parameter")
+		}
+	}
+	page := int64(1)
+	size := 20
+	if values.Has("page") {
+		value := values.Get("page")
+		if !decimal.MatchString(value) {
+			return 0, 0, errors.New("invalid page format")
+		}
+		parsed, err := strconv.ParseInt(value, 10, 64)
+		if err != nil || parsed < 1 || parsed > 9007199254740991 {
+			return 0, 0, errors.New("invalid page range")
+		}
+		page = parsed
+	}
+	if values.Has("page_size") {
+		value := values.Get("page_size")
+		if !slices.Contains([]string{"20", "50", "100"}, value) {
+			return 0, 0, errors.New("invalid page size")
+		}
+		size, _ = strconv.Atoi(value)
+	}
+	return page, size, nil
+}
+
+func parsePageQuery(raw string) (int64, int, error) {
+	values, err := url.ParseQuery(raw)
+	if err != nil {
+		return 0, 0, errors.New("invalid query encoding")
+	}
+	for key := range values {
+		if key != "page" && key != "page_size" {
+			return 0, 0, errors.New("unknown query parameter")
+		}
+	}
+	return parsePaging(values)
+}
+
 func parseQuery(raw string, inventory bool) (Query, error) {
 	values, err := url.ParseQuery(raw)
 	if err != nil {
 		return Query{}, errors.New("invalid query encoding")
 	}
-	q := Query{Terms: []string{}, Page: 1, Size: 20}
+	query := Query{Terms: []string{}, Page: 1, Size: 20}
 	allowed := []string{"q", "resource_type", "page", "page_size"}
 	if !inventory {
 		allowed = append(allowed, "request_type", "status")
 	}
 	for key := range values {
 		if !slices.Contains(allowed, key) {
-			return q, errors.New("unknown query parameter")
+			return query, errors.New("unknown query parameter")
 		}
 	}
-	for _, key := range []string{"q", "page", "page_size"} {
-		if len(values[key]) > 1 {
-			return q, errors.New("duplicate query parameter")
-		}
+	if len(values["q"]) > 1 {
+		return query, errors.New("duplicate query parameter")
 	}
+	page, size, err := parsePaging(values)
+	if err != nil {
+		return query, err
+	}
+	query.Page = page
+	query.Size = size
+
 	input := values.Get("q")
 	if !utf8.ValidString(input) {
-		return q, errors.New("invalid UTF-8 query")
+		return query, errors.New("invalid UTF-8 query")
 	}
 	limit := 1000
 	if inventory {
 		limit = 100
 	}
 	if utf8.RuneCountInString(input) > limit {
-		return q, errors.New("query length exceeded")
+		return query, errors.New("query length exceeded")
 	}
 	if inventory {
 		if term := strings.TrimSpace(input); term != "" {
-			q.Terms = []string{asciiLower(term)}
+			query.Terms = []string{asciiLower(term)}
 		}
 	} else {
 		seen := make(map[string]bool)
@@ -76,11 +123,11 @@ func parseQuery(raw string, inventory bool) (Query, error) {
 			}
 			count++
 			if count > 20 || utf8.RuneCountInString(term) > 64 {
-				return q, errors.New("query term limit exceeded")
+				return query, errors.New("query term limit exceeded")
 			}
 			term = asciiLower(term)
 			if !seen[term] {
-				q.Terms = append(q.Terms, term)
+				query.Terms = append(query.Terms, term)
 				seen[term] = true
 			}
 		}
@@ -93,7 +140,7 @@ func parseQuery(raw string, inventory bool) (Query, error) {
 		selected := make([]string, 0)
 		for _, value := range values[key] {
 			if !slices.Contains(permitted, value) {
-				return q, errors.New("invalid category")
+				return query, errors.New("invalid category")
 			}
 			if !slices.Contains(selected, value) {
 				selected = append(selected, value)
@@ -101,37 +148,20 @@ func parseQuery(raw string, inventory bool) (Query, error) {
 		}
 		switch key {
 		case "resource_type":
-			q.Types = selected
+			query.Types = selected
 		case "request_type":
-			q.Requests = selected
+			query.Requests = selected
 		case "status":
-			q.Statuses = selected
+			query.Statuses = selected
 		}
 	}
-	if values.Has("page") {
-		page := values.Get("page")
-		if !decimal.MatchString(page) {
-			return q, errors.New("invalid page format")
-		}
-		value, err := strconv.ParseInt(page, 10, 64)
-		if err != nil || value < 1 || value > 9007199254740991 {
-			return q, errors.New("invalid page range")
-		}
-		q.Page = value
-	}
-	if values.Has("page_size") {
-		value := values.Get("page_size")
-		if !slices.Contains([]string{"20", "50", "100"}, value) {
-			return q, errors.New("invalid page size")
-		}
-		q.Size, _ = strconv.Atoi(value)
-	}
-	return q, nil
+	return query, nil
 }
 
 func selected(values []string, value string) bool {
 	return len(values) == 0 || slices.Contains(values, value)
 }
+
 func containsAny(terms []string, fields ...string) bool {
 	if len(terms) == 0 {
 		return true
@@ -174,7 +204,7 @@ func paginate[T any](items []T, q Query) Page[T] {
 	}
 	start := int(page-1) * q.Size
 	end := min(start+q.Size, total)
-	return Page[T]{items[start:end], total, page, q.Size}
+	return Page[T]{Items: items[start:end], Total: total, Page: page, Size: q.Size}
 }
 
 func (s *Store) orders(q Query) Page[OrderRow] {

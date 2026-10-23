@@ -6,13 +6,17 @@ import {
 import type { Attributes, Filters, Order, OrderSummary, Page, PageSize, Resource, Status } from './model';
 import { ApiError, errorMessage, RequestSlot, request } from './api';
 import { button, el, heading, notice, table } from './dom';
+import { FeatureScreens } from './feature-screens';
 
-type Screen = 'orders' | 'resources';
+type LegacyScreen = 'orders' | 'resources';
+type Screen = LegacyScreen | 'new' | 'change' | 'delete' | 'lines' | 'routers' |
+  'resource-detail' | 'dashboard' | 'activity' | 'settings';
 type Route = { screen: Screen; id: string | null };
 interface ListState {
   applied: Filters;
   draft: Filters;
   size: PageSize;
+  settingSize: PageSize;
   page: number;
   result: Page<OrderSummary | Resource> | null;
   resultFilters: Filters | null;
@@ -30,7 +34,7 @@ interface DetailState {
 }
 function initialList(): ListState {
   return {
-    applied: emptyFilters(), draft: emptyFilters(), size: 20, page: 1,
+    applied: emptyFilters(), draft: emptyFilters(), size: 20, settingSize: 20, page: 1,
     result: null, resultFilters: null, loading: false, error: '', validation: '',
   };
 }
@@ -39,7 +43,7 @@ const menu = document.querySelector<HTMLElement>('#menu');
 if (!root || !menu) throw new Error('画面の初期化に失敗しました。');
 const main: HTMLElement = root;
 const nav: HTMLElement = menu;
-const lists: Record<Screen, ListState> = { orders: initialList(), resources: initialList() };
+const lists: Record<LegacyScreen, ListState> = { orders: initialList(), resources: initialList() };
 const details = new Map<string, DetailState>();
 const slot = new RequestSlot();
 let route: Route = readRoute();
@@ -49,31 +53,58 @@ let resultRegion: HTMLElement | null = null;
 let conditionRegion: HTMLElement | null = null;
 let input: HTMLInputElement | null = null;
 let focusOrder: string | null = null;
-const labels: Record<Screen, string> = { orders: 'オーダー履歴', resources: '回線・ルーター一覧' };
-const menuButtons = new Map<Screen, HTMLButtonElement>();
-for (const screen of ['orders', 'resources'] as const) {
-  const node = button(labels[screen], () => navigate({ screen, id: null }), 'menu-button');
-  menuButtons.set(screen, node);
-  nav.append(node);
+let orderDetailReturn: Route = { screen: 'orders', id: null };
+const labels: Record<LegacyScreen, string> = { orders: 'オーダー履歴', resources: '回線・ルーター一覧' };
+const navButtons = new Map<Screen, HTMLButtonElement>();
+const navGroups: [string, [Screen, string][]][] = [
+  ['申込', [['new', '新規申込'], ['change', '変更申込'], ['delete', '廃止申込']]],
+  ['台帳', [['lines', '回線一覧'], ['routers', 'ルーター一覧']]],
+  ['状況確認', [['dashboard', 'ダッシュボード'], ['orders', 'オーダー履歴'], ['activity', '通知・操作履歴']]],
+  ['設定', [['settings', '設定']]],
+];
+for (const [groupTitle, items] of navGroups) {
+  const group = el('section', undefined, 'nav-group');
+  group.append(el('h2', groupTitle));
+  for (const [screen, label] of items) {
+    const node = button(label, () => navigate({ screen, id: null }), 'menu-button');
+    navButtons.set(screen, node);
+    group.append(node);
+  }
+  nav.append(group);
 }
 document.querySelector<HTMLAnchorElement>('.skip-link')?.addEventListener('click', event => {
   event.preventDefault();
   main.focus();
 });
+function isLegacyScreen(screen: Screen): screen is LegacyScreen {
+  return screen === 'orders' || screen === 'resources';
+}
+function isFormScreen(screen: Screen): boolean {
+  return screen === 'new' || screen === 'change' || screen === 'delete';
+}
 function readRoute(): Route {
   const hash = location.hash;
-  if (hash === '#resources') return { screen: 'resources', id: null };
-  const match = /^#orders\/([A-Za-z0-9_-]{1,64})$/.exec(hash);
-  if (match?.[1]) return { screen: 'orders', id: match[1] };
-  return { screen: 'orders', id: null };
+  if (hash === '#orders') return { screen: 'orders', id: null };
+  if (hash === '#resources' || hash === '#lines') return { screen: 'lines', id: null };
+  if (hash === '#routers' || hash === '#new' || hash === '#change' || hash === '#delete' ||
+      hash === '#dashboard' || hash === '#activity' || hash === '#settings') {
+    return { screen: hash.slice(1) as Screen, id: null };
+  }
+  const resourceMatch = /^#resource\/([A-Za-z0-9_-]{1,64})$/.exec(hash);
+  if (resourceMatch?.[1]) return { screen: 'resource-detail', id: resourceMatch[1] };
+  const orderMatch = /^#orders\/([A-Za-z0-9_-]{1,64})$/.exec(hash);
+  if (orderMatch?.[1]) return { screen: 'orders', id: orderMatch[1] };
+  return { screen: 'dashboard', id: null };
 }
 function routeHash(value: Route): string {
+  if (value.screen === 'resource-detail' && value.id) return `#resource/${encodeURIComponent(value.id)}`;
   return value.id ? `#orders/${encodeURIComponent(value.id)}` : `#${value.screen}`;
 }
 function updateMenu(): void {
-  for (const [screen, node] of menuButtons) {
+  const activeScreen = route.screen === 'resource-detail' ? features.navigationScreen() : route.screen;
+  for (const [screen, node] of navButtons) {
     node.disabled = withdrawing;
-    if (screen === route.screen) node.setAttribute('aria-current', 'page');
+    if (screen === activeScreen) node.setAttribute('aria-current', 'page');
     else node.removeAttribute('aria-current');
   }
 }
@@ -82,15 +113,23 @@ function navigate(next: Route, fromHistory = false): void {
     history.replaceState(null, '', routeHash(route));
     return;
   }
+  if (isFormScreen(next.screen) && !isFormScreen(route.screen)) {
+    features.setFormReturnRoute(route);
+  }
   closeModal();
   slot.cancel();
-  lists[route.screen].loading = false;
-  if (route.id) detailState(route.id).loading = false;
+  if (isLegacyScreen(route.screen)) lists[route.screen].loading = false;
+  if (route.screen === 'orders' && route.id) detailState(route.id).loading = false;
+  features.routeChanged();
   route = next;
   if (!fromHistory) history.pushState(null, '', routeHash(next));
   else history.replaceState(null, '', routeHash(next));
   showScreen(true);
 }
+const features = new FeatureScreens(main, next => navigate(next), (id, returnTo) => {
+  orderDetailReturn = returnTo;
+  navigate({ screen: 'orders', id });
+});
 window.addEventListener('hashchange', () => navigate(readRoute(), true));
 function detailState(id: string): DetailState {
   let state = details.get(id);
@@ -102,18 +141,28 @@ function detailState(id: string): DetailState {
 }
 function showScreen(focus: boolean): void {
   updateMenu();
-  if (route.id) {
+  if (route.screen === 'orders' && route.id) {
     const id = route.id;
     renderDetail(id);
     if (focus) main.querySelector('h1')?.focus();
     void loadDetail(id);
-  } else {
-    const state = lists[route.screen];
+  } else if (isLegacyScreen(route.screen)) {
+    const screen = route.screen;
+    const state = lists[screen];
+    const preferredSize = features.preferredPageSize();
+    if (state.settingSize !== preferredSize) {
+      state.settingSize = preferredSize;
+      state.size = preferredSize;
+      state.page = 1;
+    }
     state.draft = copyFilters(state.applied);
     state.validation = '';
-    renderList();
+    renderList(screen);
     if (focus) main.querySelector('h1')?.focus();
-    void loadList(route.screen);
+    void loadList(screen);
+  } else {
+    features.render({ screen: route.screen, id: route.id });
+    if (focus) main.querySelector('h1')?.focus();
   }
 }
 function badge(status: Status): HTMLElement {
@@ -132,7 +181,7 @@ function describeFilters(f: Filters, orders: boolean): string {
   return parts.length ? parts.join(' / ') : '絞り込みなし';
 }
 function updateConditions(): void {
-  if (!conditionRegion || route.id) return;
+  if (!conditionRegion || route.id || !isLegacyScreen(route.screen)) return;
   const state = lists[route.screen];
   conditionRegion.replaceChildren();
   if (state.validation) conditionRegion.append(notice(state.validation, true));
@@ -156,7 +205,7 @@ function checkboxGroup<T extends string>(
     box.addEventListener('change', () => {
       const checked = [...group.querySelectorAll<HTMLInputElement>('input:checked')].map(node => node.value);
       change((Object.keys(options) as T[]).filter(value => checked.includes(value)));
-      lists[route.screen].validation = '';
+      if (isLegacyScreen(route.screen)) lists[route.screen].validation = '';
       updateConditions();
     });
     label.append(box, document.createTextNode(options[key]));
@@ -164,8 +213,7 @@ function checkboxGroup<T extends string>(
   }
   return group;
 }
-function renderList(): void {
-  const screen = route.screen;
+function renderList(screen: LegacyScreen): void {
   const orders = screen === 'orders';
   const state = lists[screen];
   main.setAttribute('aria-busy', 'false');
@@ -208,7 +256,7 @@ function renderList(): void {
     state.draft = emptyFilters();
     state.page = 1;
     state.validation = '';
-    renderList();
+    renderList(screen);
     main.querySelector<HTMLInputElement>('#query')?.focus();
     void loadList(screen);
   });
@@ -225,7 +273,7 @@ function renderList(): void {
       slot.cancel();
       state.loading = false;
       updateConditions();
-      renderResults();
+      renderResults(screen);
       input?.focus();
       return;
     }
@@ -238,15 +286,15 @@ function renderList(): void {
   resultRegion.setAttribute('aria-label', '検索結果');
   main.append(form, resultRegion);
   updateConditions();
-  renderResults();
+  renderResults(screen);
 }
-async function loadList(screen: Screen): Promise<void> {
+async function loadList(screen: LegacyScreen): Promise<void> {
   const state = lists[screen];
   const ticket = slot.begin();
   const filters = copyFilters(state.applied);
   state.loading = true;
   state.error = '';
-  renderResults();
+  renderResults(screen);
   try {
     const data = await request(ticket, `/api/${screen}?${queryString(filters, state.page, state.size, screen === 'orders')}`);
     if (!slot.current(ticket) || route.screen !== screen || route.id !== null) return;
@@ -262,16 +310,16 @@ async function loadList(screen: Screen): Promise<void> {
     if (slot.current(ticket) && route.screen === screen && route.id === null) {
       slot.finish(ticket);
       state.loading = false;
-      renderResults();
+      renderResults(screen);
     }
   }
 }
-function renderResults(): void {
+function renderResults(screen: LegacyScreen): void {
   if (!resultRegion || route.id) return;
   const previousFocus = document.activeElement instanceof HTMLElement && resultRegion.contains(document.activeElement)
     ? document.activeElement.id : '';
-  const orders = route.screen === 'orders';
-  const state = lists[route.screen];
+  const orders = screen === 'orders';
+  const state = lists[screen];
   const region = resultRegion;
   region.replaceChildren();
   region.setAttribute('aria-busy', String(state.loading));
@@ -292,7 +340,7 @@ function renderResults(): void {
     if (value !== 20 && value !== 50 && value !== 100) return;
     state.size = value;
     state.page = 1;
-    void loadList(route.screen);
+    void loadList(screen);
   });
   sizeLabel.append(size);
   top.append(sizeLabel);
@@ -300,7 +348,7 @@ function renderResults(): void {
   if (state.loading) region.append(notice('読み込み中です。'));
   if (state.error) {
     region.append(notice(state.error, true));
-    const retry = button('再取得', () => { void loadList(route.screen); });
+    const retry = button('再取得', () => { void loadList(screen); });
     retry.id = 'list-retry';
     region.append(retry);
   }
@@ -333,6 +381,7 @@ function renderResults(): void {
           if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
           event.preventDefault();
           focusOrder = item.order_id;
+          orderDetailReturn = { screen, id: null };
           navigate({ screen: 'orders', id: item.order_id });
         });
         cell.append(link);
@@ -350,10 +399,10 @@ function renderResults(): void {
   }
   const pages = Math.max(1, Math.ceil(result.total / result.page_size));
   const pagination = el('div', undefined, 'pagination');
-  const previous = button('前へ', () => { state.page = Math.max(1, state.page - 1); void loadList(route.screen); });
+  const previous = button('前へ', () => { state.page = Math.max(1, state.page - 1); void loadList(screen); });
   previous.id = 'previous-page';
   previous.disabled = state.loading || state.page <= 1;
-  const next = button('次へ', () => { state.page = Math.min(pages, state.page + 1); void loadList(route.screen); });
+  const next = button('次へ', () => { state.page = Math.min(pages, state.page + 1); void loadList(screen); });
   next.id = 'next-page';
   next.disabled = state.loading || state.page >= pages;
   pagination.append(previous, el('span', `${result.page} / ${pages}ページ`), next);
@@ -373,7 +422,7 @@ function restoreResultsFocus(id: string): void {
 function renderDetail(id: string): void {
   const state = detailState(id);
   main.setAttribute('aria-busy', String(state.loading || withdrawing));
-  const back = button('一覧へ戻る', () => navigate({ screen: 'orders', id: null }));
+  const back = button('一覧へ戻る', () => navigate(orderDetailReturn));
   back.disabled = withdrawing;
   back.id = 'back-to-list';
   main.replaceChildren(back, heading(`オーダー詳細: ${id}`));

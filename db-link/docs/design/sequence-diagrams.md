@@ -1,9 +1,9 @@
 # シーケンス図(db-link)
 
-ステータス: 既存確定仕様の可視化・再レビュー指摘なし・PM承認済み(描画・実動作未検証、未実装)
-最終更新: 2026-10-08
+ステータス: F1〜F7のシーケンス図とversion:3初回作成を反映した起動図はAI再レビュー指摘なし・PM承認済み。実装フェーズ完了。試験工程の現況は[進捗](../../progress.md)を参照
+最終更新: 2026-10-22
 
-入口: [設計書](../design.md)。図は既存本文の処理順と分岐を可視化する補助資料であり、新しいAPI・画面・業務操作を追加しない。図中の参加者は論理的な責務で、実装のクラスやモジュール構成を確定するものではない。実動作の検証結果ではない。
+入口: [設計書](../design.md)。図は承認済み仕様と明記されたレビュー待ち変更の可視化。図中の参加者は論理的な責務で、実装のクラスやモジュール構成を確定するものではない。実動作の検証結果ではない。
 
 ## 1. 起動・初期化・移行
 
@@ -22,16 +22,22 @@ sequenceDiagram
     else 検証・ロック成功
         App->>Store: 本体と残存一時ファイルを確認
         alt 本体なし・残存一時ファイルなし
-            App->>App: 120オーダーと60台帳のversion:2候補を生成・検証
+            App->>App: 120オーダー・60台帳・空のsubmissionsを含むversion:3候補を生成・検証
             App->>Store: 全JSON書込み・同期・閉鎖・原子的置換
         else 有効なversion:1本体
             App->>App: 既存ordersを検証・保持して台帳生成
             App->>App: version:2候補を検証
             App->>Store: 全JSON書込み・同期・閉鎖・原子的置換
-            Note over App,Store: 確定前失敗は旧version:1を保持、移行失敗で終了
+            App->>App: 空のsubmissionsを加えたversion:3候補を検証
+            App->>Store: version:3全JSONを書込み・同期・閉鎖・原子的置換
+            Note over App,Store: 各置換前の失敗は直前の完全なversionを保持、HTTP未受付で終了
         else 有効なversion:2本体
-            App->>App: ordersとresourcesを検証・読込み
-            Note over App,Store: 本体を正とし、残存一時ファイルを昇格しない・台帳再投入なし
+            App->>App: orders/resourcesを検証し空のsubmissionsを加えたversion:3候補を作成
+            App->>Store: version:3全JSONを書込み・同期・閉鎖・原子的置換
+            Note over App,Store: 置換前失敗はversion:2本体を保持
+        else 有効なversion:3本体
+            App->>App: orders/resources/submissionsを検証・読込み
+            Note over App,Store: 本体を正とし、残存一時ファイルを昇格しない・初期データ再投入なし
         else 本体なしで一時ファイルあり・不正本体・読込み失敗
             App-->>User: 起動エラー(終了値1・標準エラー、HTTP未受付)
         end
@@ -50,7 +56,7 @@ sequenceDiagram
     end
 ```
 
-OSロックはプロセス終了まで保持する。図は失敗で終了した枝から後続処理へ進むことを意図しない。初期化・移行の保存確定点は本体の原子的置換であり、確定後の異常は次回起動で新本体を検証する。起動失敗の内部コード・通知・復旧は根拠本文に従う。
+OSロックはプロセス終了まで保持する。図は失敗で終了した枝から後続処理へ進むことを意図しない。version:1からの移行はversion:2確定後にversion:3へ進み、version:3移行に失敗した場合はversion:2本体を残して次回起動で続行する。新規初期化・各移行の保存確定点は本体の原子的置換であり、確定後の異常は次回起動で新本体を検証する。起動失敗の内部コード・通知・復旧は根拠本文に従う。
 
 ## 2. F1・F2の検索と画面復帰
 
@@ -190,4 +196,130 @@ sequenceDiagram
     Note over User,UI: 別タブの自動同期なし、ブラウザー終了・再読み込み後は取得で現在状態を確認
 ```
 
-新しい処理の図を追加するときは機能番号・根拠本文を明記し、成功だけでなく入力不正・業務拒否・保存失敗・結果未確認の該当分岐を確認する。API・データ・保存・画面の本文変更時は図も再確認する。
+<a id="draft-5"></a>
+
+## 5. F3申込確定・冪等再送(承認済み)
+
+根拠: [F3要件](../requirements/f3-order-submission.md)、[F3 API](./api.md#draft-9-9)、[データモデル](./data-model.md#draft-9-9)、[保存](./storage-operations.md#draft-9-9)。
+
+```mermaid
+sequenceDiagram
+    actor User as 利用者
+    participant UI as ブラウザー申込画面
+    participant API as Go API
+    participant Data as メモリ状態・更新ロック
+    participant Store as ローカルNTFS保存領域
+    User->>UI: フォーム入力・確認・確定
+    UI->>UI: 入力検証・Idempotency-Key生成
+    UI->>API: POST /api/orders(JSON・同じkeyで再送)
+    API->>API: Host/Origin/CSRF・key・payload検証
+    API->>Data: 更新ロック取得・Submission keyとOrder申込属性を照合
+    alt 既存key・同一正規化payload
+        Data-->>API: 既存orderを取得
+        API-->>UI: 200 同一order
+    else 既存key・異なるpayload
+        API-->>UI: 409 IDEMPOTENCY_KEY_CONFLICT
+    else 新規key
+        API->>Data: 最小の未使用ID採番・Order候補作成
+        Data->>Store: version:3全体を一時ファイルへ書込み・同期・原子的置換
+        alt 置換失敗
+            Store-->>API: 保存失敗
+            API-->>UI: 500 DATA_WRITE_FAILED(状態変更なし)
+        else 置換成功
+            Store-->>Data: 確定
+            Data-->>API: メモリへ反映
+            API-->>UI: 201 {order}
+        end
+    end
+    alt 通信断・応答未確認
+        UI-->>User: 結果未確認・同じkeyで再送またはF1履歴で確認
+    else 応答あり
+        UI-->>User: ID・受付結果を表示
+    end
+```
+
+## 6. F4/F5/F6参照取得(承認済み)
+
+根拠: [F4/F5/F6要件](../requirements.md)、[追加API](./api.md#draft-9-9)、[追加業務ルール](./business-rules.md#draft-9-9)。
+
+```mermaid
+sequenceDiagram
+    actor User as 利用者
+    participant UI as ブラウザー画面
+    participant API as Go API
+    participant Data as 検証済みメモリデータ
+    User->>UI: ダッシュボード/詳細/操作履歴を開く
+    UI->>API: GET /api/dashboard, /api/resources/{id}, または /api/activity
+    API->>API: Host・URL・path/query検証
+    alt ダッシュボード
+        API->>Data: 全orderを集計し上位5件を選択
+    else リソース詳細
+        API->>Data: resource特定・完全一致orderを検索
+    else 操作履歴
+        API->>Data: 全status_historyをflatten・順序確定・ページ処理
+    end
+    alt 読取失敗・不正入力・対象なし
+        API-->>UI: 規定JSONエラー(404と正常0件を区別)
+        UI-->>User: エラー通知・再取得案内
+    else 成功
+        Data-->>API: スナップショット
+        API-->>UI: 200 JSON・Cache-Control:no-store
+        UI-->>User: 件数/一覧/詳細を表示
+    end
+    Note over UI,Data: すべて参照専用。台帳・order・status_historyを変更しない
+```
+
+## 7. ブラウザー別設定保存(承認済み)
+
+根拠: [F7要件](../requirements/f7-settings.md)、[保存設計](./storage-operations.md#draft-9-9)。
+
+```mermaid
+sequenceDiagram
+    actor User as 利用者
+    participant UI as ブラウザー設定画面
+    participant LS as 当該ブラウザープロファイルのlocalStorage
+    User->>UI: 20/50/100を選択し保存
+    UI->>LS: 許可値を保存
+    alt 保存成功
+        LS-->>UI: 確定
+        UI-->>User: 保存済みを表示
+        Note over UI: 対象一覧を次に開いた時から適用
+    else localStorage不可/容量/ポリシーエラー
+        LS-->>UI: 例外
+        UI-->>User: 保存失敗を通知、成功表示しない
+    end
+```
+
+## 8. version:2→3冪等性データ移行(承認済み)
+
+根拠: [データモデル](./data-model.md#draft-9-9)、[保存・移行](./storage-operations.md#draft-9-9)、[初期データ・性能](./seed-performance.md#draft-9-9)。
+
+```mermaid
+sequenceDiagram
+    participant App as Goアプリ起動処理
+    participant Store as ローカルNTFS保存領域
+    App->>Store: 排他ロック後にversion検証
+    alt 有効なversion:2
+        App->>App: orders/resourcesを従来規則で検証
+        App->>App: 空のsubmissions配列を含むversion:3候補を作成・検証
+        App->>Store: 同一ディレクトリ一時ファイルへ全JSONを書込み・同期
+        alt 置換前失敗
+            App-->>Store: 旧version:2本体を保持
+            App->>App: 起動失敗・終了値1・HTTP未受付
+        else 原子的置換成功
+            Store-->>App: version:3本体を確定
+            App->>App: 起動処理を継続
+        end
+    else version:1
+        App->>Store: 既存規則でversion:2移行を完了後にversion:3移行
+        Note over App,Store: 途中の失敗では直前の完全なversionを保持、HTTP未受付
+    else version:3
+        App->>App: orders/resources/submissionsの相互整合を検証
+    else 不正/未知version
+        App->>App: 起動失敗・自動修復なし・HTTP未受付
+    end
+```
+
+移行ではOrder/Resource内容を改変しない。version:1からの二段階移行は各置換で完全な版だけを残し、次回起動で有効な直前版から継続する。Downgrade起動は非対応で、version:2以前のexeはversion:3を明示的に拒否する。
+
+新しい処理の図を追加するときは機能番号・根拠本文を明記し、成功だけでなく入力不正・業務拒否・保存失敗・結果未確認の該当分岐を確認する。API・データ・保存・画面の本文変更時は図も再確認する。5〜8節はレビュー完了・PM承認済みのF3〜F7追加設計である。

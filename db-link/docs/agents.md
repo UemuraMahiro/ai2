@@ -1,9 +1,9 @@
 #  エージェント一覧(db-link)
 
-ステータス: 運用中(内容別仕様文書の参照案内・関連説明をPM承認済み)
-最終更新: 2026-10-08
+ステータス: 運用中(公開コマンドをdb-接頭辞に統一・説明を日本語化)
+最終更新: 2026-10-21
 
-本ドキュメントは `.github/agents/*.agent.md` に定義された19ロールの一覧・呼び出し方・工程フローをまとめた説明資料。各ロールの詳細な制約・出力形式は対応する `.agent.md` を正とする(本書は概要・索引)。
+本ドキュメントは `.github/agents/*.agent.md` に定義された20ロールの一覧・呼び出し方・工程フローをまとめた説明資料。各ロールの詳細な制約・出力形式は対応する `.agent.md` を正とする(本書は概要・索引)。
 
 ## 仕様文書の読み方
 
@@ -16,29 +16,30 @@
 
 ## 1. ロール一覧
 
-| # | ロール名(スラッシュコマンド) | 工程 | 役割概要 | tools |
+| # | ロール名(呼び出し口・選択番号) | 工程 | 役割概要 | tools |
 |---|---|---|---|---|
-| 1 | お客様 (`/customer`) | 全工程(要件確認・受入判定) | 設計者からの要件確認質問にユーザー代行で回答。モック/実装の受入判定(業務価値・使い勝手観点)。技術詳細には立ち入らない | read, search |
-| 2 | 設計者 (`/designer`) | 設計 | `requirements.md`/`design.md` を作成・更新。外部参照・UX確認フローの反映は固定手順(`/pdd-reflection`)経由 | read, edit, search |
-| 3 | 設計レビュー者 (`/design-reviewer`) | 設計 | 要件との整合性・業務ルール漏れ・PDD実施状況・著作権ルール違反の有無を確認 | read, search |
-| 4 | 技術選定者 (`/tech-investigator`) | 設計〜実装着手前 | 技術スタック候補の比較・推奨案を提示。確定はPM決裁を経て設計者が反映 | read, search |
-| 5 | 実装者 (`/implementer`) | 実装 | `design.md` に基づき実装コードを作成。ローカル完結・外部通信なしの制約を守る | read, edit, search, execute |
-| 6 | 実装レビュー者 (`/implementation-reviewer`) | 実装 | 設計書との整合性・セキュリティ(OWASP Top10)・著作権ルールを確認 | read, search |
-| 7 | 単体試験作成者 (`/unit-test-creator`) | 単体試験 | 業務ルール・エッジケースに基づきテストケースを設計・実装(実行はしない) | read, edit, search |
-| 8 | 単体試験者 (`/unit-tester`) | 単体試験 | 単体試験作成者が作成したテストを実行し結果報告 | read, search, execute |
-| 9 | 単体試験レビュー者 (`/unit-test-reviewer`) | 単体試験 | テスト実効性チェック(意図的に壊して検知できるか)を実施 | read, search, execute |
-| 10 | 結合試験作成者 (`/integration-test-creator`) | 結合試験 | 複数モジュール/画面間連携のテストケースを設計・実装 | read, edit, search |
-| 11 | 結合試験者 (`/integration-tester`) | 結合試験 | 結合試験作成者が作成したテストを実行し結果報告 | read, search, execute |
-| 12 | 結合試験レビュー者 (`/integration-test-reviewer`) | 結合試験 | テスト実効性・機能間データ整合性の網羅性を確認 | read, search, execute |
-| 13 | 総合試験作成者 (`/system-test-creator`) | 総合試験 | 機能横断の業務シナリオを設計・実装 | read, edit, search |
-| 14 | 総合試験者 (`/system-tester`) | 総合試験 | 総合試験作成者が作成したシナリオを実行し結果報告 | read, search, execute |
-| 15 | 総合試験レビュー者 (`/system-test-reviewer`) | 総合試験 | 業務シナリオ全体の網羅性とテスト実効性チェックを確認 | read, search, execute |
-| 16 | 受入試験作成者 (`/acceptance-test-creator`) | 受入試験 | 要件定義書の受入条件に基づきユーザー目線のシナリオを設計・実装 | read, edit, search |
-| 17 | 受入試験者 (`/acceptance-tester`) | 受入試験 | 受入試験作成者が作成したシナリオを実行し結果報告 | read, search, execute |
-| 18 | 受入試験レビュー者 (`/acceptance-test-reviewer`) | 受入試験 | 要件充足の最終ゲート。テスト実効性・網羅性を確認 | read, search, execute |
-| 19 | 原因調査者 (`/cause-investigator`) | 全試験工程(差し戻し時) | 試験レビュー者の一次推定(設計不備/実装不備)を、要件・設計・実装・テストを横断して中立的に確定 | read, search, execute |
+| 1 | お客様 (`/db-customer`) | 全工程(要件確認・受入判定) | 設計者からの要件確認質問にユーザー代行で回答。モック/実装の受入判定(業務価値・使い勝手観点)。技術詳細には立ち入らない | read, search |
+| 2 | 設計者 (`/db-designer`) | 設計 | `requirements.md`/`design.md` を作成・更新。外部参照・UX確認フローの反映は固定手順(`/db-pdd-reflection`)経由 | read, edit, search |
+| 3 | 設計レビュー者 (`/db-review` → 1) | 設計 | 要件との整合性・業務ルール漏れ・PDD実施状況・著作権ルール違反の有無を確認 | read, search |
+| 4 | 技術選定者 (`/db-tech-investigator`) | 設計〜実装着手前 | 技術スタック候補の比較・推奨案を提示。確定はPM決裁を経て設計者が反映 | read, search |
+| 5 | 実装者 (`/db-implementer`) | 実装 | `design.md` に基づき実装コードを作成。ローカル完結・外部通信なしの制約を守る | read, edit, search, execute |
+| 6 | 実装レビュー者 (`/db-review` → 2) | 実装 | 設計書との整合性・セキュリティ(OWASP Top10)・著作権ルールを確認 | read, search |
+| 7 | 単体試験作成者 (`/db-test-create` → 1) | 単体試験 | 業務ルール・エッジケースに基づきテストケースを設計・実装(実行はしない) | read, edit, search |
+| 8 | 単体試験者 (`/db-test-run` → 1) | 単体試験 | 単体試験作成者が作成したテストを実行し結果報告 | read, search, execute |
+| 9 | 単体試験レビュー者 (`/db-review` → 3) | 単体試験 | テスト実効性チェック(意図的に壊して検知できるか)を実施 | read, search, execute |
+| 10 | 結合試験作成者 (`/db-test-create` → 2) | 結合試験 | 複数モジュール/画面間連携のテストケースを設計・実装 | read, edit, search |
+| 11 | 結合試験者 (`/db-test-run` → 2) | 結合試験 | 結合試験作成者が作成したテストを実行し結果報告 | read, search, execute |
+| 12 | 結合試験レビュー者 (`/db-review` → 4) | 結合試験 | テスト実効性・機能間データ整合性の網羅性を確認 | read, search, execute |
+| 13 | 総合試験作成者 (`/db-test-create` → 3) | 総合試験 | 機能横断の業務シナリオを設計・実装 | read, edit, search |
+| 14 | 総合試験者 (`/db-test-run` → 3) | 総合試験 | 総合試験作成者が作成したシナリオを実行し結果報告 | read, search, execute |
+| 15 | 総合試験レビュー者 (`/db-review` → 5) | 総合試験 | 業務シナリオ全体の網羅性とテスト実効性チェックを確認 | read, search, execute |
+| 16 | 受入試験作成者 (`/db-test-create` → 4) | 受入試験 | 要件定義書の受入条件に基づきユーザー目線のシナリオを設計・実装 | read, edit, search |
+| 17 | 受入試験者 (`/db-test-run` → 4) | 受入試験 | 受入試験作成者が作成したシナリオを実行し結果報告 | read, search, execute |
+| 18 | 受入試験レビュー者 (`/db-review` → 6) | 受入試験 | 要件充足の最終ゲート。テスト実効性・網羅性を確認 | read, search, execute |
+| 19 | 原因調査者 (`/db-cause-investigator`) | 全試験工程(差し戻し時) | 試験レビュー者の一次推定(設計不備/実装不備)を、要件・設計・実装・テストを横断して中立的に確定 | read, search, execute |
+| 20 | 進捗・KPT担当者 (`/db-progress-kpt`) | 全工程(進捗共有・振り返り) | 承認状況に基づく工程進捗と、運用面中心のKPT資料を更新 | read, edit, search |
 
-補助コマンド: `/pdd-reflection` — 外部参照サイト・ユーザー提供スクリーンショット・UX確認フロー反映を固定手順で処理する設計者向けの専用入口。
+補助コマンド: `/db-pdd-reflection` — 外部参照サイト・ユーザー提供スクリーンショット・UX確認フロー反映を固定手順で処理する設計者向けの専用入口。
 
 ## 2. 試験工程の役割分離
 
@@ -87,8 +88,21 @@ flowchart LR
 
 ## 5. 呼び出し方
 
-- 各ロールは `.github/skills/<ロール名>/SKILL.md`(スラッシュコマンド)から起動する。Skillには対応する `.github/agents/*.agent.md` の役割定義と、実行手順を含める。
+- プロジェクト独自の公開コマンドはすべて `db-` で始める。チャットで `/db-` と入力して候補を絞り込む。接頭辞なしの旧入口は残さず、役割名・Agent定義ファイル名・モデル・権限は変更しない。
+- `/db-` 自体は実行するコマンドではなく検索用の接頭辞。`/db-customer` や `/db-cause-investigator` は本プロジェクトの入口であり、別の標準コマンドを追加したものではない。公開Skillの候補説明は日本語にする。Skillと互換Promptは環境別に同じ入口を提供するため同名だが、別々の担当ではない。
+- 公開コマンド10個: `/db-customer`、`/db-designer`、`/db-implementer`、`/db-tech-investigator`、`/db-cause-investigator`、`/db-pdd-reflection`、`/db-progress-kpt`、`/db-review`、`/db-test-create`、`/db-test-run`。
+- レビュー・試験作成・試験実行は次の共通入口を呼び、質問ツールで担当を選ぶ。選択前に作業を開始せず、選択後に対応するAgent定義と個別Skillを読む。担当を自動推定しない。
+
+| 共通入口 | 呼び出し後の選択肢 |
+|---|---|
+| [/db-review](../.github/skills/db-review/SKILL.md) | 1：設計書レビュー者、2：実装レビュー者、3：単体試験レビュー者、4：結合試験レビュー者、5：総合試験レビュー者、6：受入試験レビュー者 |
+| [/db-test-create](../.github/skills/db-test-create/SKILL.md) | 1：単体試験作成者、2：結合試験作成者、3：総合試験作成者、4：受入試験作成者 |
+| [/db-test-run](../.github/skills/db-test-run/SKILL.md) | 1：単体試験者、2：結合試験者、3：総合試験者、4：受入試験者 |
+
+- 上記14担当の個別Skillは `user-invocable: false` とし、直接呼び出す候補から外す。旧互換Prompt14件は削除し、3つの共通入口の互換Promptに置き換える。Agent定義と個別Skill本文は残し、専門性・制約・モデル・ツール設定を維持する。Agentピッカーの個別Agentは非表示にしない。
+- それ以外のロールと `/db-pdd-reflection` は役割と手順を維持し、呼び出し名だけに `db-` を付ける。全体では直接呼び出すSkill/互換Promptが21個から10個になる(既存7個＋共通入口3個)。ロール数は20のまま。
+- 既存の役割定義・実行手順に記載された旧コマンド名は内部識別名として扱う。共通入口経由の引継ぎは本表のコマンドと担当名で案内し、旧コマンドの入力を求めない。
 - VS Code Agent Hostではプロンプトファイルが読み込まれないため、Agent Skillsを標準の呼び出し口とする。`.github/prompts/*.prompt.md` はLocal harness向けの互換用として維持する。
-- Skillはチャットで選択中のAgentを切り替えない。Agent定義のモデル・ツール権限を適用する場合は、対応するカスタムAgentをAgentピッカーで選んでからSkillを使う。
-- 同じスラッシュコマンドを呼ぶ限り、依頼者の言い回しに関わらず役割・確認観点・出力形式は変わらない。
-- 「毎回同じ種類の依頼」が繰り返される場合(例: 外部参照サイトの反映)は、自由文での都度指示にせず専用Skill(`/pdd-reflection` 等)を使う。
+- 共通入口は選択中のAgent、モデル、ツール権限を切り替えず、別Agentも自動起動しない。役割固有の設定が必要なら、選択した担当のカスタムAgentをAgentピッカーで選ぶ。必要な権限がない場合は停止して切替を案内する。Skill単独で権限が制限されるとは扱わない。
+- 同じ入口・担当を選ぶ限り、依頼者の言い回しに関わらず役割・確認観点・出力形式は変わらない。担当選択とPMの工程着手・完了承認は別であり、工程フローの承認ゲートを維持する。
+- 「毎回同じ種類の依頼」が繰り返される場合(例: 外部参照サイトの反映)は、自由文での都度指示にせず専用Skill(`/db-pdd-reflection` 等)を使う。

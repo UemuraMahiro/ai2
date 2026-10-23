@@ -1,7 +1,7 @@
 # データモデル(db-link)
 
-ステータス: 仕様確定・設計フェーズ完了(内容別分割・追加図・関連エージェント説明をPM承認済み、未実装)
-最終更新: 2026-10-08
+ステータス: F1〜F7のデータモデルは承認済み。実装フェーズ完了・PM承認済み。試験工程の現況は[進捗](../../progress.md)を参照
+最終更新: 2026-10-22
 
 入口: [設計書](../design.md)。旧章番号は移動対応表と過去記録の照合用に保持する。
 
@@ -55,3 +55,16 @@ JSONのフィールド名は上表に従い、状態・種別は[5節](./api.md#
 - 履歴のリソースIDが台帳に存在するときだけ関連する。未割当・台帳にないIDも有効な履歴として許可し、欠落した現在のリソースを履歴から補完しない。
 - 同じIDでも履歴属性は当時、台帳属性は現在の値であり、一致は要求しない(QA-20261008-010)。同じIDの種別は一致させる(QA-20261008-015)。
 - Resourceは `resource_id` / `resource_type` / `name` / `location` と、回線なら `plan_name`、ルーターなら `model_name` を持つ。非該当側の属性キーは持たない。種別値は `line` / `router`。IDは台帳全体で一意かつ `^[A-Za-z0-9_-]{1,64}$`。属性は前後空白除去後1〜100コードポイントの必須項目。不正な台帳・種別不整合は起動検証エラーとし、自動補完しない。
+
+<a id="draft-9-9"></a>
+
+### 9.9. F3〜F7データ拡張(承認済み)
+
+- 保存JSONに `submissions` 配列を追加する。各要素は `{key,order_id}` で、keyはUUID、order_idは一意な既存Order ID。同じkeyおよびorder_idを複数保存しない。F3作成時はOrderとSubmissionを同じ原子的保存で確定する。既存/seed orderにはSubmissionを作らない。再送payloadは対応Orderの保存済み申込属性と比較し、要求本文やハッシュを重複保存しない。F3申込数にアプリケーション上限は置かない。
+- 申込確定payloadは既存のOrder構造へ変換する。新規は `resource_id:null`, `detail.before:null`, `detail.after`に申込後属性、`changed_fields:[]`。変更は選択ID、before=選択時の台帳属性、after=入力属性、changed_fields=差分項目。廃止は選択ID、before=選択時の台帳属性、after=null、changed_fields=[]。
+- 新規作成日時はサーバーで1回取得し、status=`received`, `applied_at`, `updated_at`, 初回status_history.occurred_atに共用する。サーバーが `ORDER-DEMO-%04d` の番号を小さい順に探索し、既存Order IDと衝突しない最小番号をロック内で採番する。
+- F3作成では台帳を変更しない。変更/廃止のbeforeは申込時点のスナップショットで、申込確定後もResourceは変更されない。
+- F6イベントはstatus_history各要素から導出し、永続化用イベント表は追加しない。event_indexはorder内の0始まり配列位置であり、履歴イベントの同時刻安定順序に使う。
+- `submissions`追加により保存形式はschema_version:3とする。version:2から3への移行では空配列を追加し、orders/resourcesの値を保持する。詳細は[保存・移行](./storage-operations.md#draft-9-9)を参照する。
+- F7設定はサーバー注文データと分離し、各ブラウザープロファイルのlocalStorageに数値20/50/100として保存する。設定データは同期・バックアップ・JSON移行対象外。
+- Submissionは内部処理用の保存データとし、一覧/詳細API・画面・ログにkeyを含めない。

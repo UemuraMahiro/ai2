@@ -1,6 +1,7 @@
 package main
 
 import (
+	"bytes"
 	"crypto/rand"
 	"crypto/subtle"
 	"embed"
@@ -26,6 +27,13 @@ type Server struct {
 	assets fs.FS
 }
 
+type createOrderBody struct {
+	ResourceType string          `json:"resource_type"`
+	RequestType  string          `json:"request_type"`
+	ResourceID   json.RawMessage `json:"resource_id"`
+	Attributes   json.RawMessage `json:"attributes"`
+}
+
 func newServer(store *Store, log io.Writer) (*Server, error) {
 	token := make([]byte, 32)
 	if _, err := rand.Read(token); err != nil {
@@ -44,7 +52,7 @@ func newServer(store *Store, log io.Writer) (*Server, error) {
 	}
 	csrf := hex.EncodeToString(token)
 	index = []byte(strings.ReplaceAll(string(index), "__CSRF_TOKEN__", csrf))
-	return &Server{store, log, csrf, index, assets}, nil
+	return &Server{store: store, log: log, token: csrf, index: index, assets: assets}, nil
 }
 
 func (s *Server) fail(w http.ResponseWriter, r *http.Request, e *AppError, id string) {
@@ -119,26 +127,263 @@ func (s *Server) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 	}
 }
 
+func (s *Server) validatePostSecurity(w http.ResponseWriter, r *http.Request, id string) bool {
+	if len(r.Header.Values("Origin")) != 1 || r.Header.Get("Origin") != "http://127.0.0.1:8765" {
+		s.fail(w, r, &AppError{"FORBIDDEN", 403, errors.New("Origin validation rejected request")}, id)
+		return false
+	}
+	if len(r.Header.Values("X-CSRF-Token")) != 1 || subtle.ConstantTimeCompare([]byte(r.Header.Get("X-CSRF-Token")), []byte(s.token)) != 1 {
+		s.fail(w, r, &AppError{"FORBIDDEN", 403, errors.New("CSRF validation rejected request")}, id)
+		return false
+	}
+	return true
+}
+
+func decodeCreateOrderRequest(body []byte) (CreateOrderRequest, error) {
+	var fields map[string]json.RawMessage
+	if err := json.Unmarshal(body, &fields); err != nil || fields == nil {
+		return CreateOrderRequest{}, errors.New("invalid request body")
+	}
+	for key := range fields {
+		if key != "resource_type" && key != "request_type" && key != "resource_id" && key != "attributes" {
+			return CreateOrderRequest{}, errors.New("unknown request field")
+		}
+	}
+
+	decoder := json.NewDecoder(bytes.NewReader(body))
+	decoder.DisallowUnknownFields()
+	var payload createOrderBody
+	if err := decoder.Decode(&payload); err != nil {
+		return CreateOrderRequest{}, errors.New("invalid request body")
+	}
+	var extra any
+	if err := decoder.Decode(&extra); err != io.EOF {
+		return CreateOrderRequest{}, errors.New("invalid request body")
+	}
+	if len(payload.ResourceID) == 0 {
+		return CreateOrderRequest{}, errors.New("resource_id is required")
+	}
+	var resourceID *string
+	if bytes.Equal(bytes.TrimSpace(payload.ResourceID), []byte("null")) {
+		if payload.RequestType != "create" {
+			return CreateOrderRequest{}, errors.New("resource_id must not be null")
+		}
+	} else {
+		var value string
+		if err := json.Unmarshal(payload.ResourceID, &value); err != nil {
+			return CreateOrderRequest{}, errors.New("invalid resource_id")
+		}
+		resourceID = &value
+	}
+
+	var attributes map[string]string
+	switch payload.RequestType {
+	case "create", "change":
+		if len(payload.Attributes) == 0 {
+			return CreateOrderRequest{}, errors.New("attributes are required")
+		}
+		if err := json.Unmarshal(payload.Attributes, &attributes); err != nil {
+			return CreateOrderRequest{}, errors.New("invalid attributes")
+		}
+	case "delete":
+		if len(payload.Attributes) != 0 {
+			return CreateOrderRequest{}, errors.New("attributes must be omitted for delete")
+		}
+	default:
+		return CreateOrderRequest{}, errors.New("invalid request_type")
+	}
+	return CreateOrderRequest{
+		ResourceType: payload.ResourceType,
+		RequestType:  payload.RequestType,
+		ResourceID:   resourceID,
+		Attributes:   attributes,
+	}, nil
+}
+
+func rejectDuplicateJSONKeys(body []byte) error {
+	decoder := json.NewDecoder(bytes.NewReader(body))
+	if err := inspectJSONValue(decoder); err != nil {
+		return err
+	}
+	if _, err := decoder.Token(); err != io.EOF {
+		return errors.New("request must contain one JSON value")
+	}
+	return nil
+}
+
+func inspectJSONValue(decoder *json.Decoder) error {
+	token, err := decoder.Token()
+	if err != nil {
+		return err
+	}
+	delimiter, ok := token.(json.Delim)
+	if !ok {
+		return nil
+	}
+	switch delimiter {
+	case '{':
+		keys := make(map[string]struct{})
+		for decoder.More() {
+			token, err := decoder.Token()
+			if err != nil {
+				return err
+			}
+			key, ok := token.(string)
+			if !ok {
+				return errors.New("invalid JSON object key")
+			}
+			if _, exists := keys[key]; exists {
+				return errors.New("duplicate JSON object key")
+			}
+			keys[key] = struct{}{}
+			if err := inspectJSONValue(decoder); err != nil {
+				return err
+			}
+		}
+		closing, err := decoder.Token()
+		if err != nil || closing != json.Delim('}') {
+			return errors.New("invalid JSON object")
+		}
+	case '[':
+		for decoder.More() {
+			if err := inspectJSONValue(decoder); err != nil {
+				return err
+			}
+		}
+		closing, err := decoder.Token()
+		if err != nil || closing != json.Delim(']') {
+			return errors.New("invalid JSON array")
+		}
+	default:
+		return errors.New("invalid JSON delimiter")
+	}
+	return nil
+}
+
 func (s *Server) api(w http.ResponseWriter, r *http.Request) {
-	if r.URL.Path == "/api/orders" || r.URL.Path == "/api/resources" {
+	if r.URL.Path == "/api/orders" {
+		if r.Method == http.MethodGet {
+			q, err := parseQuery(r.URL.RawQuery, false)
+			if err != nil {
+				s.fail(w, r, &AppError{"INVALID_INPUT", 400, err}, "")
+				return
+			}
+			s.json(w, 200, s.store.orders(q))
+			return
+		}
+		if r.Method != http.MethodPost {
+			w.Header().Set("Allow", "GET, POST")
+			s.fail(w, r, &AppError{"METHOD_NOT_ALLOWED", 405, nil}, "")
+			return
+		}
+		if !s.validatePostSecurity(w, r, "") {
+			return
+		}
+		keys := r.Header.Values("Idempotency-Key")
+		if len(keys) != 1 || !idempotencyKeyPattern.MatchString(keys[0]) {
+			s.fail(w, r, &AppError{"INVALID_INPUT", 400, errors.New("Idempotency-Key must be one UUID")}, "")
+			return
+		}
+		body, err := io.ReadAll(io.LimitReader(r.Body, 16385))
+		if err != nil {
+			s.fail(w, r, &AppError{"INVALID_INPUT", 400, errors.New("invalid request body")}, "")
+			return
+		}
+		if len(body) == 0 || len(body) > 16384 {
+			s.fail(w, r, &AppError{"INVALID_INPUT", 400, errors.New("invalid request body")}, "")
+			return
+		}
+		if err := rejectDuplicateJSONKeys(body); err != nil {
+			s.fail(w, r, &AppError{"INVALID_INPUT", 400, err}, "")
+			return
+		}
+		request, err := decodeCreateOrderRequest(body)
+		if err != nil {
+			s.fail(w, r, &AppError{"INVALID_INPUT", 400, err}, "")
+			return
+		}
+		order, status, failure := s.store.createOrder(request, keys[0])
+		if failure != nil {
+			s.fail(w, r, failure, "")
+			return
+		}
+		s.json(w, status, map[string]Order{"order": order})
+		return
+	}
+
+	if r.URL.Path == "/api/resources" {
 		if r.Method != http.MethodGet {
 			w.Header().Set("Allow", "GET")
 			s.fail(w, r, &AppError{"METHOD_NOT_ALLOWED", 405, nil}, "")
 			return
 		}
-		inventory := r.URL.Path == "/api/resources"
-		q, err := parseQuery(r.URL.RawQuery, inventory)
+		q, err := parseQuery(r.URL.RawQuery, true)
 		if err != nil {
 			s.fail(w, r, &AppError{"INVALID_INPUT", 400, err}, "")
 			return
 		}
-		if inventory {
-			s.json(w, 200, s.store.resources(q))
-		} else {
-			s.json(w, 200, s.store.orders(q))
-		}
+		s.json(w, 200, s.store.resources(q))
 		return
 	}
+
+	if r.URL.Path == "/api/dashboard" {
+		if r.Method != http.MethodGet {
+			w.Header().Set("Allow", "GET")
+			s.fail(w, r, &AppError{"METHOD_NOT_ALLOWED", 405, nil}, "")
+			return
+		}
+		if r.URL.RawQuery != "" {
+			s.fail(w, r, &AppError{"INVALID_INPUT", 400, errors.New("dashboard does not accept query")}, "")
+			return
+		}
+		s.json(w, 200, s.store.dashboard())
+		return
+	}
+
+	if r.URL.Path == "/api/activity" {
+		if r.Method != http.MethodGet {
+			w.Header().Set("Allow", "GET")
+			s.fail(w, r, &AppError{"METHOD_NOT_ALLOWED", 405, nil}, "")
+			return
+		}
+		page, size, err := parsePageQuery(r.URL.RawQuery)
+		if err != nil {
+			s.fail(w, r, &AppError{"INVALID_INPUT", 400, err}, "")
+			return
+		}
+		s.json(w, 200, s.store.activity(page, size))
+		return
+	}
+
+	if strings.HasPrefix(r.URL.Path, "/api/resources/") {
+		if r.Method != http.MethodGet {
+			w.Header().Set("Allow", "GET")
+			s.fail(w, r, &AppError{"METHOD_NOT_ALLOWED", 405, nil}, "")
+			return
+		}
+		parts := strings.Split(strings.TrimPrefix(r.URL.Path, "/"), "/")
+		if len(parts) != 3 || parts[0] != "api" || parts[1] != "resources" {
+			s.fail(w, r, &AppError{"RESOURCE_NOT_FOUND", 404, nil}, "")
+			return
+		}
+		if !idPattern.MatchString(parts[2]) {
+			s.fail(w, r, &AppError{"INVALID_INPUT", 400, errors.New("invalid ID format")}, "")
+			return
+		}
+		page, size, err := parsePageQuery(r.URL.RawQuery)
+		if err != nil {
+			s.fail(w, r, &AppError{"INVALID_INPUT", 400, err}, parts[2])
+			return
+		}
+		result, failure := s.store.resourceDetail(parts[2], page, size)
+		if failure != nil {
+			s.fail(w, r, failure, parts[2])
+			return
+		}
+		s.json(w, 200, result)
+		return
+	}
+
 	parts := strings.Split(strings.TrimPrefix(r.URL.Path, "/"), "/")
 	if len(parts) < 3 || len(parts) > 4 || parts[0] != "api" || parts[1] != "orders" ||
 		(len(parts) == 4 && parts[3] != "withdraw") {
@@ -173,12 +418,7 @@ func (s *Server) api(w http.ResponseWriter, r *http.Request) {
 		s.fail(w, r, &AppError{"METHOD_NOT_ALLOWED", 405, nil}, id)
 		return
 	}
-	if len(r.Header.Values("Origin")) != 1 || r.Header.Get("Origin") != "http://127.0.0.1:8765" {
-		s.fail(w, r, &AppError{"FORBIDDEN", 403, errors.New("Origin validation rejected request")}, id)
-		return
-	}
-	if len(r.Header.Values("X-CSRF-Token")) != 1 || subtle.ConstantTimeCompare([]byte(r.Header.Get("X-CSRF-Token")), []byte(s.token)) != 1 {
-		s.fail(w, r, &AppError{"FORBIDDEN", 403, errors.New("CSRF validation rejected request")}, id)
+	if !s.validatePostSecurity(w, r, id) {
 		return
 	}
 	var byteBuffer [1]byte

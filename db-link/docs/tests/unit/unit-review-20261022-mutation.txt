@@ -1,0 +1,148 @@
+=== RUN   TestUnitIDBoundaries
+=== RUN   TestUnitIDBoundaries/UT-ID-001/order/length-0
+=== RUN   TestUnitIDBoundaries/UT-ID-002/order/length-1
+=== RUN   TestUnitIDBoundaries/UT-ID-003/order/length-63
+=== RUN   TestUnitIDBoundaries/UT-ID-004/order/length-64
+=== RUN   TestUnitIDBoundaries/UT-ID-005/order/length-65
+=== RUN   TestUnitIDBoundaries/UT-ID-006/related-resource/length-0
+=== RUN   TestUnitIDBoundaries/UT-ID-007/related-resource/length-1
+=== RUN   TestUnitIDBoundaries/UT-ID-008/related-resource/length-63
+=== RUN   TestUnitIDBoundaries/UT-ID-009/related-resource/length-64
+=== RUN   TestUnitIDBoundaries/UT-ID-010/related-resource/length-65
+=== RUN   TestUnitIDBoundaries/UT-ID-011/inventory/length-0
+=== RUN   TestUnitIDBoundaries/UT-ID-012/inventory/length-1
+=== RUN   TestUnitIDBoundaries/UT-ID-013/inventory/length-63
+=== RUN   TestUnitIDBoundaries/UT-ID-014/inventory/length-64
+=== RUN   TestUnitIDBoundaries/UT-ID-015/inventory/length-65
+--- PASS: TestUnitIDBoundaries (0.00s)
+    --- PASS: TestUnitIDBoundaries/UT-ID-001/order/length-0 (0.00s)
+    --- PASS: TestUnitIDBoundaries/UT-ID-002/order/length-1 (0.00s)
+    --- PASS: TestUnitIDBoundaries/UT-ID-003/order/length-63 (0.00s)
+    --- PASS: TestUnitIDBoundaries/UT-ID-004/order/length-64 (0.00s)
+    --- PASS: TestUnitIDBoundaries/UT-ID-005/order/length-65 (0.00s)
+    --- PASS: TestUnitIDBoundaries/UT-ID-006/related-resource/length-0 (0.00s)
+    --- PASS: TestUnitIDBoundaries/UT-ID-007/related-resource/length-1 (0.00s)
+    --- PASS: TestUnitIDBoundaries/UT-ID-008/related-resource/length-63 (0.00s)
+    --- PASS: TestUnitIDBoundaries/UT-ID-009/related-resource/length-64 (0.00s)
+    --- PASS: TestUnitIDBoundaries/UT-ID-010/related-resource/length-65 (0.00s)
+    --- PASS: TestUnitIDBoundaries/UT-ID-011/inventory/length-0 (0.00s)
+    --- PASS: TestUnitIDBoundaries/UT-ID-012/inventory/length-1 (0.00s)
+    --- PASS: TestUnitIDBoundaries/UT-ID-013/inventory/length-63 (0.00s)
+    --- PASS: TestUnitIDBoundaries/UT-ID-014/inventory/length-64 (0.00s)
+    --- PASS: TestUnitIDBoundaries/UT-ID-015/inventory/length-65 (0.00s)
+=== RUN   TestUnitStateTransitionMatrix
+=== RUN   TestUnitStateTransitionMatrix/UT-ST-001/received/received
+=== RUN   TestUnitStateTransitionMatrix/UT-ST-002/received/processing
+=== RUN   TestUnitStateTransitionMatrix/UT-ST-003/received/completed
+=== RUN   TestUnitStateTransitionMatrix/UT-ST-004/received/withdrawn
+=== RUN   TestUnitStateTransitionMatrix/UT-ST-005/processing/received
+=== RUN   TestUnitStateTransitionMatrix/UT-ST-006/processing/processing
+=== RUN   TestUnitStateTransitionMatrix/UT-ST-007/processing/completed
+=== RUN   TestUnitStateTransitionMatrix/UT-ST-008/processing/withdrawn
+=== RUN   TestUnitStateTransitionMatrix/UT-ST-009/completed/received
+=== RUN   TestUnitStateTransitionMatrix/UT-ST-010/completed/processing
+=== RUN   TestUnitStateTransitionMatrix/UT-ST-011/completed/completed
+=== RUN   TestUnitStateTransitionMatrix/UT-ST-012/completed/withdrawn
+=== RUN   TestUnitStateTransitionMatrix/UT-ST-013/withdrawn/received
+=== RUN   TestUnitStateTransitionMatrix/UT-ST-014/withdrawn/processing
+=== RUN   TestUnitStateTransitionMatrix/UT-ST-015/withdrawn/completed
+=== RUN   TestUnitStateTransitionMatrix/UT-ST-016/withdrawn/withdrawn
+--- PASS: TestUnitStateTransitionMatrix (0.00s)
+    --- PASS: TestUnitStateTransitionMatrix/UT-ST-001/received/received (0.00s)
+    --- PASS: TestUnitStateTransitionMatrix/UT-ST-002/received/processing (0.00s)
+    --- PASS: TestUnitStateTransitionMatrix/UT-ST-003/received/completed (0.00s)
+    --- PASS: TestUnitStateTransitionMatrix/UT-ST-004/received/withdrawn (0.00s)
+    --- PASS: TestUnitStateTransitionMatrix/UT-ST-005/processing/received (0.00s)
+    --- PASS: TestUnitStateTransitionMatrix/UT-ST-006/processing/processing (0.00s)
+    --- PASS: TestUnitStateTransitionMatrix/UT-ST-007/processing/completed (0.00s)
+    --- PASS: TestUnitStateTransitionMatrix/UT-ST-008/processing/withdrawn (0.00s)
+    --- PASS: TestUnitStateTransitionMatrix/UT-ST-009/completed/received (0.00s)
+    --- PASS: TestUnitStateTransitionMatrix/UT-ST-010/completed/processing (0.00s)
+    --- PASS: TestUnitStateTransitionMatrix/UT-ST-011/completed/completed (0.00s)
+    --- PASS: TestUnitStateTransitionMatrix/UT-ST-012/completed/withdrawn (0.00s)
+    --- PASS: TestUnitStateTransitionMatrix/UT-ST-013/withdrawn/received (0.00s)
+    --- PASS: TestUnitStateTransitionMatrix/UT-ST-014/withdrawn/processing (0.00s)
+    --- PASS: TestUnitStateTransitionMatrix/UT-ST-015/withdrawn/completed (0.00s)
+    --- PASS: TestUnitStateTransitionMatrix/UT-ST-016/withdrawn/withdrawn (0.00s)
+PASS
+ok  	db-link	2.612s
+--- ID limit 64 -> 63 ---
+=== RUN   TestUnitIDBoundaries
+=== RUN   TestUnitIDBoundaries/UT-ID-001/order/length-0
+=== RUN   TestUnitIDBoundaries/UT-ID-002/order/length-1
+=== RUN   TestUnitIDBoundaries/UT-ID-003/order/length-63
+=== RUN   TestUnitIDBoundaries/UT-ID-004/order/length-64
+    unit_model_test.go:132: UT-ID-004: order ID length=64, want valid=true, error=invalid order identifier or category
+=== RUN   TestUnitIDBoundaries/UT-ID-005/order/length-65
+=== RUN   TestUnitIDBoundaries/UT-ID-006/related-resource/length-0
+=== RUN   TestUnitIDBoundaries/UT-ID-007/related-resource/length-1
+=== RUN   TestUnitIDBoundaries/UT-ID-008/related-resource/length-63
+=== RUN   TestUnitIDBoundaries/UT-ID-009/related-resource/length-64
+    unit_model_test.go:132: UT-ID-009: related-resource ID length=64, want valid=true, error=invalid resource ID
+=== RUN   TestUnitIDBoundaries/UT-ID-010/related-resource/length-65
+=== RUN   TestUnitIDBoundaries/UT-ID-011/inventory/length-0
+=== RUN   TestUnitIDBoundaries/UT-ID-012/inventory/length-1
+=== RUN   TestUnitIDBoundaries/UT-ID-013/inventory/length-63
+=== RUN   TestUnitIDBoundaries/UT-ID-014/inventory/length-64
+    unit_model_test.go:132: UT-ID-014: inventory ID length=64, want valid=true, error=invalid or duplicate inventory resource
+=== RUN   TestUnitIDBoundaries/UT-ID-015/inventory/length-65
+--- FAIL: TestUnitIDBoundaries (0.00s)
+    --- PASS: TestUnitIDBoundaries/UT-ID-001/order/length-0 (0.00s)
+    --- PASS: TestUnitIDBoundaries/UT-ID-002/order/length-1 (0.00s)
+    --- PASS: TestUnitIDBoundaries/UT-ID-003/order/length-63 (0.00s)
+    --- FAIL: TestUnitIDBoundaries/UT-ID-004/order/length-64 (0.00s)
+    --- PASS: TestUnitIDBoundaries/UT-ID-005/order/length-65 (0.00s)
+    --- PASS: TestUnitIDBoundaries/UT-ID-006/related-resource/length-0 (0.00s)
+    --- PASS: TestUnitIDBoundaries/UT-ID-007/related-resource/length-1 (0.00s)
+    --- PASS: TestUnitIDBoundaries/UT-ID-008/related-resource/length-63 (0.00s)
+    --- FAIL: TestUnitIDBoundaries/UT-ID-009/related-resource/length-64 (0.00s)
+    --- PASS: TestUnitIDBoundaries/UT-ID-010/related-resource/length-65 (0.00s)
+    --- PASS: TestUnitIDBoundaries/UT-ID-011/inventory/length-0 (0.00s)
+    --- PASS: TestUnitIDBoundaries/UT-ID-012/inventory/length-1 (0.00s)
+    --- PASS: TestUnitIDBoundaries/UT-ID-013/inventory/length-63 (0.00s)
+    --- FAIL: TestUnitIDBoundaries/UT-ID-014/inventory/length-64 (0.00s)
+    --- PASS: TestUnitIDBoundaries/UT-ID-015/inventory/length-65 (0.00s)
+FAIL
+FAIL	db-link	2.557s
+FAIL
+--- Allow forbidden received -> completed ---
+=== RUN   TestUnitStateTransitionMatrix
+=== RUN   TestUnitStateTransitionMatrix/UT-ST-001/received/received
+=== RUN   TestUnitStateTransitionMatrix/UT-ST-002/received/processing
+=== RUN   TestUnitStateTransitionMatrix/UT-ST-003/received/completed
+    unit_model_test.go:165: UT-ST-003: transition=received/completed, want valid=false, error=<nil>
+=== RUN   TestUnitStateTransitionMatrix/UT-ST-004/received/withdrawn
+=== RUN   TestUnitStateTransitionMatrix/UT-ST-005/processing/received
+=== RUN   TestUnitStateTransitionMatrix/UT-ST-006/processing/processing
+=== RUN   TestUnitStateTransitionMatrix/UT-ST-007/processing/completed
+=== RUN   TestUnitStateTransitionMatrix/UT-ST-008/processing/withdrawn
+=== RUN   TestUnitStateTransitionMatrix/UT-ST-009/completed/received
+=== RUN   TestUnitStateTransitionMatrix/UT-ST-010/completed/processing
+=== RUN   TestUnitStateTransitionMatrix/UT-ST-011/completed/completed
+=== RUN   TestUnitStateTransitionMatrix/UT-ST-012/completed/withdrawn
+=== RUN   TestUnitStateTransitionMatrix/UT-ST-013/withdrawn/received
+=== RUN   TestUnitStateTransitionMatrix/UT-ST-014/withdrawn/processing
+=== RUN   TestUnitStateTransitionMatrix/UT-ST-015/withdrawn/completed
+=== RUN   TestUnitStateTransitionMatrix/UT-ST-016/withdrawn/withdrawn
+--- FAIL: TestUnitStateTransitionMatrix (0.00s)
+    --- PASS: TestUnitStateTransitionMatrix/UT-ST-001/received/received (0.00s)
+    --- PASS: TestUnitStateTransitionMatrix/UT-ST-002/received/processing (0.00s)
+    --- FAIL: TestUnitStateTransitionMatrix/UT-ST-003/received/completed (0.00s)
+    --- PASS: TestUnitStateTransitionMatrix/UT-ST-004/received/withdrawn (0.00s)
+    --- PASS: TestUnitStateTransitionMatrix/UT-ST-005/processing/received (0.00s)
+    --- PASS: TestUnitStateTransitionMatrix/UT-ST-006/processing/processing (0.00s)
+    --- PASS: TestUnitStateTransitionMatrix/UT-ST-007/processing/completed (0.00s)
+    --- PASS: TestUnitStateTransitionMatrix/UT-ST-008/processing/withdrawn (0.00s)
+    --- PASS: TestUnitStateTransitionMatrix/UT-ST-009/completed/received (0.00s)
+    --- PASS: TestUnitStateTransitionMatrix/UT-ST-010/completed/processing (0.00s)
+    --- PASS: TestUnitStateTransitionMatrix/UT-ST-011/completed/completed (0.00s)
+    --- PASS: TestUnitStateTransitionMatrix/UT-ST-012/completed/withdrawn (0.00s)
+    --- PASS: TestUnitStateTransitionMatrix/UT-ST-013/withdrawn/received (0.00s)
+    --- PASS: TestUnitStateTransitionMatrix/UT-ST-014/withdrawn/processing (0.00s)
+    --- PASS: TestUnitStateTransitionMatrix/UT-ST-015/withdrawn/completed (0.00s)
+    --- PASS: TestUnitStateTransitionMatrix/UT-ST-016/withdrawn/withdrawn (0.00s)
+FAIL
+FAIL	db-link	2.725s
+FAIL
+--- Restored SHA256 69ABFA7F4FE7BAF15A36D9FB24821B5F33724A8B5032DAA15C7B219D17C88F42 ---
+ok  	db-link	2.514s
