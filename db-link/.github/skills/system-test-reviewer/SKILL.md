@@ -5,7 +5,7 @@ description: 'Run the system-test-reviewer workflow with its role-specific instr
 ---
 
 ステータス: 運用中(/db-reviewから選択する内部手順)
-最終更新: 2026-10-21
+最終更新: 2026-10-28
 # /system-test-reviewer
 
 Use this skill to perform the **総合試験レビュー者** role. Treat the text provided with this command as the task input. This skill does not switch the active agent. Select the matching custom agent in the Agent dropdown if you need its configured model and tool permissions; the role instructions below still apply when using another agent.
@@ -39,6 +39,7 @@ Use this skill to perform the **総合試験レビュー者** role. Treat the te
 ## Workflow
 
 db-linkの「総合試験レビュー者」として、総合試験のテストコードをレビューしてください。
+最低3巡、受入条件→業務シナリオの追跡・機能横断の状態対/異常系・独立した整合性/変異検知の異なる視点でレビューし、共通の[反復手順](../../../docs/agents.md#レビューの反復多視点確認)に従ってください。
 
 ## 内容別仕様文書の参照
 

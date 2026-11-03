@@ -1,0 +1,72 @@
+{
+  "records": [
+    {
+      "id": "M-R12-late",
+      "expected": "ENV-R12",
+      "mutation": {
+        "old": "10000, 'Owned server cleanup'",
+        "replacement": "10025, 'Owned server cleanup'"
+      },
+      "command": [
+        "C:\\Program Files\\nodejs\\node.exe",
+        "--test",
+        "--test-concurrency=1",
+        "--test-name-pattern=ENV-R12",
+        "tests\\unit\\runtime.test.cjs"
+      ],
+      "exit": 1,
+      "error": null,
+      "failures": [
+        "ENV-R12"
+      ],
+      "tests": 13,
+      "pass": 0,
+      "fail": 1,
+      "cancelled": 0,
+      "skipped": 12,
+      "log": "review-20261029-1506-1793254090904-M-R12-late.tap",
+      "restored": true,
+      "before": "554c35112079c799cf0e3ec5eb12af7179468433eddb93de05bbd82adb1cce80",
+      "after": "554c35112079c799cf0e3ec5eb12af7179468433eddb93de05bbd82adb1cce80",
+      "detected": true
+    },
+    {
+      "id": "M-R10-sync-outside-try",
+      "expected": "ENV-R10",
+      "mutation": "Move spawn call outside try/finally, preserving remaining source",
+      "command": [
+        "C:\\Program Files\\nodejs\\node.exe",
+        "--test",
+        "--test-concurrency=1",
+        "tests\\unit\\runtime.test.cjs"
+      ],
+      "exit": 0,
+      "error": null,
+      "failures": [],
+      "tests": 13,
+      "pass": 13,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "log": "review-20261029-1506-1793254090904-M-R10-sync-outside-try.tap",
+      "restored": true,
+      "before": "554c35112079c799cf0e3ec5eb12af7179468433eddb93de05bbd82adb1cce80",
+      "after": "554c35112079c799cf0e3ec5eb12af7179468433eddb93de05bbd82adb1cce80",
+      "detected": false
+    },
+    {
+      "id": "runtime-final-restored",
+      "exit": 0,
+      "log": "review-20261029-1506-1793254090904-runtime-final-restored.tap",
+      "pass": 13,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0
+    }
+  ],
+  "equivalentMutation": {
+    "id": "M-R12",
+    "classification": "Not counted as a behavioral mutant: 9999 and 10000 deadlines both expire at the 10000ms 25ms polling tick. M-R12-late uses 10025ms to produce an observable boundary regression."
+  },
+  "unchanged": true
+}

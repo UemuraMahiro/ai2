@@ -1,0 +1,576 @@
+{"Time":"2026-10-30T08:35:42.011593+09:00","Action":"start","Package":"db-link"}
+{"Time":"2026-10-30T08:35:43.9669039+09:00","Action":"run","Package":"db-link","Test":"TestValidateVersionOneWithoutResources"}
+{"Time":"2026-10-30T08:35:43.9669039+09:00","Action":"output","Package":"db-link","Test":"TestValidateVersionOneWithoutResources","Output":"=== RUN   TestValidateVersionOneWithoutResources\n","OutputType":"frame"}
+{"Time":"2026-10-30T08:35:43.9669039+09:00","Action":"output","Package":"db-link","Test":"TestValidateVersionOneWithoutResources","Output":"--- PASS: TestValidateVersionOneWithoutResources (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-10-30T08:35:43.9669039+09:00","Action":"pass","Package":"db-link","Test":"TestValidateVersionOneWithoutResources","Elapsed":0}
+{"Time":"2026-10-30T08:35:43.9669039+09:00","Action":"run","Package":"db-link","Test":"TestVersionThreeMarshalKeepsEmptySubmissions"}
+{"Time":"2026-10-30T08:35:43.9669039+09:00","Action":"output","Package":"db-link","Test":"TestVersionThreeMarshalKeepsEmptySubmissions","Output":"=== RUN   TestVersionThreeMarshalKeepsEmptySubmissions\n","OutputType":"frame"}
+{"Time":"2026-10-30T08:35:43.9687117+09:00","Action":"output","Package":"db-link","Test":"TestVersionThreeMarshalKeepsEmptySubmissions","Output":"--- PASS: TestVersionThreeMarshalKeepsEmptySubmissions (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-10-30T08:35:43.9687117+09:00","Action":"pass","Package":"db-link","Test":"TestVersionThreeMarshalKeepsEmptySubmissions","Elapsed":0}
+{"Time":"2026-10-30T08:35:43.9687117+09:00","Action":"run","Package":"db-link","Test":"TestVersionTwoMarshalOmitsSubmissions"}
+{"Time":"2026-10-30T08:35:43.9687117+09:00","Action":"output","Package":"db-link","Test":"TestVersionTwoMarshalOmitsSubmissions","Output":"=== RUN   TestVersionTwoMarshalOmitsSubmissions\n","OutputType":"frame"}
+{"Time":"2026-10-30T08:35:43.9699926+09:00","Action":"output","Package":"db-link","Test":"TestVersionTwoMarshalOmitsSubmissions","Output":"--- PASS: TestVersionTwoMarshalOmitsSubmissions (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-10-30T08:35:43.9699926+09:00","Action":"pass","Package":"db-link","Test":"TestVersionTwoMarshalOmitsSubmissions","Elapsed":0}
+{"Time":"2026-10-30T08:35:43.9699926+09:00","Action":"run","Package":"db-link","Test":"TestNormalizeAttributesBeforeIdempotencyComparison"}
+{"Time":"2026-10-30T08:35:43.9699926+09:00","Action":"output","Package":"db-link","Test":"TestNormalizeAttributesBeforeIdempotencyComparison","Output":"=== RUN   TestNormalizeAttributesBeforeIdempotencyComparison\n","OutputType":"frame"}
+{"Time":"2026-10-30T08:35:43.9699926+09:00","Action":"output","Package":"db-link","Test":"TestNormalizeAttributesBeforeIdempotencyComparison","Output":"--- PASS: TestNormalizeAttributesBeforeIdempotencyComparison (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-10-30T08:35:43.9699926+09:00","Action":"pass","Package":"db-link","Test":"TestNormalizeAttributesBeforeIdempotencyComparison","Elapsed":0}
+{"Time":"2026-10-30T08:35:43.9699926+09:00","Action":"run","Package":"db-link","Test":"TestRejectDuplicateJSONKeysRecursively"}
+{"Time":"2026-10-30T08:35:43.9699926+09:00","Action":"output","Package":"db-link","Test":"TestRejectDuplicateJSONKeysRecursively","Output":"=== RUN   TestRejectDuplicateJSONKeysRecursively\n","OutputType":"frame"}
+{"Time":"2026-10-30T08:35:43.9699926+09:00","Action":"output","Package":"db-link","Test":"TestRejectDuplicateJSONKeysRecursively","Output":"--- PASS: TestRejectDuplicateJSONKeysRecursively (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-10-30T08:35:43.9699926+09:00","Action":"pass","Package":"db-link","Test":"TestRejectDuplicateJSONKeysRecursively","Elapsed":0}
+{"Time":"2026-10-30T08:35:43.9699926+09:00","Action":"run","Package":"db-link","Test":"TestDecodeCreateOrderRequestRequiresRequestShape"}
+{"Time":"2026-10-30T08:35:43.9699926+09:00","Action":"output","Package":"db-link","Test":"TestDecodeCreateOrderRequestRequiresRequestShape","Output":"=== RUN   TestDecodeCreateOrderRequestRequiresRequestShape\n","OutputType":"frame"}
+{"Time":"2026-10-30T08:35:43.9699926+09:00","Action":"output","Package":"db-link","Test":"TestDecodeCreateOrderRequestRequiresRequestShape","Output":"--- PASS: TestDecodeCreateOrderRequestRequiresRequestShape (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-10-30T08:35:43.9699926+09:00","Action":"pass","Package":"db-link","Test":"TestDecodeCreateOrderRequestRequiresRequestShape","Elapsed":0}
+{"Time":"2026-10-30T08:35:43.9699926+09:00","Action":"run","Package":"db-link","Test":"TestUnitOrderStateAndDetailValidation"}
+{"Time":"2026-10-30T08:35:43.9699926+09:00","Action":"output","Package":"db-link","Test":"TestUnitOrderStateAndDetailValidation","Output":"=== RUN   TestUnitOrderStateAndDetailValidation\n","OutputType":"frame"}
+{"Time":"2026-10-30T08:35:43.9699926+09:00","Action":"run","Package":"db-link","Test":"TestUnitOrderStateAndDetailValidation/invalid-ID"}
+{"Time":"2026-10-30T08:35:43.9704265+09:00","Action":"output","Package":"db-link","Test":"TestUnitOrderStateAndDetailValidation/invalid-ID","Output":"=== RUN   TestUnitOrderStateAndDetailValidation/invalid-ID\n","OutputType":"frame"}
+{"Time":"2026-10-30T08:35:43.9704265+09:00","Action":"output","Package":"db-link","Test":"TestUnitOrderStateAndDetailValidation/invalid-ID","Output":"--- PASS: TestUnitOrderStateAndDetailValidation/invalid-ID (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-10-30T08:35:43.9704265+09:00","Action":"pass","Package":"db-link","Test":"TestUnitOrderStateAndDetailValidation/invalid-ID","Elapsed":0}
+{"Time":"2026-10-30T08:35:43.9704265+09:00","Action":"run","Package":"db-link","Test":"TestUnitOrderStateAndDetailValidation/ID-65"}
+{"Time":"2026-10-30T08:35:43.9704265+09:00","Action":"output","Package":"db-link","Test":"TestUnitOrderStateAndDetailValidation/ID-65","Output":"=== RUN   TestUnitOrderStateAndDetailValidation/ID-65\n","OutputType":"frame"}
+{"Time":"2026-10-30T08:35:43.9704265+09:00","Action":"output","Package":"db-link","Test":"TestUnitOrderStateAndDetailValidation/ID-65","Output":"--- PASS: TestUnitOrderStateAndDetailValidation/ID-65 (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-10-30T08:35:43.9704265+09:00","Action":"pass","Package":"db-link","Test":"TestUnitOrderStateAndDetailValidation/ID-65","Elapsed":0}
+{"Time":"2026-10-30T08:35:43.9704265+09:00","Action":"run","Package":"db-link","Test":"TestUnitOrderStateAndDetailValidation/unknown-type"}
+{"Time":"2026-10-30T08:35:43.9704265+09:00","Action":"output","Package":"db-link","Test":"TestUnitOrderStateAndDetailValidation/unknown-type","Output":"=== RUN   TestUnitOrderStateAndDetailValidation/unknown-type\n","OutputType":"frame"}
+{"Time":"2026-10-30T08:35:43.9704265+09:00","Action":"output","Package":"db-link","Test":"TestUnitOrderStateAndDetailValidation/unknown-type","Output":"--- PASS: TestUnitOrderStateAndDetailValidation/unknown-type (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-10-30T08:35:43.9704265+09:00","Action":"pass","Package":"db-link","Test":"TestUnitOrderStateAndDetailValidation/unknown-type","Elapsed":0}
+{"Time":"2026-10-30T08:35:43.9704265+09:00","Action":"run","Package":"db-link","Test":"TestUnitOrderStateAndDetailValidation/unknown-request"}
+{"Time":"2026-10-30T08:35:43.9704265+09:00","Action":"output","Package":"db-link","Test":"TestUnitOrderStateAndDetailValidation/unknown-request","Output":"=== RUN   TestUnitOrderStateAndDetailValidation/unknown-request\n","OutputType":"frame"}
+{"Time":"2026-10-30T08:35:43.9704265+09:00","Action":"output","Package":"db-link","Test":"TestUnitOrderStateAndDetailValidation/unknown-request","Output":"--- PASS: TestUnitOrderStateAndDetailValidation/unknown-request (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-10-30T08:35:43.9704265+09:00","Action":"pass","Package":"db-link","Test":"TestUnitOrderStateAndDetailValidation/unknown-request","Elapsed":0}
+{"Time":"2026-10-30T08:35:43.9704265+09:00","Action":"run","Package":"db-link","Test":"TestUnitOrderStateAndDetailValidation/null-resource-change"}
+{"Time":"2026-10-30T08:35:43.9704265+09:00","Action":"output","Package":"db-link","Test":"TestUnitOrderStateAndDetailValidation/null-resource-change","Output":"=== RUN   TestUnitOrderStateAndDetailValidation/null-resource-change\n","OutputType":"frame"}
+{"Time":"2026-10-30T08:35:43.9704265+09:00","Action":"output","Package":"db-link","Test":"TestUnitOrderStateAndDetailValidation/null-resource-change","Output":"--- PASS: TestUnitOrderStateAndDetailValidation/null-resource-change (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-10-30T08:35:43.9704265+09:00","Action":"pass","Package":"db-link","Test":"TestUnitOrderStateAndDetailValidation/null-resource-change","Elapsed":0}
+{"Time":"2026-10-30T08:35:43.9704265+09:00","Action":"run","Package":"db-link","Test":"TestUnitOrderStateAndDetailValidation/invalid-resource"}
+{"Time":"2026-10-30T08:35:43.9704265+09:00","Action":"output","Package":"db-link","Test":"TestUnitOrderStateAndDetailValidation/invalid-resource","Output":"=== RUN   TestUnitOrderStateAndDetailValidation/invalid-resource\n","OutputType":"frame"}
+{"Time":"2026-10-30T08:35:43.9704265+09:00","Action":"output","Package":"db-link","Test":"TestUnitOrderStateAndDetailValidation/invalid-resource","Output":"--- PASS: TestUnitOrderStateAndDetailValidation/invalid-resource (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-10-30T08:35:43.9704265+09:00","Action":"pass","Package":"db-link","Test":"TestUnitOrderStateAndDetailValidation/invalid-resource","Elapsed":0}
+{"Time":"2026-10-30T08:35:43.9704265+09:00","Action":"run","Package":"db-link","Test":"TestUnitOrderStateAndDetailValidation/nil-changed-fields"}
+{"Time":"2026-10-30T08:35:43.9704265+09:00","Action":"output","Package":"db-link","Test":"TestUnitOrderStateAndDetailValidation/nil-changed-fields","Output":"=== RUN   TestUnitOrderStateAndDetailValidation/nil-changed-fields\n","OutputType":"frame"}
+{"Time":"2026-10-30T08:35:43.9704265+09:00","Action":"output","Package":"db-link","Test":"TestUnitOrderStateAndDetailValidation/nil-changed-fields","Output":"--- PASS: TestUnitOrderStateAndDetailValidation/nil-changed-fields (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-10-30T08:35:43.9704265+09:00","Action":"pass","Package":"db-link","Test":"TestUnitOrderStateAndDetailValidation/nil-changed-fields","Elapsed":0}
+{"Time":"2026-10-30T08:35:43.9704265+09:00","Action":"run","Package":"db-link","Test":"TestUnitOrderStateAndDetailValidation/incorrect-difference"}
+{"Time":"2026-10-30T08:35:43.9704265+09:00","Action":"output","Package":"db-link","Test":"TestUnitOrderStateAndDetailValidation/incorrect-difference","Output":"=== RUN   TestUnitOrderStateAndDetailValidation/incorrect-difference\n","OutputType":"frame"}
+{"Time":"2026-10-30T08:35:43.9704265+09:00","Action":"output","Package":"db-link","Test":"TestUnitOrderStateAndDetailValidation/incorrect-difference","Output":"--- PASS: TestUnitOrderStateAndDetailValidation/incorrect-difference (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-10-30T08:35:43.9704265+09:00","Action":"pass","Package":"db-link","Test":"TestUnitOrderStateAndDetailValidation/incorrect-difference","Elapsed":0}
+{"Time":"2026-10-30T08:35:43.9704265+09:00","Action":"run","Package":"db-link","Test":"TestUnitOrderStateAndDetailValidation/duplicate-difference"}
+{"Time":"2026-10-30T08:35:43.9704265+09:00","Action":"output","Package":"db-link","Test":"TestUnitOrderStateAndDetailValidation/duplicate-difference","Output":"=== RUN   TestUnitOrderStateAndDetailValidation/duplicate-difference\n","OutputType":"frame"}
+{"Time":"2026-10-30T08:35:43.9704265+09:00","Action":"output","Package":"db-link","Test":"TestUnitOrderStateAndDetailValidation/duplicate-difference","Output":"--- PASS: TestUnitOrderStateAndDetailValidation/duplicate-difference (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-10-30T08:35:43.9704265+09:00","Action":"pass","Package":"db-link","Test":"TestUnitOrderStateAndDetailValidation/duplicate-difference","Elapsed":0}
+{"Time":"2026-10-30T08:35:43.9704265+09:00","Action":"run","Package":"db-link","Test":"TestUnitOrderStateAndDetailValidation/no-difference"}
+{"Time":"2026-10-30T08:35:43.9704265+09:00","Action":"output","Package":"db-link","Test":"TestUnitOrderStateAndDetailValidation/no-difference","Output":"=== RUN   TestUnitOrderStateAndDetailValidation/no-difference\n","OutputType":"frame"}
+{"Time":"2026-10-30T08:35:43.9704265+09:00","Action":"output","Package":"db-link","Test":"TestUnitOrderStateAndDetailValidation/no-difference","Output":"--- PASS: TestUnitOrderStateAndDetailValidation/no-difference (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-10-30T08:35:43.9704265+09:00","Action":"pass","Package":"db-link","Test":"TestUnitOrderStateAndDetailValidation/no-difference","Elapsed":0}
+{"Time":"2026-10-30T08:35:43.9704265+09:00","Action":"run","Package":"db-link","Test":"TestUnitOrderStateAndDetailValidation/wrong-attribute-key"}
+{"Time":"2026-10-30T08:35:43.9704265+09:00","Action":"output","Package":"db-link","Test":"TestUnitOrderStateAndDetailValidation/wrong-attribute-key","Output":"=== RUN   TestUnitOrderStateAndDetailValidation/wrong-attribute-key\n","OutputType":"frame"}
+{"Time":"2026-10-30T08:35:43.9704265+09:00","Action":"output","Package":"db-link","Test":"TestUnitOrderStateAndDetailValidation/wrong-attribute-key","Output":"--- PASS: TestUnitOrderStateAndDetailValidation/wrong-attribute-key (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-10-30T08:35:43.9704265+09:00","Action":"pass","Package":"db-link","Test":"TestUnitOrderStateAndDetailValidation/wrong-attribute-key","Elapsed":0}
+{"Time":"2026-10-30T08:35:43.9709438+09:00","Action":"run","Package":"db-link","Test":"TestUnitOrderStateAndDetailValidation/empty-value"}
+{"Time":"2026-10-30T08:35:43.9709438+09:00","Action":"output","Package":"db-link","Test":"TestUnitOrderStateAndDetailValidation/empty-value","Output":"=== RUN   TestUnitOrderStateAndDetailValidation/empty-value\n","OutputType":"frame"}
+{"Time":"2026-10-30T08:35:43.9709438+09:00","Action":"output","Package":"db-link","Test":"TestUnitOrderStateAndDetailValidation/empty-value","Output":"--- PASS: TestUnitOrderStateAndDetailValidation/empty-value (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-10-30T08:35:43.9709438+09:00","Action":"pass","Package":"db-link","Test":"TestUnitOrderStateAndDetailValidation/empty-value","Elapsed":0}
+{"Time":"2026-10-30T08:35:43.9709438+09:00","Action":"run","Package":"db-link","Test":"TestUnitOrderStateAndDetailValidation/untrimmed-value"}
+{"Time":"2026-10-30T08:35:43.9709438+09:00","Action":"output","Package":"db-link","Test":"TestUnitOrderStateAndDetailValidation/untrimmed-value","Output":"=== RUN   TestUnitOrderStateAndDetailValidation/untrimmed-value\n","OutputType":"frame"}
+{"Time":"2026-10-30T08:35:43.9709438+09:00","Action":"output","Package":"db-link","Test":"TestUnitOrderStateAndDetailValidation/untrimmed-value","Output":"--- PASS: TestUnitOrderStateAndDetailValidation/untrimmed-value (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-10-30T08:35:43.9709438+09:00","Action":"pass","Package":"db-link","Test":"TestUnitOrderStateAndDetailValidation/untrimmed-value","Elapsed":0}
+{"Time":"2026-10-30T08:35:43.9709438+09:00","Action":"run","Package":"db-link","Test":"TestUnitOrderStateAndDetailValidation/101-code-points"}
+{"Time":"2026-10-30T08:35:43.9709438+09:00","Action":"output","Package":"db-link","Test":"TestUnitOrderStateAndDetailValidation/101-code-points","Output":"=== RUN   TestUnitOrderStateAndDetailValidation/101-code-points\n","OutputType":"frame"}
+{"Time":"2026-10-30T08:35:43.9709438+09:00","Action":"output","Package":"db-link","Test":"TestUnitOrderStateAndDetailValidation/101-code-points","Output":"--- PASS: TestUnitOrderStateAndDetailValidation/101-code-points (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-10-30T08:35:43.9709438+09:00","Action":"pass","Package":"db-link","Test":"TestUnitOrderStateAndDetailValidation/101-code-points","Elapsed":0}
+{"Time":"2026-10-30T08:35:43.9709438+09:00","Action":"run","Package":"db-link","Test":"TestUnitOrderStateAndDetailValidation/empty-history"}
+{"Time":"2026-10-30T08:35:43.9709438+09:00","Action":"output","Package":"db-link","Test":"TestUnitOrderStateAndDetailValidation/empty-history","Output":"=== RUN   TestUnitOrderStateAndDetailValidation/empty-history\n","OutputType":"frame"}
+{"Time":"2026-10-30T08:35:43.9709438+09:00","Action":"output","Package":"db-link","Test":"TestUnitOrderStateAndDetailValidation/empty-history","Output":"--- PASS: TestUnitOrderStateAndDetailValidation/empty-history (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-10-30T08:35:43.9709438+09:00","Action":"pass","Package":"db-link","Test":"TestUnitOrderStateAndDetailValidation/empty-history","Elapsed":0}
+{"Time":"2026-10-30T08:35:43.9709438+09:00","Action":"run","Package":"db-link","Test":"TestUnitOrderStateAndDetailValidation/wrong-first-state"}
+{"Time":"2026-10-30T08:35:43.9709438+09:00","Action":"output","Package":"db-link","Test":"TestUnitOrderStateAndDetailValidation/wrong-first-state","Output":"=== RUN   TestUnitOrderStateAndDetailValidation/wrong-first-state\n","OutputType":"frame"}
+{"Time":"2026-10-30T08:35:43.9709438+09:00","Action":"output","Package":"db-link","Test":"TestUnitOrderStateAndDetailValidation/wrong-first-state","Output":"--- PASS: TestUnitOrderStateAndDetailValidation/wrong-first-state (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-10-30T08:35:43.9709438+09:00","Action":"pass","Package":"db-link","Test":"TestUnitOrderStateAndDetailValidation/wrong-first-state","Elapsed":0}
+{"Time":"2026-10-30T08:35:43.9709438+09:00","Action":"run","Package":"db-link","Test":"TestUnitOrderStateAndDetailValidation/skipped-processing"}
+{"Time":"2026-10-30T08:35:43.9709438+09:00","Action":"output","Package":"db-link","Test":"TestUnitOrderStateAndDetailValidation/skipped-processing","Output":"=== RUN   TestUnitOrderStateAndDetailValidation/skipped-processing\n","OutputType":"frame"}
+{"Time":"2026-10-30T08:35:43.9709438+09:00","Action":"output","Package":"db-link","Test":"TestUnitOrderStateAndDetailValidation/skipped-processing","Output":"--- PASS: TestUnitOrderStateAndDetailValidation/skipped-processing (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-10-30T08:35:43.9709438+09:00","Action":"pass","Package":"db-link","Test":"TestUnitOrderStateAndDetailValidation/skipped-processing","Elapsed":0}
+{"Time":"2026-10-30T08:35:43.9709438+09:00","Action":"run","Package":"db-link","Test":"TestUnitOrderStateAndDetailValidation/duplicate-state"}
+{"Time":"2026-10-30T08:35:43.9709438+09:00","Action":"output","Package":"db-link","Test":"TestUnitOrderStateAndDetailValidation/duplicate-state","Output":"=== RUN   TestUnitOrderStateAndDetailValidation/duplicate-state\n","OutputType":"frame"}
+{"Time":"2026-10-30T08:35:43.9709438+09:00","Action":"output","Package":"db-link","Test":"TestUnitOrderStateAndDetailValidation/duplicate-state","Output":"--- PASS: TestUnitOrderStateAndDetailValidation/duplicate-state (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-10-30T08:35:43.9709438+09:00","Action":"pass","Package":"db-link","Test":"TestUnitOrderStateAndDetailValidation/duplicate-state","Elapsed":0}
+{"Time":"2026-10-30T08:35:43.9709438+09:00","Action":"run","Package":"db-link","Test":"TestUnitOrderStateAndDetailValidation/state-mismatch"}
+{"Time":"2026-10-30T08:35:43.9709438+09:00","Action":"output","Package":"db-link","Test":"TestUnitOrderStateAndDetailValidation/state-mismatch","Output":"=== RUN   TestUnitOrderStateAndDetailValidation/state-mismatch\n","OutputType":"frame"}
+{"Time":"2026-10-30T08:35:43.9709438+09:00","Action":"output","Package":"db-link","Test":"TestUnitOrderStateAndDetailValidation/state-mismatch","Output":"--- PASS: TestUnitOrderStateAndDetailValidation/state-mismatch (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-10-30T08:35:43.9709438+09:00","Action":"pass","Package":"db-link","Test":"TestUnitOrderStateAndDetailValidation/state-mismatch","Elapsed":0}
+{"Time":"2026-10-30T08:35:43.9709438+09:00","Action":"run","Package":"db-link","Test":"TestUnitOrderStateAndDetailValidation/applied-mismatch"}
+{"Time":"2026-10-30T08:35:43.9709438+09:00","Action":"output","Package":"db-link","Test":"TestUnitOrderStateAndDetailValidation/applied-mismatch","Output":"=== RUN   TestUnitOrderStateAndDetailValidation/applied-mismatch\n","OutputType":"frame"}
+{"Time":"2026-10-30T08:35:43.9709438+09:00","Action":"output","Package":"db-link","Test":"TestUnitOrderStateAndDetailValidation/applied-mismatch","Output":"--- PASS: TestUnitOrderStateAndDetailValidation/applied-mismatch (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-10-30T08:35:43.9709438+09:00","Action":"pass","Package":"db-link","Test":"TestUnitOrderStateAndDetailValidation/applied-mismatch","Elapsed":0}
+{"Time":"2026-10-30T08:35:43.9709438+09:00","Action":"run","Package":"db-link","Test":"TestUnitOrderStateAndDetailValidation/updated-mismatch"}
+{"Time":"2026-10-30T08:35:43.9709438+09:00","Action":"output","Package":"db-link","Test":"TestUnitOrderStateAndDetailValidation/updated-mismatch","Output":"=== RUN   TestUnitOrderStateAndDetailValidation/updated-mismatch\n","OutputType":"frame"}
+{"Time":"2026-10-30T08:35:43.9709438+09:00","Action":"output","Package":"db-link","Test":"TestUnitOrderStateAndDetailValidation/updated-mismatch","Output":"--- PASS: TestUnitOrderStateAndDetailValidation/updated-mismatch (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-10-30T08:35:43.9709438+09:00","Action":"pass","Package":"db-link","Test":"TestUnitOrderStateAndDetailValidation/updated-mismatch","Elapsed":0}
+{"Time":"2026-10-30T08:35:43.9709438+09:00","Action":"run","Package":"db-link","Test":"TestUnitOrderStateAndDetailValidation/non-UTC"}
+{"Time":"2026-10-30T08:35:43.9709438+09:00","Action":"output","Package":"db-link","Test":"TestUnitOrderStateAndDetailValidation/non-UTC","Output":"=== RUN   TestUnitOrderStateAndDetailValidation/non-UTC\n","OutputType":"frame"}
+{"Time":"2026-10-30T08:35:44.0195336+09:00","Action":"output","Package":"db-link","Test":"TestUnitOrderStateAndDetailValidation/non-UTC","Output":"--- PASS: TestUnitOrderStateAndDetailValidation/non-UTC (0.05s)\n","OutputType":"frame"}
+{"Time":"2026-10-30T08:35:44.0195336+09:00","Action":"pass","Package":"db-link","Test":"TestUnitOrderStateAndDetailValidation/non-UTC","Elapsed":0.05}
+{"Time":"2026-10-30T08:35:44.0195336+09:00","Action":"run","Package":"db-link","Test":"TestUnitOrderStateAndDetailValidation/backwards-history"}
+{"Time":"2026-10-30T08:35:44.0195336+09:00","Action":"output","Package":"db-link","Test":"TestUnitOrderStateAndDetailValidation/backwards-history","Output":"=== RUN   TestUnitOrderStateAndDetailValidation/backwards-history\n","OutputType":"frame"}
+{"Time":"2026-10-30T08:35:44.0195336+09:00","Action":"output","Package":"db-link","Test":"TestUnitOrderStateAndDetailValidation/backwards-history","Output":"--- PASS: TestUnitOrderStateAndDetailValidation/backwards-history (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-10-30T08:35:44.0195336+09:00","Action":"pass","Package":"db-link","Test":"TestUnitOrderStateAndDetailValidation/backwards-history","Elapsed":0}
+{"Time":"2026-10-30T08:35:44.0195336+09:00","Action":"output","Package":"db-link","Test":"TestUnitOrderStateAndDetailValidation","Output":"--- PASS: TestUnitOrderStateAndDetailValidation (0.05s)\n","OutputType":"frame"}
+{"Time":"2026-10-30T08:35:44.0195336+09:00","Action":"pass","Package":"db-link","Test":"TestUnitOrderStateAndDetailValidation","Elapsed":0.05}
+{"Time":"2026-10-30T08:35:44.0195336+09:00","Action":"run","Package":"db-link","Test":"TestUnitIDBoundaries"}
+{"Time":"2026-10-30T08:35:44.0195336+09:00","Action":"output","Package":"db-link","Test":"TestUnitIDBoundaries","Output":"=== RUN   TestUnitIDBoundaries\n","OutputType":"frame"}
+{"Time":"2026-10-30T08:35:44.0195336+09:00","Action":"run","Package":"db-link","Test":"TestUnitIDBoundaries/UT-ID-001/order/length-0"}
+{"Time":"2026-10-30T08:35:44.0195336+09:00","Action":"output","Package":"db-link","Test":"TestUnitIDBoundaries/UT-ID-001/order/length-0","Output":"=== RUN   TestUnitIDBoundaries/UT-ID-001/order/length-0\n","OutputType":"frame"}
+{"Time":"2026-10-30T08:35:44.0195336+09:00","Action":"output","Package":"db-link","Test":"TestUnitIDBoundaries/UT-ID-001/order/length-0","Output":"--- PASS: TestUnitIDBoundaries/UT-ID-001/order/length-0 (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-10-30T08:35:44.0195336+09:00","Action":"pass","Package":"db-link","Test":"TestUnitIDBoundaries/UT-ID-001/order/length-0","Elapsed":0}
+{"Time":"2026-10-30T08:35:44.0195336+09:00","Action":"run","Package":"db-link","Test":"TestUnitIDBoundaries/UT-ID-002/order/length-1"}
+{"Time":"2026-10-30T08:35:44.0195336+09:00","Action":"output","Package":"db-link","Test":"TestUnitIDBoundaries/UT-ID-002/order/length-1","Output":"=== RUN   TestUnitIDBoundaries/UT-ID-002/order/length-1\n","OutputType":"frame"}
+{"Time":"2026-10-30T08:35:44.0195336+09:00","Action":"output","Package":"db-link","Test":"TestUnitIDBoundaries/UT-ID-002/order/length-1","Output":"--- PASS: TestUnitIDBoundaries/UT-ID-002/order/length-1 (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-10-30T08:35:44.0195336+09:00","Action":"pass","Package":"db-link","Test":"TestUnitIDBoundaries/UT-ID-002/order/length-1","Elapsed":0}
+{"Time":"2026-10-30T08:35:44.0195336+09:00","Action":"run","Package":"db-link","Test":"TestUnitIDBoundaries/UT-ID-003/order/length-63"}
+{"Time":"2026-10-30T08:35:44.0195336+09:00","Action":"output","Package":"db-link","Test":"TestUnitIDBoundaries/UT-ID-003/order/length-63","Output":"=== RUN   TestUnitIDBoundaries/UT-ID-003/order/length-63\n","OutputType":"frame"}
+{"Time":"2026-10-30T08:35:44.0195336+09:00","Action":"output","Package":"db-link","Test":"TestUnitIDBoundaries/UT-ID-003/order/length-63","Output":"--- PASS: TestUnitIDBoundaries/UT-ID-003/order/length-63 (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-10-30T08:35:44.0195336+09:00","Action":"pass","Package":"db-link","Test":"TestUnitIDBoundaries/UT-ID-003/order/length-63","Elapsed":0}
+{"Time":"2026-10-30T08:35:44.0195336+09:00","Action":"run","Package":"db-link","Test":"TestUnitIDBoundaries/UT-ID-004/order/length-64"}
+{"Time":"2026-10-30T08:35:44.0195336+09:00","Action":"output","Package":"db-link","Test":"TestUnitIDBoundaries/UT-ID-004/order/length-64","Output":"=== RUN   TestUnitIDBoundaries/UT-ID-004/order/length-64\n","OutputType":"frame"}
+{"Time":"2026-10-30T08:35:44.0195336+09:00","Action":"output","Package":"db-link","Test":"TestUnitIDBoundaries/UT-ID-004/order/length-64","Output":"--- PASS: TestUnitIDBoundaries/UT-ID-004/order/length-64 (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-10-30T08:35:44.0195336+09:00","Action":"pass","Package":"db-link","Test":"TestUnitIDBoundaries/UT-ID-004/order/length-64","Elapsed":0}
+{"Time":"2026-10-30T08:35:44.0195336+09:00","Action":"run","Package":"db-link","Test":"TestUnitIDBoundaries/UT-ID-005/order/length-65"}
+{"Time":"2026-10-30T08:35:44.0195336+09:00","Action":"output","Package":"db-link","Test":"TestUnitIDBoundaries/UT-ID-005/order/length-65","Output":"=== RUN   TestUnitIDBoundaries/UT-ID-005/order/length-65\n","OutputType":"frame"}
+{"Time":"2026-10-30T08:35:44.0195336+09:00","Action":"output","Package":"db-link","Test":"TestUnitIDBoundaries/UT-ID-005/order/length-65","Output":"--- PASS: TestUnitIDBoundaries/UT-ID-005/order/length-65 (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-10-30T08:35:44.0195336+09:00","Action":"pass","Package":"db-link","Test":"TestUnitIDBoundaries/UT-ID-005/order/length-65","Elapsed":0}
+{"Time":"2026-10-30T08:35:44.0195336+09:00","Action":"run","Package":"db-link","Test":"TestUnitIDBoundaries/UT-ID-006/related-resource/length-0"}
+{"Time":"2026-10-30T08:35:44.0195336+09:00","Action":"output","Package":"db-link","Test":"TestUnitIDBoundaries/UT-ID-006/related-resource/length-0","Output":"=== RUN   TestUnitIDBoundaries/UT-ID-006/related-resource/length-0\n","OutputType":"frame"}
+{"Time":"2026-10-30T08:35:44.0195336+09:00","Action":"output","Package":"db-link","Test":"TestUnitIDBoundaries/UT-ID-006/related-resource/length-0","Output":"--- PASS: TestUnitIDBoundaries/UT-ID-006/related-resource/length-0 (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-10-30T08:35:44.0195336+09:00","Action":"pass","Package":"db-link","Test":"TestUnitIDBoundaries/UT-ID-006/related-resource/length-0","Elapsed":0}
+{"Time":"2026-10-30T08:35:44.0195336+09:00","Action":"run","Package":"db-link","Test":"TestUnitIDBoundaries/UT-ID-007/related-resource/length-1"}
+{"Time":"2026-10-30T08:35:44.0195336+09:00","Action":"output","Package":"db-link","Test":"TestUnitIDBoundaries/UT-ID-007/related-resource/length-1","Output":"=== RUN   TestUnitIDBoundaries/UT-ID-007/related-resource/length-1\n","OutputType":"frame"}
+{"Time":"2026-10-30T08:35:44.0195336+09:00","Action":"output","Package":"db-link","Test":"TestUnitIDBoundaries/UT-ID-007/related-resource/length-1","Output":"--- PASS: TestUnitIDBoundaries/UT-ID-007/related-resource/length-1 (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-10-30T08:35:44.0201499+09:00","Action":"pass","Package":"db-link","Test":"TestUnitIDBoundaries/UT-ID-007/related-resource/length-1","Elapsed":0}
+{"Time":"2026-10-30T08:35:44.0201499+09:00","Action":"run","Package":"db-link","Test":"TestUnitIDBoundaries/UT-ID-008/related-resource/length-63"}
+{"Time":"2026-10-30T08:35:44.0201499+09:00","Action":"output","Package":"db-link","Test":"TestUnitIDBoundaries/UT-ID-008/related-resource/length-63","Output":"=== RUN   TestUnitIDBoundaries/UT-ID-008/related-resource/length-63\n","OutputType":"frame"}
+{"Time":"2026-10-30T08:35:44.0201499+09:00","Action":"output","Package":"db-link","Test":"TestUnitIDBoundaries/UT-ID-008/related-resource/length-63","Output":"--- PASS: TestUnitIDBoundaries/UT-ID-008/related-resource/length-63 (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-10-30T08:35:44.0201499+09:00","Action":"pass","Package":"db-link","Test":"TestUnitIDBoundaries/UT-ID-008/related-resource/length-63","Elapsed":0}
+{"Time":"2026-10-30T08:35:44.0201499+09:00","Action":"run","Package":"db-link","Test":"TestUnitIDBoundaries/UT-ID-009/related-resource/length-64"}
+{"Time":"2026-10-30T08:35:44.0201499+09:00","Action":"output","Package":"db-link","Test":"TestUnitIDBoundaries/UT-ID-009/related-resource/length-64","Output":"=== RUN   TestUnitIDBoundaries/UT-ID-009/related-resource/length-64\n","OutputType":"frame"}
+{"Time":"2026-10-30T08:35:44.0201499+09:00","Action":"output","Package":"db-link","Test":"TestUnitIDBoundaries/UT-ID-009/related-resource/length-64","Output":"--- PASS: TestUnitIDBoundaries/UT-ID-009/related-resource/length-64 (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-10-30T08:35:44.0201499+09:00","Action":"pass","Package":"db-link","Test":"TestUnitIDBoundaries/UT-ID-009/related-resource/length-64","Elapsed":0}
+{"Time":"2026-10-30T08:35:44.0201499+09:00","Action":"run","Package":"db-link","Test":"TestUnitIDBoundaries/UT-ID-010/related-resource/length-65"}
+{"Time":"2026-10-30T08:35:44.0201499+09:00","Action":"output","Package":"db-link","Test":"TestUnitIDBoundaries/UT-ID-010/related-resource/length-65","Output":"=== RUN   TestUnitIDBoundaries/UT-ID-010/related-resource/length-65\n","OutputType":"frame"}
+{"Time":"2026-10-30T08:35:44.0201499+09:00","Action":"output","Package":"db-link","Test":"TestUnitIDBoundaries/UT-ID-010/related-resource/length-65","Output":"--- PASS: TestUnitIDBoundaries/UT-ID-010/related-resource/length-65 (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-10-30T08:35:44.0201499+09:00","Action":"pass","Package":"db-link","Test":"TestUnitIDBoundaries/UT-ID-010/related-resource/length-65","Elapsed":0}
+{"Time":"2026-10-30T08:35:44.0201499+09:00","Action":"run","Package":"db-link","Test":"TestUnitIDBoundaries/UT-ID-011/inventory/length-0"}
+{"Time":"2026-10-30T08:35:44.0201499+09:00","Action":"output","Package":"db-link","Test":"TestUnitIDBoundaries/UT-ID-011/inventory/length-0","Output":"=== RUN   TestUnitIDBoundaries/UT-ID-011/inventory/length-0\n","OutputType":"frame"}
+{"Time":"2026-10-30T08:35:44.0201499+09:00","Action":"output","Package":"db-link","Test":"TestUnitIDBoundaries/UT-ID-011/inventory/length-0","Output":"--- PASS: TestUnitIDBoundaries/UT-ID-011/inventory/length-0 (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-10-30T08:35:44.0201499+09:00","Action":"pass","Package":"db-link","Test":"TestUnitIDBoundaries/UT-ID-011/inventory/length-0","Elapsed":0}
+{"Time":"2026-10-30T08:35:44.0201499+09:00","Action":"run","Package":"db-link","Test":"TestUnitIDBoundaries/UT-ID-012/inventory/length-1"}
+{"Time":"2026-10-30T08:35:44.0201499+09:00","Action":"output","Package":"db-link","Test":"TestUnitIDBoundaries/UT-ID-012/inventory/length-1","Output":"=== RUN   TestUnitIDBoundaries/UT-ID-012/inventory/length-1\n","OutputType":"frame"}
+{"Time":"2026-10-30T08:35:44.0201499+09:00","Action":"output","Package":"db-link","Test":"TestUnitIDBoundaries/UT-ID-012/inventory/length-1","Output":"--- PASS: TestUnitIDBoundaries/UT-ID-012/inventory/length-1 (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-10-30T08:35:44.0201499+09:00","Action":"pass","Package":"db-link","Test":"TestUnitIDBoundaries/UT-ID-012/inventory/length-1","Elapsed":0}
+{"Time":"2026-10-30T08:35:44.0201499+09:00","Action":"run","Package":"db-link","Test":"TestUnitIDBoundaries/UT-ID-013/inventory/length-63"}
+{"Time":"2026-10-30T08:35:44.0201499+09:00","Action":"output","Package":"db-link","Test":"TestUnitIDBoundaries/UT-ID-013/inventory/length-63","Output":"=== RUN   TestUnitIDBoundaries/UT-ID-013/inventory/length-63\n","OutputType":"frame"}
+{"Time":"2026-10-30T08:35:44.0201499+09:00","Action":"output","Package":"db-link","Test":"TestUnitIDBoundaries/UT-ID-013/inventory/length-63","Output":"--- PASS: TestUnitIDBoundaries/UT-ID-013/inventory/length-63 (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-10-30T08:35:44.0201499+09:00","Action":"pass","Package":"db-link","Test":"TestUnitIDBoundaries/UT-ID-013/inventory/length-63","Elapsed":0}
+{"Time":"2026-10-30T08:35:44.0201499+09:00","Action":"run","Package":"db-link","Test":"TestUnitIDBoundaries/UT-ID-014/inventory/length-64"}
+{"Time":"2026-10-30T08:35:44.0201499+09:00","Action":"output","Package":"db-link","Test":"TestUnitIDBoundaries/UT-ID-014/inventory/length-64","Output":"=== RUN   TestUnitIDBoundaries/UT-ID-014/inventory/length-64\n","OutputType":"frame"}
+{"Time":"2026-10-30T08:35:44.0201499+09:00","Action":"output","Package":"db-link","Test":"TestUnitIDBoundaries/UT-ID-014/inventory/length-64","Output":"--- PASS: TestUnitIDBoundaries/UT-ID-014/inventory/length-64 (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-10-30T08:35:44.0201499+09:00","Action":"pass","Package":"db-link","Test":"TestUnitIDBoundaries/UT-ID-014/inventory/length-64","Elapsed":0}
+{"Time":"2026-10-30T08:35:44.0201499+09:00","Action":"run","Package":"db-link","Test":"TestUnitIDBoundaries/UT-ID-015/inventory/length-65"}
+{"Time":"2026-10-30T08:35:44.0201499+09:00","Action":"output","Package":"db-link","Test":"TestUnitIDBoundaries/UT-ID-015/inventory/length-65","Output":"=== RUN   TestUnitIDBoundaries/UT-ID-015/inventory/length-65\n","OutputType":"frame"}
+{"Time":"2026-10-30T08:35:44.0201499+09:00","Action":"output","Package":"db-link","Test":"TestUnitIDBoundaries/UT-ID-015/inventory/length-65","Output":"--- PASS: TestUnitIDBoundaries/UT-ID-015/inventory/length-65 (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-10-30T08:35:44.0201499+09:00","Action":"pass","Package":"db-link","Test":"TestUnitIDBoundaries/UT-ID-015/inventory/length-65","Elapsed":0}
+{"Time":"2026-10-30T08:35:44.0201499+09:00","Action":"output","Package":"db-link","Test":"TestUnitIDBoundaries","Output":"--- PASS: TestUnitIDBoundaries (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-10-30T08:35:44.0201499+09:00","Action":"pass","Package":"db-link","Test":"TestUnitIDBoundaries","Elapsed":0}
+{"Time":"2026-10-30T08:35:44.0201499+09:00","Action":"run","Package":"db-link","Test":"TestUnitStateTransitionMatrix"}
+{"Time":"2026-10-30T08:35:44.0201499+09:00","Action":"output","Package":"db-link","Test":"TestUnitStateTransitionMatrix","Output":"=== RUN   TestUnitStateTransitionMatrix\n","OutputType":"frame"}
+{"Time":"2026-10-30T08:35:44.0201499+09:00","Action":"run","Package":"db-link","Test":"TestUnitStateTransitionMatrix/UT-ST-001/received/received"}
+{"Time":"2026-10-30T08:35:44.0201499+09:00","Action":"output","Package":"db-link","Test":"TestUnitStateTransitionMatrix/UT-ST-001/received/received","Output":"=== RUN   TestUnitStateTransitionMatrix/UT-ST-001/received/received\n","OutputType":"frame"}
+{"Time":"2026-10-30T08:35:44.0201499+09:00","Action":"output","Package":"db-link","Test":"TestUnitStateTransitionMatrix/UT-ST-001/received/received","Output":"--- PASS: TestUnitStateTransitionMatrix/UT-ST-001/received/received (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-10-30T08:35:44.0201499+09:00","Action":"pass","Package":"db-link","Test":"TestUnitStateTransitionMatrix/UT-ST-001/received/received","Elapsed":0}
+{"Time":"2026-10-30T08:35:44.0201499+09:00","Action":"run","Package":"db-link","Test":"TestUnitStateTransitionMatrix/UT-ST-002/received/processing"}
+{"Time":"2026-10-30T08:35:44.0201499+09:00","Action":"output","Package":"db-link","Test":"TestUnitStateTransitionMatrix/UT-ST-002/received/processing","Output":"=== RUN   TestUnitStateTransitionMatrix/UT-ST-002/received/processing\n","OutputType":"frame"}
+{"Time":"2026-10-30T08:35:44.0201499+09:00","Action":"output","Package":"db-link","Test":"TestUnitStateTransitionMatrix/UT-ST-002/received/processing","Output":"--- PASS: TestUnitStateTransitionMatrix/UT-ST-002/received/processing (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-10-30T08:35:44.0201499+09:00","Action":"pass","Package":"db-link","Test":"TestUnitStateTransitionMatrix/UT-ST-002/received/processing","Elapsed":0}
+{"Time":"2026-10-30T08:35:44.0201499+09:00","Action":"run","Package":"db-link","Test":"TestUnitStateTransitionMatrix/UT-ST-003/received/completed"}
+{"Time":"2026-10-30T08:35:44.0201499+09:00","Action":"output","Package":"db-link","Test":"TestUnitStateTransitionMatrix/UT-ST-003/received/completed","Output":"=== RUN   TestUnitStateTransitionMatrix/UT-ST-003/received/completed\n","OutputType":"frame"}
+{"Time":"2026-10-30T08:35:44.0201499+09:00","Action":"output","Package":"db-link","Test":"TestUnitStateTransitionMatrix/UT-ST-003/received/completed","Output":"--- PASS: TestUnitStateTransitionMatrix/UT-ST-003/received/completed (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-10-30T08:35:44.0201499+09:00","Action":"pass","Package":"db-link","Test":"TestUnitStateTransitionMatrix/UT-ST-003/received/completed","Elapsed":0}
+{"Time":"2026-10-30T08:35:44.0201499+09:00","Action":"run","Package":"db-link","Test":"TestUnitStateTransitionMatrix/UT-ST-004/received/withdrawn"}
+{"Time":"2026-10-30T08:35:44.0201499+09:00","Action":"output","Package":"db-link","Test":"TestUnitStateTransitionMatrix/UT-ST-004/received/withdrawn","Output":"=== RUN   TestUnitStateTransitionMatrix/UT-ST-004/received/withdrawn\n","OutputType":"frame"}
+{"Time":"2026-10-30T08:35:44.0201499+09:00","Action":"output","Package":"db-link","Test":"TestUnitStateTransitionMatrix/UT-ST-004/received/withdrawn","Output":"--- PASS: TestUnitStateTransitionMatrix/UT-ST-004/received/withdrawn (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-10-30T08:35:44.0201499+09:00","Action":"pass","Package":"db-link","Test":"TestUnitStateTransitionMatrix/UT-ST-004/received/withdrawn","Elapsed":0}
+{"Time":"2026-10-30T08:35:44.0201499+09:00","Action":"run","Package":"db-link","Test":"TestUnitStateTransitionMatrix/UT-ST-005/processing/received"}
+{"Time":"2026-10-30T08:35:44.0201499+09:00","Action":"output","Package":"db-link","Test":"TestUnitStateTransitionMatrix/UT-ST-005/processing/received","Output":"=== RUN   TestUnitStateTransitionMatrix/UT-ST-005/processing/received\n","OutputType":"frame"}
+{"Time":"2026-10-30T08:35:44.0201499+09:00","Action":"output","Package":"db-link","Test":"TestUnitStateTransitionMatrix/UT-ST-005/processing/received","Output":"--- PASS: TestUnitStateTransitionMatrix/UT-ST-005/processing/received (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-10-30T08:35:44.0201499+09:00","Action":"pass","Package":"db-link","Test":"TestUnitStateTransitionMatrix/UT-ST-005/processing/received","Elapsed":0}
+{"Time":"2026-10-30T08:35:44.0201499+09:00","Action":"run","Package":"db-link","Test":"TestUnitStateTransitionMatrix/UT-ST-006/processing/processing"}
+{"Time":"2026-10-30T08:35:44.0201499+09:00","Action":"output","Package":"db-link","Test":"TestUnitStateTransitionMatrix/UT-ST-006/processing/processing","Output":"=== RUN   TestUnitStateTransitionMatrix/UT-ST-006/processing/processing\n","OutputType":"frame"}
+{"Time":"2026-10-30T08:35:44.0201499+09:00","Action":"output","Package":"db-link","Test":"TestUnitStateTransitionMatrix/UT-ST-006/processing/processing","Output":"--- PASS: TestUnitStateTransitionMatrix/UT-ST-006/processing/processing (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-10-30T08:35:44.0201499+09:00","Action":"pass","Package":"db-link","Test":"TestUnitStateTransitionMatrix/UT-ST-006/processing/processing","Elapsed":0}
+{"Time":"2026-10-30T08:35:44.0201499+09:00","Action":"run","Package":"db-link","Test":"TestUnitStateTransitionMatrix/UT-ST-007/processing/completed"}
+{"Time":"2026-10-30T08:35:44.0201499+09:00","Action":"output","Package":"db-link","Test":"TestUnitStateTransitionMatrix/UT-ST-007/processing/completed","Output":"=== RUN   TestUnitStateTransitionMatrix/UT-ST-007/processing/completed\n","OutputType":"frame"}
+{"Time":"2026-10-30T08:35:44.0201499+09:00","Action":"output","Package":"db-link","Test":"TestUnitStateTransitionMatrix/UT-ST-007/processing/completed","Output":"--- PASS: TestUnitStateTransitionMatrix/UT-ST-007/processing/completed (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-10-30T08:35:44.0201499+09:00","Action":"pass","Package":"db-link","Test":"TestUnitStateTransitionMatrix/UT-ST-007/processing/completed","Elapsed":0}
+{"Time":"2026-10-30T08:35:44.0208469+09:00","Action":"run","Package":"db-link","Test":"TestUnitStateTransitionMatrix/UT-ST-008/processing/withdrawn"}
+{"Time":"2026-10-30T08:35:44.0208469+09:00","Action":"output","Package":"db-link","Test":"TestUnitStateTransitionMatrix/UT-ST-008/processing/withdrawn","Output":"=== RUN   TestUnitStateTransitionMatrix/UT-ST-008/processing/withdrawn\n","OutputType":"frame"}
+{"Time":"2026-10-30T08:35:44.0213927+09:00","Action":"output","Package":"db-link","Test":"TestUnitStateTransitionMatrix/UT-ST-008/processing/withdrawn","Output":"--- PASS: TestUnitStateTransitionMatrix/UT-ST-008/processing/withdrawn (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-10-30T08:35:44.0213927+09:00","Action":"pass","Package":"db-link","Test":"TestUnitStateTransitionMatrix/UT-ST-008/processing/withdrawn","Elapsed":0}
+{"Time":"2026-10-30T08:35:44.0213927+09:00","Action":"run","Package":"db-link","Test":"TestUnitStateTransitionMatrix/UT-ST-009/completed/received"}
+{"Time":"2026-10-30T08:35:44.0213927+09:00","Action":"output","Package":"db-link","Test":"TestUnitStateTransitionMatrix/UT-ST-009/completed/received","Output":"=== RUN   TestUnitStateTransitionMatrix/UT-ST-009/completed/received\n","OutputType":"frame"}
+{"Time":"2026-10-30T08:35:44.0213927+09:00","Action":"output","Package":"db-link","Test":"TestUnitStateTransitionMatrix/UT-ST-009/completed/received","Output":"--- PASS: TestUnitStateTransitionMatrix/UT-ST-009/completed/received (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-10-30T08:35:44.0213927+09:00","Action":"pass","Package":"db-link","Test":"TestUnitStateTransitionMatrix/UT-ST-009/completed/received","Elapsed":0}
+{"Time":"2026-10-30T08:35:44.0213927+09:00","Action":"run","Package":"db-link","Test":"TestUnitStateTransitionMatrix/UT-ST-010/completed/processing"}
+{"Time":"2026-10-30T08:35:44.0213927+09:00","Action":"output","Package":"db-link","Test":"TestUnitStateTransitionMatrix/UT-ST-010/completed/processing","Output":"=== RUN   TestUnitStateTransitionMatrix/UT-ST-010/completed/processing\n","OutputType":"frame"}
+{"Time":"2026-10-30T08:35:44.0213927+09:00","Action":"output","Package":"db-link","Test":"TestUnitStateTransitionMatrix/UT-ST-010/completed/processing","Output":"--- PASS: TestUnitStateTransitionMatrix/UT-ST-010/completed/processing (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-10-30T08:35:44.0213927+09:00","Action":"pass","Package":"db-link","Test":"TestUnitStateTransitionMatrix/UT-ST-010/completed/processing","Elapsed":0}
+{"Time":"2026-10-30T08:35:44.0213927+09:00","Action":"run","Package":"db-link","Test":"TestUnitStateTransitionMatrix/UT-ST-011/completed/completed"}
+{"Time":"2026-10-30T08:35:44.0213927+09:00","Action":"output","Package":"db-link","Test":"TestUnitStateTransitionMatrix/UT-ST-011/completed/completed","Output":"=== RUN   TestUnitStateTransitionMatrix/UT-ST-011/completed/completed\n","OutputType":"frame"}
+{"Time":"2026-10-30T08:35:44.0213927+09:00","Action":"output","Package":"db-link","Test":"TestUnitStateTransitionMatrix/UT-ST-011/completed/completed","Output":"--- PASS: TestUnitStateTransitionMatrix/UT-ST-011/completed/completed (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-10-30T08:35:44.0213927+09:00","Action":"pass","Package":"db-link","Test":"TestUnitStateTransitionMatrix/UT-ST-011/completed/completed","Elapsed":0}
+{"Time":"2026-10-30T08:35:44.0213927+09:00","Action":"run","Package":"db-link","Test":"TestUnitStateTransitionMatrix/UT-ST-012/completed/withdrawn"}
+{"Time":"2026-10-30T08:35:44.0213927+09:00","Action":"output","Package":"db-link","Test":"TestUnitStateTransitionMatrix/UT-ST-012/completed/withdrawn","Output":"=== RUN   TestUnitStateTransitionMatrix/UT-ST-012/completed/withdrawn\n","OutputType":"frame"}
+{"Time":"2026-10-30T08:35:44.0213927+09:00","Action":"output","Package":"db-link","Test":"TestUnitStateTransitionMatrix/UT-ST-012/completed/withdrawn","Output":"--- PASS: TestUnitStateTransitionMatrix/UT-ST-012/completed/withdrawn (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-10-30T08:35:44.0213927+09:00","Action":"pass","Package":"db-link","Test":"TestUnitStateTransitionMatrix/UT-ST-012/completed/withdrawn","Elapsed":0}
+{"Time":"2026-10-30T08:35:44.0213927+09:00","Action":"run","Package":"db-link","Test":"TestUnitStateTransitionMatrix/UT-ST-013/withdrawn/received"}
+{"Time":"2026-10-30T08:35:44.0213927+09:00","Action":"output","Package":"db-link","Test":"TestUnitStateTransitionMatrix/UT-ST-013/withdrawn/received","Output":"=== RUN   TestUnitStateTransitionMatrix/UT-ST-013/withdrawn/received\n","OutputType":"frame"}
+{"Time":"2026-10-30T08:35:44.0213927+09:00","Action":"output","Package":"db-link","Test":"TestUnitStateTransitionMatrix/UT-ST-013/withdrawn/received","Output":"--- PASS: TestUnitStateTransitionMatrix/UT-ST-013/withdrawn/received (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-10-30T08:35:44.0213927+09:00","Action":"pass","Package":"db-link","Test":"TestUnitStateTransitionMatrix/UT-ST-013/withdrawn/received","Elapsed":0}
+{"Time":"2026-10-30T08:35:44.0213927+09:00","Action":"run","Package":"db-link","Test":"TestUnitStateTransitionMatrix/UT-ST-014/withdrawn/processing"}
+{"Time":"2026-10-30T08:35:44.0213927+09:00","Action":"output","Package":"db-link","Test":"TestUnitStateTransitionMatrix/UT-ST-014/withdrawn/processing","Output":"=== RUN   TestUnitStateTransitionMatrix/UT-ST-014/withdrawn/processing\n","OutputType":"frame"}
+{"Time":"2026-10-30T08:35:44.0213927+09:00","Action":"output","Package":"db-link","Test":"TestUnitStateTransitionMatrix/UT-ST-014/withdrawn/processing","Output":"--- PASS: TestUnitStateTransitionMatrix/UT-ST-014/withdrawn/processing (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-10-30T08:35:44.0213927+09:00","Action":"pass","Package":"db-link","Test":"TestUnitStateTransitionMatrix/UT-ST-014/withdrawn/processing","Elapsed":0}
+{"Time":"2026-10-30T08:35:44.0213927+09:00","Action":"run","Package":"db-link","Test":"TestUnitStateTransitionMatrix/UT-ST-015/withdrawn/completed"}
+{"Time":"2026-10-30T08:35:44.0213927+09:00","Action":"output","Package":"db-link","Test":"TestUnitStateTransitionMatrix/UT-ST-015/withdrawn/completed","Output":"=== RUN   TestUnitStateTransitionMatrix/UT-ST-015/withdrawn/completed\n","OutputType":"frame"}
+{"Time":"2026-10-30T08:35:44.0213927+09:00","Action":"output","Package":"db-link","Test":"TestUnitStateTransitionMatrix/UT-ST-015/withdrawn/completed","Output":"--- PASS: TestUnitStateTransitionMatrix/UT-ST-015/withdrawn/completed (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-10-30T08:35:44.0213927+09:00","Action":"pass","Package":"db-link","Test":"TestUnitStateTransitionMatrix/UT-ST-015/withdrawn/completed","Elapsed":0}
+{"Time":"2026-10-30T08:35:44.0213927+09:00","Action":"run","Package":"db-link","Test":"TestUnitStateTransitionMatrix/UT-ST-016/withdrawn/withdrawn"}
+{"Time":"2026-10-30T08:35:44.0213927+09:00","Action":"output","Package":"db-link","Test":"TestUnitStateTransitionMatrix/UT-ST-016/withdrawn/withdrawn","Output":"=== RUN   TestUnitStateTransitionMatrix/UT-ST-016/withdrawn/withdrawn\n","OutputType":"frame"}
+{"Time":"2026-10-30T08:35:44.0213927+09:00","Action":"output","Package":"db-link","Test":"TestUnitStateTransitionMatrix/UT-ST-016/withdrawn/withdrawn","Output":"--- PASS: TestUnitStateTransitionMatrix/UT-ST-016/withdrawn/withdrawn (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-10-30T08:35:44.0213927+09:00","Action":"pass","Package":"db-link","Test":"TestUnitStateTransitionMatrix/UT-ST-016/withdrawn/withdrawn","Elapsed":0}
+{"Time":"2026-10-30T08:35:44.0213927+09:00","Action":"output","Package":"db-link","Test":"TestUnitStateTransitionMatrix","Output":"--- PASS: TestUnitStateTransitionMatrix (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-10-30T08:35:44.0213927+09:00","Action":"pass","Package":"db-link","Test":"TestUnitStateTransitionMatrix","Elapsed":0}
+{"Time":"2026-10-30T08:35:44.0213927+09:00","Action":"run","Package":"db-link","Test":"TestUnitAttributeNormalizationAndDifferences"}
+{"Time":"2026-10-30T08:35:44.0213927+09:00","Action":"output","Package":"db-link","Test":"TestUnitAttributeNormalizationAndDifferences","Output":"=== RUN   TestUnitAttributeNormalizationAndDifferences\n","OutputType":"frame"}
+{"Time":"2026-10-30T08:35:44.0213927+09:00","Action":"output","Package":"db-link","Test":"TestUnitAttributeNormalizationAndDifferences","Output":"--- PASS: TestUnitAttributeNormalizationAndDifferences (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-10-30T08:35:44.0213927+09:00","Action":"pass","Package":"db-link","Test":"TestUnitAttributeNormalizationAndDifferences","Elapsed":0}
+{"Time":"2026-10-30T08:35:44.0213927+09:00","Action":"run","Package":"db-link","Test":"TestUnitEnvelopeInvariants"}
+{"Time":"2026-10-30T08:35:44.0213927+09:00","Action":"output","Package":"db-link","Test":"TestUnitEnvelopeInvariants","Output":"=== RUN   TestUnitEnvelopeInvariants\n","OutputType":"frame"}
+{"Time":"2026-10-30T08:35:44.0219882+09:00","Action":"run","Package":"db-link","Test":"TestUnitEnvelopeInvariants/unknown-schema"}
+{"Time":"2026-10-30T08:35:44.0219882+09:00","Action":"output","Package":"db-link","Test":"TestUnitEnvelopeInvariants/unknown-schema","Output":"=== RUN   TestUnitEnvelopeInvariants/unknown-schema\n","OutputType":"frame"}
+{"Time":"2026-10-30T08:35:44.0219882+09:00","Action":"output","Package":"db-link","Test":"TestUnitEnvelopeInvariants/unknown-schema","Output":"--- PASS: TestUnitEnvelopeInvariants/unknown-schema (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-10-30T08:35:44.0219882+09:00","Action":"pass","Package":"db-link","Test":"TestUnitEnvelopeInvariants/unknown-schema","Elapsed":0}
+{"Time":"2026-10-30T08:35:44.0219882+09:00","Action":"run","Package":"db-link","Test":"TestUnitEnvelopeInvariants/missing-orders"}
+{"Time":"2026-10-30T08:35:44.0219882+09:00","Action":"output","Package":"db-link","Test":"TestUnitEnvelopeInvariants/missing-orders","Output":"=== RUN   TestUnitEnvelopeInvariants/missing-orders\n","OutputType":"frame"}
+{"Time":"2026-10-30T08:35:44.0219882+09:00","Action":"output","Package":"db-link","Test":"TestUnitEnvelopeInvariants/missing-orders","Output":"--- PASS: TestUnitEnvelopeInvariants/missing-orders (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-10-30T08:35:44.0219882+09:00","Action":"pass","Package":"db-link","Test":"TestUnitEnvelopeInvariants/missing-orders","Elapsed":0}
+{"Time":"2026-10-30T08:35:44.0219882+09:00","Action":"run","Package":"db-link","Test":"TestUnitEnvelopeInvariants/missing-resources"}
+{"Time":"2026-10-30T08:35:44.0219882+09:00","Action":"output","Package":"db-link","Test":"TestUnitEnvelopeInvariants/missing-resources","Output":"=== RUN   TestUnitEnvelopeInvariants/missing-resources\n","OutputType":"frame"}
+{"Time":"2026-10-30T08:35:44.0219882+09:00","Action":"output","Package":"db-link","Test":"TestUnitEnvelopeInvariants/missing-resources","Output":"--- PASS: TestUnitEnvelopeInvariants/missing-resources (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-10-30T08:35:44.0219882+09:00","Action":"pass","Package":"db-link","Test":"TestUnitEnvelopeInvariants/missing-resources","Elapsed":0}
+{"Time":"2026-10-30T08:35:44.0219882+09:00","Action":"run","Package":"db-link","Test":"TestUnitEnvelopeInvariants/missing-submissions"}
+{"Time":"2026-10-30T08:35:44.0219882+09:00","Action":"output","Package":"db-link","Test":"TestUnitEnvelopeInvariants/missing-submissions","Output":"=== RUN   TestUnitEnvelopeInvariants/missing-submissions\n","OutputType":"frame"}
+{"Time":"2026-10-30T08:35:44.0219882+09:00","Action":"output","Package":"db-link","Test":"TestUnitEnvelopeInvariants/missing-submissions","Output":"--- PASS: TestUnitEnvelopeInvariants/missing-submissions (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-10-30T08:35:44.0219882+09:00","Action":"pass","Package":"db-link","Test":"TestUnitEnvelopeInvariants/missing-submissions","Elapsed":0}
+{"Time":"2026-10-30T08:35:44.0219882+09:00","Action":"run","Package":"db-link","Test":"TestUnitEnvelopeInvariants/duplicate-order"}
+{"Time":"2026-10-30T08:35:44.0219882+09:00","Action":"output","Package":"db-link","Test":"TestUnitEnvelopeInvariants/duplicate-order","Output":"=== RUN   TestUnitEnvelopeInvariants/duplicate-order\n","OutputType":"frame"}
+{"Time":"2026-10-30T08:35:44.0219882+09:00","Action":"output","Package":"db-link","Test":"TestUnitEnvelopeInvariants/duplicate-order","Output":"--- PASS: TestUnitEnvelopeInvariants/duplicate-order (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-10-30T08:35:44.0219882+09:00","Action":"pass","Package":"db-link","Test":"TestUnitEnvelopeInvariants/duplicate-order","Elapsed":0}
+{"Time":"2026-10-30T08:35:44.0219882+09:00","Action":"run","Package":"db-link","Test":"TestUnitEnvelopeInvariants/duplicate-resource"}
+{"Time":"2026-10-30T08:35:44.0219882+09:00","Action":"output","Package":"db-link","Test":"TestUnitEnvelopeInvariants/duplicate-resource","Output":"=== RUN   TestUnitEnvelopeInvariants/duplicate-resource\n","OutputType":"frame"}
+{"Time":"2026-10-30T08:35:44.0219882+09:00","Action":"output","Package":"db-link","Test":"TestUnitEnvelopeInvariants/duplicate-resource","Output":"--- PASS: TestUnitEnvelopeInvariants/duplicate-resource (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-10-30T08:35:44.0219882+09:00","Action":"pass","Package":"db-link","Test":"TestUnitEnvelopeInvariants/duplicate-resource","Elapsed":0}
+{"Time":"2026-10-30T08:35:44.0219882+09:00","Action":"run","Package":"db-link","Test":"TestUnitEnvelopeInvariants/wrong-resource-property"}
+{"Time":"2026-10-30T08:35:44.0219882+09:00","Action":"output","Package":"db-link","Test":"TestUnitEnvelopeInvariants/wrong-resource-property","Output":"=== RUN   TestUnitEnvelopeInvariants/wrong-resource-property\n","OutputType":"frame"}
+{"Time":"2026-10-30T08:35:44.0219882+09:00","Action":"output","Package":"db-link","Test":"TestUnitEnvelopeInvariants/wrong-resource-property","Output":"--- PASS: TestUnitEnvelopeInvariants/wrong-resource-property (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-10-30T08:35:44.0219882+09:00","Action":"pass","Package":"db-link","Test":"TestUnitEnvelopeInvariants/wrong-resource-property","Elapsed":0}
+{"Time":"2026-10-30T08:35:44.0219882+09:00","Action":"run","Package":"db-link","Test":"TestUnitEnvelopeInvariants/unknown-resource-type"}
+{"Time":"2026-10-30T08:35:44.0219882+09:00","Action":"output","Package":"db-link","Test":"TestUnitEnvelopeInvariants/unknown-resource-type","Output":"=== RUN   TestUnitEnvelopeInvariants/unknown-resource-type\n","OutputType":"frame"}
+{"Time":"2026-10-30T08:35:44.0219882+09:00","Action":"output","Package":"db-link","Test":"TestUnitEnvelopeInvariants/unknown-resource-type","Output":"--- PASS: TestUnitEnvelopeInvariants/unknown-resource-type (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-10-30T08:35:44.0219882+09:00","Action":"pass","Package":"db-link","Test":"TestUnitEnvelopeInvariants/unknown-resource-type","Elapsed":0}
+{"Time":"2026-10-30T08:35:44.0219882+09:00","Action":"run","Package":"db-link","Test":"TestUnitEnvelopeInvariants/resource-history-type-mismatch"}
+{"Time":"2026-10-30T08:35:44.0219882+09:00","Action":"output","Package":"db-link","Test":"TestUnitEnvelopeInvariants/resource-history-type-mismatch","Output":"=== RUN   TestUnitEnvelopeInvariants/resource-history-type-mismatch\n","OutputType":"frame"}
+{"Time":"2026-10-30T08:35:44.0219882+09:00","Action":"output","Package":"db-link","Test":"TestUnitEnvelopeInvariants/resource-history-type-mismatch","Output":"--- PASS: TestUnitEnvelopeInvariants/resource-history-type-mismatch (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-10-30T08:35:44.0219882+09:00","Action":"pass","Package":"db-link","Test":"TestUnitEnvelopeInvariants/resource-history-type-mismatch","Elapsed":0}
+{"Time":"2026-10-30T08:35:44.0219882+09:00","Action":"run","Package":"db-link","Test":"TestUnitEnvelopeInvariants/invalid-submission-key"}
+{"Time":"2026-10-30T08:35:44.0219882+09:00","Action":"output","Package":"db-link","Test":"TestUnitEnvelopeInvariants/invalid-submission-key","Output":"=== RUN   TestUnitEnvelopeInvariants/invalid-submission-key\n","OutputType":"frame"}
+{"Time":"2026-10-30T08:35:44.0219882+09:00","Action":"output","Package":"db-link","Test":"TestUnitEnvelopeInvariants/invalid-submission-key","Output":"--- PASS: TestUnitEnvelopeInvariants/invalid-submission-key (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-10-30T08:35:44.0219882+09:00","Action":"pass","Package":"db-link","Test":"TestUnitEnvelopeInvariants/invalid-submission-key","Elapsed":0}
+{"Time":"2026-10-30T08:35:44.0219882+09:00","Action":"run","Package":"db-link","Test":"TestUnitEnvelopeInvariants/unknown-submission-order"}
+{"Time":"2026-10-30T08:35:44.0219882+09:00","Action":"output","Package":"db-link","Test":"TestUnitEnvelopeInvariants/unknown-submission-order","Output":"=== RUN   TestUnitEnvelopeInvariants/unknown-submission-order\n","OutputType":"frame"}
+{"Time":"2026-10-30T08:35:44.0219882+09:00","Action":"output","Package":"db-link","Test":"TestUnitEnvelopeInvariants/unknown-submission-order","Output":"--- PASS: TestUnitEnvelopeInvariants/unknown-submission-order (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-10-30T08:35:44.0219882+09:00","Action":"pass","Package":"db-link","Test":"TestUnitEnvelopeInvariants/unknown-submission-order","Elapsed":0}
+{"Time":"2026-10-30T08:35:44.0219882+09:00","Action":"run","Package":"db-link","Test":"TestUnitEnvelopeInvariants/duplicate-submission-key"}
+{"Time":"2026-10-30T08:35:44.0219882+09:00","Action":"output","Package":"db-link","Test":"TestUnitEnvelopeInvariants/duplicate-submission-key","Output":"=== RUN   TestUnitEnvelopeInvariants/duplicate-submission-key\n","OutputType":"frame"}
+{"Time":"2026-10-30T08:35:44.0219882+09:00","Action":"output","Package":"db-link","Test":"TestUnitEnvelopeInvariants/duplicate-submission-key","Output":"--- PASS: TestUnitEnvelopeInvariants/duplicate-submission-key (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-10-30T08:35:44.0219882+09:00","Action":"pass","Package":"db-link","Test":"TestUnitEnvelopeInvariants/duplicate-submission-key","Elapsed":0}
+{"Time":"2026-10-30T08:35:44.0219882+09:00","Action":"run","Package":"db-link","Test":"TestUnitEnvelopeInvariants/duplicate-submission-order"}
+{"Time":"2026-10-30T08:35:44.0219882+09:00","Action":"output","Package":"db-link","Test":"TestUnitEnvelopeInvariants/duplicate-submission-order","Output":"=== RUN   TestUnitEnvelopeInvariants/duplicate-submission-order\n","OutputType":"frame"}
+{"Time":"2026-10-30T08:35:44.02258+09:00","Action":"output","Package":"db-link","Test":"TestUnitEnvelopeInvariants/duplicate-submission-order","Output":"--- PASS: TestUnitEnvelopeInvariants/duplicate-submission-order (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-10-30T08:35:44.02258+09:00","Action":"pass","Package":"db-link","Test":"TestUnitEnvelopeInvariants/duplicate-submission-order","Elapsed":0}
+{"Time":"2026-10-30T08:35:44.02258+09:00","Action":"output","Package":"db-link","Test":"TestUnitEnvelopeInvariants","Output":"--- PASS: TestUnitEnvelopeInvariants (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-10-30T08:35:44.02258+09:00","Action":"pass","Package":"db-link","Test":"TestUnitEnvelopeInvariants","Elapsed":0}
+{"Time":"2026-10-30T08:35:44.02258+09:00","Action":"run","Package":"db-link","Test":"TestUnitQueryBoundaries"}
+{"Time":"2026-10-30T08:35:44.02258+09:00","Action":"output","Package":"db-link","Test":"TestUnitQueryBoundaries","Output":"=== RUN   TestUnitQueryBoundaries\n","OutputType":"frame"}
+{"Time":"2026-10-30T08:35:44.02258+09:00","Action":"run","Package":"db-link","Test":"TestUnitQueryBoundaries/orders-empty"}
+{"Time":"2026-10-30T08:35:44.02258+09:00","Action":"output","Package":"db-link","Test":"TestUnitQueryBoundaries/orders-empty","Output":"=== RUN   TestUnitQueryBoundaries/orders-empty\n","OutputType":"frame"}
+{"Time":"2026-10-30T08:35:44.02258+09:00","Action":"output","Package":"db-link","Test":"TestUnitQueryBoundaries/orders-empty","Output":"--- PASS: TestUnitQueryBoundaries/orders-empty (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-10-30T08:35:44.02258+09:00","Action":"pass","Package":"db-link","Test":"TestUnitQueryBoundaries/orders-empty","Elapsed":0}
+{"Time":"2026-10-30T08:35:44.02258+09:00","Action":"run","Package":"db-link","Test":"TestUnitQueryBoundaries/orders-1000"}
+{"Time":"2026-10-30T08:35:44.02258+09:00","Action":"output","Package":"db-link","Test":"TestUnitQueryBoundaries/orders-1000","Output":"=== RUN   TestUnitQueryBoundaries/orders-1000\n","OutputType":"frame"}
+{"Time":"2026-10-30T08:35:44.02258+09:00","Action":"output","Package":"db-link","Test":"TestUnitQueryBoundaries/orders-1000","Output":"--- PASS: TestUnitQueryBoundaries/orders-1000 (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-10-30T08:35:44.02258+09:00","Action":"pass","Package":"db-link","Test":"TestUnitQueryBoundaries/orders-1000","Elapsed":0}
+{"Time":"2026-10-30T08:35:44.02258+09:00","Action":"run","Package":"db-link","Test":"TestUnitQueryBoundaries/orders-1001-before-trim"}
+{"Time":"2026-10-30T08:35:44.02258+09:00","Action":"output","Package":"db-link","Test":"TestUnitQueryBoundaries/orders-1001-before-trim","Output":"=== RUN   TestUnitQueryBoundaries/orders-1001-before-trim\n","OutputType":"frame"}
+{"Time":"2026-10-30T08:35:44.02258+09:00","Action":"output","Package":"db-link","Test":"TestUnitQueryBoundaries/orders-1001-before-trim","Output":"--- PASS: TestUnitQueryBoundaries/orders-1001-before-trim (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-10-30T08:35:44.02258+09:00","Action":"pass","Package":"db-link","Test":"TestUnitQueryBoundaries/orders-1001-before-trim","Elapsed":0}
+{"Time":"2026-10-30T08:35:44.02258+09:00","Action":"run","Package":"db-link","Test":"TestUnitQueryBoundaries/term-64-supplementary"}
+{"Time":"2026-10-30T08:35:44.02258+09:00","Action":"output","Package":"db-link","Test":"TestUnitQueryBoundaries/term-64-supplementary","Output":"=== RUN   TestUnitQueryBoundaries/term-64-supplementary\n","OutputType":"frame"}
+{"Time":"2026-10-30T08:35:44.02258+09:00","Action":"output","Package":"db-link","Test":"TestUnitQueryBoundaries/term-64-supplementary","Output":"--- PASS: TestUnitQueryBoundaries/term-64-supplementary (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-10-30T08:35:44.02258+09:00","Action":"pass","Package":"db-link","Test":"TestUnitQueryBoundaries/term-64-supplementary","Elapsed":0}
+{"Time":"2026-10-30T08:35:44.02258+09:00","Action":"run","Package":"db-link","Test":"TestUnitQueryBoundaries/term-65-supplementary"}
+{"Time":"2026-10-30T08:35:44.02258+09:00","Action":"output","Package":"db-link","Test":"TestUnitQueryBoundaries/term-65-supplementary","Output":"=== RUN   TestUnitQueryBoundaries/term-65-supplementary\n","OutputType":"frame"}
+{"Time":"2026-10-30T08:35:44.02258+09:00","Action":"output","Package":"db-link","Test":"TestUnitQueryBoundaries/term-65-supplementary","Output":"--- PASS: TestUnitQueryBoundaries/term-65-supplementary (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-10-30T08:35:44.02258+09:00","Action":"pass","Package":"db-link","Test":"TestUnitQueryBoundaries/term-65-supplementary","Elapsed":0}
+{"Time":"2026-10-30T08:35:44.02258+09:00","Action":"run","Package":"db-link","Test":"TestUnitQueryBoundaries/20-duplicate-terms"}
+{"Time":"2026-10-30T08:35:44.02258+09:00","Action":"output","Package":"db-link","Test":"TestUnitQueryBoundaries/20-duplicate-terms","Output":"=== RUN   TestUnitQueryBoundaries/20-duplicate-terms\n","OutputType":"frame"}
+{"Time":"2026-10-30T08:35:44.02258+09:00","Action":"output","Package":"db-link","Test":"TestUnitQueryBoundaries/20-duplicate-terms","Output":"--- PASS: TestUnitQueryBoundaries/20-duplicate-terms (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-10-30T08:35:44.02258+09:00","Action":"pass","Package":"db-link","Test":"TestUnitQueryBoundaries/20-duplicate-terms","Elapsed":0}
+{"Time":"2026-10-30T08:35:44.02258+09:00","Action":"run","Package":"db-link","Test":"TestUnitQueryBoundaries/21-duplicate-terms"}
+{"Time":"2026-10-30T08:35:44.02258+09:00","Action":"output","Package":"db-link","Test":"TestUnitQueryBoundaries/21-duplicate-terms","Output":"=== RUN   TestUnitQueryBoundaries/21-duplicate-terms\n","OutputType":"frame"}
+{"Time":"2026-10-30T08:35:44.0231251+09:00","Action":"output","Package":"db-link","Test":"TestUnitQueryBoundaries/21-duplicate-terms","Output":"--- PASS: TestUnitQueryBoundaries/21-duplicate-terms (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-10-30T08:35:44.0231251+09:00","Action":"pass","Package":"db-link","Test":"TestUnitQueryBoundaries/21-duplicate-terms","Elapsed":0}
+{"Time":"2026-10-30T08:35:44.0231251+09:00","Action":"run","Package":"db-link","Test":"TestUnitQueryBoundaries/empty-terms-not-counted"}
+{"Time":"2026-10-30T08:35:44.0231251+09:00","Action":"output","Package":"db-link","Test":"TestUnitQueryBoundaries/empty-terms-not-counted","Output":"=== RUN   TestUnitQueryBoundaries/empty-terms-not-counted\n","OutputType":"frame"}
+{"Time":"2026-10-30T08:35:44.0231251+09:00","Action":"output","Package":"db-link","Test":"TestUnitQueryBoundaries/empty-terms-not-counted","Output":"--- PASS: TestUnitQueryBoundaries/empty-terms-not-counted (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-10-30T08:35:44.0231251+09:00","Action":"pass","Package":"db-link","Test":"TestUnitQueryBoundaries/empty-terms-not-counted","Elapsed":0}
+{"Time":"2026-10-30T08:35:44.0231251+09:00","Action":"run","Package":"db-link","Test":"TestUnitQueryBoundaries/inventory-100-supplementary"}
+{"Time":"2026-10-30T08:35:44.0231251+09:00","Action":"output","Package":"db-link","Test":"TestUnitQueryBoundaries/inventory-100-supplementary","Output":"=== RUN   TestUnitQueryBoundaries/inventory-100-supplementary\n","OutputType":"frame"}
+{"Time":"2026-10-30T08:35:44.0231251+09:00","Action":"output","Package":"db-link","Test":"TestUnitQueryBoundaries/inventory-100-supplementary","Output":"--- PASS: TestUnitQueryBoundaries/inventory-100-supplementary (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-10-30T08:35:44.0231251+09:00","Action":"pass","Package":"db-link","Test":"TestUnitQueryBoundaries/inventory-100-supplementary","Elapsed":0}
+{"Time":"2026-10-30T08:35:44.0231251+09:00","Action":"run","Package":"db-link","Test":"TestUnitQueryBoundaries/inventory-101-supplementary"}
+{"Time":"2026-10-30T08:35:44.0231251+09:00","Action":"output","Package":"db-link","Test":"TestUnitQueryBoundaries/inventory-101-supplementary","Output":"=== RUN   TestUnitQueryBoundaries/inventory-101-supplementary\n","OutputType":"frame"}
+{"Time":"2026-10-30T08:35:44.0231251+09:00","Action":"output","Package":"db-link","Test":"TestUnitQueryBoundaries/inventory-101-supplementary","Output":"--- PASS: TestUnitQueryBoundaries/inventory-101-supplementary (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-10-30T08:35:44.0231251+09:00","Action":"pass","Package":"db-link","Test":"TestUnitQueryBoundaries/inventory-101-supplementary","Elapsed":0}
+{"Time":"2026-10-30T08:35:44.0231251+09:00","Action":"run","Package":"db-link","Test":"TestUnitQueryBoundaries/inventory-101-before-trim"}
+{"Time":"2026-10-30T08:35:44.0231251+09:00","Action":"output","Package":"db-link","Test":"TestUnitQueryBoundaries/inventory-101-before-trim","Output":"=== RUN   TestUnitQueryBoundaries/inventory-101-before-trim\n","OutputType":"frame"}
+{"Time":"2026-10-30T08:35:44.0231251+09:00","Action":"output","Package":"db-link","Test":"TestUnitQueryBoundaries/inventory-101-before-trim","Output":"--- PASS: TestUnitQueryBoundaries/inventory-101-before-trim (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-10-30T08:35:44.0231251+09:00","Action":"pass","Package":"db-link","Test":"TestUnitQueryBoundaries/inventory-101-before-trim","Elapsed":0}
+{"Time":"2026-10-30T08:35:44.0231251+09:00","Action":"output","Package":"db-link","Test":"TestUnitQueryBoundaries","Output":"--- PASS: TestUnitQueryBoundaries (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-10-30T08:35:44.0231251+09:00","Action":"pass","Package":"db-link","Test":"TestUnitQueryBoundaries","Elapsed":0}
+{"Time":"2026-10-30T08:35:44.0231251+09:00","Action":"run","Package":"db-link","Test":"TestUnitQueryNormalization"}
+{"Time":"2026-10-30T08:35:44.0231251+09:00","Action":"output","Package":"db-link","Test":"TestUnitQueryNormalization","Output":"=== RUN   TestUnitQueryNormalization\n","OutputType":"frame"}
+{"Time":"2026-10-30T08:35:44.0231251+09:00","Action":"run","Package":"db-link","Test":"TestUnitQueryNormalization/orders"}
+{"Time":"2026-10-30T08:35:44.0231251+09:00","Action":"output","Package":"db-link","Test":"TestUnitQueryNormalization/orders","Output":"=== RUN   TestUnitQueryNormalization/orders\n","OutputType":"frame"}
+{"Time":"2026-10-30T08:35:44.0236625+09:00","Action":"output","Package":"db-link","Test":"TestUnitQueryNormalization/orders","Output":"--- PASS: TestUnitQueryNormalization/orders (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-10-30T08:35:44.0236625+09:00","Action":"pass","Package":"db-link","Test":"TestUnitQueryNormalization/orders","Elapsed":0}
+{"Time":"2026-10-30T08:35:44.0236625+09:00","Action":"run","Package":"db-link","Test":"TestUnitQueryNormalization/inventory-comma-is-literal"}
+{"Time":"2026-10-30T08:35:44.0236625+09:00","Action":"output","Package":"db-link","Test":"TestUnitQueryNormalization/inventory-comma-is-literal","Output":"=== RUN   TestUnitQueryNormalization/inventory-comma-is-literal\n","OutputType":"frame"}
+{"Time":"2026-10-30T08:35:44.0236625+09:00","Action":"output","Package":"db-link","Test":"TestUnitQueryNormalization/inventory-comma-is-literal","Output":"--- PASS: TestUnitQueryNormalization/inventory-comma-is-literal (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-10-30T08:35:44.0236625+09:00","Action":"pass","Package":"db-link","Test":"TestUnitQueryNormalization/inventory-comma-is-literal","Elapsed":0}
+{"Time":"2026-10-30T08:35:44.0236625+09:00","Action":"run","Package":"db-link","Test":"TestUnitQueryNormalization/inventory-whitespace"}
+{"Time":"2026-10-30T08:35:44.0236625+09:00","Action":"output","Package":"db-link","Test":"TestUnitQueryNormalization/inventory-whitespace","Output":"=== RUN   TestUnitQueryNormalization/inventory-whitespace\n","OutputType":"frame"}
+{"Time":"2026-10-30T08:35:44.0236625+09:00","Action":"output","Package":"db-link","Test":"TestUnitQueryNormalization/inventory-whitespace","Output":"--- PASS: TestUnitQueryNormalization/inventory-whitespace (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-10-30T08:35:44.0236625+09:00","Action":"pass","Package":"db-link","Test":"TestUnitQueryNormalization/inventory-whitespace","Elapsed":0}
+{"Time":"2026-10-30T08:35:44.0236625+09:00","Action":"output","Package":"db-link","Test":"TestUnitQueryNormalization","Output":"--- PASS: TestUnitQueryNormalization (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-10-30T08:35:44.0236625+09:00","Action":"pass","Package":"db-link","Test":"TestUnitQueryNormalization","Elapsed":0}
+{"Time":"2026-10-30T08:35:44.0236625+09:00","Action":"run","Package":"db-link","Test":"TestUnitQueryParameterContracts"}
+{"Time":"2026-10-30T08:35:44.0236625+09:00","Action":"output","Package":"db-link","Test":"TestUnitQueryParameterContracts","Output":"=== RUN   TestUnitQueryParameterContracts\n","OutputType":"frame"}
+{"Time":"2026-10-30T08:35:44.0236625+09:00","Action":"output","Package":"db-link","Test":"TestUnitQueryParameterContracts","Output":"--- PASS: TestUnitQueryParameterContracts (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-10-30T08:35:44.0236625+09:00","Action":"pass","Package":"db-link","Test":"TestUnitQueryParameterContracts","Elapsed":0}
+{"Time":"2026-10-30T08:35:44.0236625+09:00","Action":"run","Package":"db-link","Test":"TestUnitOrderFilteringAndStableSort"}
+{"Time":"2026-10-30T08:35:44.0236625+09:00","Action":"output","Package":"db-link","Test":"TestUnitOrderFilteringAndStableSort","Output":"=== RUN   TestUnitOrderFilteringAndStableSort\n","OutputType":"frame"}
+{"Time":"2026-10-30T08:35:44.0236625+09:00","Action":"run","Package":"db-link","Test":"TestUnitOrderFilteringAndStableSort/all-newest-then-id"}
+{"Time":"2026-10-30T08:35:44.0236625+09:00","Action":"output","Package":"db-link","Test":"TestUnitOrderFilteringAndStableSort/all-newest-then-id","Output":"=== RUN   TestUnitOrderFilteringAndStableSort/all-newest-then-id\n","OutputType":"frame"}
+{"Time":"2026-10-30T08:35:44.0236625+09:00","Action":"output","Package":"db-link","Test":"TestUnitOrderFilteringAndStableSort/all-newest-then-id","Output":"--- PASS: TestUnitOrderFilteringAndStableSort/all-newest-then-id (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-10-30T08:35:44.0236625+09:00","Action":"pass","Package":"db-link","Test":"TestUnitOrderFilteringAndStableSort/all-newest-then-id","Elapsed":0}
+{"Time":"2026-10-30T08:35:44.0236625+09:00","Action":"run","Package":"db-link","Test":"TestUnitOrderFilteringAndStableSort/ID-and-resource-OR"}
+{"Time":"2026-10-30T08:35:44.0236625+09:00","Action":"output","Package":"db-link","Test":"TestUnitOrderFilteringAndStableSort/ID-and-resource-OR","Output":"=== RUN   TestUnitOrderFilteringAndStableSort/ID-and-resource-OR\n","OutputType":"frame"}
+{"Time":"2026-10-30T08:35:44.0236625+09:00","Action":"output","Package":"db-link","Test":"TestUnitOrderFilteringAndStableSort/ID-and-resource-OR","Output":"--- PASS: TestUnitOrderFilteringAndStableSort/ID-and-resource-OR (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-10-30T08:35:44.0236625+09:00","Action":"pass","Package":"db-link","Test":"TestUnitOrderFilteringAndStableSort/ID-and-resource-OR","Elapsed":0}
+{"Time":"2026-10-30T08:35:44.0236625+09:00","Action":"run","Package":"db-link","Test":"TestUnitOrderFilteringAndStableSort/categories-AND"}
+{"Time":"2026-10-30T08:35:44.0236625+09:00","Action":"output","Package":"db-link","Test":"TestUnitOrderFilteringAndStableSort/categories-AND","Output":"=== RUN   TestUnitOrderFilteringAndStableSort/categories-AND\n","OutputType":"frame"}
+{"Time":"2026-10-30T08:35:44.0236625+09:00","Action":"output","Package":"db-link","Test":"TestUnitOrderFilteringAndStableSort/categories-AND","Output":"--- PASS: TestUnitOrderFilteringAndStableSort/categories-AND (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-10-30T08:35:44.0236625+09:00","Action":"pass","Package":"db-link","Test":"TestUnitOrderFilteringAndStableSort/categories-AND","Elapsed":0}
+{"Time":"2026-10-30T08:35:44.0236625+09:00","Action":"run","Package":"db-link","Test":"TestUnitOrderFilteringAndStableSort/type-OR"}
+{"Time":"2026-10-30T08:35:44.0236625+09:00","Action":"output","Package":"db-link","Test":"TestUnitOrderFilteringAndStableSort/type-OR","Output":"=== RUN   TestUnitOrderFilteringAndStableSort/type-OR\n","OutputType":"frame"}
+{"Time":"2026-10-30T08:35:44.0236625+09:00","Action":"output","Package":"db-link","Test":"TestUnitOrderFilteringAndStableSort/type-OR","Output":"--- PASS: TestUnitOrderFilteringAndStableSort/type-OR (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-10-30T08:35:44.0236625+09:00","Action":"pass","Package":"db-link","Test":"TestUnitOrderFilteringAndStableSort/type-OR","Elapsed":0}
+{"Time":"2026-10-30T08:35:44.0236625+09:00","Action":"run","Package":"db-link","Test":"TestUnitOrderFilteringAndStableSort/unassigned-is-not-searchable"}
+{"Time":"2026-10-30T08:35:44.0236625+09:00","Action":"output","Package":"db-link","Test":"TestUnitOrderFilteringAndStableSort/unassigned-is-not-searchable","Output":"=== RUN   TestUnitOrderFilteringAndStableSort/unassigned-is-not-searchable\n","OutputType":"frame"}
+{"Time":"2026-10-30T08:35:44.0236625+09:00","Action":"output","Package":"db-link","Test":"TestUnitOrderFilteringAndStableSort/unassigned-is-not-searchable","Output":"--- PASS: TestUnitOrderFilteringAndStableSort/unassigned-is-not-searchable (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-10-30T08:35:44.0236625+09:00","Action":"pass","Package":"db-link","Test":"TestUnitOrderFilteringAndStableSort/unassigned-is-not-searchable","Elapsed":0}
+{"Time":"2026-10-30T08:35:44.0236625+09:00","Action":"run","Package":"db-link","Test":"TestUnitOrderFilteringAndStableSort/literal-not-wildcard"}
+{"Time":"2026-10-30T08:35:44.0236625+09:00","Action":"output","Package":"db-link","Test":"TestUnitOrderFilteringAndStableSort/literal-not-wildcard","Output":"=== RUN   TestUnitOrderFilteringAndStableSort/literal-not-wildcard\n","OutputType":"frame"}
+{"Time":"2026-10-30T08:35:44.0236625+09:00","Action":"output","Package":"db-link","Test":"TestUnitOrderFilteringAndStableSort/literal-not-wildcard","Output":"--- PASS: TestUnitOrderFilteringAndStableSort/literal-not-wildcard (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-10-30T08:35:44.0236625+09:00","Action":"pass","Package":"db-link","Test":"TestUnitOrderFilteringAndStableSort/literal-not-wildcard","Elapsed":0}
+{"Time":"2026-10-30T08:35:44.0236625+09:00","Action":"run","Package":"db-link","Test":"TestUnitOrderFilteringAndStableSort/no-Unicode-case-fold"}
+{"Time":"2026-10-30T08:35:44.0236625+09:00","Action":"output","Package":"db-link","Test":"TestUnitOrderFilteringAndStableSort/no-Unicode-case-fold","Output":"=== RUN   TestUnitOrderFilteringAndStableSort/no-Unicode-case-fold\n","OutputType":"frame"}
+{"Time":"2026-10-30T08:35:44.0236625+09:00","Action":"output","Package":"db-link","Test":"TestUnitOrderFilteringAndStableSort/no-Unicode-case-fold","Output":"--- PASS: TestUnitOrderFilteringAndStableSort/no-Unicode-case-fold (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-10-30T08:35:44.0236625+09:00","Action":"pass","Package":"db-link","Test":"TestUnitOrderFilteringAndStableSort/no-Unicode-case-fold","Elapsed":0}
+{"Time":"2026-10-30T08:35:44.0236625+09:00","Action":"output","Package":"db-link","Test":"TestUnitOrderFilteringAndStableSort","Output":"--- PASS: TestUnitOrderFilteringAndStableSort (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-10-30T08:35:44.0236625+09:00","Action":"pass","Package":"db-link","Test":"TestUnitOrderFilteringAndStableSort","Elapsed":0}
+{"Time":"2026-10-30T08:35:44.0236625+09:00","Action":"run","Package":"db-link","Test":"TestUnitResourceSearchFields"}
+{"Time":"2026-10-30T08:35:44.0236625+09:00","Action":"output","Package":"db-link","Test":"TestUnitResourceSearchFields","Output":"=== RUN   TestUnitResourceSearchFields\n","OutputType":"frame"}
+{"Time":"2026-10-30T08:35:44.0236625+09:00","Action":"output","Package":"db-link","Test":"TestUnitResourceSearchFields","Output":"--- PASS: TestUnitResourceSearchFields (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-10-30T08:35:44.0236625+09:00","Action":"pass","Package":"db-link","Test":"TestUnitResourceSearchFields","Elapsed":0}
+{"Time":"2026-10-30T08:35:44.0236625+09:00","Action":"run","Package":"db-link","Test":"TestUnitPaginationBoundaries"}
+{"Time":"2026-10-30T08:35:44.0236625+09:00","Action":"output","Package":"db-link","Test":"TestUnitPaginationBoundaries","Output":"=== RUN   TestUnitPaginationBoundaries\n","OutputType":"frame"}
+{"Time":"2026-10-30T08:35:44.0236625+09:00","Action":"output","Package":"db-link","Test":"TestUnitPaginationBoundaries","Output":"--- PASS: TestUnitPaginationBoundaries (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-10-30T08:35:44.0236625+09:00","Action":"pass","Package":"db-link","Test":"TestUnitPaginationBoundaries","Elapsed":0}
+{"Time":"2026-10-30T08:35:44.0236625+09:00","Action":"run","Package":"db-link","Test":"TestUnitSeedOrderMatrix"}
+{"Time":"2026-10-30T08:35:44.0236625+09:00","Action":"output","Package":"db-link","Test":"TestUnitSeedOrderMatrix","Output":"=== RUN   TestUnitSeedOrderMatrix\n","OutputType":"frame"}
+{"Time":"2026-10-30T08:35:44.0241942+09:00","Action":"output","Package":"db-link","Test":"TestUnitSeedOrderMatrix","Output":"--- PASS: TestUnitSeedOrderMatrix (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-10-30T08:35:44.0241942+09:00","Action":"pass","Package":"db-link","Test":"TestUnitSeedOrderMatrix","Elapsed":0}
+{"Time":"2026-10-30T08:35:44.0241942+09:00","Action":"run","Package":"db-link","Test":"TestUnitSeedInventorySelection"}
+{"Time":"2026-10-30T08:35:44.0241942+09:00","Action":"output","Package":"db-link","Test":"TestUnitSeedInventorySelection","Output":"=== RUN   TestUnitSeedInventorySelection\n","OutputType":"frame"}
+{"Time":"2026-10-30T08:35:44.0247176+09:00","Action":"output","Package":"db-link","Test":"TestUnitSeedInventorySelection","Output":"--- PASS: TestUnitSeedInventorySelection (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-10-30T08:35:44.0247176+09:00","Action":"pass","Package":"db-link","Test":"TestUnitSeedInventorySelection","Elapsed":0}
+{"Time":"2026-10-30T08:35:44.0247176+09:00","Action":"run","Package":"db-link","Test":"TestUnitWithdrawGuardsAndClockBoundary"}
+{"Time":"2026-10-30T08:35:44.0247176+09:00","Action":"output","Package":"db-link","Test":"TestUnitWithdrawGuardsAndClockBoundary","Output":"=== RUN   TestUnitWithdrawGuardsAndClockBoundary\n","OutputType":"frame"}
+{"Time":"2026-10-30T08:35:44.0247176+09:00","Action":"run","Package":"db-link","Test":"TestUnitWithdrawGuardsAndClockBoundary/received-equal"}
+{"Time":"2026-10-30T08:35:44.0247176+09:00","Action":"output","Package":"db-link","Test":"TestUnitWithdrawGuardsAndClockBoundary/received-equal","Output":"=== RUN   TestUnitWithdrawGuardsAndClockBoundary/received-equal\n","OutputType":"frame"}
+{"Time":"2026-10-30T08:35:44.0528294+09:00","Action":"output","Package":"db-link","Test":"TestUnitWithdrawGuardsAndClockBoundary/received-equal","Output":"--- PASS: TestUnitWithdrawGuardsAndClockBoundary/received-equal (0.03s)\n","OutputType":"frame"}
+{"Time":"2026-10-30T08:35:44.0528294+09:00","Action":"pass","Package":"db-link","Test":"TestUnitWithdrawGuardsAndClockBoundary/received-equal","Elapsed":0.03}
+{"Time":"2026-10-30T08:35:44.0528294+09:00","Action":"run","Package":"db-link","Test":"TestUnitWithdrawGuardsAndClockBoundary/processing-after"}
+{"Time":"2026-10-30T08:35:44.0528294+09:00","Action":"output","Package":"db-link","Test":"TestUnitWithdrawGuardsAndClockBoundary/processing-after","Output":"=== RUN   TestUnitWithdrawGuardsAndClockBoundary/processing-after\n","OutputType":"frame"}
+{"Time":"2026-10-30T08:35:44.0804577+09:00","Action":"output","Package":"db-link","Test":"TestUnitWithdrawGuardsAndClockBoundary/processing-after","Output":"--- PASS: TestUnitWithdrawGuardsAndClockBoundary/processing-after (0.03s)\n","OutputType":"frame"}
+{"Time":"2026-10-30T08:35:44.0804577+09:00","Action":"pass","Package":"db-link","Test":"TestUnitWithdrawGuardsAndClockBoundary/processing-after","Elapsed":0.03}
+{"Time":"2026-10-30T08:35:44.0804577+09:00","Action":"run","Package":"db-link","Test":"TestUnitWithdrawGuardsAndClockBoundary/received-before"}
+{"Time":"2026-10-30T08:35:44.0804577+09:00","Action":"output","Package":"db-link","Test":"TestUnitWithdrawGuardsAndClockBoundary/received-before","Output":"=== RUN   TestUnitWithdrawGuardsAndClockBoundary/received-before\n","OutputType":"frame"}
+{"Time":"2026-10-30T08:35:44.0849663+09:00","Action":"output","Package":"db-link","Test":"TestUnitWithdrawGuardsAndClockBoundary/received-before","Output":"--- PASS: TestUnitWithdrawGuardsAndClockBoundary/received-before (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-10-30T08:35:44.0849663+09:00","Action":"pass","Package":"db-link","Test":"TestUnitWithdrawGuardsAndClockBoundary/received-before","Elapsed":0}
+{"Time":"2026-10-30T08:35:44.0849663+09:00","Action":"run","Package":"db-link","Test":"TestUnitWithdrawGuardsAndClockBoundary/processing-before"}
+{"Time":"2026-10-30T08:35:44.0849663+09:00","Action":"output","Package":"db-link","Test":"TestUnitWithdrawGuardsAndClockBoundary/processing-before","Output":"=== RUN   TestUnitWithdrawGuardsAndClockBoundary/processing-before\n","OutputType":"frame"}
+{"Time":"2026-10-30T08:35:44.0867808+09:00","Action":"output","Package":"db-link","Test":"TestUnitWithdrawGuardsAndClockBoundary/processing-before","Output":"--- PASS: TestUnitWithdrawGuardsAndClockBoundary/processing-before (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-10-30T08:35:44.0867808+09:00","Action":"pass","Package":"db-link","Test":"TestUnitWithdrawGuardsAndClockBoundary/processing-before","Elapsed":0}
+{"Time":"2026-10-30T08:35:44.0867808+09:00","Action":"run","Package":"db-link","Test":"TestUnitWithdrawGuardsAndClockBoundary/completed-before-clock-check"}
+{"Time":"2026-10-30T08:35:44.0867808+09:00","Action":"output","Package":"db-link","Test":"TestUnitWithdrawGuardsAndClockBoundary/completed-before-clock-check","Output":"=== RUN   TestUnitWithdrawGuardsAndClockBoundary/completed-before-clock-check\n","OutputType":"frame"}
+{"Time":"2026-10-30T08:35:44.088685+09:00","Action":"output","Package":"db-link","Test":"TestUnitWithdrawGuardsAndClockBoundary/completed-before-clock-check","Output":"--- PASS: TestUnitWithdrawGuardsAndClockBoundary/completed-before-clock-check (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-10-30T08:35:44.088685+09:00","Action":"pass","Package":"db-link","Test":"TestUnitWithdrawGuardsAndClockBoundary/completed-before-clock-check","Elapsed":0}
+{"Time":"2026-10-30T08:35:44.088685+09:00","Action":"run","Package":"db-link","Test":"TestUnitWithdrawGuardsAndClockBoundary/withdrawn-retry-before-clock-check"}
+{"Time":"2026-10-30T08:35:44.088685+09:00","Action":"output","Package":"db-link","Test":"TestUnitWithdrawGuardsAndClockBoundary/withdrawn-retry-before-clock-check","Output":"=== RUN   TestUnitWithdrawGuardsAndClockBoundary/withdrawn-retry-before-clock-check\n","OutputType":"frame"}
+{"Time":"2026-10-30T08:35:44.0905454+09:00","Action":"output","Package":"db-link","Test":"TestUnitWithdrawGuardsAndClockBoundary/withdrawn-retry-before-clock-check","Output":"--- PASS: TestUnitWithdrawGuardsAndClockBoundary/withdrawn-retry-before-clock-check (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-10-30T08:35:44.0905454+09:00","Action":"pass","Package":"db-link","Test":"TestUnitWithdrawGuardsAndClockBoundary/withdrawn-retry-before-clock-check","Elapsed":0}
+{"Time":"2026-10-30T08:35:44.091818+09:00","Action":"output","Package":"db-link","Test":"TestUnitWithdrawGuardsAndClockBoundary","Output":"--- PASS: TestUnitWithdrawGuardsAndClockBoundary (0.07s)\n","OutputType":"frame"}
+{"Time":"2026-10-30T08:35:44.0923998+09:00","Action":"pass","Package":"db-link","Test":"TestUnitWithdrawGuardsAndClockBoundary","Elapsed":0.07}
+{"Time":"2026-10-30T08:35:44.0923998+09:00","Action":"run","Package":"db-link","Test":"TestUnitWritesFailWithoutMemoryCommit"}
+{"Time":"2026-10-30T08:35:44.0923998+09:00","Action":"output","Package":"db-link","Test":"TestUnitWritesFailWithoutMemoryCommit","Output":"=== RUN   TestUnitWritesFailWithoutMemoryCommit\n","OutputType":"frame"}
+{"Time":"2026-10-30T08:35:44.0923998+09:00","Action":"run","Package":"db-link","Test":"TestUnitWritesFailWithoutMemoryCommit/withdraw"}
+{"Time":"2026-10-30T08:35:44.0923998+09:00","Action":"output","Package":"db-link","Test":"TestUnitWritesFailWithoutMemoryCommit/withdraw","Output":"=== RUN   TestUnitWritesFailWithoutMemoryCommit/withdraw\n","OutputType":"frame"}
+{"Time":"2026-10-30T08:35:44.0986962+09:00","Action":"output","Package":"db-link","Test":"TestUnitWritesFailWithoutMemoryCommit/withdraw","Output":"--- PASS: TestUnitWritesFailWithoutMemoryCommit/withdraw (0.01s)\n","OutputType":"frame"}
+{"Time":"2026-10-30T08:35:44.0992973+09:00","Action":"pass","Package":"db-link","Test":"TestUnitWritesFailWithoutMemoryCommit/withdraw","Elapsed":0.01}
+{"Time":"2026-10-30T08:35:44.0992973+09:00","Action":"run","Package":"db-link","Test":"TestUnitWritesFailWithoutMemoryCommit/create"}
+{"Time":"2026-10-30T08:35:44.0992973+09:00","Action":"output","Package":"db-link","Test":"TestUnitWritesFailWithoutMemoryCommit/create","Output":"=== RUN   TestUnitWritesFailWithoutMemoryCommit/create\n","OutputType":"frame"}
+{"Time":"2026-10-30T08:35:44.1029263+09:00","Action":"output","Package":"db-link","Test":"TestUnitWritesFailWithoutMemoryCommit/create","Output":"--- PASS: TestUnitWritesFailWithoutMemoryCommit/create (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-10-30T08:35:44.1029263+09:00","Action":"pass","Package":"db-link","Test":"TestUnitWritesFailWithoutMemoryCommit/create","Elapsed":0}
+{"Time":"2026-10-30T08:35:44.1029263+09:00","Action":"output","Package":"db-link","Test":"TestUnitWritesFailWithoutMemoryCommit","Output":"--- PASS: TestUnitWritesFailWithoutMemoryCommit (0.01s)\n","OutputType":"frame"}
+{"Time":"2026-10-30T08:35:44.1029263+09:00","Action":"pass","Package":"db-link","Test":"TestUnitWritesFailWithoutMemoryCommit","Elapsed":0.01}
+{"Time":"2026-10-30T08:35:44.1029263+09:00","Action":"run","Package":"db-link","Test":"TestUnitCreateRequestVariantsAndReplay"}
+{"Time":"2026-10-30T08:35:44.1034858+09:00","Action":"output","Package":"db-link","Test":"TestUnitCreateRequestVariantsAndReplay","Output":"=== RUN   TestUnitCreateRequestVariantsAndReplay\n","OutputType":"frame"}
+{"Time":"2026-10-30T08:35:44.1034858+09:00","Action":"run","Package":"db-link","Test":"TestUnitCreateRequestVariantsAndReplay/line/create"}
+{"Time":"2026-10-30T08:35:44.1034858+09:00","Action":"output","Package":"db-link","Test":"TestUnitCreateRequestVariantsAndReplay/line/create","Output":"=== RUN   TestUnitCreateRequestVariantsAndReplay/line/create\n","OutputType":"frame"}
+{"Time":"2026-10-30T08:35:44.1352303+09:00","Action":"output","Package":"db-link","Test":"TestUnitCreateRequestVariantsAndReplay/line/create","Output":"--- PASS: TestUnitCreateRequestVariantsAndReplay/line/create (0.03s)\n","OutputType":"frame"}
+{"Time":"2026-10-30T08:35:44.1352303+09:00","Action":"pass","Package":"db-link","Test":"TestUnitCreateRequestVariantsAndReplay/line/create","Elapsed":0.03}
+{"Time":"2026-10-30T08:35:44.1352303+09:00","Action":"run","Package":"db-link","Test":"TestUnitCreateRequestVariantsAndReplay/line/change"}
+{"Time":"2026-10-30T08:35:44.1352303+09:00","Action":"output","Package":"db-link","Test":"TestUnitCreateRequestVariantsAndReplay/line/change","Output":"=== RUN   TestUnitCreateRequestVariantsAndReplay/line/change\n","OutputType":"frame"}
+{"Time":"2026-10-30T08:35:44.161411+09:00","Action":"output","Package":"db-link","Test":"TestUnitCreateRequestVariantsAndReplay/line/change","Output":"--- PASS: TestUnitCreateRequestVariantsAndReplay/line/change (0.03s)\n","OutputType":"frame"}
+{"Time":"2026-10-30T08:35:44.161993+09:00","Action":"pass","Package":"db-link","Test":"TestUnitCreateRequestVariantsAndReplay/line/change","Elapsed":0.03}
+{"Time":"2026-10-30T08:35:44.161993+09:00","Action":"run","Package":"db-link","Test":"TestUnitCreateRequestVariantsAndReplay/line/delete"}
+{"Time":"2026-10-30T08:35:44.161993+09:00","Action":"output","Package":"db-link","Test":"TestUnitCreateRequestVariantsAndReplay/line/delete","Output":"=== RUN   TestUnitCreateRequestVariantsAndReplay/line/delete\n","OutputType":"frame"}
+{"Time":"2026-10-30T08:35:44.1898763+09:00","Action":"output","Package":"db-link","Test":"TestUnitCreateRequestVariantsAndReplay/line/delete","Output":"--- PASS: TestUnitCreateRequestVariantsAndReplay/line/delete (0.03s)\n","OutputType":"frame"}
+{"Time":"2026-10-30T08:35:44.1898763+09:00","Action":"pass","Package":"db-link","Test":"TestUnitCreateRequestVariantsAndReplay/line/delete","Elapsed":0.03}
+{"Time":"2026-10-30T08:35:44.1898763+09:00","Action":"run","Package":"db-link","Test":"TestUnitCreateRequestVariantsAndReplay/router/create"}
+{"Time":"2026-10-30T08:35:44.1898763+09:00","Action":"output","Package":"db-link","Test":"TestUnitCreateRequestVariantsAndReplay/router/create","Output":"=== RUN   TestUnitCreateRequestVariantsAndReplay/router/create\n","OutputType":"frame"}
+{"Time":"2026-10-30T08:35:44.2204291+09:00","Action":"output","Package":"db-link","Test":"TestUnitCreateRequestVariantsAndReplay/router/create","Output":"--- PASS: TestUnitCreateRequestVariantsAndReplay/router/create (0.03s)\n","OutputType":"frame"}
+{"Time":"2026-10-30T08:35:44.2209891+09:00","Action":"pass","Package":"db-link","Test":"TestUnitCreateRequestVariantsAndReplay/router/create","Elapsed":0.03}
+{"Time":"2026-10-30T08:35:44.2209891+09:00","Action":"run","Package":"db-link","Test":"TestUnitCreateRequestVariantsAndReplay/router/change"}
+{"Time":"2026-10-30T08:35:44.2209891+09:00","Action":"output","Package":"db-link","Test":"TestUnitCreateRequestVariantsAndReplay/router/change","Output":"=== RUN   TestUnitCreateRequestVariantsAndReplay/router/change\n","OutputType":"frame"}
+{"Time":"2026-10-30T08:35:44.2496653+09:00","Action":"output","Package":"db-link","Test":"TestUnitCreateRequestVariantsAndReplay/router/change","Output":"--- PASS: TestUnitCreateRequestVariantsAndReplay/router/change (0.03s)\n","OutputType":"frame"}
+{"Time":"2026-10-30T08:35:44.2496653+09:00","Action":"pass","Package":"db-link","Test":"TestUnitCreateRequestVariantsAndReplay/router/change","Elapsed":0.03}
+{"Time":"2026-10-30T08:35:44.2496653+09:00","Action":"run","Package":"db-link","Test":"TestUnitCreateRequestVariantsAndReplay/router/delete"}
+{"Time":"2026-10-30T08:35:44.2496653+09:00","Action":"output","Package":"db-link","Test":"TestUnitCreateRequestVariantsAndReplay/router/delete","Output":"=== RUN   TestUnitCreateRequestVariantsAndReplay/router/delete\n","OutputType":"frame"}
+{"Time":"2026-10-30T08:35:44.2764617+09:00","Action":"output","Package":"db-link","Test":"TestUnitCreateRequestVariantsAndReplay/router/delete","Output":"--- PASS: TestUnitCreateRequestVariantsAndReplay/router/delete (0.03s)\n","OutputType":"frame"}
+{"Time":"2026-10-30T08:35:44.2764617+09:00","Action":"pass","Package":"db-link","Test":"TestUnitCreateRequestVariantsAndReplay/router/delete","Elapsed":0.03}
+{"Time":"2026-10-30T08:35:44.2764617+09:00","Action":"output","Package":"db-link","Test":"TestUnitCreateRequestVariantsAndReplay","Output":"--- PASS: TestUnitCreateRequestVariantsAndReplay (0.17s)\n","OutputType":"frame"}
+{"Time":"2026-10-30T08:35:44.2764617+09:00","Action":"pass","Package":"db-link","Test":"TestUnitCreateRequestVariantsAndReplay","Elapsed":0.17}
+{"Time":"2026-10-30T08:35:44.2764617+09:00","Action":"run","Package":"db-link","Test":"TestUnitReplayRejectsDifferentResourceID"}
+{"Time":"2026-10-30T08:35:44.2764617+09:00","Action":"output","Package":"db-link","Test":"TestUnitReplayRejectsDifferentResourceID","Output":"=== RUN   TestUnitReplayRejectsDifferentResourceID\n","OutputType":"frame"}
+{"Time":"2026-10-30T08:35:44.2764617+09:00","Action":"run","Package":"db-link","Test":"TestUnitReplayRejectsDifferentResourceID/line/change"}
+{"Time":"2026-10-30T08:35:44.2764617+09:00","Action":"output","Package":"db-link","Test":"TestUnitReplayRejectsDifferentResourceID/line/change","Output":"=== RUN   TestUnitReplayRejectsDifferentResourceID/line/change\n","OutputType":"frame"}
+{"Time":"2026-10-30T08:35:44.3064828+09:00","Action":"output","Package":"db-link","Test":"TestUnitReplayRejectsDifferentResourceID/line/change","Output":"--- PASS: TestUnitReplayRejectsDifferentResourceID/line/change (0.03s)\n","OutputType":"frame"}
+{"Time":"2026-10-30T08:35:44.3064828+09:00","Action":"pass","Package":"db-link","Test":"TestUnitReplayRejectsDifferentResourceID/line/change","Elapsed":0.03}
+{"Time":"2026-10-30T08:35:44.3064828+09:00","Action":"run","Package":"db-link","Test":"TestUnitReplayRejectsDifferentResourceID/line/delete"}
+{"Time":"2026-10-30T08:35:44.3064828+09:00","Action":"output","Package":"db-link","Test":"TestUnitReplayRejectsDifferentResourceID/line/delete","Output":"=== RUN   TestUnitReplayRejectsDifferentResourceID/line/delete\n","OutputType":"frame"}
+{"Time":"2026-10-30T08:35:44.3372625+09:00","Action":"output","Package":"db-link","Test":"TestUnitReplayRejectsDifferentResourceID/line/delete","Output":"--- PASS: TestUnitReplayRejectsDifferentResourceID/line/delete (0.03s)\n","OutputType":"frame"}
+{"Time":"2026-10-30T08:35:44.3372625+09:00","Action":"pass","Package":"db-link","Test":"TestUnitReplayRejectsDifferentResourceID/line/delete","Elapsed":0.03}
+{"Time":"2026-10-30T08:35:44.3372625+09:00","Action":"run","Package":"db-link","Test":"TestUnitReplayRejectsDifferentResourceID/router/change"}
+{"Time":"2026-10-30T08:35:44.3372625+09:00","Action":"output","Package":"db-link","Test":"TestUnitReplayRejectsDifferentResourceID/router/change","Output":"=== RUN   TestUnitReplayRejectsDifferentResourceID/router/change\n","OutputType":"frame"}
+{"Time":"2026-10-30T08:35:44.363984+09:00","Action":"output","Package":"db-link","Test":"TestUnitReplayRejectsDifferentResourceID/router/change","Output":"--- PASS: TestUnitReplayRejectsDifferentResourceID/router/change (0.03s)\n","OutputType":"frame"}
+{"Time":"2026-10-30T08:35:44.363984+09:00","Action":"pass","Package":"db-link","Test":"TestUnitReplayRejectsDifferentResourceID/router/change","Elapsed":0.03}
+{"Time":"2026-10-30T08:35:44.363984+09:00","Action":"run","Package":"db-link","Test":"TestUnitReplayRejectsDifferentResourceID/router/delete"}
+{"Time":"2026-10-30T08:35:44.363984+09:00","Action":"output","Package":"db-link","Test":"TestUnitReplayRejectsDifferentResourceID/router/delete","Output":"=== RUN   TestUnitReplayRejectsDifferentResourceID/router/delete\n","OutputType":"frame"}
+{"Time":"2026-10-30T08:35:44.3917889+09:00","Action":"output","Package":"db-link","Test":"TestUnitReplayRejectsDifferentResourceID/router/delete","Output":"--- PASS: TestUnitReplayRejectsDifferentResourceID/router/delete (0.03s)\n","OutputType":"frame"}
+{"Time":"2026-10-30T08:35:44.3917889+09:00","Action":"pass","Package":"db-link","Test":"TestUnitReplayRejectsDifferentResourceID/router/delete","Elapsed":0.03}
+{"Time":"2026-10-30T08:35:44.3917889+09:00","Action":"output","Package":"db-link","Test":"TestUnitReplayRejectsDifferentResourceID","Output":"--- PASS: TestUnitReplayRejectsDifferentResourceID (0.12s)\n","OutputType":"frame"}
+{"Time":"2026-10-30T08:35:44.3917889+09:00","Action":"pass","Package":"db-link","Test":"TestUnitReplayRejectsDifferentResourceID","Elapsed":0.12}
+{"Time":"2026-10-30T08:35:44.3917889+09:00","Action":"run","Package":"db-link","Test":"TestUnitCreateRejectsInvalidInput"}
+{"Time":"2026-10-30T08:35:44.3917889+09:00","Action":"output","Package":"db-link","Test":"TestUnitCreateRejectsInvalidInput","Output":"=== RUN   TestUnitCreateRejectsInvalidInput\n","OutputType":"frame"}
+{"Time":"2026-10-30T08:35:44.3917889+09:00","Action":"run","Package":"db-link","Test":"TestUnitCreateRejectsInvalidInput/unknown-kind"}
+{"Time":"2026-10-30T08:35:44.3917889+09:00","Action":"output","Package":"db-link","Test":"TestUnitCreateRejectsInvalidInput/unknown-kind","Output":"=== RUN   TestUnitCreateRejectsInvalidInput/unknown-kind\n","OutputType":"frame"}
+{"Time":"2026-10-30T08:35:44.394651+09:00","Action":"output","Package":"db-link","Test":"TestUnitCreateRejectsInvalidInput/unknown-kind","Output":"--- PASS: TestUnitCreateRejectsInvalidInput/unknown-kind (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-10-30T08:35:44.394651+09:00","Action":"pass","Package":"db-link","Test":"TestUnitCreateRejectsInvalidInput/unknown-kind","Elapsed":0}
+{"Time":"2026-10-30T08:35:44.394651+09:00","Action":"run","Package":"db-link","Test":"TestUnitCreateRejectsInvalidInput/unknown-request"}
+{"Time":"2026-10-30T08:35:44.394651+09:00","Action":"output","Package":"db-link","Test":"TestUnitCreateRejectsInvalidInput/unknown-request","Output":"=== RUN   TestUnitCreateRejectsInvalidInput/unknown-request\n","OutputType":"frame"}
+{"Time":"2026-10-30T08:35:44.395203+09:00","Action":"output","Package":"db-link","Test":"TestUnitCreateRejectsInvalidInput/unknown-request","Output":"--- PASS: TestUnitCreateRejectsInvalidInput/unknown-request (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-10-30T08:35:44.395203+09:00","Action":"pass","Package":"db-link","Test":"TestUnitCreateRejectsInvalidInput/unknown-request","Elapsed":0}
+{"Time":"2026-10-30T08:35:44.395203+09:00","Action":"run","Package":"db-link","Test":"TestUnitCreateRejectsInvalidInput/create-assigned-ID"}
+{"Time":"2026-10-30T08:35:44.395203+09:00","Action":"output","Package":"db-link","Test":"TestUnitCreateRejectsInvalidInput/create-assigned-ID","Output":"=== RUN   TestUnitCreateRejectsInvalidInput/create-assigned-ID\n","OutputType":"frame"}
+{"Time":"2026-10-30T08:35:44.3963175+09:00","Action":"output","Package":"db-link","Test":"TestUnitCreateRejectsInvalidInput/create-assigned-ID","Output":"--- PASS: TestUnitCreateRejectsInvalidInput/create-assigned-ID (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-10-30T08:35:44.3963175+09:00","Action":"pass","Package":"db-link","Test":"TestUnitCreateRejectsInvalidInput/create-assigned-ID","Elapsed":0}
+{"Time":"2026-10-30T08:35:44.3963175+09:00","Action":"run","Package":"db-link","Test":"TestUnitCreateRejectsInvalidInput/create-missing-attributes"}
+{"Time":"2026-10-30T08:35:44.3963175+09:00","Action":"output","Package":"db-link","Test":"TestUnitCreateRejectsInvalidInput/create-missing-attributes","Output":"=== RUN   TestUnitCreateRejectsInvalidInput/create-missing-attributes\n","OutputType":"frame"}
+{"Time":"2026-10-30T08:35:44.3968865+09:00","Action":"output","Package":"db-link","Test":"TestUnitCreateRejectsInvalidInput/create-missing-attributes","Output":"--- PASS: TestUnitCreateRejectsInvalidInput/create-missing-attributes (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-10-30T08:35:44.3968865+09:00","Action":"pass","Package":"db-link","Test":"TestUnitCreateRejectsInvalidInput/create-missing-attributes","Elapsed":0}
+{"Time":"2026-10-30T08:35:44.3968865+09:00","Action":"run","Package":"db-link","Test":"TestUnitCreateRejectsInvalidInput/change-null-ID"}
+{"Time":"2026-10-30T08:35:44.3968865+09:00","Action":"output","Package":"db-link","Test":"TestUnitCreateRejectsInvalidInput/change-null-ID","Output":"=== RUN   TestUnitCreateRejectsInvalidInput/change-null-ID\n","OutputType":"frame"}
+{"Time":"2026-10-30T08:35:44.3979542+09:00","Action":"output","Package":"db-link","Test":"TestUnitCreateRejectsInvalidInput/change-null-ID","Output":"--- PASS: TestUnitCreateRejectsInvalidInput/change-null-ID (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-10-30T08:35:44.3979542+09:00","Action":"pass","Package":"db-link","Test":"TestUnitCreateRejectsInvalidInput/change-null-ID","Elapsed":0}
+{"Time":"2026-10-30T08:35:44.3979542+09:00","Action":"run","Package":"db-link","Test":"TestUnitCreateRejectsInvalidInput/delete-invalid-ID"}
+{"Time":"2026-10-30T08:35:44.3979542+09:00","Action":"output","Package":"db-link","Test":"TestUnitCreateRejectsInvalidInput/delete-invalid-ID","Output":"=== RUN   TestUnitCreateRejectsInvalidInput/delete-invalid-ID\n","OutputType":"frame"}
+{"Time":"2026-10-30T08:35:44.3990212+09:00","Action":"output","Package":"db-link","Test":"TestUnitCreateRejectsInvalidInput/delete-invalid-ID","Output":"--- PASS: TestUnitCreateRejectsInvalidInput/delete-invalid-ID (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-10-30T08:35:44.3990212+09:00","Action":"pass","Package":"db-link","Test":"TestUnitCreateRejectsInvalidInput/delete-invalid-ID","Elapsed":0}
+{"Time":"2026-10-30T08:35:44.3990212+09:00","Action":"run","Package":"db-link","Test":"TestUnitCreateRejectsInvalidInput/delete-attributes"}
+{"Time":"2026-10-30T08:35:44.3990212+09:00","Action":"output","Package":"db-link","Test":"TestUnitCreateRejectsInvalidInput/delete-attributes","Output":"=== RUN   TestUnitCreateRejectsInvalidInput/delete-attributes\n","OutputType":"frame"}
+{"Time":"2026-10-30T08:35:44.3995792+09:00","Action":"output","Package":"db-link","Test":"TestUnitCreateRejectsInvalidInput/delete-attributes","Output":"--- PASS: TestUnitCreateRejectsInvalidInput/delete-attributes (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-10-30T08:35:44.3995792+09:00","Action":"pass","Package":"db-link","Test":"TestUnitCreateRejectsInvalidInput/delete-attributes","Elapsed":0}
+{"Time":"2026-10-30T08:35:44.3995792+09:00","Action":"run","Package":"db-link","Test":"TestUnitCreateRejectsInvalidInput/missing-resource"}
+{"Time":"2026-10-30T08:35:44.3995792+09:00","Action":"output","Package":"db-link","Test":"TestUnitCreateRejectsInvalidInput/missing-resource","Output":"=== RUN   TestUnitCreateRejectsInvalidInput/missing-resource\n","OutputType":"frame"}
+{"Time":"2026-10-30T08:35:44.4001329+09:00","Action":"output","Package":"db-link","Test":"TestUnitCreateRejectsInvalidInput/missing-resource","Output":"--- PASS: TestUnitCreateRejectsInvalidInput/missing-resource (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-10-30T08:35:44.4001329+09:00","Action":"pass","Package":"db-link","Test":"TestUnitCreateRejectsInvalidInput/missing-resource","Elapsed":0}
+{"Time":"2026-10-30T08:35:44.4001329+09:00","Action":"run","Package":"db-link","Test":"TestUnitCreateRejectsInvalidInput/wrong-resource-kind"}
+{"Time":"2026-10-30T08:35:44.4001329+09:00","Action":"output","Package":"db-link","Test":"TestUnitCreateRejectsInvalidInput/wrong-resource-kind","Output":"=== RUN   TestUnitCreateRejectsInvalidInput/wrong-resource-kind\n","OutputType":"frame"}
+{"Time":"2026-10-30T08:35:44.4006748+09:00","Action":"output","Package":"db-link","Test":"TestUnitCreateRejectsInvalidInput/wrong-resource-kind","Output":"--- PASS: TestUnitCreateRejectsInvalidInput/wrong-resource-kind (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-10-30T08:35:44.4006748+09:00","Action":"pass","Package":"db-link","Test":"TestUnitCreateRejectsInvalidInput/wrong-resource-kind","Elapsed":0}
+{"Time":"2026-10-30T08:35:44.4006748+09:00","Action":"run","Package":"db-link","Test":"TestUnitCreateRejectsInvalidInput/change-no-difference"}
+{"Time":"2026-10-30T08:35:44.4006748+09:00","Action":"output","Package":"db-link","Test":"TestUnitCreateRejectsInvalidInput/change-no-difference","Output":"=== RUN   TestUnitCreateRejectsInvalidInput/change-no-difference\n","OutputType":"frame"}
+{"Time":"2026-10-30T08:35:44.401223+09:00","Action":"output","Package":"db-link","Test":"TestUnitCreateRejectsInvalidInput/change-no-difference","Output":"--- PASS: TestUnitCreateRejectsInvalidInput/change-no-difference (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-10-30T08:35:44.401223+09:00","Action":"pass","Package":"db-link","Test":"TestUnitCreateRejectsInvalidInput/change-no-difference","Elapsed":0}
+{"Time":"2026-10-30T08:35:44.401223+09:00","Action":"output","Package":"db-link","Test":"TestUnitCreateRejectsInvalidInput","Output":"--- PASS: TestUnitCreateRejectsInvalidInput (0.01s)\n","OutputType":"frame"}
+{"Time":"2026-10-30T08:35:44.401223+09:00","Action":"pass","Package":"db-link","Test":"TestUnitCreateRejectsInvalidInput","Elapsed":0.01}
+{"Time":"2026-10-30T08:35:44.401223+09:00","Action":"run","Package":"db-link","Test":"TestUnitOrderIDAllocation"}
+{"Time":"2026-10-30T08:35:44.401223+09:00","Action":"output","Package":"db-link","Test":"TestUnitOrderIDAllocation","Output":"=== RUN   TestUnitOrderIDAllocation\n","OutputType":"frame"}
+{"Time":"2026-10-30T08:35:44.4051634+09:00","Action":"output","Package":"db-link","Test":"TestUnitOrderIDAllocation","Output":"--- PASS: TestUnitOrderIDAllocation (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-10-30T08:35:44.4057343+09:00","Action":"pass","Package":"db-link","Test":"TestUnitOrderIDAllocation","Elapsed":0}
+{"Time":"2026-10-30T08:35:44.4057343+09:00","Action":"run","Package":"db-link","Test":"TestUnitResourceDetailExactMatchAndPaging"}
+{"Time":"2026-10-30T08:35:44.4057343+09:00","Action":"output","Package":"db-link","Test":"TestUnitResourceDetailExactMatchAndPaging","Output":"=== RUN   TestUnitResourceDetailExactMatchAndPaging\n","OutputType":"frame"}
+{"Time":"2026-10-30T08:35:44.4068172+09:00","Action":"output","Package":"db-link","Test":"TestUnitResourceDetailExactMatchAndPaging","Output":"--- PASS: TestUnitResourceDetailExactMatchAndPaging (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-10-30T08:35:44.4068172+09:00","Action":"pass","Package":"db-link","Test":"TestUnitResourceDetailExactMatchAndPaging","Elapsed":0}
+{"Time":"2026-10-30T08:35:44.4068172+09:00","Action":"run","Package":"db-link","Test":"TestUnitDashboardAndActivity"}
+{"Time":"2026-10-30T08:35:44.4068172+09:00","Action":"output","Package":"db-link","Test":"TestUnitDashboardAndActivity","Output":"=== RUN   TestUnitDashboardAndActivity\n","OutputType":"frame"}
+{"Time":"2026-10-30T08:35:44.4085816+09:00","Action":"output","Package":"db-link","Test":"TestUnitDashboardAndActivity","Output":"--- PASS: TestUnitDashboardAndActivity (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-10-30T08:35:44.4085816+09:00","Action":"pass","Package":"db-link","Test":"TestUnitDashboardAndActivity","Elapsed":0}
+{"Time":"2026-10-30T08:35:44.4085816+09:00","Action":"output","Package":"db-link","Output":"PASS\n","OutputType":"frame"}
+{"Time":"2026-10-30T08:35:44.4148191+09:00","Action":"output","Package":"db-link","Output":"ok  \tdb-link\t2.403s\n"}
+{"Time":"2026-10-30T08:35:44.4148191+09:00","Action":"pass","Package":"db-link","Elapsed":2.403}

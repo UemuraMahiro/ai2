@@ -1,0 +1,7 @@
+Asset SHA256: 388A8102EA91001351A434FCFD343D73AF8B1021F1468FC5DA866552B030523B assets\index-new.js
+Asset SHA256: 7506EC13707B1A6C7A4D8936C8E0F2D8F4265E62CD869D609F24F7FC8B8F872D assets\index-new.css
+Asset SHA256: 39F3E9AE4C6AF4630FAFDF9C4A213E4BF3C36F371896695E36A5619BF58A8888 index.html
+Assets synchronized: 3 files; .gitkeep is preserved and excluded from go:embed.
+PASS: old asset removed, .gitkeep preserved, all paths and hashes match.
+PASS: unknown file rejected: Unrecognized file; refusing to modify assets: C:\Users\80970458\.copilot\session-state\2634e378-9e0d-41cd-8df4-e45ec503278b\files\asset-check-08deadc79a6544888791c4d6fffc4858\backend\web\notes.txt
+PASS: locked asset read/sync failure terminates: このオブジェクトにプロパティ 'Hash' が見つかりません。プロパティが存在することを確認してください。

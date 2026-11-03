@@ -1,0 +1,49 @@
+﻿TAP version 13
+# Subtest: ENV-B01 explicit tools, ordering, offline Go settings and success notification
+not ok 1 - ENV-B01 explicit tools, ordering, offline Go settings and success notification
+  ---
+  duration_ms: 650.4567
+  location: 'C:\\Users\\80970458\\ai\\db-link\\tests\\unit\\build.test.cjs:27:1'
+  failureType: 'testCodeFailure'
+  error: 'GOPROXY'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'off'
+  actual: 'direct'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (C:\Users\80970458\ai\db-link\tests\unit\build.test.cjs:37:14)
+    Test.runInAsyncScope (node:async_hooks:206:9)
+    Test.run (node:internal/test_runner/test:656:25)
+    Test.start (node:internal/test_runner/test:565:17)
+    startSubtest (node:internal/test_runner/harness:235:17)
+  ...
+# Subtest: ENV-B02 omitted tools select only the dedicated toolchain
+ok 2 - ENV-B02 omitted tools select only the dedicated toolchain # SKIP test name does not match pattern
+  ---
+  duration_ms: 0.1266
+  ...
+# Subtest: ENV-B03 missing executables or npm stop before invoking tools
+ok 3 - ENV-B03 missing executables or npm stop before invoking tools # SKIP test name does not match pattern
+  ---
+  duration_ms: 0.0746
+  ...
+# Subtest: ENV-B04 wrong versions and nonzero version commands cannot enter preflight
+ok 4 - ENV-B04 wrong versions and nonzero version commands cannot enter preflight # SKIP test name does not match pattern
+  ---
+  duration_ms: 0.1096
+  ...
+# Subtest: ENV-B05 every pipeline failure stops all downstream stages and Built notification
+ok 5 - ENV-B05 every pipeline failure stops all downstream stages and Built notification # SKIP test name does not match pattern
+  ---
+  duration_ms: 0.058
+  ...
+1..5
+# tests 5
+# suites 0
+# pass 0
+# fail 1
+# cancelled 0
+# skipped 4
+# todo 0
+# duration_ms 774.162

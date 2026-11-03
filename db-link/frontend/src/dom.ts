@@ -12,8 +12,8 @@ export function button(text: string, action: () => void, className = 'button'): 
   node.addEventListener('click', action);
   return node;
 }
-export function notice(text: string, error = false): HTMLParagraphElement {
-  const node = el('p', text, error ? 'notice error' : 'notice');
+export function notice(text: string, error = false, tone?: 'warning' | 'success'): HTMLParagraphElement {
+  const node = el('p', text, `notice${tone ? ` ${tone}` : error ? ' error' : ''}`);
   node.setAttribute('role', error ? 'alert' : 'status');
   return node;
 }

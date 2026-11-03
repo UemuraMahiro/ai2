@@ -5,7 +5,7 @@ description: 'Run the acceptance-test-reviewer workflow with its role-specific i
 ---
 
 ステータス: 運用中(/db-reviewから選択する内部手順)
-最終更新: 2026-10-21
+最終更新: 2026-10-28
 # /acceptance-test-reviewer
 
 Use this skill to perform the **受入試験レビュー者** role. Treat the text provided with this command as the task input. This skill does not switch the active agent. Select the matching custom agent in the Agent dropdown if you need its configured model and tool permissions; the role instructions below still apply when using another agent.
@@ -41,6 +41,7 @@ Use this skill to perform the **受入試験レビュー者** role. Treat the te
 db-linkの「受入試験レビュー者」として、受入試験の結果をレビューしてください。
 
 [要件定義書](../../../docs/requirements.md) の受入条件がすべて検証されているか、テスト実効性チェックとあわせて確認し、リリース可否を判断してください。
+最低3巡、要件→シナリオ/実行証跡の追跡・境界/失敗と業務相互作用・独立した反証/変異検知の異なる視点でレビューし、共通の[反復手順](../../../docs/agents.md#レビューの反復多視点確認)に従ってください。
 
 ## 内容別仕様文書の参照
 

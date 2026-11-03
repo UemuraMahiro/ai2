@@ -4,7 +4,7 @@ user-invocable: false
 description: 'Run the integration-test-reviewer workflow with its role-specific instructions.'
 ---
 ステータス: 運用中(/db-reviewから選択する内部手順)
-最終更新: 2026-10-21
+最終更新: 2026-10-28
 
 # /integration-test-reviewer
 
@@ -41,3 +41,4 @@ Use this skill to perform the **結合試験レビュー者** role. Treat the te
 db-linkの「結合試験レビュー者」として、結合試験のテストコードをレビューしてください。
 
 テスト実効性チェック(わざと壊して検知できるか)を必ず行い、指摘がなくなるまで往復してください。
+最低3巡、要件→連携経路/assertの追跡・機能間状態対と境界・独立した整合性/変異検知の異なる視点でレビューし、共通の[反復手順](../../../docs/agents.md#レビューの反復多視点確認)に従ってください。

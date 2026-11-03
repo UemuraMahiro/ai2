@@ -1,0 +1,76 @@
+2026-10-29 IR-01 implementation-only regression. No formal test result updated.
+Command: Windows PowerShell -File check-ir01.ps1; isolated GUID fixtures, no external access.
+Policy: inspect destination against previous manifest BEFORE copying/deleting; missing nonempty baseline never adopted.
+Initial validation script parse failed on "$scenario:" interpolation before any fixture/app execution; corrected to "${scenario}:".
+First fixture execution: nine rejection scenarios passed; normal sync failed at File.Replace null backup on Windows PowerShell. Corrected to explicit unique backup path; rerun below uses final helper.
+EXPECTED [modified-current preflight=True]: Unregistered or manually modified asset; refusing to modify files: assets\index-current.js
+EXPECTED [modified-current preflight=False]: Unregistered or manually modified asset; refusing to modify files: assets\index-current.js
+PASS modified-current: rejected in preflight AND sync, all destination/manifest bytes and file sets unchanged.
+EXPECTED [modified-old preflight=True]: Unregistered or manually modified asset; refusing to modify files: assets\index-old.js
+EXPECTED [modified-old preflight=False]: Unregistered or manually modified asset; refusing to modify files: assets\index-old.js
+PASS modified-old: rejected in preflight AND sync, all destination/manifest bytes and file sets unchanged.
+EXPECTED [modified-index preflight=True]: Unregistered or manually modified asset; refusing to modify files: index.html
+EXPECTED [modified-index preflight=False]: Unregistered or manually modified asset; refusing to modify files: index.html
+PASS modified-index: rejected in preflight AND sync, all destination/manifest bytes and file sets unchanged.
+EXPECTED [unregistered preflight=True]: Destination asset set differs from manifest; refusing to modify files.
+EXPECTED [unregistered preflight=False]: Destination asset set differs from manifest; refusing to modify files.
+PASS unregistered: rejected in preflight AND sync, all destination/manifest bytes and file sets unchanged.
+EXPECTED [unregistered-current preflight=True]: Destination asset set differs from manifest; refusing to modify files.
+EXPECTED [unregistered-current preflight=False]: Destination asset set differs from manifest; refusing to modify files.
+PASS unregistered-current: rejected in preflight AND sync, all destination/manifest bytes and file sets unchanged.
+EXPECTED [missing-file preflight=True]: Destination asset set differs from manifest; refusing to modify files.
+EXPECTED [missing-file preflight=False]: Destination asset set differs from manifest; refusing to modify files.
+PASS missing-file: rejected in preflight AND sync, all destination/manifest bytes and file sets unchanged.
+EXPECTED [missing-manifest preflight=True]: Asset manifest missing for nonempty destination. Obtain approval for an exact path/SHA256 baseline; automatic adoption is forbidden.
+EXPECTED [missing-manifest preflight=False]: Asset manifest missing for nonempty destination. Obtain approval for an exact path/SHA256 baseline; automatic adoption is forbidden.
+PASS missing-manifest: rejected in preflight AND sync, all destination/manifest bytes and file sets unchanged.
+EXPECTED [invalid-manifest preflight=True]: ':' または '}' ではなく無効なオブジェクトが渡されました。 (8): {invalid
+EXPECTED [invalid-manifest preflight=False]: ':' または '}' ではなく無効なオブジェクトが渡されました。 (8): {invalid
+PASS invalid-manifest: rejected in preflight AND sync, all destination/manifest bytes and file sets unchanged.
+EXPECTED [duplicate-entry preflight=True]: Invalid or duplicate asset manifest entry.
+EXPECTED [duplicate-entry preflight=False]: Invalid or duplicate asset manifest entry.
+PASS duplicate-entry: rejected in preflight AND sync, all destination/manifest bytes and file sets unchanged.
+Asset ownership preflight passed.
+Asset SHA256: 3EC85D118C49F07362673B7837C60410D3F39E6FA73414A7C6FCD58094F87EB4 index.html
+Asset SHA256: 5BF43E675BF6B72E95D8F38D4EDF9F58B82E7F9B085E889E1E96653FE96241A6 assets\index-current.js
+Asset SHA256: D824EBC86DD79C652C729426E1DC37AB7E6757C1F47373EBDEF717127ED2E0CD assets\index-current.css
+Assets synchronized: 3 files; .gitkeep is preserved and excluded from go:embed.
+PASS normal: registered old asset removed, .gitkeep retained, saved manifest accepted on repeat sync.
+PASS empty: new checkout with only .gitkeep initializes manifest after verified sync.
+PASS: 9 rejection scenarios x 2 entry points; normal/repeat/empty successful.
+Full build: .\scripts\build.ps1 -GoExe C:\Users\80970458\AppData\Local\Programs\Go1.27.3\go\bin\go.exe -NodeDirectory C:\Program Files\nodejs
+Asset ownership preflight passed.
+
+> db-link-frontend@1.0.0 typecheck
+> tsc --noEmit
+
+
+> db-link-frontend@1.0.0 build
+> npm run typecheck && vite build
+
+
+> db-link-frontend@1.0.0 typecheck
+> tsc --noEmit
+
+[36mvite v6.4.1 [32mbuilding for production...[36m[39m
+transforming...
+[32m✓[39m 8 modules transformed.
+rendering chunks...
+computing gzip size...
+[2mdist/[22m[32mindex.html                 [39m[1m[2m 1.03 kB[22m[1m[22m[2m │ gzip:  0.63 kB[22m
+[2mdist/[22m[35massets/index-2g1-Em6Z.css  [39m[1m[2m 7.53 kB[22m[1m[22m[2m │ gzip:  2.38 kB[22m
+[2mdist/[22m[36massets/index-CK060-WD.js   [39m[1m[2m53.24 kB[22m[1m[22m[2m │ gzip: 16.26 kB[22m
+[32m✓ built in 918ms[39m
+Asset SHA256: EE10AA9F1DE46D290B97ABB4E2F6F963F39EC9387810C99DCF57A0766C9DFCBE index.html
+Asset SHA256: ACDBDAFB289C5E755C56D35EB4C65CCEA24C550B1DA386B1F44571C84D0B011F assets\index-2g1-Em6Z.css
+Asset SHA256: 3E456D68DC327DC7D6C28D6D8A8D5AB4F1E3860B9CEF3247DB0141CB09E594A0 assets\index-CK060-WD.js
+Assets synchronized: 3 files; .gitkeep is preserved and excluded from go:embed.
+Built: C:\Users\80970458\ai\db-link\build\db-link.exe
+Asset ownership preflight passed.
+Final SHA256: scripts\sync-web-assets.ps1 B7D7E0932A611D9AB586C107A7F4E93B38876B2F2CBF6C2E06CECB145D64B6A8
+Final SHA256: scripts\build.ps1 42C18522AFA669604264660AFFA10266E524AC1EAD353D7563811DF220335056
+Final SHA256: backend\web-assets-manifest.json E7F2E072FC2E39FD53975EFBA9312E6551F535DFFF9DFA1FF401B6FE4F0054BE
+PASS full build and persisted manifest revalidation. No application source or dependency version changed for IR-01.
+EXPECTED full-build preflight rejection: ファイル 'C:\Users\80970458\ai\db-link\backend\web\assets\index-CK060-WD.js' を読み取れません: 別のプロセスで使用されているため、プロセスはファイル 'C:\Users\80970458\ai\db-link\backend\web\assets\index-CK060-WD.js' にアクセスできません。
+Asset ownership preflight passed.
+PASS full-build failure: stopped before frontend/Go build; exe and frontend index unchanged; lock released and manifest validates.

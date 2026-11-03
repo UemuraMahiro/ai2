@@ -1,7 +1,7 @@
 # db-link プロジェクトガイドライン
 
-ステータス: 運用中(確定済み構成・ビルド/試験手順・単体試験資料の運用を反映)
-最終更新: 2026-10-22
+ステータス: 運用中(Node 20.13.1例外構成・資産同期の実装と未完了の検証範囲を反映)
+最終更新: 2026-10-29
 
 ## 概要
 
@@ -83,13 +83,13 @@
 
 ## Build and Test
 
-確定済みの構成はGo 1.27系列・JSON保存・独自HTML/CSS＋TypeScript＋Vite。開発時はNode.js 24 LTSを使用し、DB製品は使用しない。構成・通信制約の正本は[アーキテクチャ](../docs/design/architecture.md)を参照する。今後の技術変更も `/db-tech-investigator` による比較・PM決裁を経て設計へ反映し、AIだけで変更しない。
+構成はGo 1.27系列・JSON保存・独自HTML/CSS＋TypeScript＋Vite。開発時はPM承認の用途限定例外としてNode.js 20.13.1・npm 10.5.2を使用する（Node 20のサポート終了リスク了承済み）。TypeScript 5.9.3・Vite 6.4.1と推移依存を固定した変更は実装レビュー・正式試験待ち。DB製品は使用しない。構成・通信制約の正本は[アーキテクチャ](../docs/design/architecture.md)を参照する。今後の技術変更も `/db-tech-investigator` による比較・PM決裁を経て設計へ反映し、AIだけで変更しない。
 
 ### ビルドと単体試験
 
 - プロジェクト直下で `.\scripts\build.ps1` を実行する。[ビルドスクリプト](../scripts/build.ps1)は開発専用フォルダーのGo/Nodeを使い、TypeScript型検査、Viteビルド、画面資産の埋込み用コピー、Go vet、Windows x64向けexeのビルドを行う。単体試験は実行しない。独自のツール配置を使う場合は同スクリプトの `-GoExe` / `-NodeDirectory` を指定する。
 - バックエンド単体試験はプロジェクト直下から `Set-Location .\backend` の後に `go test -count=1 ./...` を実行する。
-- フロント単体試験はプロジェクト直下から `Set-Location .\frontend` の後に `node --test tests\unit\model.test.cjs tests\unit\settings.test.cjs tests\unit\api.test.cjs` を実行する。
+- フロント単体試験はプロジェクト直下から `Set-Location .\frontend` の後に `node --test tests\unit\model.test.cjs tests\unit\settings.test.cjs tests\unit\api.test.cjs tests\unit\form.test.cjs` を実行する。
 - 上記の `go` / `node` はプロジェクト指定の開発ツールチェーンを指す。試験実行時は利用する版を確認し、既存依存を使用して外部依存取得を行わない。環境条件と詳細手順は[単体試験の引継ぎ](../docs/tests/unit/handoff.md)を参照する。
 - バックエンドとフロントの単体試験は独立して実行する。フロントは代替画面要素・保存領域・通信関数を使用し、実ブラウザーとAPIの接続を検証したとは扱わない。一方、バックエンド保存試験の一部では一時フォルダーへ実際にJSONを読み書きする。実連携・描画・移行/再起動・性能などの対象外範囲は[共通ガイド](../docs/tests/unit/guide.md)と引継ぎで確認する。
 - コマンドの案内は各担当の実行権限や工程着手のPM承認を代行しない。ビルド・型検査の成功を正式試験の合格で代替しない。

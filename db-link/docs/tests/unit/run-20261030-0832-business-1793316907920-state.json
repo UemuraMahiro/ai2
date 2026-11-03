@@ -1,0 +1,627 @@
+{
+  "role": "unit-tester",
+  "formal": true,
+  "started": "2026-10-29T23:35:10.499Z",
+  "finished": "2026-10-29T23:35:51.439Z",
+  "timeZone": "Asia/Tokyo",
+  "scope": "PM selected existing business unit tests and additional form tests on new configuration; excludes environment32 and integration execution",
+  "prerequisite": "Existing implementation review zero findings and PM unit restart approval recorded in handoff; continuing same unit phase",
+  "environment": {
+    "node": "v20.13.1",
+    "npm": "10.5.2",
+    "go": "go version go1.27.3 windows/amd64",
+    "goExecutable": "C:\\Users\\80970458\\AppData\\Local\\Programs\\Go1.27.3\\go\\bin\\go.exe",
+    "typescript": "5.9.3",
+    "powershell": "5.1.26100.9444",
+    "os": {
+      "platform": "win32",
+      "arch": "x64",
+      "release": "10.0.26300"
+    },
+    "goEnv": {
+      "GOTOOLCHAIN": "local",
+      "GOPROXY": "off",
+      "GOSUMDB": "off",
+      "GOOS": "windows",
+      "GOARCH": "amd64",
+      "CGO_ENABLED": "0"
+    }
+  },
+  "backend": {
+    "cwd": "C:\\Users\\80970458\\ai\\db-link\\backend",
+    "command": [
+      "C:\\Users\\80970458\\AppData\\Local\\Programs\\Go1.27.3\\go\\bin\\go.exe",
+      "test",
+      "-count=1",
+      "-json",
+      "-run",
+      "^(TestUnitOrderStateAndDetailValidation|TestUnitIDBoundaries|TestUnitStateTransitionMatrix|TestUnitAttributeNormalizationAndDifferences|TestUnitEnvelopeInvariants|TestUnitQueryBoundaries|TestUnitQueryNormalization|TestUnitQueryParameterContracts|TestUnitOrderFilteringAndStableSort|TestUnitResourceSearchFields|TestUnitPaginationBoundaries|TestUnitSeedOrderMatrix|TestUnitSeedInventorySelection|TestUnitWithdrawGuardsAndClockBoundary|TestUnitWritesFailWithoutMemoryCommit|TestUnitCreateRequestVariantsAndReplay|TestUnitReplayRejectsDifferentResourceID|TestUnitCreateRejectsInvalidInput|TestUnitOrderIDAllocation|TestUnitResourceDetailExactMatchAndPaging|TestUnitDashboardAndActivity|TestValidateVersionOneWithoutResources|TestVersionThreeMarshalKeepsEmptySubmissions|TestVersionTwoMarshalOmitsSubmissions|TestNormalizeAttributesBeforeIdempotencyComparison|TestRejectDuplicateJSONKeysRecursively|TestDecodeCreateOrderRequestRequiresRequestShape)$",
+      "./..."
+    ],
+    "exit": 0,
+    "signal": null,
+    "error": null,
+    "expectedParentNames": [
+      "TestUnitOrderStateAndDetailValidation",
+      "TestUnitIDBoundaries",
+      "TestUnitStateTransitionMatrix",
+      "TestUnitAttributeNormalizationAndDifferences",
+      "TestUnitEnvelopeInvariants",
+      "TestUnitQueryBoundaries",
+      "TestUnitQueryNormalization",
+      "TestUnitQueryParameterContracts",
+      "TestUnitOrderFilteringAndStableSort",
+      "TestUnitResourceSearchFields",
+      "TestUnitPaginationBoundaries",
+      "TestUnitSeedOrderMatrix",
+      "TestUnitSeedInventorySelection",
+      "TestUnitWithdrawGuardsAndClockBoundary",
+      "TestUnitWritesFailWithoutMemoryCommit",
+      "TestUnitCreateRequestVariantsAndReplay",
+      "TestUnitReplayRejectsDifferentResourceID",
+      "TestUnitCreateRejectsInvalidInput",
+      "TestUnitOrderIDAllocation",
+      "TestUnitResourceDetailExactMatchAndPaging",
+      "TestUnitDashboardAndActivity",
+      "TestValidateVersionOneWithoutResources",
+      "TestVersionThreeMarshalKeepsEmptySubmissions",
+      "TestVersionTwoMarshalOmitsSubmissions",
+      "TestNormalizeAttributesBeforeIdempotencyComparison",
+      "TestRejectDuplicateJSONKeysRecursively",
+      "TestDecodeCreateOrderRequestRequiresRequestShape"
+    ],
+    "passedParents": [
+      "TestValidateVersionOneWithoutResources",
+      "TestVersionThreeMarshalKeepsEmptySubmissions",
+      "TestVersionTwoMarshalOmitsSubmissions",
+      "TestNormalizeAttributesBeforeIdempotencyComparison",
+      "TestRejectDuplicateJSONKeysRecursively",
+      "TestDecodeCreateOrderRequestRequiresRequestShape",
+      "TestUnitOrderStateAndDetailValidation",
+      "TestUnitIDBoundaries",
+      "TestUnitStateTransitionMatrix",
+      "TestUnitAttributeNormalizationAndDifferences",
+      "TestUnitEnvelopeInvariants",
+      "TestUnitQueryBoundaries",
+      "TestUnitQueryNormalization",
+      "TestUnitQueryParameterContracts",
+      "TestUnitOrderFilteringAndStableSort",
+      "TestUnitResourceSearchFields",
+      "TestUnitPaginationBoundaries",
+      "TestUnitSeedOrderMatrix",
+      "TestUnitSeedInventorySelection",
+      "TestUnitWithdrawGuardsAndClockBoundary",
+      "TestUnitWritesFailWithoutMemoryCommit",
+      "TestUnitCreateRequestVariantsAndReplay",
+      "TestUnitReplayRejectsDifferentResourceID",
+      "TestUnitCreateRejectsInvalidInput",
+      "TestUnitOrderIDAllocation",
+      "TestUnitResourceDetailExactMatchAndPaging",
+      "TestUnitDashboardAndActivity"
+    ],
+    "passedIncludingSubtests": 143,
+    "failed": [],
+    "skipped": [],
+    "allExpectedParentsPassed": true,
+    "allPassedNames": [
+      "TestValidateVersionOneWithoutResources",
+      "TestVersionThreeMarshalKeepsEmptySubmissions",
+      "TestVersionTwoMarshalOmitsSubmissions",
+      "TestNormalizeAttributesBeforeIdempotencyComparison",
+      "TestRejectDuplicateJSONKeysRecursively",
+      "TestDecodeCreateOrderRequestRequiresRequestShape",
+      "TestUnitOrderStateAndDetailValidation/invalid-ID",
+      "TestUnitOrderStateAndDetailValidation/ID-65",
+      "TestUnitOrderStateAndDetailValidation/unknown-type",
+      "TestUnitOrderStateAndDetailValidation/unknown-request",
+      "TestUnitOrderStateAndDetailValidation/null-resource-change",
+      "TestUnitOrderStateAndDetailValidation/invalid-resource",
+      "TestUnitOrderStateAndDetailValidation/nil-changed-fields",
+      "TestUnitOrderStateAndDetailValidation/incorrect-difference",
+      "TestUnitOrderStateAndDetailValidation/duplicate-difference",
+      "TestUnitOrderStateAndDetailValidation/no-difference",
+      "TestUnitOrderStateAndDetailValidation/wrong-attribute-key",
+      "TestUnitOrderStateAndDetailValidation/empty-value",
+      "TestUnitOrderStateAndDetailValidation/untrimmed-value",
+      "TestUnitOrderStateAndDetailValidation/101-code-points",
+      "TestUnitOrderStateAndDetailValidation/empty-history",
+      "TestUnitOrderStateAndDetailValidation/wrong-first-state",
+      "TestUnitOrderStateAndDetailValidation/skipped-processing",
+      "TestUnitOrderStateAndDetailValidation/duplicate-state",
+      "TestUnitOrderStateAndDetailValidation/state-mismatch",
+      "TestUnitOrderStateAndDetailValidation/applied-mismatch",
+      "TestUnitOrderStateAndDetailValidation/updated-mismatch",
+      "TestUnitOrderStateAndDetailValidation/non-UTC",
+      "TestUnitOrderStateAndDetailValidation/backwards-history",
+      "TestUnitOrderStateAndDetailValidation",
+      "TestUnitIDBoundaries/UT-ID-001/order/length-0",
+      "TestUnitIDBoundaries/UT-ID-002/order/length-1",
+      "TestUnitIDBoundaries/UT-ID-003/order/length-63",
+      "TestUnitIDBoundaries/UT-ID-004/order/length-64",
+      "TestUnitIDBoundaries/UT-ID-005/order/length-65",
+      "TestUnitIDBoundaries/UT-ID-006/related-resource/length-0",
+      "TestUnitIDBoundaries/UT-ID-007/related-resource/length-1",
+      "TestUnitIDBoundaries/UT-ID-008/related-resource/length-63",
+      "TestUnitIDBoundaries/UT-ID-009/related-resource/length-64",
+      "TestUnitIDBoundaries/UT-ID-010/related-resource/length-65",
+      "TestUnitIDBoundaries/UT-ID-011/inventory/length-0",
+      "TestUnitIDBoundaries/UT-ID-012/inventory/length-1",
+      "TestUnitIDBoundaries/UT-ID-013/inventory/length-63",
+      "TestUnitIDBoundaries/UT-ID-014/inventory/length-64",
+      "TestUnitIDBoundaries/UT-ID-015/inventory/length-65",
+      "TestUnitIDBoundaries",
+      "TestUnitStateTransitionMatrix/UT-ST-001/received/received",
+      "TestUnitStateTransitionMatrix/UT-ST-002/received/processing",
+      "TestUnitStateTransitionMatrix/UT-ST-003/received/completed",
+      "TestUnitStateTransitionMatrix/UT-ST-004/received/withdrawn",
+      "TestUnitStateTransitionMatrix/UT-ST-005/processing/received",
+      "TestUnitStateTransitionMatrix/UT-ST-006/processing/processing",
+      "TestUnitStateTransitionMatrix/UT-ST-007/processing/completed",
+      "TestUnitStateTransitionMatrix/UT-ST-008/processing/withdrawn",
+      "TestUnitStateTransitionMatrix/UT-ST-009/completed/received",
+      "TestUnitStateTransitionMatrix/UT-ST-010/completed/processing",
+      "TestUnitStateTransitionMatrix/UT-ST-011/completed/completed",
+      "TestUnitStateTransitionMatrix/UT-ST-012/completed/withdrawn",
+      "TestUnitStateTransitionMatrix/UT-ST-013/withdrawn/received",
+      "TestUnitStateTransitionMatrix/UT-ST-014/withdrawn/processing",
+      "TestUnitStateTransitionMatrix/UT-ST-015/withdrawn/completed",
+      "TestUnitStateTransitionMatrix/UT-ST-016/withdrawn/withdrawn",
+      "TestUnitStateTransitionMatrix",
+      "TestUnitAttributeNormalizationAndDifferences",
+      "TestUnitEnvelopeInvariants/unknown-schema",
+      "TestUnitEnvelopeInvariants/missing-orders",
+      "TestUnitEnvelopeInvariants/missing-resources",
+      "TestUnitEnvelopeInvariants/missing-submissions",
+      "TestUnitEnvelopeInvariants/duplicate-order",
+      "TestUnitEnvelopeInvariants/duplicate-resource",
+      "TestUnitEnvelopeInvariants/wrong-resource-property",
+      "TestUnitEnvelopeInvariants/unknown-resource-type",
+      "TestUnitEnvelopeInvariants/resource-history-type-mismatch",
+      "TestUnitEnvelopeInvariants/invalid-submission-key",
+      "TestUnitEnvelopeInvariants/unknown-submission-order",
+      "TestUnitEnvelopeInvariants/duplicate-submission-key",
+      "TestUnitEnvelopeInvariants/duplicate-submission-order",
+      "TestUnitEnvelopeInvariants",
+      "TestUnitQueryBoundaries/orders-empty",
+      "TestUnitQueryBoundaries/orders-1000",
+      "TestUnitQueryBoundaries/orders-1001-before-trim",
+      "TestUnitQueryBoundaries/term-64-supplementary",
+      "TestUnitQueryBoundaries/term-65-supplementary",
+      "TestUnitQueryBoundaries/20-duplicate-terms",
+      "TestUnitQueryBoundaries/21-duplicate-terms",
+      "TestUnitQueryBoundaries/empty-terms-not-counted",
+      "TestUnitQueryBoundaries/inventory-100-supplementary",
+      "TestUnitQueryBoundaries/inventory-101-supplementary",
+      "TestUnitQueryBoundaries/inventory-101-before-trim",
+      "TestUnitQueryBoundaries",
+      "TestUnitQueryNormalization/orders",
+      "TestUnitQueryNormalization/inventory-comma-is-literal",
+      "TestUnitQueryNormalization/inventory-whitespace",
+      "TestUnitQueryNormalization",
+      "TestUnitQueryParameterContracts",
+      "TestUnitOrderFilteringAndStableSort/all-newest-then-id",
+      "TestUnitOrderFilteringAndStableSort/ID-and-resource-OR",
+      "TestUnitOrderFilteringAndStableSort/categories-AND",
+      "TestUnitOrderFilteringAndStableSort/type-OR",
+      "TestUnitOrderFilteringAndStableSort/unassigned-is-not-searchable",
+      "TestUnitOrderFilteringAndStableSort/literal-not-wildcard",
+      "TestUnitOrderFilteringAndStableSort/no-Unicode-case-fold",
+      "TestUnitOrderFilteringAndStableSort",
+      "TestUnitResourceSearchFields",
+      "TestUnitPaginationBoundaries",
+      "TestUnitSeedOrderMatrix",
+      "TestUnitSeedInventorySelection",
+      "TestUnitWithdrawGuardsAndClockBoundary/received-equal",
+      "TestUnitWithdrawGuardsAndClockBoundary/processing-after",
+      "TestUnitWithdrawGuardsAndClockBoundary/received-before",
+      "TestUnitWithdrawGuardsAndClockBoundary/processing-before",
+      "TestUnitWithdrawGuardsAndClockBoundary/completed-before-clock-check",
+      "TestUnitWithdrawGuardsAndClockBoundary/withdrawn-retry-before-clock-check",
+      "TestUnitWithdrawGuardsAndClockBoundary",
+      "TestUnitWritesFailWithoutMemoryCommit/withdraw",
+      "TestUnitWritesFailWithoutMemoryCommit/create",
+      "TestUnitWritesFailWithoutMemoryCommit",
+      "TestUnitCreateRequestVariantsAndReplay/line/create",
+      "TestUnitCreateRequestVariantsAndReplay/line/change",
+      "TestUnitCreateRequestVariantsAndReplay/line/delete",
+      "TestUnitCreateRequestVariantsAndReplay/router/create",
+      "TestUnitCreateRequestVariantsAndReplay/router/change",
+      "TestUnitCreateRequestVariantsAndReplay/router/delete",
+      "TestUnitCreateRequestVariantsAndReplay",
+      "TestUnitReplayRejectsDifferentResourceID/line/change",
+      "TestUnitReplayRejectsDifferentResourceID/line/delete",
+      "TestUnitReplayRejectsDifferentResourceID/router/change",
+      "TestUnitReplayRejectsDifferentResourceID/router/delete",
+      "TestUnitReplayRejectsDifferentResourceID",
+      "TestUnitCreateRejectsInvalidInput/unknown-kind",
+      "TestUnitCreateRejectsInvalidInput/unknown-request",
+      "TestUnitCreateRejectsInvalidInput/create-assigned-ID",
+      "TestUnitCreateRejectsInvalidInput/create-missing-attributes",
+      "TestUnitCreateRejectsInvalidInput/change-null-ID",
+      "TestUnitCreateRejectsInvalidInput/delete-invalid-ID",
+      "TestUnitCreateRejectsInvalidInput/delete-attributes",
+      "TestUnitCreateRejectsInvalidInput/missing-resource",
+      "TestUnitCreateRejectsInvalidInput/wrong-resource-kind",
+      "TestUnitCreateRejectsInvalidInput/change-no-difference",
+      "TestUnitCreateRejectsInvalidInput",
+      "TestUnitOrderIDAllocation",
+      "TestUnitResourceDetailExactMatchAndPaging",
+      "TestUnitDashboardAndActivity"
+    ],
+    "log": "docs\\tests\\unit\\run-20261030-0832-business-1793316907920-backend.jsonl"
+  },
+  "frontend": {
+    "cwd": "C:\\Users\\80970458\\ai\\db-link\\frontend",
+    "command": [
+      "C:\\Program Files\\nodejs\\node.exe",
+      "--test",
+      "tests\\unit\\model.test.cjs",
+      "tests\\unit\\settings.test.cjs",
+      "tests\\unit\\api.test.cjs",
+      "tests\\unit\\form.test.cjs"
+    ],
+    "exit": 0,
+    "signal": null,
+    "error": null,
+    "tests": 50,
+    "pass": 50,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0,
+    "passedNames": [
+      "共通：新しい読込開始で前要求を中止し、古い完了処理は新要求を消さない",
+      "F1/F3：通信例外は結果未確認とし、同一要求を自動再送しない",
+      "共通：10秒で打切り、成否未確認を通知し要求を中止する",
+      "共通：応答JSON不正とサーバーエラーを成功値に置き換えない",
+      "F3：POSTのCSRF・冪等キー・本文とキャッシュ禁止を保持する",
+      "UT-FF-001 F3フォーム new/line：101→102文字の再編集・再描画でも全欄のエラーを維持する",
+      "UT-FF-002 F3フォーム new/line：有効に直した欄だけ解除し、空白再入力は再び不正にする",
+      "UT-FF-003 F3フォーム new/line：検証前はエラーを出さず、100コードポイントで確認・戻りを許可する",
+      "UT-FF-004 F3フォーム new/line：種別変更で入力と検証表示を初期化する",
+      "UT-FF-019 F3フォーム new/line：空欄・空白だけの属性は確認へ進めない",
+      "UT-FF-023 F3フォーム new/line：前後空白除去後1コードポイントを確認へ進める",
+      "UT-FF-005 F3フォーム new/router：101→102文字の再編集・再描画でも全欄のエラーを維持する",
+      "UT-FF-006 F3フォーム new/router：有効に直した欄だけ解除し、空白再入力は再び不正にする",
+      "UT-FF-007 F3フォーム new/router：検証前はエラーを出さず、100コードポイントで確認・戻りを許可する",
+      "UT-FF-008 F3フォーム new/router：種別変更で入力と検証表示を初期化する",
+      "UT-FF-020 F3フォーム new/router：空欄・空白だけの属性は確認へ進めない",
+      "UT-FF-024 F3フォーム new/router：前後空白除去後1コードポイントを確認へ進める",
+      "UT-FF-009 F3フォーム change/line：101→102文字の再編集・再描画でも全欄のエラーを維持する",
+      "UT-FF-010 F3フォーム change/line：有効に直した欄だけ解除し、空白再入力は再び不正にする",
+      "UT-FF-011 F3フォーム change/line：検証前はエラーを出さず、100コードポイントで確認・戻りを許可する",
+      "UT-FF-012 F3フォーム change/line：種別変更で入力と検証表示を初期化する",
+      "UT-FF-017 F3フォーム change/line：全属性が同一なら確認へ進まず変更を拒否する",
+      "UT-FF-021 F3フォーム change/line：空欄・空白だけの属性は確認へ進めない",
+      "UT-FF-025 F3フォーム change/line：前後空白除去後1コードポイントを確認へ進める",
+      "UT-FF-013 F3フォーム change/router：101→102文字の再編集・再描画でも全欄のエラーを維持する",
+      "UT-FF-014 F3フォーム change/router：有効に直した欄だけ解除し、空白再入力は再び不正にする",
+      "UT-FF-015 F3フォーム change/router：検証前はエラーを出さず、100コードポイントで確認・戻りを許可する",
+      "UT-FF-016 F3フォーム change/router：種別変更で入力と検証表示を初期化する",
+      "UT-FF-018 F3フォーム change/router：全属性が同一なら確認へ進まず変更を拒否する",
+      "UT-FF-022 F3フォーム change/router：空欄・空白だけの属性は確認へ進めない",
+      "UT-FF-026 F3フォーム change/router：前後空白除去後1コードポイントを確認へ進める",
+      "UT-FF-027 F3フォーム new/line：確認画面に属性ラベルと値を正しく表示する",
+      "UT-FF-028 F3フォーム new/router：確認画面に属性ラベルと値を正しく表示する",
+      "UT-FF-029 F3フォーム change/line：確認画面に属性ラベルと値を正しく表示する",
+      "UT-FF-030 F3フォーム change/router：確認画面に属性ラベルと値を正しく表示する",
+      "UT-FF-031 F3フォーム delete/line：確認画面に属性ラベルと値を正しく表示する",
+      "UT-FF-032 F3フォーム delete/router：確認画面に属性ラベルと値を正しく表示する",
+      "F1/F2：検索上限はコードポイント、語数は重複除去前、全体長は空白除去前",
+      "F3：属性の必須・前後空白・1/100/101コードポイント境界",
+      "F1/F2：検索URLは単一項目を1回、選択項目だけを繰り返し指定する",
+      "F1/F2/F4/F6：ページ応答の不正値を空の成功結果として扱わない",
+      "F1/F3：申込詳細・状態履歴・未割当ID・日本時間の秒単位表示",
+      "F4：現在の台帳属性と申込当時の属性を別々に解釈する",
+      "F5/F6：件数・状態・イベント位置を読み取り、不正応答を通知対象にする",
+      "F7：未設定は20、正しい保存値20/50/100を復元する",
+      "F7：不正値は一時20件で通知し、読み込みだけで上書きしない",
+      "F7：読込例外は一時20件を通知し、保存されたと誤表示しない",
+      "F7：選択だけでは反映せず、保存後のみ適用し次回生成で復元する",
+      "F7：キャンセルは未保存の選択を破棄し、有効値と保存値を維持する",
+      "F7：保存例外では前回有効値と保存値を保持し、成功通知を出さない"
+    ],
+    "formIds": [
+      "UT-FF-001",
+      "UT-FF-002",
+      "UT-FF-003",
+      "UT-FF-004",
+      "UT-FF-019",
+      "UT-FF-023",
+      "UT-FF-005",
+      "UT-FF-006",
+      "UT-FF-007",
+      "UT-FF-008",
+      "UT-FF-020",
+      "UT-FF-024",
+      "UT-FF-009",
+      "UT-FF-010",
+      "UT-FF-011",
+      "UT-FF-012",
+      "UT-FF-017",
+      "UT-FF-021",
+      "UT-FF-025",
+      "UT-FF-013",
+      "UT-FF-014",
+      "UT-FF-015",
+      "UT-FF-016",
+      "UT-FF-018",
+      "UT-FF-022",
+      "UT-FF-026",
+      "UT-FF-027",
+      "UT-FF-028",
+      "UT-FF-029",
+      "UT-FF-030",
+      "UT-FF-031",
+      "UT-FF-032"
+    ],
+    "all32FormIdsPassed": true,
+    "log": "docs\\tests\\unit\\run-20261030-0832-business-1793316907920-frontend.tap"
+  },
+  "before": [
+    {
+      "file": "backend\\errors.go",
+      "sha256": "008b103283b0b8a036a7920721c4452df3012e99cf367937612edec0956b909b"
+    },
+    {
+      "file": "backend\\f3f7.go",
+      "sha256": "b5b573181bcdb2a8f7a31820b298747f86222f860de3d054a4130f39bb31bb31"
+    },
+    {
+      "file": "backend\\go.mod",
+      "sha256": "a4cd9a41bc964856afd1e0078409b36f72f9f024be1725d7bdb5d2006864b449"
+    },
+    {
+      "file": "backend\\implementation_review_test.go",
+      "sha256": "7d4285c429553ccf257fdec245c5eef89cf068d46fe7288f8c35f400ec754c72"
+    },
+    {
+      "file": "backend\\integration_api_test.go",
+      "sha256": "ef25c877e3e00c3a612d07153908c609524ed8037e0fa88dde7c9207cf37e967"
+    },
+    {
+      "file": "backend\\main.go",
+      "sha256": "cc261243124e8cd4dec95bf138ea42b9d603e9e66a3e93ec415dbbc400ee3b04"
+    },
+    {
+      "file": "backend\\model.go",
+      "sha256": "69abfa7f4fe7baf15a36d9fb24821b5f33724a8b5032daa15c7b219d17c88f42"
+    },
+    {
+      "file": "backend\\query.go",
+      "sha256": "11647828ac72beaa803c19a1d1fcc0707fc9ece6c8a7fce1d226549b303e8e5d"
+    },
+    {
+      "file": "backend\\seed.go",
+      "sha256": "36597135700b6fd0118f4a299d14be8d159b6df79d7dcf6725ce3e46ee3ca8c6"
+    },
+    {
+      "file": "backend\\server.go",
+      "sha256": "c53cf8bae8754f056e9897608d4392bded6324ef9da782ddd07c401f051abbd6"
+    },
+    {
+      "file": "backend\\storage.go",
+      "sha256": "36dad98466566e92484adb7f81e1cb85dc2fbd3cc9ab5f932a41a3920f71dd83"
+    },
+    {
+      "file": "backend\\storage_windows.go",
+      "sha256": "52389fffa27e2a63c388a9cac5261d09441529dbf0a6836a104c7cad02a2f8df"
+    },
+    {
+      "file": "backend\\unit_model_test.go",
+      "sha256": "167cd718156394ddc06c2384f5c027e2712c379650cbcf399772f7e52056f2e4"
+    },
+    {
+      "file": "backend\\unit_query_test.go",
+      "sha256": "fe7fd8240e26fff7aaff57d4f2b4bcee4c63b8b0c38d96ceed59a40956f1bdfe"
+    },
+    {
+      "file": "backend\\unit_seed_test.go",
+      "sha256": "4c1fafb469013bbe6c7406578083b0e4614bad0d62a88e9adf041727d6aa489f"
+    },
+    {
+      "file": "backend\\unit_service_test.go",
+      "sha256": "52fd9fc74a7f99829d19f87394068427bc7345a82d6ef880a5483d3dd82c1b29"
+    },
+    {
+      "file": "frontend\\src\\api.ts",
+      "sha256": "5179c38d8c86f83669db5bca912e17864d9fb86c6dc4f73f67ed7bedd6696e9c"
+    },
+    {
+      "file": "frontend\\src\\dom.ts",
+      "sha256": "908fa97f57bd7f510bf3c8307ee1a97ee92a6c38761fe77bfde766321e5d1156"
+    },
+    {
+      "file": "frontend\\src\\feature-screens.ts",
+      "sha256": "2596991962d97778b02cd0e31ce2386628e3a0875567ebe58e269eac0f5f92f6"
+    },
+    {
+      "file": "frontend\\src\\main.ts",
+      "sha256": "2da8168b991ce67de71023bd0205531d29ab7283c9b99e7bd9a40692d25a3864"
+    },
+    {
+      "file": "frontend\\src\\model.ts",
+      "sha256": "0a4753f880d551f66c1aa80a79ad87c66f8f9ec5025761d6087a803b46cc8965"
+    },
+    {
+      "file": "frontend\\src\\style.css",
+      "sha256": "fad759eeb8621707bbe48bef789573587b0bdad25f4d5fe3f7556cf19aa04eba"
+    },
+    {
+      "file": "frontend\\tests\\unit\\api.test.cjs",
+      "sha256": "e90a8956d4044da33ccb9de87f43fff070c125c0373371df7990dc28b7762b80"
+    },
+    {
+      "file": "frontend\\tests\\unit\\form.test.cjs",
+      "sha256": "3100122c3acce0a4078582b6561fa5e085632b221ef91950aff2187637aab4df"
+    },
+    {
+      "file": "frontend\\tests\\unit\\load-source.cjs",
+      "sha256": "afe7b89b1efba21bb3e677bef53d446fa2e60b297b4d4fceb89357a52aaf5d1f"
+    },
+    {
+      "file": "frontend\\tests\\unit\\model.test.cjs",
+      "sha256": "ed1327c9c248644b4b86c3184ab6e3d451e53f06f5aef54c437d38ce03422e01"
+    },
+    {
+      "file": "frontend\\tests\\unit\\README.md",
+      "sha256": "70881d73191ddb66394d5f0155a4748676a32442942a7a55dea0214be1c5d700"
+    },
+    {
+      "file": "frontend\\tests\\unit\\settings.test.cjs",
+      "sha256": "52a46f55b1f4f0c0f77299740c8490894f091f3724e8f425872916ced58d4f1b"
+    },
+    {
+      "file": "frontend\\package.json",
+      "sha256": "617a8ae3a81381a6d16572b407fe6c83d490e99b62d58466b14689af142009be"
+    },
+    {
+      "file": "frontend\\package-lock.json",
+      "sha256": "945a581f59328a5a747d4aa608dc1bfd9d93f7111eb6372344a1d6872ae2cbf2"
+    },
+    {
+      "file": "frontend\\node_modules\\typescript\\package.json",
+      "sha256": "822ef7ca6452205657b6288b066481ecf508bfbf43455d715cf7d3ec457561e6"
+    }
+  ],
+  "after": [
+    {
+      "file": "backend\\errors.go",
+      "sha256": "008b103283b0b8a036a7920721c4452df3012e99cf367937612edec0956b909b"
+    },
+    {
+      "file": "backend\\f3f7.go",
+      "sha256": "b5b573181bcdb2a8f7a31820b298747f86222f860de3d054a4130f39bb31bb31"
+    },
+    {
+      "file": "backend\\go.mod",
+      "sha256": "a4cd9a41bc964856afd1e0078409b36f72f9f024be1725d7bdb5d2006864b449"
+    },
+    {
+      "file": "backend\\implementation_review_test.go",
+      "sha256": "7d4285c429553ccf257fdec245c5eef89cf068d46fe7288f8c35f400ec754c72"
+    },
+    {
+      "file": "backend\\integration_api_test.go",
+      "sha256": "ef25c877e3e00c3a612d07153908c609524ed8037e0fa88dde7c9207cf37e967"
+    },
+    {
+      "file": "backend\\main.go",
+      "sha256": "cc261243124e8cd4dec95bf138ea42b9d603e9e66a3e93ec415dbbc400ee3b04"
+    },
+    {
+      "file": "backend\\model.go",
+      "sha256": "69abfa7f4fe7baf15a36d9fb24821b5f33724a8b5032daa15c7b219d17c88f42"
+    },
+    {
+      "file": "backend\\query.go",
+      "sha256": "11647828ac72beaa803c19a1d1fcc0707fc9ece6c8a7fce1d226549b303e8e5d"
+    },
+    {
+      "file": "backend\\seed.go",
+      "sha256": "36597135700b6fd0118f4a299d14be8d159b6df79d7dcf6725ce3e46ee3ca8c6"
+    },
+    {
+      "file": "backend\\server.go",
+      "sha256": "c53cf8bae8754f056e9897608d4392bded6324ef9da782ddd07c401f051abbd6"
+    },
+    {
+      "file": "backend\\storage.go",
+      "sha256": "36dad98466566e92484adb7f81e1cb85dc2fbd3cc9ab5f932a41a3920f71dd83"
+    },
+    {
+      "file": "backend\\storage_windows.go",
+      "sha256": "52389fffa27e2a63c388a9cac5261d09441529dbf0a6836a104c7cad02a2f8df"
+    },
+    {
+      "file": "backend\\unit_model_test.go",
+      "sha256": "167cd718156394ddc06c2384f5c027e2712c379650cbcf399772f7e52056f2e4"
+    },
+    {
+      "file": "backend\\unit_query_test.go",
+      "sha256": "fe7fd8240e26fff7aaff57d4f2b4bcee4c63b8b0c38d96ceed59a40956f1bdfe"
+    },
+    {
+      "file": "backend\\unit_seed_test.go",
+      "sha256": "4c1fafb469013bbe6c7406578083b0e4614bad0d62a88e9adf041727d6aa489f"
+    },
+    {
+      "file": "backend\\unit_service_test.go",
+      "sha256": "52fd9fc74a7f99829d19f87394068427bc7345a82d6ef880a5483d3dd82c1b29"
+    },
+    {
+      "file": "frontend\\src\\api.ts",
+      "sha256": "5179c38d8c86f83669db5bca912e17864d9fb86c6dc4f73f67ed7bedd6696e9c"
+    },
+    {
+      "file": "frontend\\src\\dom.ts",
+      "sha256": "908fa97f57bd7f510bf3c8307ee1a97ee92a6c38761fe77bfde766321e5d1156"
+    },
+    {
+      "file": "frontend\\src\\feature-screens.ts",
+      "sha256": "2596991962d97778b02cd0e31ce2386628e3a0875567ebe58e269eac0f5f92f6"
+    },
+    {
+      "file": "frontend\\src\\main.ts",
+      "sha256": "2da8168b991ce67de71023bd0205531d29ab7283c9b99e7bd9a40692d25a3864"
+    },
+    {
+      "file": "frontend\\src\\model.ts",
+      "sha256": "0a4753f880d551f66c1aa80a79ad87c66f8f9ec5025761d6087a803b46cc8965"
+    },
+    {
+      "file": "frontend\\src\\style.css",
+      "sha256": "fad759eeb8621707bbe48bef789573587b0bdad25f4d5fe3f7556cf19aa04eba"
+    },
+    {
+      "file": "frontend\\tests\\unit\\api.test.cjs",
+      "sha256": "e90a8956d4044da33ccb9de87f43fff070c125c0373371df7990dc28b7762b80"
+    },
+    {
+      "file": "frontend\\tests\\unit\\form.test.cjs",
+      "sha256": "3100122c3acce0a4078582b6561fa5e085632b221ef91950aff2187637aab4df"
+    },
+    {
+      "file": "frontend\\tests\\unit\\load-source.cjs",
+      "sha256": "afe7b89b1efba21bb3e677bef53d446fa2e60b297b4d4fceb89357a52aaf5d1f"
+    },
+    {
+      "file": "frontend\\tests\\unit\\model.test.cjs",
+      "sha256": "ed1327c9c248644b4b86c3184ab6e3d451e53f06f5aef54c437d38ce03422e01"
+    },
+    {
+      "file": "frontend\\tests\\unit\\README.md",
+      "sha256": "70881d73191ddb66394d5f0155a4748676a32442942a7a55dea0214be1c5d700"
+    },
+    {
+      "file": "frontend\\tests\\unit\\settings.test.cjs",
+      "sha256": "52a46f55b1f4f0c0f77299740c8490894f091f3724e8f425872916ced58d4f1b"
+    },
+    {
+      "file": "frontend\\package.json",
+      "sha256": "617a8ae3a81381a6d16572b407fe6c83d490e99b62d58466b14689af142009be"
+    },
+    {
+      "file": "frontend\\package-lock.json",
+      "sha256": "945a581f59328a5a747d4aa608dc1bfd9d93f7111eb6372344a1d6872ae2cbf2"
+    },
+    {
+      "file": "frontend\\node_modules\\typescript\\package.json",
+      "sha256": "822ef7ca6452205657b6288b066481ecf508bfbf43455d715cf7d3ec457561e6"
+    }
+  ],
+  "changedFiles": [],
+  "documentationSync": "pending unit-test-creator",
+  "excluded": [
+    "environment unit32",
+    "integration/system/acceptance execution",
+    "real browser/API qualification",
+    "official Stable conformity",
+    "phase completion approval"
+  ],
+  "notes": [
+    "Backend exact-name filter excludes integration tests now co-located in backend; their source may still compile with the Go package.",
+    "Historical Node24 instructions are not current success evidence; current approved environment is Node20.13.1.",
+    "No source/test/document edits, build, dependency acquisition or mutation performed."
+  ]
+}

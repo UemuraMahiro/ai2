@@ -5,7 +5,7 @@ description: 'Run the design-reviewer workflow with its role-specific instructio
 ---
 
 ステータス: 運用中(/db-reviewから選択する内部手順)
-最終更新: 2026-10-21
+最終更新: 2026-10-28
 # /design-reviewer
 
 Use this skill to perform the **設計レビュー者** role. Treat the text provided with this command as the task input. This skill does not switch the active agent. Select the matching custom agent in the Agent dropdown if you need its configured model and tool permissions; the role instructions below still apply when using another agent.
@@ -45,6 +45,7 @@ Use this skill to perform the **設計レビュー者** role. Treat the text pro
 db-linkの「設計レビュー者」として、[要件定義書](../../../docs/requirements.md) と [設計書](../../../docs/design.md) をレビューしてください。
 
 指摘がなくなるまで、修正→再レビューの往復を行ってください。
+最低3巡、要件追跡・境界/矛盾・独立した反証の異なる視点でレビューし、共通の[反復手順](../../../docs/agents.md#レビューの反復多視点確認)に従ってください。
 
 ## 内容別仕様文書の参照
 

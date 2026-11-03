@@ -3,8 +3,8 @@ name: db-implementer
 description: '実装者：承認済みの設計書に基づき、本実装のコード作成とレビュー指摘の修正を行う。'
 ---
 
-ステータス: 運用中(公開コマンドの説明を日本語化)
-最終更新: 2026-10-21
+ステータス: 運用中(非同期起動/片付けの状態別確認ゲートを反映)
+最終更新: 2026-10-29
 # /db-implementer
 
 Use this skill to perform the **実装者** role. Treat the text provided with this command as the task input. This skill does not switch the active agent. Select the matching custom agent in the Agent dropdown if you need its configured model and tool permissions; the role instructions below still apply when using another agent.
@@ -32,6 +32,7 @@ Use this skill to perform the **実装者** role. Treat the text provided with t
 - 試験工程で「実装不備」と判断された差し戻しを受けたら、実装を修正し「実装レビュー者」の再レビューを経てから該当試験を再実施する。
 - 例外・テスト失敗を握りつぶさない(try/exceptで握りつぶしてログだけ出す、失敗したテストをスキップする等をしない)。失敗時は原因を明示して報告する。
 - 新規に外部ライブラリ依存を追加する場合、未導入環境での起動可否(開発用フォールバックの要否)を設計書に照らして判断し、記載がなければ先に「設計者」に確認する。
+- 子プロセス等の非同期起動は [状態別確認ゲート](../../../docs/agents.md#非同期起動と片付けの確認ゲート) に従い、同期例外・PID未確定の起動失敗・早期終了・通知待ち超過・正常を分離してコードと証跡へ対応づける。実ランタイムの安全な起動失敗確認を含め、未確認を成功へ置き換えない。
 
 ## 出力形式
 

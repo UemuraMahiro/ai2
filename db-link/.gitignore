@@ -12,6 +12,15 @@ node_modules/
 dist/
 build/
 *.log
+!docs/tests/unit/implementation-20261029-toolchain.log
+!docs/tests/unit/implementation-20261029-assets.log
+!docs/tests/unit/implementation-20261029-assets-final.log
+!docs/tests/unit/implementation-20261029-browser.log
+!docs/tests/unit/implementation-20261029-ir01.log
+!docs/tests/unit/implementation-20261029-browser-tooling.log
+!docs/tests/unit/implementation-20261029-playwright-setup.log
+!docs/tests/unit/implementation-20261029-playwright-probe.log
+!docs/tests/unit/implementation-20261029-limited-summary.log
 .vite/
 
 # Env
@@ -27,3 +36,4 @@ Thumbs.db
 # Generated embedded frontend assets
 backend/web/*
 !backend/web/.gitkeep
+backend/web-assets-manifest.json

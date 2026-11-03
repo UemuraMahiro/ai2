@@ -379,6 +379,73 @@ func TestUnitResourceDetailExactMatchAndPaging(t *testing.T) {
 	}
 }
 
+// 状態ごとに発生日時を変えた履歴を作る。最初の時刻を申請日時、最後の時刻を更新日時とする。
+func unitTimedOrder(id, kind, request, resource string, events ...Event) Order {
+	statuses := make([]string, 0, len(events))
+	for _, event := range events {
+		statuses = append(statuses, event.Status)
+	}
+	order := unitOrder(id, kind, request, resource, statuses...)
+	for i, event := range events {
+		order.History[i].OccurredAt = event.OccurredAt
+	}
+	order.AppliedAt = events[0].OccurredAt
+	order.UpdatedAt = events[len(events)-1].OccurredAt
+	return order
+}
+
+// F5の各行の状態・リソース・更新日時、F6の各イベントの状態・発生日時を完全な値の列で照合する。
+func TestUnitDashboardActivityFieldValues(t *testing.T) {
+	at := func(hour int) string { return fmt.Sprintf("2026-01-01T%02d:00:00Z", hour) }
+	s := unitStore(t)
+	s.data.Orders = []Order{
+		unitTimedOrder("P1", "router", "change", "ROUTER-1", Event{"received", at(1)}, Event{"processing", at(5)}),
+		unitTimedOrder("R1", "line", "create", "", Event{"received", at(4)}),
+		unitTimedOrder("R2", "line", "delete", "LINE-1", Event{"received", at(3)}),
+		unitTimedOrder("W1", "line", "change", "LINE-1", Event{"received", at(2)}, Event{"withdrawn", at(6)}),
+		unitTimedOrder("P2", "line", "change", "LINE-1", Event{"received", at(0)}, Event{"processing", at(1)}),
+		unitTimedOrder("R3", "router", "create", "", Event{"received", at(0)}),
+	}
+	before := unitJSON(t, s.data)
+
+	dashboard := s.dashboard()
+	if dashboard.Counts != (DashboardCounts{Received: 3, Processing: 2}) {
+		t.Errorf("UT-DA-010 dashboard counts: got=%+v want received=3 processing=2", dashboard.Counts)
+	}
+	wantItems := []DashboardItem{
+		{OrderID: "P1", ResourceID: "ROUTER-1", ResourceType: "router", RequestType: "change", Status: "processing", UpdatedAt: at(5)},
+		{OrderID: "R1", ResourceID: "", ResourceType: "line", RequestType: "create", Status: "received", UpdatedAt: at(4)},
+		{OrderID: "R2", ResourceID: "LINE-1", ResourceType: "line", RequestType: "delete", Status: "received", UpdatedAt: at(3)},
+		{OrderID: "P2", ResourceID: "LINE-1", ResourceType: "line", RequestType: "change", Status: "processing", UpdatedAt: at(1)},
+		{OrderID: "R3", ResourceID: "", ResourceType: "router", RequestType: "create", Status: "received", UpdatedAt: at(0)},
+	}
+	if !reflect.DeepEqual(dashboard.Items, wantItems) {
+		t.Errorf("UT-DA-011 dashboard items:\n got=%+v\nwant=%+v", dashboard.Items, wantItems)
+	}
+
+	activity := s.activity(1, 20)
+	wantEvents := []ActivityItem{
+		{OrderID: "W1", Status: "withdrawn", ResourceID: "LINE-1", ResourceType: "line", RequestType: "change", OccurredAt: at(6), EventIndex: 1},
+		{OrderID: "P1", Status: "processing", ResourceID: "ROUTER-1", ResourceType: "router", RequestType: "change", OccurredAt: at(5), EventIndex: 1},
+		{OrderID: "R1", Status: "received", ResourceID: "", ResourceType: "line", RequestType: "create", OccurredAt: at(4), EventIndex: 0},
+		{OrderID: "R2", Status: "received", ResourceID: "LINE-1", ResourceType: "line", RequestType: "delete", OccurredAt: at(3), EventIndex: 0},
+		{OrderID: "W1", Status: "received", ResourceID: "LINE-1", ResourceType: "line", RequestType: "change", OccurredAt: at(2), EventIndex: 0},
+		{OrderID: "P1", Status: "received", ResourceID: "ROUTER-1", ResourceType: "router", RequestType: "change", OccurredAt: at(1), EventIndex: 0},
+		{OrderID: "P2", Status: "processing", ResourceID: "LINE-1", ResourceType: "line", RequestType: "change", OccurredAt: at(1), EventIndex: 1},
+		{OrderID: "P2", Status: "received", ResourceID: "LINE-1", ResourceType: "line", RequestType: "change", OccurredAt: at(0), EventIndex: 0},
+		{OrderID: "R3", Status: "received", ResourceID: "", ResourceType: "router", RequestType: "create", OccurredAt: at(0), EventIndex: 0},
+	}
+	if activity.Total != len(wantEvents) {
+		t.Errorf("UT-DA-012 activity total: got=%d want=%d", activity.Total, len(wantEvents))
+	}
+	if !reflect.DeepEqual(activity.Items, wantEvents) {
+		t.Errorf("UT-DA-012 activity events:\n got=%+v\nwant=%+v", activity.Items, wantEvents)
+	}
+	if unitJSON(t, s.data) != before {
+		t.Fatal("dashboard/activity must not modify stored data")
+	}
+}
+
 func TestUnitDashboardAndActivity(t *testing.T) {
 	s := unitStore(t)
 	s.data.Orders = []Order{

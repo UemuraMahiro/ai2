@@ -4,8 +4,8 @@ user-invocable: false
 description: 'Run the implementation-reviewer workflow with its role-specific instructions.'
 ---
 
-ステータス: 運用中(/db-reviewから選択する内部手順)
-最終更新: 2026-10-21
+ステータス: 運用中(/db-reviewから選択する内部手順・非同期起動/片付けの独立照合ゲートを反映)
+最終更新: 2026-10-29
 # /implementation-reviewer
 
 Use this skill to perform the **実装レビュー者** role. Treat the text provided with this command as the task input. This skill does not switch the active agent. Select the matching custom agent in the Agent dropdown if you need its configured model and tool permissions; the role instructions below still apply when using another agent.
@@ -31,6 +31,7 @@ Use this skill to perform the **実装レビュー者** role. Treat the text pro
 - コードの編集は行わない(read-onlyでレビュー結果のみ報告する)。
 - 指摘は「重大(CRITICAL)」「軽微(MINOR)」に分けて列挙する。
 - 指摘なしで実装フェーズ完了と判断する場合も、それはAIレビューによる推奨に過ぎない。単体試験着手前に実際のユーザー(PM)へ完了報告し承認を得ることを出力に明記する。
+- 子プロセス等の非同期起動は [状態別確認ゲート](../../../docs/agents.md#非同期起動と片付けの確認ゲート) を独立照合する。ハンドラーの存在・早期終了の成功・巡回数だけで起動失敗経路を確認済みにせず、通知前後の順序、所有PID、元エラー、停止/片付けの分岐と証跡を追う。実行権限を拡張せず、証跡不足は未確認として追加確認を依頼する。
 
 ## 出力形式
 
@@ -42,6 +43,7 @@ Use this skill to perform the **実装レビュー者** role. Treat the text pro
 db-linkの「実装レビュー者」として、実装コードを [設計書](../../../docs/design.md) と突き合わせてレビューしてください。
 
 指摘がなくなるまで、修正→再レビューの往復を行ってください。
+最低3巡、設計適合・異常/境界とセキュリティ・独立した回帰/反証の異なる視点でレビューし、共通の[反復手順](../../../docs/agents.md#レビューの反復多視点確認)に従ってください。
 
 ## 内容別仕様文書の参照
 

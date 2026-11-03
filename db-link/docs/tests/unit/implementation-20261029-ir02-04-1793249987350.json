@@ -1,0 +1,626 @@
+{
+  "date": "2026-10-29T04:59:47.350Z",
+  "formal": false,
+  "mode": "headless",
+  "officialStable": "unverified",
+  "node": "v20.13.1",
+  "checks": [
+    {
+      "id": "chrome-screen-dashboard",
+      "actual": "ダッシュボード",
+      "status": "pass"
+    },
+    {
+      "id": "chrome-screen-orders",
+      "actual": "オーダー履歴",
+      "status": "pass"
+    },
+    {
+      "id": "chrome-screen-lines",
+      "actual": "回線一覧",
+      "status": "pass"
+    },
+    {
+      "id": "chrome-screen-routers",
+      "actual": "ルーター一覧",
+      "status": "pass"
+    },
+    {
+      "id": "chrome-screen-new",
+      "actual": "新規作成申込",
+      "status": "pass"
+    },
+    {
+      "id": "chrome-screen-change",
+      "actual": "変更申込",
+      "status": "pass"
+    },
+    {
+      "id": "chrome-screen-delete",
+      "actual": "廃止申込",
+      "status": "pass"
+    },
+    {
+      "id": "chrome-screen-activity",
+      "actual": "通知・操作履歴",
+      "status": "pass"
+    },
+    {
+      "id": "chrome-screen-settings",
+      "actual": "設定",
+      "status": "pass"
+    },
+    {
+      "id": "chrome-new-line-invalid-reedit",
+      "actual": {
+        "codePoints": 101,
+        "retained": true
+      },
+      "status": "pass"
+    },
+    {
+      "id": "chrome-new-line-confirmation",
+      "actual": {
+        "labels": [
+          "回線名",
+          "設置場所",
+          "プラン名"
+        ],
+        "target": "未割当",
+        "after": [
+          "line-name-checked",
+          "line-location-checked",
+          "line-detail-checked"
+        ]
+      },
+      "status": "pass"
+    },
+    {
+      "id": "chrome-new-line-back-retention",
+      "actual": true,
+      "status": "pass"
+    },
+    {
+      "id": "chrome-new-router-invalid-reedit",
+      "actual": {
+        "codePoints": 101,
+        "retained": true
+      },
+      "status": "pass"
+    },
+    {
+      "id": "chrome-new-router-confirmation",
+      "actual": {
+        "labels": [
+          "機器名",
+          "設置場所",
+          "機種名"
+        ],
+        "target": "未割当",
+        "after": [
+          "router-name-checked",
+          "router-location-checked",
+          "router-detail-checked"
+        ]
+      },
+      "status": "pass"
+    },
+    {
+      "id": "chrome-new-router-back-retention",
+      "actual": true,
+      "status": "pass"
+    },
+    {
+      "id": "chrome-change-line-invalid-reedit",
+      "actual": {
+        "codePoints": 101,
+        "retained": true
+      },
+      "status": "pass"
+    },
+    {
+      "id": "chrome-change-line-confirmation",
+      "actual": {
+        "labels": [
+          "回線名",
+          "設置場所",
+          "プラン名"
+        ],
+        "target": "LINE-DEMO-0001",
+        "before": [
+          "管理対象 line 16",
+          "東区画",
+          "属性専用 line 16"
+        ],
+        "after": [
+          "line-name-checked",
+          "line-location-checked",
+          "line-detail-checked"
+        ]
+      },
+      "status": "pass"
+    },
+    {
+      "id": "chrome-change-line-back-retention",
+      "actual": true,
+      "status": "pass"
+    },
+    {
+      "id": "chrome-change-router-invalid-reedit",
+      "actual": {
+        "codePoints": 101,
+        "retained": true
+      },
+      "status": "pass"
+    },
+    {
+      "id": "chrome-change-router-confirmation",
+      "actual": {
+        "labels": [
+          "機器名",
+          "設置場所",
+          "機種名"
+        ],
+        "target": "ROUTER-DEMO-0001",
+        "before": [
+          "管理対象 router 16",
+          "東区画",
+          "属性専用 router 16"
+        ],
+        "after": [
+          "router-name-checked",
+          "router-location-checked",
+          "router-detail-checked"
+        ]
+      },
+      "status": "pass"
+    },
+    {
+      "id": "chrome-change-router-back-retention",
+      "actual": true,
+      "status": "pass"
+    },
+    {
+      "id": "chrome-delete-line-confirmation",
+      "actual": {
+        "labels": [
+          "回線名",
+          "設置場所",
+          "プラン名"
+        ],
+        "target": "LINE-DEMO-0001",
+        "before": [
+          "管理対象 line 16",
+          "東区画",
+          "属性専用 line 16"
+        ]
+      },
+      "status": "pass"
+    },
+    {
+      "id": "chrome-delete-line-back-retention",
+      "actual": true,
+      "status": "pass"
+    },
+    {
+      "id": "chrome-delete-router-confirmation",
+      "actual": {
+        "labels": [
+          "機器名",
+          "設置場所",
+          "機種名"
+        ],
+        "target": "ROUTER-DEMO-0001",
+        "before": [
+          "管理対象 router 16",
+          "東区画",
+          "属性専用 router 16"
+        ]
+      },
+      "status": "pass"
+    },
+    {
+      "id": "chrome-delete-router-back-retention",
+      "actual": true,
+      "status": "pass"
+    },
+    {
+      "id": "chrome-resource-detail-transition",
+      "actual": "http://127.0.0.1:8765/#resource/LINE-DEMO-0001",
+      "status": "pass"
+    },
+    {
+      "id": "chrome-order-detail-transition",
+      "actual": "http://127.0.0.1:8765/#orders/router-HISTORY-0119",
+      "status": "pass"
+    },
+    {
+      "id": "chrome-traffic-assets",
+      "actual": {
+        "external": [],
+        "failed": [],
+        "pageErrors": [],
+        "assets": [
+          {
+            "relative": "assets/index-2g1-Em6Z.css",
+            "sha256": "acdbdafb289c5e755c56d35eb4c65ccea24c550b1da386b1f44571c84d0b011f"
+          },
+          {
+            "relative": "assets/index-CK060-WD.js",
+            "sha256": "3e456d68dc327dc7d6c28d6d8a8d5ab4f1e3860b9cef3247db0141cb09e594a0"
+          }
+        ]
+      },
+      "status": "pass"
+    },
+    {
+      "id": "msedge-screen-dashboard",
+      "actual": "ダッシュボード",
+      "status": "pass"
+    },
+    {
+      "id": "msedge-screen-orders",
+      "actual": "オーダー履歴",
+      "status": "pass"
+    },
+    {
+      "id": "msedge-screen-lines",
+      "actual": "回線一覧",
+      "status": "pass"
+    },
+    {
+      "id": "msedge-screen-routers",
+      "actual": "ルーター一覧",
+      "status": "pass"
+    },
+    {
+      "id": "msedge-screen-new",
+      "actual": "新規作成申込",
+      "status": "pass"
+    },
+    {
+      "id": "msedge-screen-change",
+      "actual": "変更申込",
+      "status": "pass"
+    },
+    {
+      "id": "msedge-screen-delete",
+      "actual": "廃止申込",
+      "status": "pass"
+    },
+    {
+      "id": "msedge-screen-activity",
+      "actual": "通知・操作履歴",
+      "status": "pass"
+    },
+    {
+      "id": "msedge-screen-settings",
+      "actual": "設定",
+      "status": "pass"
+    },
+    {
+      "id": "msedge-new-line-invalid-reedit",
+      "actual": {
+        "codePoints": 101,
+        "retained": true
+      },
+      "status": "pass"
+    },
+    {
+      "id": "msedge-new-line-confirmation",
+      "actual": {
+        "labels": [
+          "回線名",
+          "設置場所",
+          "プラン名"
+        ],
+        "target": "未割当",
+        "after": [
+          "line-name-checked",
+          "line-location-checked",
+          "line-detail-checked"
+        ]
+      },
+      "status": "pass"
+    },
+    {
+      "id": "msedge-new-line-back-retention",
+      "actual": true,
+      "status": "pass"
+    },
+    {
+      "id": "msedge-new-router-invalid-reedit",
+      "actual": {
+        "codePoints": 101,
+        "retained": true
+      },
+      "status": "pass"
+    },
+    {
+      "id": "msedge-new-router-confirmation",
+      "actual": {
+        "labels": [
+          "機器名",
+          "設置場所",
+          "機種名"
+        ],
+        "target": "未割当",
+        "after": [
+          "router-name-checked",
+          "router-location-checked",
+          "router-detail-checked"
+        ]
+      },
+      "status": "pass"
+    },
+    {
+      "id": "msedge-new-router-back-retention",
+      "actual": true,
+      "status": "pass"
+    },
+    {
+      "id": "msedge-change-line-invalid-reedit",
+      "actual": {
+        "codePoints": 101,
+        "retained": true
+      },
+      "status": "pass"
+    },
+    {
+      "id": "msedge-change-line-confirmation",
+      "actual": {
+        "labels": [
+          "回線名",
+          "設置場所",
+          "プラン名"
+        ],
+        "target": "LINE-DEMO-0001",
+        "before": [
+          "管理対象 line 16",
+          "東区画",
+          "属性専用 line 16"
+        ],
+        "after": [
+          "line-name-checked",
+          "line-location-checked",
+          "line-detail-checked"
+        ]
+      },
+      "status": "pass"
+    },
+    {
+      "id": "msedge-change-line-back-retention",
+      "actual": true,
+      "status": "pass"
+    },
+    {
+      "id": "msedge-change-router-invalid-reedit",
+      "actual": {
+        "codePoints": 101,
+        "retained": true
+      },
+      "status": "pass"
+    },
+    {
+      "id": "msedge-change-router-confirmation",
+      "actual": {
+        "labels": [
+          "機器名",
+          "設置場所",
+          "機種名"
+        ],
+        "target": "ROUTER-DEMO-0001",
+        "before": [
+          "管理対象 router 16",
+          "東区画",
+          "属性専用 router 16"
+        ],
+        "after": [
+          "router-name-checked",
+          "router-location-checked",
+          "router-detail-checked"
+        ]
+      },
+      "status": "pass"
+    },
+    {
+      "id": "msedge-change-router-back-retention",
+      "actual": true,
+      "status": "pass"
+    },
+    {
+      "id": "msedge-delete-line-confirmation",
+      "actual": {
+        "labels": [
+          "回線名",
+          "設置場所",
+          "プラン名"
+        ],
+        "target": "LINE-DEMO-0001",
+        "before": [
+          "管理対象 line 16",
+          "東区画",
+          "属性専用 line 16"
+        ]
+      },
+      "status": "pass"
+    },
+    {
+      "id": "msedge-delete-line-back-retention",
+      "actual": true,
+      "status": "pass"
+    },
+    {
+      "id": "msedge-delete-router-confirmation",
+      "actual": {
+        "labels": [
+          "機器名",
+          "設置場所",
+          "機種名"
+        ],
+        "target": "ROUTER-DEMO-0001",
+        "before": [
+          "管理対象 router 16",
+          "東区画",
+          "属性専用 router 16"
+        ]
+      },
+      "status": "pass"
+    },
+    {
+      "id": "msedge-delete-router-back-retention",
+      "actual": true,
+      "status": "pass"
+    },
+    {
+      "id": "msedge-resource-detail-transition",
+      "actual": "http://127.0.0.1:8765/#resource/LINE-DEMO-0001",
+      "status": "pass"
+    },
+    {
+      "id": "msedge-order-detail-transition",
+      "actual": "http://127.0.0.1:8765/#orders/router-HISTORY-0119",
+      "status": "pass"
+    },
+    {
+      "id": "msedge-traffic-assets",
+      "actual": {
+        "external": [],
+        "failed": [],
+        "pageErrors": [],
+        "assets": [
+          {
+            "relative": "assets/index-2g1-Em6Z.css",
+            "sha256": "acdbdafb289c5e755c56d35eb4c65ccea24c550b1da386b1f44571c84d0b011f"
+          },
+          {
+            "relative": "assets/index-CK060-WD.js",
+            "sha256": "3e456d68dc327dc7d6c28d6d8a8d5ab4f1e3860b9cef3247db0141cb09e594a0"
+          }
+        ]
+      },
+      "status": "pass"
+    }
+  ],
+  "errors": [],
+  "environment": {
+    "node": "v20.13.1",
+    "os": {
+      "platform": "win32",
+      "arch": "x64",
+      "release": "10.0.26300"
+    },
+    "scripts": [
+      {
+        "file": "limited-check.cjs",
+        "sha256": "cae9d094b4ca5ae4a8c96e427b21baf9866f4571c8ab8c3af4f4d5a5daa731b5"
+      },
+      {
+        "file": "verification-runtime.cjs",
+        "sha256": "c476e5ead8acfb29d97451ce89da4837b269b3a45825b687bb27c6a5e34e6335"
+      },
+      {
+        "file": "failure-check.cjs",
+        "sha256": "6212c55b65ada97627f65a5555c614f878602a765db59cd338a0e5233d63fb49"
+      },
+      {
+        "file": "probe.cjs",
+        "sha256": "b6fd900505096818ddeecd500d32e5c28533858b41ae7d9f020df313288b6403"
+      },
+      {
+        "file": "package-lock.json",
+        "sha256": "b9bb8e8d10d5d74aaaeb524aa3cffb46926c8dbeb9d51371d702d666045066c0"
+      }
+    ]
+  },
+  "tool": "C:\\Users\\80970458\\ai\\db-link\\tests\\browser\\node_modules\\@playwright\\test\\index.js",
+  "assets": [
+    {
+      "relative": "index.html",
+      "sha256": "ee10aa9f1de46d290b97abb4e2f6f963f39ec9387810c99dcf57a0766c9dfcbe"
+    },
+    {
+      "relative": "assets/index-2g1-Em6Z.css",
+      "sha256": "acdbdafb289c5e755c56d35eb4c65ccea24c550b1da386b1f44571c84d0b011f"
+    },
+    {
+      "relative": "assets/index-CK060-WD.js",
+      "sha256": "3e456d68dc327dc7d6c28d6d8a8d5ab4f1e3860b9cef3247db0141cb09e594a0"
+    }
+  ],
+  "exe": {
+    "path": "C:\\Users\\80970458\\ai\\db-link\\build\\db-link.exe",
+    "sha256": "ce2c9a7ea625320cc860e7ea99fd7191d5e37b43385ce54d5a37f035eb72a53c"
+  },
+  "storage": "C:\\Users\\80970458\\AppData\\Local\\Temp\\db-link-limited-NZ7Q58",
+  "server": {
+    "pid": 30540,
+    "stdout": "回線管理コンソール: http://127.0.0.1:8765\n",
+    "stderr": "",
+    "ownership": [
+      {
+        "port": 8765,
+        "pid": 30540,
+        "address": "127.0.0.1",
+        "checkedAt": "2026-10-29T04:59:50.929Z"
+      },
+      {
+        "port": 8765,
+        "pid": 30540,
+        "address": "127.0.0.1",
+        "checkedAt": "2026-10-29T04:59:53.695Z"
+      },
+      {
+        "port": 8765,
+        "pid": 30540,
+        "address": "127.0.0.1",
+        "checkedAt": "2026-10-29T04:59:56.580Z"
+      },
+      {
+        "port": 8765,
+        "pid": 30540,
+        "address": "127.0.0.1",
+        "checkedAt": "2026-10-29T04:59:59.129Z"
+      },
+      {
+        "port": 8765,
+        "pid": 30540,
+        "address": "127.0.0.1",
+        "checkedAt": "2026-10-29T05:00:02.301Z"
+      },
+      {
+        "port": 8765,
+        "pid": 30540,
+        "address": "127.0.0.1",
+        "checkedAt": "2026-10-29T05:00:10.994Z"
+      },
+      {
+        "port": 8765,
+        "pid": 30540,
+        "address": "127.0.0.1",
+        "checkedAt": "2026-10-29T05:00:13.346Z"
+      },
+      {
+        "port": 8765,
+        "pid": 30540,
+        "address": "127.0.0.1",
+        "checkedAt": "2026-10-29T05:00:18.903Z"
+      },
+      {
+        "port": 8765,
+        "pid": 30540,
+        "address": "127.0.0.1",
+        "checkedAt": "2026-10-29T05:00:28.614Z"
+      },
+      {
+        "port": 8765,
+        "pid": 30540,
+        "address": "127.0.0.1",
+        "checkedAt": "2026-10-29T05:00:32.505Z"
+      }
+    ],
+    "stopped": true
+  },
+  "storageRemoved": true,
+  "status": "pass"
+}

@@ -1,0 +1,53 @@
+Date: 2026-10-29
+Role: implementation environment compatibility investigation, not formal test execution.
+Goal: resolve the target Edge/Chrome and concrete Playwright-version verification gate.
+Application code, dependency manifests, package lock, and browser installations: unchanged.
+External dependency acquisition: none. nvm execution: none.
+
+Installed executable metadata:
+Chrome: C:\Program Files\Google\Chrome\Application\chrome.exe
+ProductVersion: 156.0.8078.48
+Edge: C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe
+ProductVersion: 156.0.4314.42
+These are installed standard Application paths, not proof that the releases are the latest stable versions.
+
+Existing automation package:
+C:\Users\80970458\.vscode\extensions\oderwat.indent-rainbow-8.3.1\node_modules\playwright
+package.json version: 1.15.0
+package.json engines.node: >=12
+Runtime: C:\Program Files\nodejs\node.exe, v20.13.1
+require(package) and chromium.launch availability: PASS.
+The installed Node version satisfies the package's declared minimum.
+This does not establish compatibility with current browser protocols.
+
+Probe method:
+Windows PowerShell here-string piped to the explicit node.exe.
+Load the existing package by absolute path, no npm install/npx/download.
+chromium.launch with executablePath, headless=true, and arguments:
+--disable-background-networking --disable-component-update --no-first-run
+Intended first target: Chrome; intended URL: about:blank.
+Intended next target: Edge, but not reached after the first launch failure.
+No application server was started for this probe; no application page was tested.
+
+Observed failure:
+Error: Unknown target type: browser_ui
+  at assert (...\playwright\lib\utils\utils.js:255:21)
+  at CRBrowser._onAttachedToTarget (...\playwright\lib\server\chromium\crBrowser.js:218:23)
+  at CRSession.emit (node:events:519:28)
+  at ...\playwright\lib\server\chromium\crConnection.js:225:14
+Node.js v20.13.1
+PowerShell command exit code: 1.
+
+Cleanup observation:
+Subsequent Win32_Process query found no Chrome/Edge processes whose command line
+contained playwright_chromiumdev_profile-. No unrelated browser process was stopped.
+
+Disposition:
+BLOCKED: existing Playwright 1.15.0 cannot complete the Chrome compatibility probe.
+Edge launch and application checks are unexecuted, not failed application tests.
+No application defect or design defect is inferred from this tool/environment failure.
+Per architecture applicability conditions, return to technical selection and PM decision
+for a compatible concrete automation package version and acquisition/execution route.
+Do not silently patch the extension package, suppress target-type errors, install a new
+version without approval, or count the integrated browser smoke as target-browser success.
+Latest stable release status and all target-browser application assertions remain unverified.

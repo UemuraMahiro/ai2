@@ -1,0 +1,48 @@
+Date: 2026-10-29
+Purpose: implementation regression, not formal system/acceptance results.
+Target: rebuilt Windows x64 exe; Node 20.13.1 / npm 10.5.2 / Vite 6.4.1.
+URL: http://127.0.0.1:8765/
+Data: isolated LOCALAPPDATA under this Copilot session, not user application data.
+Execution: VS Code integrated browser via Playwright tools.
+Browser: Code 1.140.0 / Electron 43.7.3 / Chrome 150.0.7871.250.
+Limitation: not Microsoft Edge/Google Chrome stable; exact host Playwright package version not exposed.
+
+PASS: HTTP 200; listening address 127.0.0.1:8765.
+PASS: navigation to new/change/delete/lines/routers/dashboard/orders/activity/settings.
+PASS: each of the 9 navigation targets displays its expected main heading.
+PASS: stylesheet /assets/index-2g1-Em6Z.css loaded; navigation display is block.
+PASS: no pageerror or external-origin request observed during the monitored navigation and six confirmation scenarios.
+
+Confirmation checks: separate label/value comparisons, exact request/resource types and resource ID.
+new/line: 新規作成, 回線, 未割当
+  回線名=NODE20-new-line-0; 設置場所=NODE20-new-line-1; プラン名=NODE20-new-line-2
+new/router: 新規作成, ルーター, 未割当
+  機器名=NODE20-new-router-0; 設置場所=NODE20-new-router-1; 機種名=NODE20-new-router-2
+change/line: 変更, 回線, LINE-DEMO-0001
+  回線名: 管理対象 line 16 -> NODE20-change-line-0
+  設置場所: 東区画 -> NODE20-change-line-1
+  プラン名: 属性専用 line 16 -> NODE20-change-line-2
+change/router: 変更, ルーター, ROUTER-DEMO-0001
+  機器名: 管理対象 router 16 -> NODE20-change-router-0
+  設置場所: 東区画 -> NODE20-change-router-1
+  機種名: 属性専用 router 16 -> NODE20-change-router-2
+delete/line: 廃止, 回線, LINE-DEMO-0001
+  回線名=管理対象 line 16; 設置場所=東区画; プラン名=属性専用 line 16
+delete/router: 廃止, ルーター, ROUTER-DEMO-0001
+  機器名=管理対象 router 16; 設置場所=東区画; 機種名=属性専用 router 16
+PASS: all six confirmation scenarios; no submission POST performed.
+
+PASS: new/line and new/router: U+1F600 repeated 101 times in all three fields is rejected.
+PASS: rejected values remain identical and all fields have aria-invalid=true.
+PASS: editing the second field to 102 code points retains its value and invalid state.
+PASS: valid NAME-VALID / LOCATION-VALID / DETAIL-VALID allow confirmation and are retained after returning to input.
+
+Automation attempts before final verification:
+- Two attempts assumed navigation cleared cached draft state; radio selection timed out on a retained confirmation.
+  Final verification reloads each scenario, then checks the input state.
+- One attempt expected router label ルーター名; actual and intended label is 機器名.
+  Final verification uses the observed 機器名 label and checks all six scenarios.
+These are verification-script errors, not application failures; no application source was changed.
+
+Unverified: stable Edge/Chrome, resource/order detail interaction beyond the nine navigation targets,
+responsive layout thresholds, exhaustive screen states, formal test case coverage.

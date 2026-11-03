@@ -1,0 +1,139 @@
+Date: 2026-10-29 (JST)
+Role: implementer, limited environment verification only; NOT formal tests.
+Status: BLOCKED before browser launch and application checks.
+Approvals: QA-20261029-008 (design completion / implementation start),
+           QA-20261029-009 (specific npm acquisition / lock / reinstall).
+OS: Microsoft Windows 11 Enterprise, 10.0.26300, 64-bit.
+Code state: dirty monorepo; existing changes preserved; no commit/push/branch.
+Application sources, frontend dependencies, Go code and embedded assets were not
+modified by this setup. No rebuild or application server was started in this run.
+
+Runtime:
+  C:\Program Files\nodejs\node.exe --version => v20.13.1, exit 0.
+  C:\Program Files\nodejs\node.exe
+    C:\Program Files\nodejs\node_modules\npm\bin\npm-cli.js --version
+    => 10.5.2, exit 0.
+
+Acquisition directory:
+  C:\Users\80970458\ai\db-link\tests\browser
+Project .npmrc:
+  registry=https://registry.npmjs.org/
+  proxy=null; https-proxy=null; cache=./.npm-cache
+  engine-strict=true; audit=false; fund=false; ignore-scripts=true
+  fetch-retries=0; fetch-timeout=30000
+Process-local settings:
+  PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1
+  NO_PROXY=registry.npmjs.org
+  npm_config_proxy and npm_config_https_proxy empty
+Shared proxy, certificate validation and system PATH were not changed.
+No browser install CLI, npx, nvm, extension modification or browser update used.
+
+PW-SETUP-01: Approved exact dependency install and npm-generated lock
+Command (explicit Node + npm-cli.js as above):
+  npm install --engine-strict --no-audit --no-fund --ignore-scripts
+Expected: exact package 1.64.1, applicable engines accepted, no install scripts.
+Actual: added 3 packages in 41s; exit 0.
+npm printed a 12.2.1 update notice; no npm update was performed.
+
+PW-SETUP-02: Fixed-lock reinstall in the isolated package
+  npm ci --engine-strict --no-audit --no-fund --ignore-scripts
+Expected: reinstall from fixed lock with Node 20.13.1 and npm 10.5.2.
+Actual: added 3 packages in 2s; exit 0.
+package-lock.json SHA-256 after reinstall:
+  B9BB8E8D10D5D74AAAEB524AA3CFFB46926C8DBEB9D51371D702D666045066C0
+
+PW-SETUP-03: Actual dependency metadata / tree / local CLI
+Command: explicit Node, .\node_modules\@playwright\test\cli.js --version
+Actual: Version 1.64.1; exit 0.
+Inline node:assert/strict verification via explicit Node stdin:
+  process.version === v20.13.1
+  require.resolve of each package's package.json under tests\browser\node_modules
+  installed version === lock version === 1.64.1
+  installed engines.node === >=20 (satisfied by v20.13.1)
+  lock resolved origin === https://registry.npmjs.org
+  lock integrity begins sha512-
+  lock packages count === 4 (root + three dependencies)
+All assertions succeeded, exit 0.
+  @playwright/test -> playwright -> playwright-core, all 1.64.1
+No other applicable or non-applicable optional entries were resolved in this lock.
+Command: explicit Node + npm-cli.js ls --all --offline
+Actual: the above exact tree, no missing/invalid dependencies; exit 0.
+Editor diagnostics: package.json and package-lock.json have no errors.
+
+PW-SETUP-04: Installed browser file metadata versus official Stable information
+Installed files (not runtime-launched versions):
+  C:\Program Files\Google\Chrome\Application\chrome.exe
+    ProductVersion 156.0.8078.48
+  C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe
+    ProductVersion 156.0.4314.42
+Reference checks: 2026-10-29 JST, around 13:01.
+Chrome official version history:
+  https://versionhistory.googleapis.com/v1/chrome/platforms/win64/channels/stable/versions?pageSize=1
+  returned 157.0.8103.27.
+Additional rollout check (do not equate fraction 0 with delivered latest Stable):
+  https://versionhistory.googleapis.com/v1/chrome/platforms/win64/channels/stable/versions/all/releases?filter=endtime=none&order_by=version%20desc&pageSize=3
+  157.0.8103.27 fraction 0
+  157.0.8103.26 fraction 0.005
+  156.0.8078.75 fraction 0.005
+  serving.startTime 2026-10-28T17:56:24.686541Z.
+The installed Chrome version does not match these active release references.
+Staged delivery means this observation does not select an installation target;
+latest-Stable conformity is not established for the installed version.
+Edge official enterprise release API:
+  https://edgeupdates.microsoft.com/api/products?view=enterprise
+  Product Stable, Platform Windows, Architecture x64:
+  ProductVersion 156.0.4314.50
+The installed Edge version is older than that reference.
+Actual: BLOCKED, not PASS; no browser update or requirement relaxation performed.
+
+Unexecuted:
+  chrome/msedge actual launch, channel/executable/runtime-version evidence,
+  page creation / JavaScript evaluation / close compatibility probes,
+  nine screens, six application form patterns, labels/IDs/before-after values,
+  invalid-input re-edit / value retention, CSS/JS and external-request monitoring.
+No application server, browser or test profile was started, so no owned process
+or profile required cleanup. The shared integrated browser was not substituted.
+No exe/asset hashes are claimed for this run because no app run was performed.
+Formal test cases, formal execution/results and implementation completion remain
+unapproved/unverified. Existing formal results are unchanged.
+Next: PM decision on browser mismatch. Update is not implicit authorization;
+requirement relaxation must return through design and review. After resolution,
+resume implementer limited verification, then request implementation review.
+
+Subsequent PM decision (QA-20261029-010):
+  Use the existing latest-Stable requirements after organization-approved browser
+  updates. No requirement relaxation. This assistant does not perform updates or
+  policy changes. Update completion is not yet confirmed; stop here and re-fetch
+  official release information when the user reports completion.
+Final repository checks:
+  git diff --check on touched tracked files: exit 0 (CRLF conversion warnings only).
+  node_modules and dedicated .npm-cache: ignored by git.
+  setup log and tests/browser source files: untracked, not ignored.
+  lock SHA-256 unchanged from the value above.
+
+Recheck after /db-implementer request at 2026-10-29 13:23 JST:
+  Node explicit executable: v20.13.1.
+  Same installed executable paths checked again using ProductVersion:
+    Chrome 156.0.8078.48; Edge 156.0.4314.42 (both unchanged).
+  Official Chrome active-release API (same URL above) re-fetched:
+    157.0.8103.27 fraction 0,
+    157.0.8103.26 fraction 0.005,
+    156.0.8078.75 fraction 0.005.
+  Official Edge enterprise API re-fetched:
+    Stable / Windows / x64 = 156.0.4314.50.
+  Browser update completion cannot be confirmed from installed file metadata.
+  BLOCKED remains under QA-20261029-010. No browser launch, app server,
+  application check, dependency acquisition, browser update or policy change.
+
+Recheck at 2026-10-29T13:24:55.1286988+09:00:
+  After PM reported update completion, standard-path executable ProductVersion
+  still reads Chrome 156.0.8078.48 / Edge 156.0.4314.42.
+  PM then reported both browser About screens show those same versions as latest.
+  That UI statement is user-reported, not directly observed by this assistant.
+  Official latest-Stable conformity remains unverified; rollout/organization
+  controls are possible explanations, not established causes.
+  PM selected handoff to designer of the proposal to use the latest version
+  provided to this endpoint for limited checks, keeping official latest-Stable
+  conformity separately unverified (QA-20261029-011).
+  No requirement/design change, browser launch or application check performed.
+  Remain blocked pending design clarification/review and required PM gate.

@@ -1,0 +1,87 @@
+TAP version 13
+# Subtest: ENV-R01 asset success, immediate rejection and body rejection are collected without unhandled rejection
+ok 1 - ENV-R01 asset success, immediate rejection and body rejection are collected without unhandled rejection # SKIP test name does not match pattern
+  ---
+  duration_ms: 2.1092
+  ...
+# Subtest: ENV-R02 asset task does not time out at 9999ms, fails at 10000ms and clears timers
+ok 2 - ENV-R02 asset task does not time out at 9999ms, fails at 10000ms and clears timers # SKIP test name does not match pattern
+  ---
+  duration_ms: 0.0768
+  ...
+# Subtest: ENV-R03 HTTP success reads requested format, rejects status/redirect and always clears timeout
+ok 3 - ENV-R03 HTTP success reads requested format, rejects status/redirect and always clears timeout # SKIP test name does not match pattern
+  ---
+  duration_ms: 0.0512
+  ...
+# Subtest: ENV-R04 HTTP default deadline aborts both pending headers and pending body at exactly 10000ms
+ok 4 - ENV-R04 HTTP default deadline aborts both pending headers and pending body at exactly 10000ms # SKIP test name does not match pattern
+  ---
+  duration_ms: 0.0515
+  ...
+# Subtest: ENV-R05 malformed body and network failures propagate; unsupported format is rejected before fetching
+ok 5 - ENV-R05 malformed body and network failures propagate; unsupported format is rejected before fetching # SKIP test name does not match pattern
+  ---
+  duration_ms: 0.0956
+  ...
+# Subtest: ENV-R06 ownership requires one IPv4 listener with exact PID and finite PowerShell query
+ok 6 - ENV-R06 ownership requires one IPv4 listener with exact PID and finite PowerShell query # SKIP test name does not match pattern
+  ---
+  duration_ms: 0.0485
+  ...
+# Subtest: ENV-R07 invalid PID/port, exited child and failed ownership query block confirmation
+ok 7 - ENV-R07 invalid PID/port, exited child and failed ownership query block confirmation # SKIP test name does not match pattern
+  ---
+  duration_ms: 0.0407
+  ...
+# Subtest: ENV-R08 owned server isolates storage, records output, confirms ownership and cleans only its child
+ok 8 - ENV-R08 owned server isolates storage, records output, confirms ownership and cleans only its child # SKIP test name does not match pattern
+  ---
+  duration_ms: 0.083
+  ...
+# Subtest: ENV-R09 occupied port and failed preflight close prevent child startup
+ok 9 - ENV-R09 occupied port and failed preflight close prevent child startup # SKIP test name does not match pattern
+  ---
+  duration_ms: 0.0518
+  ...
+# Subtest: ENV-R10 spawn failure, early child exit and missing readiness stop and clean up without HTTP work
+ok 10 - ENV-R10 spawn failure, early child exit and missing readiness stop and clean up without HTTP work # SKIP test name does not match pattern
+  ---
+  duration_ms: 0.1029
+  ...
+# Subtest: ENV-R11 wrong listener and failed work propagate original error while ensuring cleanup
+ok 11 - ENV-R11 wrong listener and failed work propagate original error while ensuring cleanup # SKIP test name does not match pattern
+  ---
+  duration_ms: 0.0723
+  ...
+# Subtest: ENV-R12 cleanup failure remains visible alongside work error; unconfirmed stop preserves storage
+not ok 12 - ENV-R12 cleanup failure remains visible alongside work error; unconfirmed stop preserves storage
+  ---
+  duration_ms: 36.6176
+  location: 'C:\\Users\\80970458\\ai\\db-link\\tests\\unit\\runtime.test.cjs:296:1'
+  failureType: 'testCodeFailure'
+  error: 'Cleanup must reject at 10000ms after kill'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (C:\Users\80970458\ai\db-link\tests\unit\runtime.test.cjs:316:14)
+    async Test.run (node:internal/test_runner/test:657:9)
+    async Test.processPendingSubtests (node:internal/test_runner/test:389:7)
+  ...
+# Subtest: ENV-R13 error serialization retains nested failures and environment evidence covers source hashes
+ok 13 - ENV-R13 error serialization retains nested failures and environment evidence covers source hashes # SKIP test name does not match pattern
+  ---
+  duration_ms: 0.0972
+  ...
+1..13
+# tests 13
+# suites 0
+# pass 0
+# fail 1
+# cancelled 0
+# skipped 12
+# todo 0
+# duration_ms 147.8661

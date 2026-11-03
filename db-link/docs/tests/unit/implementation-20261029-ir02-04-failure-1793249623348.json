@@ -1,0 +1,256 @@
+{
+  "date": "2026-10-29T04:53:43.316Z",
+  "formal": false,
+  "cases": [
+    {
+      "id": "IR02-immediate-rejection-delayed-drain",
+      "status": "pass",
+      "stdout": "captured without unhandled rejection\n"
+    },
+    {
+      "id": "IR02-asset-error-cleanup",
+      "status": "pass",
+      "run": {
+        "storage": "C:\\Users\\80970458\\AppData\\Local\\Temp\\db-link-limited-ZuUOa0",
+        "server": {
+          "pid": 28040,
+          "stdout": "READY\n",
+          "stderr": "",
+          "ownership": [
+            {
+              "port": 60404,
+              "pid": 28040,
+              "address": "127.0.0.1",
+              "checkedAt": "2026-10-29T04:53:51.005Z"
+            }
+          ],
+          "stopped": true
+        },
+        "storageRemoved": true
+      },
+      "detected": {
+        "name": "AggregateError",
+        "message": "Asset verification failed",
+        "stack": "AggregateError: Asset verification failed\n    at withOwnedServer (C:\\Users\\80970458\\ai\\db-link\\tests\\browser\\verification-runtime.cjs:133:30)\n    at async check (C:\\Users\\80970458\\ai\\db-link\\tests\\browser\\failure-check.cjs:63:7)\n    at async main (C:\\Users\\80970458\\ai\\db-link\\tests\\browser\\failure-check.cjs:85:5)",
+        "errors": [
+          {
+            "name": "AggregateError",
+            "message": "Asset verification failed",
+            "stack": "AggregateError: Asset verification failed\n    at Object.drain (C:\\Users\\80970458\\ai\\db-link\\tests\\browser\\verification-runtime.cjs:37:32)\n    at async C:\\Users\\80970458\\ai\\db-link\\tests\\browser\\failure-check.cjs:90:7\n    at async withOwnedServer (C:\\Users\\80970458\\ai\\db-link\\tests\\browser\\verification-runtime.cjs:113:5)\n    at async check (C:\\Users\\80970458\\ai\\db-link\\tests\\browser\\failure-check.cjs:63:7)\n    at async main (C:\\Users\\80970458\\ai\\db-link\\tests\\browser\\failure-check.cjs:85:5)",
+            "errors": [
+              {
+                "name": "Error",
+                "message": "asset hash mismatch",
+                "stack": "Error: asset hash mismatch\n    at C:\\Users\\80970458\\ai\\db-link\\tests\\browser\\failure-check.cjs:87:31\n    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)\n    at async deadline (C:\\Users\\80970458\\ai\\db-link\\tests\\browser\\verification-runtime.cjs:14:12)"
+              },
+              {
+                "name": "Error",
+                "message": "asset body read failure",
+                "stack": "Error: asset body read failure\n    at C:\\Users\\80970458\\ai\\db-link\\tests\\browser\\failure-check.cjs:88:38\n    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)\n    at async deadline (C:\\Users\\80970458\\ai\\db-link\\tests\\browser\\verification-runtime.cjs:14:12)"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "IR03-headers-stall",
+      "status": "pass",
+      "run": {
+        "storage": "C:\\Users\\80970458\\AppData\\Local\\Temp\\db-link-limited-iUMQnX",
+        "server": {
+          "pid": 38192,
+          "stdout": "READY\n",
+          "stderr": "",
+          "ownership": [
+            {
+              "port": 60406,
+              "pid": 38192,
+              "address": "127.0.0.1",
+              "checkedAt": "2026-10-29T04:53:55.972Z"
+            }
+          ],
+          "stopped": true
+        },
+        "storageRemoved": true
+      },
+      "detected": {
+        "name": "AggregateError",
+        "message": "expected timeout detected in 174ms",
+        "stack": "AggregateError: expected timeout detected in 174ms\n    at withOwnedServer (C:\\Users\\80970458\\ai\\db-link\\tests\\browser\\verification-runtime.cjs:133:30)\n    at async check (C:\\Users\\80970458\\ai\\db-link\\tests\\browser\\failure-check.cjs:63:7)\n    at async main (C:\\Users\\80970458\\ai\\db-link\\tests\\browser\\failure-check.cjs:93:7)",
+        "errors": [
+          {
+            "name": "Error",
+            "message": "expected timeout detected in 174ms",
+            "stack": "Error: expected timeout detected in 174ms\n    at C:\\Users\\80970458\\ai\\db-link\\tests\\browser\\failure-check.cjs:99:15\n    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)\n    at async withOwnedServer (C:\\Users\\80970458\\ai\\db-link\\tests\\browser\\verification-runtime.cjs:113:5)\n    at async check (C:\\Users\\80970458\\ai\\db-link\\tests\\browser\\failure-check.cjs:63:7)\n    at async main (C:\\Users\\80970458\\ai\\db-link\\tests\\browser\\failure-check.cjs:93:7)"
+          }
+        ]
+      }
+    },
+    {
+      "id": "IR03-body-stall",
+      "status": "pass",
+      "run": {
+        "storage": "C:\\Users\\80970458\\AppData\\Local\\Temp\\db-link-limited-nKK5R2",
+        "server": {
+          "pid": 6480,
+          "stdout": "READY\n",
+          "stderr": "",
+          "ownership": [
+            {
+              "port": 60410,
+              "pid": 6480,
+              "address": "127.0.0.1",
+              "checkedAt": "2026-10-29T04:53:59.506Z"
+            }
+          ],
+          "stopped": true
+        },
+        "storageRemoved": true
+      },
+      "detected": {
+        "name": "AggregateError",
+        "message": "expected timeout detected in 167ms",
+        "stack": "AggregateError: expected timeout detected in 167ms\n    at withOwnedServer (C:\\Users\\80970458\\ai\\db-link\\tests\\browser\\verification-runtime.cjs:133:30)\n    at async check (C:\\Users\\80970458\\ai\\db-link\\tests\\browser\\failure-check.cjs:63:7)\n    at async main (C:\\Users\\80970458\\ai\\db-link\\tests\\browser\\failure-check.cjs:93:7)",
+        "errors": [
+          {
+            "name": "Error",
+            "message": "expected timeout detected in 167ms",
+            "stack": "Error: expected timeout detected in 167ms\n    at C:\\Users\\80970458\\ai\\db-link\\tests\\browser\\failure-check.cjs:99:15\n    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)\n    at async withOwnedServer (C:\\Users\\80970458\\ai\\db-link\\tests\\browser\\verification-runtime.cjs:113:5)\n    at async check (C:\\Users\\80970458\\ai\\db-link\\tests\\browser\\failure-check.cjs:63:7)\n    at async main (C:\\Users\\80970458\\ai\\db-link\\tests\\browser\\failure-check.cjs:93:7)"
+          }
+        ]
+      }
+    },
+    {
+      "id": "IR04-wrong-listener-pid",
+      "status": "pass",
+      "run": {
+        "storage": "C:\\Users\\80970458\\AppData\\Local\\Temp\\db-link-limited-QYmK9s",
+        "server": {
+          "pid": 2908,
+          "stdout": "READY\n",
+          "stderr": "",
+          "ownership": [
+            {
+              "port": 60413,
+              "pid": 2908,
+              "address": "127.0.0.1",
+              "checkedAt": "2026-10-29T04:54:05.154Z"
+            }
+          ],
+          "stopped": true
+        },
+        "storageRemoved": true
+      },
+      "detected": {
+        "name": "AggregateError",
+        "message": "Listener PID is not the owned child",
+        "stack": "AggregateError: Listener PID is not the owned child\n    at withOwnedServer (C:\\Users\\80970458\\ai\\db-link\\tests\\browser\\verification-runtime.cjs:133:30)\n    at async check (C:\\Users\\80970458\\ai\\db-link\\tests\\browser\\failure-check.cjs:63:7)\n    at async main (C:\\Users\\80970458\\ai\\db-link\\tests\\browser\\failure-check.cjs:102:5)",
+        "errors": [
+          {
+            "name": "AssertionError",
+            "message": "Listener PID is not the owned child",
+            "stack": "AssertionError [ERR_ASSERTION]: Listener PID is not the owned child\n    at verifyOwner (C:\\Users\\80970458\\ai\\db-link\\tests\\browser\\verification-runtime.cjs:82:10)\n    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)\n    at async C:\\Users\\80970458\\ai\\db-link\\tests\\browser\\failure-check.cjs:103:7\n    at async withOwnedServer (C:\\Users\\80970458\\ai\\db-link\\tests\\browser\\verification-runtime.cjs:113:5)\n    at async check (C:\\Users\\80970458\\ai\\db-link\\tests\\browser\\failure-check.cjs:63:7)\n    at async main (C:\\Users\\80970458\\ai\\db-link\\tests\\browser\\failure-check.cjs:102:5)"
+          }
+        ]
+      }
+    },
+    {
+      "id": "IR04-early-child-exit",
+      "status": "pass",
+      "run": {
+        "storage": "C:\\Users\\80970458\\AppData\\Local\\Temp\\db-link-limited-6YVrhh",
+        "server": {
+          "pid": 47120,
+          "stdout": "",
+          "stderr": "",
+          "ownership": [],
+          "stopped": true
+        },
+        "storageRemoved": true
+      },
+      "detected": {
+        "name": "AggregateError",
+        "message": "Owned server exited",
+        "stack": "AggregateError: Owned server exited\n    at withOwnedServer (C:\\Users\\80970458\\ai\\db-link\\tests\\browser\\verification-runtime.cjs:133:30)\n    at async check (C:\\Users\\80970458\\ai\\db-link\\tests\\browser\\failure-check.cjs:63:7)\n    at async main (C:\\Users\\80970458\\ai\\db-link\\tests\\browser\\failure-check.cjs:105:5)",
+        "errors": [
+          {
+            "name": "AssertionError",
+            "message": "Owned server exited",
+            "stack": "AssertionError [ERR_ASSERTION]: Owned server exited\n    at alive (C:\\Users\\80970458\\ai\\db-link\\tests\\browser\\verification-runtime.cjs:66:10)\n    at C:\\Users\\80970458\\ai\\db-link\\tests\\browser\\verification-runtime.cjs:108:9\n    at async deadline (C:\\Users\\80970458\\ai\\db-link\\tests\\browser\\verification-runtime.cjs:14:12)\n    at async withOwnedServer (C:\\Users\\80970458\\ai\\db-link\\tests\\browser\\verification-runtime.cjs:105:5)\n    at async check (C:\\Users\\80970458\\ai\\db-link\\tests\\browser\\failure-check.cjs:63:7)\n    at async main (C:\\Users\\80970458\\ai\\db-link\\tests\\browser\\failure-check.cjs:105:5)"
+          }
+        ]
+      }
+    },
+    {
+      "id": "IR04-occupied-port-preserved",
+      "status": "pass",
+      "run": {
+        "storage": "C:\\Users\\80970458\\AppData\\Local\\Temp\\db-link-limited-0qyzNx",
+        "server": {
+          "pid": 41672,
+          "stdout": "READY\n",
+          "stderr": "",
+          "ownership": [
+            {
+              "port": 60418,
+              "pid": 41672,
+              "address": "127.0.0.1",
+              "checkedAt": "2026-10-29T04:54:15.776Z"
+            },
+            {
+              "port": 60418,
+              "pid": 41672,
+              "address": "127.0.0.1",
+              "checkedAt": "2026-10-29T04:54:17.981Z"
+            },
+            {
+              "port": 60418,
+              "pid": 41672,
+              "address": "127.0.0.1",
+              "checkedAt": "2026-10-29T04:54:20.429Z"
+            }
+          ],
+          "stopped": true
+        },
+        "storageRemoved": true
+      }
+    },
+    {
+      "id": "normal-response-and-owner-cleanup",
+      "status": "pass",
+      "run": {
+        "storage": "C:\\Users\\80970458\\AppData\\Local\\Temp\\db-link-limited-XJS6cx",
+        "server": {
+          "pid": 37944,
+          "stdout": "READY\n",
+          "stderr": "",
+          "ownership": [
+            {
+              "port": 58225,
+              "pid": 37944,
+              "address": "127.0.0.1",
+              "checkedAt": "2026-10-29T04:54:23.194Z"
+            },
+            {
+              "port": 58225,
+              "pid": 37944,
+              "address": "127.0.0.1",
+              "checkedAt": "2026-10-29T04:54:26.275Z"
+            },
+            {
+              "port": 58225,
+              "pid": 37944,
+              "address": "127.0.0.1",
+              "checkedAt": "2026-10-29T04:54:28.931Z"
+            }
+          ],
+          "stopped": true
+        },
+        "storageRemoved": true
+      }
+    }
+  ],
+  "errors": [],
+  "status": "pass"
+}

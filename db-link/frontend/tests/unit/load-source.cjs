@@ -4,7 +4,8 @@ const vm = require('node:vm');
 const ts = require('typescript');
 
 // 既存のTypeScript依存で実ソースを読み、テスト用ビルド成果物や追加依存を作らない。
-function loadSource(entry, globals = {}) {
+// stubsはCSS等TypeScript以外のimport指定子を、指定したモジュール値へ置き換える（未指定時は従来どおり）。
+function loadSource(entry, globals = {}, stubs = {}) {
   const root = path.resolve(__dirname, '..', '..', 'src');
   const context = vm.createContext({
     URLSearchParams, AbortController, setTimeout, clearTimeout, ...globals,
@@ -26,6 +27,7 @@ function loadSource(entry, globals = {}) {
     const module = { exports: {} };
     cache.set(resolved, module);
     const localRequire = specifier => {
+      if (Object.hasOwn(stubs, specifier)) return stubs[specifier];
       if (!specifier.startsWith('.')) throw new Error(`Unexpected source dependency: ${specifier}`);
       return load(path.resolve(path.dirname(resolved), `${specifier}.ts`));
     };

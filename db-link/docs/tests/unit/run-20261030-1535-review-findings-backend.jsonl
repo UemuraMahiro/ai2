@@ -1,0 +1,9 @@
+{"Time":"2026-10-30T15:36:41.951423+09:00","Action":"start","Package":"db-link"}
+{"Time":"2026-10-30T15:36:44.3040181+09:00","Action":"run","Package":"db-link","Test":"TestUnitSeedInventorySelection"}
+{"Time":"2026-10-30T15:36:44.3040181+09:00","Action":"output","Package":"db-link","Test":"TestUnitSeedInventorySelection","Output":"=== RUN   TestUnitSeedInventorySelection\n","OutputType":"frame"}
+{"Time":"2026-10-30T15:36:44.3056161+09:00","Action":"output","Package":"db-link","Test":"TestUnitSeedInventorySelection","Output":"    unit_seed_test.go:104: router ASCII-sorted history candidate not retained for its kind: ROUTER-HISTORY-15\n","OutputType":"error"}
+{"Time":"2026-10-30T15:36:44.3056161+09:00","Action":"output","Package":"db-link","Test":"TestUnitSeedInventorySelection","Output":"--- FAIL: TestUnitSeedInventorySelection (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-10-30T15:36:44.3056161+09:00","Action":"fail","Package":"db-link","Test":"TestUnitSeedInventorySelection","Elapsed":0}
+{"Time":"2026-10-30T15:36:44.3056161+09:00","Action":"output","Package":"db-link","Output":"FAIL\n","OutputType":"frame"}
+{"Time":"2026-10-30T15:36:44.3096484+09:00","Action":"output","Package":"db-link","Output":"FAIL\tdb-link\t2.358s\n","OutputType":"frame"}
+{"Time":"2026-10-30T15:36:44.3096484+09:00","Action":"fail","Package":"db-link","Elapsed":2.358}

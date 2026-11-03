@@ -1,0 +1,253 @@
+﻿TAP version 13
+# Subtest: ENV-A01 registered old assets are replaced exactly; unrelated files and marker survive
+ok 1 - ENV-A01 registered old assets are replaced exactly; unrelated files and marker survive
+  ---
+  duration_ms: 1426.4542
+  ...
+# Subtest: ENV-A02 preflight is read-only and empty destination can establish first manifest
+ok 2 - ENV-A02 preflight is read-only and empty destination can establish first manifest
+  ---
+  duration_ms: 2233.3352
+  ...
+# Subtest: ENV-A03 missing baseline, unregistered, missing and hand-edited generated assets stop unchanged
+ok 3 - ENV-A03 missing baseline, unregistered, missing and hand-edited generated assets stop unchanged
+  ---
+  duration_ms: 3905.5655
+  ...
+# Subtest: ENV-A04 malformed manifest schemas, paths, hashes and duplicates stop unchanged
+not ok 4 - ENV-A04 malformed manifest schemas, paths, hashes and duplicates stop unchanged
+  ---
+  duration_ms: 954.2926
+  location: 'C:\\Users\\80970458\\ai\\db-link\\tests\\unit\\assets.test.cjs:118:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    The input did not match the regular expression /Invalid|ConvertFrom-Json|primitive|JSON/i. Input:
+    
+    "':' �܂��� '}' �ł͂Ȃ������ȃI�u�W�F�N�g���n����܂����B (1): {"
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual: "':' �܂��� '}' �ł͂Ȃ������ȃI�u�W�F�N�g���n����܂����B (1): {"
+  operator: 'match'
+  stack: |-
+    refused (C:\Users\80970458\ai\db-link\tests\unit\assets.test.cjs:63:10)
+    C:\Users\80970458\ai\db-link\tests\unit\assets.test.cjs:131:5
+    fixture (C:\Users\80970458\ai\db-link\tests\unit\assets.test.cjs:57:16)
+    TestContext.<anonymous> (C:\Users\80970458\ai\db-link\tests\unit\assets.test.cjs:127:32)
+    Test.runInAsyncScope (node:async_hooks:206:9)
+    Test.run (node:internal/test_runner/test:656:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:389:18)
+    Test.postRun (node:internal/test_runner/test:742:19)
+    Test.run (node:internal/test_runner/test:698:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:389:7)
+  ...
+# Subtest: ENV-A05 unknown, nested and linked paths stop without touching source or destination
+not ok 5 - ENV-A05 unknown, nested and linked paths stop without touching source or destination
+  ---
+  duration_ms: 5520.2848
+  location: 'C:\\Users\\80970458\\ai\\db-link\\tests\\unit\\assets.test.cjs:135:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    The input did not match the regular expression /Linked asset/. Input:
+    
+    'Nested or linked asset is not allowed: C:\\Users\\80970458\\AppData\\Local\\Temp\\db-link-assets-unit-vovHxy\\backend\\web\\assets\\index-old.js'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual: 'Nested or linked asset is not allowed: C:\\Users\\80970458\\AppData\\Local\\Temp\\db-link-assets-unit-vovHxy\\backend\\web\\assets\\index-old.js'
+  operator: 'match'
+  stack: |-
+    refused (C:\Users\80970458\ai\db-link\tests\unit\assets.test.cjs:63:10)
+    C:\Users\80970458\ai\db-link\tests\unit\assets.test.cjs:142:5
+    fixture (C:\Users\80970458\ai\db-link\tests\unit\assets.test.cjs:57:16)
+    TestContext.<anonymous> (C:\Users\80970458\ai\db-link\tests\unit\assets.test.cjs:141:56)
+    Test.runInAsyncScope (node:async_hooks:206:9)
+    Test.run (node:internal/test_runner/test:656:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:389:18)
+    Test.postRun (node:internal/test_runner/test:742:19)
+    Test.run (node:internal/test_runner/test:698:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:389:7)
+  ...
+# Subtest: ENV-A06 missing index, JS or CSS rejects incomplete frontend output unchanged
+ok 6 - ENV-A06 missing index, JS or CSS rejects incomplete frontend output unchanged
+  ---
+  duration_ms: 3666.5302
+  ...
+# Subtest: ENV-A07 read or copy error propagates without false synchronization success
+ok 7 - ENV-A07 read or copy error propagates without false synchronization success
+  ---
+  duration_ms: 1673.0018
+  ...
+# Subtest: ENV-A08 post-copy hash mismatch fails and does not commit a new manifest
+ok 8 - ENV-A08 post-copy hash mismatch fails and does not commit a new manifest
+  ---
+  duration_ms: 950.3289
+  ...
+# Subtest: ENV-P01 probe covers both channels with exact runtime versions, 42 evaluation, headless and closure
+ok 9 - ENV-P01 probe covers both channels with exact runtime versions, 42 evaluation, headless and closure
+  ---
+  duration_ms: 5.497
+  ...
+# Subtest: ENV-P02 Node/tool mismatch blocks launch without substituting another runtime
+ok 10 - ENV-P02 Node/tool mismatch blocks launch without substituting another runtime
+  ---
+  duration_ms: 3.6015
+  ...
+# Subtest: ENV-P03 either channel launch/page/version/evaluation/close failure fails the probe
+ok 11 - ENV-P03 either channel launch/page/version/evaluation/close failure fails the probe
+  ---
+  duration_ms: 13.7477
+  ...
+# Subtest: ENV-P04 limited runner rejects invalid versions/assets before owned server startup and records failure
+ok 12 - ENV-P04 limited runner rejects invalid versions/assets before owned server startup and records failure
+  ---
+  duration_ms: 8.6222
+  ...
+# Subtest: ENV-P05 occupied port or launch failure propagates through the runner into exclusive evidence
+ok 13 - ENV-P05 occupied port or launch failure propagates through the runner into exclusive evidence
+  ---
+  duration_ms: 3.9569
+  ...
+# Subtest: ENV-C01 dependency declarations, isolated lock and npm acquisition settings retain approved values
+ok 14 - ENV-C01 dependency declarations, isolated lock and npm acquisition settings retain approved values
+  ---
+  duration_ms: 19.3478
+  ...
+# Subtest: ENV-B01 explicit tools, ordering, offline Go settings and success notification
+ok 15 - ENV-B01 explicit tools, ordering, offline Go settings and success notification
+  ---
+  duration_ms: 764.2504
+  ...
+# Subtest: ENV-B02 omitted tools select only the dedicated toolchain
+ok 16 - ENV-B02 omitted tools select only the dedicated toolchain
+  ---
+  duration_ms: 628.4938
+  ...
+# Subtest: ENV-B03 missing executables or npm stop before invoking tools
+ok 17 - ENV-B03 missing executables or npm stop before invoking tools
+  ---
+  duration_ms: 2172.1222
+  ...
+# Subtest: ENV-B04 wrong versions and nonzero version commands cannot enter preflight
+ok 18 - ENV-B04 wrong versions and nonzero version commands cannot enter preflight
+  ---
+  duration_ms: 4804.1239
+  ...
+# Subtest: ENV-B05 every pipeline failure stops all downstream stages and Built notification
+ok 19 - ENV-B05 every pipeline failure stops all downstream stages and Built notification
+  ---
+  duration_ms: 4870.9006
+  ...
+# Subtest: ENV-R01 asset success, immediate rejection and body rejection are collected without unhandled rejection
+ok 20 - ENV-R01 asset success, immediate rejection and body rejection are collected without unhandled rejection
+  ---
+  duration_ms: 12.1827
+  ...
+# Subtest: ENV-R02 asset task does not time out at 9999ms, fails at 10000ms and clears timers
+ok 21 - ENV-R02 asset task does not time out at 9999ms, fails at 10000ms and clears timers
+  ---
+  duration_ms: 4.3376
+  ...
+# Subtest: ENV-R03 HTTP success reads requested format, rejects status/redirect and always clears timeout
+ok 22 - ENV-R03 HTTP success reads requested format, rejects status/redirect and always clears timeout
+  ---
+  duration_ms: 9.2635
+  ...
+# Subtest: ENV-R04 HTTP default deadline aborts both pending headers and pending body at exactly 10000ms
+ok 23 - ENV-R04 HTTP default deadline aborts both pending headers and pending body at exactly 10000ms
+  ---
+  duration_ms: 17.0986
+  ...
+# Subtest: ENV-R05 malformed body and network failures propagate; unsupported format is rejected before fetching
+ok 24 - ENV-R05 malformed body and network failures propagate; unsupported format is rejected before fetching
+  ---
+  duration_ms: 36.1817
+  ...
+# Subtest: ENV-R06 ownership requires one IPv4 listener with exact PID and finite PowerShell query
+ok 25 - ENV-R06 ownership requires one IPv4 listener with exact PID and finite PowerShell query
+  ---
+  duration_ms: 16.5853
+  ...
+# Subtest: ENV-R07 invalid PID/port, exited child and failed ownership query block confirmation
+ok 26 - ENV-R07 invalid PID/port, exited child and failed ownership query block confirmation
+  ---
+  duration_ms: 19.4154
+  ...
+# Subtest: ENV-R08 owned server isolates storage, records output, confirms ownership and cleans only its child
+not ok 27 - ENV-R08 owned server isolates storage, records output, confirms ownership and cleans only its child
+  ---
+  duration_ms: 27.4313
+  location: 'C:\\Users\\80970458\\ai\\db-link\\tests\\unit\\runtime.test.cjs:222:1'
+  failureType: 'cancelledByParent'
+  error: 'Promise resolution is still pending but the event loop has already resolved'
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    process.emit (node:events:519:28)
+  ...
+# Subtest: ENV-R09 occupied port and failed preflight close prevent child startup
+not ok 28 - ENV-R09 occupied port and failed preflight close prevent child startup
+  ---
+  duration_ms: 0
+  location: 'C:\\Users\\80970458\\ai\\db-link\\tests\\unit\\runtime.test.cjs:247:1'
+  failureType: 'cancelledByParent'
+  error: 'Promise resolution is still pending but the event loop has already resolved'
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    process.emit (node:events:519:28)
+  ...
+# Subtest: ENV-R10 spawn failure, early child exit and missing readiness stop and clean up without HTTP work
+not ok 29 - ENV-R10 spawn failure, early child exit and missing readiness stop and clean up without HTTP work
+  ---
+  duration_ms: 0
+  location: 'C:\\Users\\80970458\\ai\\db-link\\tests\\unit\\runtime.test.cjs:258:1'
+  failureType: 'cancelledByParent'
+  error: 'Promise resolution is still pending but the event loop has already resolved'
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    process.emit (node:events:519:28)
+  ...
+# Subtest: ENV-R11 wrong listener and failed work propagate original error while ensuring cleanup
+not ok 30 - ENV-R11 wrong listener and failed work propagate original error while ensuring cleanup
+  ---
+  duration_ms: 0
+  location: 'C:\\Users\\80970458\\ai\\db-link\\tests\\unit\\runtime.test.cjs:273:1'
+  failureType: 'cancelledByParent'
+  error: 'Promise resolution is still pending but the event loop has already resolved'
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    process.emit (node:events:519:28)
+  ...
+# Subtest: ENV-R12 cleanup failure remains visible alongside work error; unconfirmed stop preserves storage
+not ok 31 - ENV-R12 cleanup failure remains visible alongside work error; unconfirmed stop preserves storage
+  ---
+  duration_ms: 0
+  location: 'C:\\Users\\80970458\\ai\\db-link\\tests\\unit\\runtime.test.cjs:291:1'
+  failureType: 'cancelledByParent'
+  error: 'Promise resolution is still pending but the event loop has already resolved'
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    process.emit (node:events:519:28)
+  ...
+# Subtest: ENV-R13 error serialization retains nested failures and environment evidence covers source hashes
+not ok 32 - ENV-R13 error serialization retains nested failures and environment evidence covers source hashes
+  ---
+  duration_ms: 0
+  location: 'C:\\Users\\80970458\\ai\\db-link\\tests\\unit\\runtime.test.cjs:310:1'
+  failureType: 'cancelledByParent'
+  error: 'Promise resolution is still pending but the event loop has already resolved'
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    process.emit (node:events:519:28)
+  ...
+1..32
+# tests 32
+# suites 0
+# pass 24
+# fail 2
+# cancelled 6
+# skipped 0
+# todo 0
+# duration_ms 34330.8526
+

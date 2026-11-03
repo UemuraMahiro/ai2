@@ -1,0 +1,115 @@
+Date: 2026-10-29 JST
+Role: implementer limited verification, NOT formal test execution.
+Approval: QA-20261029-013, after QA-012 design review CRITICAL 0 / MINOR 0.
+Result: endpoint-provided-browser limited verification PASS.
+Official latest-Stable conformity: UNVERIFIED.
+Implementation review / PM implementation completion / formal tests: pending.
+
+Environment and endpoint evidence:
+  Windows 11 Enterprise 10.0.26300, x64.
+  Node explicit path C:\Program Files\nodejs\node.exe = v20.13.1
+  npm explicit npm-cli.js under C:\Program Files\nodejs = 10.5.2
+  @playwright/test / playwright / playwright-core = 1.64.1, local tests\browser.
+  package-lock SHA256:
+    B9BB8E8D10D5D74AAAEB524AA3CFFB46926C8DBEB9D51371D702D666045066C0
+  No dependency acquisition, browser update or policy/shared-setting change.
+  PM report on 2026-10-29 around 13:24 JST: About screens for both browsers
+  showed the installed versions as latest. This is a PM report, NOT AI UI
+  observation. The executable metadata and runtime versions match that report:
+    chrome 156.0.8078.48
+      C:\Program Files\Google\Chrome\Application\chrome.exe
+    msedge 156.0.4314.42
+      C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe
+  Headless only. Not a real-mouse / all-rendering-conditions certification.
+
+Official references re-fetched during this run, 2026-10-29 around 13:44 JST:
+  https://versionhistory.googleapis.com/v1/chrome/platforms/win64/channels/stable/versions/all/releases?filter=endtime=none&order_by=version%20desc&pageSize=3
+    157.0.8103.27 fraction 0,
+    157.0.8103.26 fraction 0.005,
+    156.0.8078.75 fraction 0.005.
+    No assertion that fraction-0 version is the delivered latest version.
+  https://edgeupdates.microsoft.com/api/products?view=enterprise
+    Stable / Windows / x64 = 156.0.4314.50.
+  Installed versions do not match these references. Official latest-Stable
+  conformity remains unverified. Cause of the discrepancy is not established.
+  QA-012 exception applies only to implementer limited checks.
+
+Code state:
+  HEAD 625ef4b884d8cd87733e241fda9bb5578d34e7a4; dirty monorepo.
+  Existing uncommitted changes preserved. No commit/push/branch.
+  Business code, frontend dependencies and embedded assets unchanged this run.
+  Existing 2026-10-29 10:40 build\db-link.exe used, NOT rebuilt in this run.
+  exe SHA256:
+    ce2c9a7ea625320cc860e7ea99fd7191d5e37b43385ce54d5a37f035eb72a53c
+  Embedded-source and frontend/dist asset hashes match; actual served CSS/JS
+  bytes match those files in both browsers. Exact asset/exe hashes and responses
+  are in implementation-20261029-limited.json.
+  Probe script SHA256:
+    B6FD900505096818DDEECD500D32E5C28533858B41AE7D9F020DF313288B6403
+  Limited-check script SHA256:
+    78EC1D00966117A7CC31376667969D0526DA9AF1AB72A846E6A2262DAEBED9E4
+
+Execution (from project root):
+  C:\Program Files\nodejs\node.exe tests\browser\probe.cjs
+    DEBUG=pw:browser, headless channel chrome then msedge.
+    Both runtime-version assertions, page creation, JavaScript 6*7=42,
+    close/disconnected assertions PASS.
+    Debug launch evidence includes actual executable paths, transient profile
+    paths, PIDs, zero browser exit codes and temporary-directory cleanup.
+    Final captured execution exit 0.
+  C:\Program Files\nodejs\node.exe tests\browser\limited-check.cjs
+    exit 0, status pass, errors [].
+    2026-10-29T04:47:11.472Z (13:47 JST), 56 recorded successful checks.
+  node --check on both scripts: exit 0.
+  Editor diagnostics: no errors on both scripts.
+
+Case accounting: 28 checks per channel, 56 total; not formal cases/pass counts.
+  <channel>-screen-{dashboard,orders,lines,routers,new,change,delete,activity,settings}
+    9 routes: exact h1, stylesheet link, main display.
+  <channel>-{new,change}-{line,router}-invalid-reedit
+    4 conditions: 101 code points (emoji) retained but rejected before confirm;
+    aria-invalid true, no confirmation, other entered value retained;
+    valid replacement clears aria-invalid.
+  <channel>-{new,change,delete}-{line,router}-confirmation
+    6 conditions: exact label/attribute pairs and target ID (new = unassigned).
+    Change rows compare label + old inventory attribute + new entered attribute.
+    Delete facts compare selected inventory data, not merely non-empty content.
+  <channel>-{new,change,delete}-{line,router}-back-retention
+    6 conditions: exact input values after Back; delete target ID retained.
+  <channel>-resource-detail-transition / <channel>-order-detail-transition
+    2 conditions: actual list links clicked and exact detail headings checked.
+  <channel>-traffic-assets
+    1 combined condition: CSS/JS success and exact content hashes,
+    no failed HTTP responses / failed requests / page exceptions / external
+    page-origin requests. Monitoring started at context/page creation.
+  Individual expected values and actual IDs/before/after are recorded in JSON.
+  Page requests only: no assertion that browser/OS background traffic is absent.
+  Forms were not committed; no actual contract or user's stored JSON was changed.
+  Route checks use full URL navigation; not all navigation-menu interactions,
+  viewport sizes, accessibility, restart/migration or performance are certified.
+
+Isolation / cleanup:
+  Port 8765 checked free before startup.
+  Spawned only build\db-link.exe with unique temporary LOCALAPPDATA, pid 33928.
+  Server response 200 and initial inventory 60 confirmed; no other server used.
+  Fresh Playwright contexts/transient profiles, no user's normal profile.
+  Server stdout URL recorded; stderr empty; owned server stopped.
+  Exact unique temporary storage directory removed; storageRemoved true in JSON.
+  Post-run query: zero 8765 listeners, zero Playwright-profile browser processes.
+  No unrelated process stopped. Shared integrated browser not used as substitute.
+
+Execution/reporting issues retained:
+  First probe through Windows PowerShell native-stderr Tee-Object emitted
+  NativeCommandError for DEBUG output and wrapper exit 1 despite both browsers'
+  successful assertions/zero exit/cleanup. It was not counted as clean execution.
+  Re-executed with cmd.exe native stream redirection; exit 0. Probe log was
+  regenerated by that clean execution to avoid mixed UTF-16/UTF-8 appends.
+  First PowerShell Get-Content of UTF-8 JSON without -Encoding UTF8 produced
+  ConvertFrom-Json failure. Retried with explicit UTF8: parsed successfully;
+  JSON unchanged. This was an evidence-reader encoding issue, not app failure.
+
+Next:
+  Request implementation review of dedicated dependency setup, exception
+  application, verification scripts and evidence. Do not equate this limited
+  success with official latest-Stable conformity, formal tests, release or
+  environment-change implementation completion. Obtain PM gate separately.

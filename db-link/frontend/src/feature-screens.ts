@@ -42,8 +42,10 @@ interface FormState {
   kind: ResourceType | null;
   resource: Resource | null;
   values: { name: string; location: string; detail: string };
+  attributesValidated: boolean;
   stage: 'input' | 'confirm' | 'done';
   error: string;
+  errorTone: 'error' | 'warning';
   info: string;
   key: string | null;
   payload: CreateOrderPayload | null;
@@ -78,8 +80,10 @@ function newForm(): FormState {
     kind: null,
     resource: null,
     values: { name: '', location: '', detail: '' },
+    attributesValidated: false,
     stage: 'input',
     error: '',
+    errorTone: 'error',
     info: '',
     key: null,
     payload: null,
@@ -133,6 +137,7 @@ export class FeatureScreens {
   private formReturnScreen: FormReturnRoute = { screen: 'dashboard', id: null };
   private preferredSize: PageSize = 20;
   private settingsNotice = '';
+  private settingsSaved = false;
   private settingsReadFailed = false;
   private selectedSize: PageSize = 20;
   private activity: { result: Page<ActivityItem> | null; page: number; error: string; loading: boolean } = {
@@ -162,8 +167,8 @@ export class FeatureScreens {
     this.formReturnScreen = route;
   }
 
-  navigationScreen(): FeatureScreen {
-    return this.route.screen === 'resource-detail' ? this.detailSource : this.route.screen;
+  navigationScreen(resourceDetail = false): FeatureScreen {
+    return resourceDetail || this.route.screen === 'resource-detail' ? this.detailSource : this.route.screen;
   }
 
   preferredPageSize(): PageSize {
@@ -276,6 +281,7 @@ export class FeatureScreens {
 
     const resultPanel = el('section', undefined, 'panel result-panel');
     resultPanel.setAttribute('aria-label', '検索結果');
+    resultPanel.setAttribute('aria-busy', String(state.loading));
     const toolbar = el('div', undefined, 'result-toolbar');
     toolbar.append(el('h2', state.result ? `検索結果: ${state.result.total}件` : '検索結果'));
     const sizeLabel = el('label', '表示件数 ', 'size-label');
@@ -364,6 +370,7 @@ export class FeatureScreens {
 
   private renderResourceDetail(id: string): void {
     const state = this.details.get(id) ?? { result: null, page: 1, error: '', loading: false };
+    this.main.setAttribute('aria-busy', String(state.loading));
     this.details.set(id, state);
     if (state.result && state.result.orders.page_size !== this.preferredSize) state.page = 1;
     this.main.replaceChildren(
@@ -449,6 +456,7 @@ export class FeatureScreens {
     this.main.replaceChildren(heading('ダッシュボード'),
       el('p', '受付中・処理中のオーダー状況を確認できます。', 'lead'));
     const state = this.dashboard;
+    this.main.setAttribute('aria-busy', String(state.loading));
     if (state.loading) this.main.append(notice('読み込み中です。'));
     if (state.error) this.main.append(notice(state.error, true), button('再取得', () => { void this.loadDashboard(); }));
     if (!state.result) {
@@ -518,6 +526,7 @@ export class FeatureScreens {
       el('p', 'オーダーの状態が記録された日時を新しい順に確認できます。', 'lead'));
     const section = el('section', undefined, 'panel');
     const toolbar = el('div', undefined, 'result-toolbar');
+    section.setAttribute('aria-busy', String(state.loading));
     toolbar.append(el('h2', state.result ? `履歴: ${state.result.total}件` : '履歴'));
     const sizeLabel = el('label', '表示件数 ', 'size-label');
     const size = el('select');
@@ -603,7 +612,8 @@ export class FeatureScreens {
       options.append(label);
     }
     form.append(options, el('p', '対象: オーダー / 回線 / ルーター / 通知・操作履歴。表示中の一覧には直ちに反映されません。', 'hint'));
-    if (this.settingsNotice) form.append(notice(this.settingsNotice, this.settingsReadFailed));
+    if (this.settingsNotice) form.append(notice(this.settingsNotice, this.settingsReadFailed,
+      this.settingsSaved ? 'success' : undefined));
     const actions = el('div', undefined, 'actions');
     const save = el('button', '保存', 'button primary');
     save.type = 'submit';
@@ -617,9 +627,11 @@ export class FeatureScreens {
         this.preferredSize = this.selectedSize;
         this.settingsNotice = '表示件数を保存しました。次に一覧を開いたときに適用されます。';
         this.settingsReadFailed = false;
+        this.settingsSaved = true;
       } catch {
         this.settingsNotice = '設定を保存できませんでした。前回の設定を維持します。';
         this.settingsReadFailed = true;
+        this.settingsSaved = false;
       }
       this.renderSettings();
     });
@@ -630,7 +642,7 @@ export class FeatureScreens {
     const state = this.forms[screen];
     if (state.stage === 'done' && state.orderId) {
       this.main.replaceChildren(heading('申込を受け付けました。'));
-      this.main.append(notice(`オーダーID: ${state.orderId}`));
+      this.main.append(notice(`オーダーID: ${state.orderId}`, false, 'success'));
       const link = el('a', 'オーダー詳細を確認', 'id-link');
       link.href = `#orders/${encodeURIComponent(state.orderId)}`;
       link.addEventListener('click', event => {
@@ -648,10 +660,15 @@ export class FeatureScreens {
     const title = screen === 'new' ? '新規作成申込' : screen === 'change' ? '変更申込' : '廃止申込';
     this.main.replaceChildren(heading(title));
     if (state.info) this.main.append(notice(state.info));
-    if (state.error) this.main.append(notice(state.error, true));
+    if (state.error) {
+      const errorNotice = notice(state.error, true, state.errorTone === 'warning' ? 'warning' : undefined);
+      errorNotice.id = 'application-error';
+      this.main.append(errorNotice);
+    }
 
     if (state.stage === 'input') {
       const form = el('form', undefined, 'panel application-form');
+      form.setAttribute('aria-busy', String(state.submitting));
       if (screen === 'new') {
         form.append(this.resourceTypeSelect(state, screen));
         if (state.kind) form.append(this.attributeInputs(state, screen));
@@ -688,7 +705,9 @@ export class FeatureScreens {
       return;
     }
 
-    this.main.append(this.confirmation(screen, state));
+    const confirmation = this.confirmation(screen, state);
+    confirmation.setAttribute('aria-busy', String(state.submitting));
+    this.main.append(confirmation);
     const actions = el('div', undefined, 'actions');
     actions.append(button('入力に戻る', () => {
       state.stage = 'input';
@@ -718,6 +737,7 @@ export class FeatureScreens {
         state.kind = kind;
         state.resource = null;
         state.values = { name: '', location: '', detail: '' };
+        state.attributesValidated = false;
         state.error = '';
         this.renderForm(screen);
       });
@@ -728,7 +748,7 @@ export class FeatureScreens {
   }
 
   private attributeInputs(state: FormState, screen: FormScreen): HTMLElement {
-    const container = el('section');
+    const container = el('section', undefined, 'attribute-fields');
     if (!state.kind) return container;
     if (screen === 'change' && state.resource) {
       const current = attributesFor(state.resource);
@@ -737,18 +757,38 @@ export class FeatureScreens {
       container.append(el('h2', '現在の属性'), facts);
     }
     for (const [key, labelText] of fieldsFor(state.kind)) {
+      const row = el('div', undefined, 'attribute-row');
       const label = el('label', `${labelText}（必須）`, 'query-label');
+      const control = el('div', undefined, 'field-control');
       const input = el('input');
       input.type = 'text';
       input.id = `${screen}-${key}`;
       input.value = state.values[key];
       label.htmlFor = input.id;
+      const count = el('p', `${Array.from(input.value.trim()).length}/100`, 'character-count');
+      count.id = `${input.id}-count`;
+      input.setAttribute('aria-describedby', count.id);
+      const errorText = el('p', undefined, 'field-error');
+      errorText.id = `${input.id}-error`;
+      const updateError = (): void => {
+        const invalid = state.attributesValidated && Boolean(validateFormText(input.value));
+        input.setAttribute('aria-invalid', String(invalid));
+        errorText.textContent = invalid ? `${labelText}を前後空白を除いて1〜100文字で入力してください。` : '';
+        errorText.hidden = !invalid;
+        input.setAttribute('aria-describedby', `${count.id}${invalid ? ` ${errorText.id}` : ''}`);
+      };
+      updateError();
       input.disabled = state.submitting || state.key !== null;
       input.addEventListener('input', () => {
         state.values[key] = input.value;
         state.error = '';
+        this.main.querySelector('#application-error')?.remove();
+        count.textContent = `${Array.from(input.value.trim()).length}/100`;
+        updateError();
       });
-      container.append(label, input);
+      control.append(input, errorText);
+      row.append(label, control, count);
+      container.append(row);
     }
     return container;
   }
@@ -774,6 +814,7 @@ export class FeatureScreens {
     const state = this.forms[screen];
     let focusTarget: string | null = null;
     state.error = '';
+    state.errorTone = 'error';
     if (!state.kind) {
       state.error = 'リソース種別を選択してください。';
       focusTarget = `${screen}-resource-type-line`;
@@ -781,6 +822,7 @@ export class FeatureScreens {
       state.error = '対象リソースを選択してください。';
       focusTarget = 'select-resource';
     } else if (screen !== 'delete') {
+      state.attributesValidated = true;
       const invalid = fieldsFor(state.kind).find(([key]) => validateFormText(state.values[key]));
       if (invalid) {
         state.error = `${invalid[1]}を前後空白を除いて1〜100文字で入力してください。`;
@@ -860,6 +902,8 @@ export class FeatureScreens {
       state.info = '受付結果を確認できました。';
     } catch (error: unknown) {
       state.error = errorMessage(error);
+      state.errorTone = !(error instanceof ApiError) ||
+        error.code === 'UNCONFIRMED' || error.code === 'INVALID_RESPONSE' ? 'warning' : 'error';
       if (error instanceof ApiError && error.code === 'INVALID_INPUT') {
         state.key = null;
         state.payload = null;
@@ -923,6 +967,7 @@ export class FeatureScreens {
       void this.loadPicker(screen);
     });
     dialog.append(form);
+    dialog.setAttribute('aria-busy', String(state.pickerLoading));
     if (state.pickerLoading) dialog.append(notice('読み込み中です。'));
     if (state.pickerError) dialog.append(notice(state.pickerError, true));
     if (state.pickerResult) {

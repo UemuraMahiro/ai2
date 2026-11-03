@@ -1,0 +1,111 @@
+{
+  "role": "単体試験レビュー者",
+  "date": "2026-10-29",
+  "status": "RR01/RR02解消確認。今回の対象範囲で重大0・軽微0。単体工程全体の完了判定・PM完了承認は対象外",
+  "formal": false,
+  "scope": "RR01/RR02修正後の共通実行ENV-R01〜R13、関連する起動/片付け状態と結果同期資料。環境32行の資料は静的照合のみ。全32件の再実行・全体再レビューではない。",
+  "environment": {
+    "node": "v20.13.1",
+    "npm": "10.5.2",
+    "powershell": "5.1.26100.9444",
+    "platform": "win32",
+    "arch": "x64",
+    "release": "10.0.26300"
+  },
+  "runner": {
+    "discovery": "runTests returned No tests found; repository-prescribed fixed Node executable used without dependency acquisition",
+    "command": "& 'C:\\Program Files\\nodejs\\node.exe' --test --test-concurrency=1 tests\\unit\\runtime.test.cjs",
+    "formalEvidence": "run-20261029-153030-runtime-1793255430138-state.json",
+    "formalTap": "run-20261029-153030-runtime-1793255430138.tap"
+  },
+  "reviewRounds": [
+    {
+      "round": 1,
+      "view": "正本・範囲・受入条件→assert・証跡",
+      "sources": [
+        "docs/requirements.md",
+        "docs/design.md",
+        "docs/requirements/common.md",
+        "docs/design/architecture.md",
+        "docs/agents.md",
+        "docs/tests/unit/handoff.md",
+        "tests/unit/runtime.test.cjs",
+        "tests/unit/load-cjs.cjs",
+        "tests/browser/verification-runtime.cjs"
+      ],
+      "result": "構成設計の使用中ポート拒否・所有子/隔離先だけの片付け・失敗可視化を、R06〜R12の具体的assertまで追跡。R10は同期例外、PID未確定の非同期失敗、早期終了、READY待ち超過を独立期待値で判定。元例外同一性・code/message・集約1件・work/所有照合0・kill0/0/0/1・専用先削除・timer0を確認。正式13IDと現行3対象ハッシュが一致。"
+    },
+    {
+      "round": 2,
+      "view": "境界・異常・状態対と関連条件群",
+      "result": "R10の非同期通知前0/25ms・通知後50ms、READYなし9999/10000ms、同期throw時cleanup、早期終了のactual7/expectednullを確認。正常R08、起動抑止R09、所有誤り/work失敗R11、停止/削除失敗R12との対を照合。未停止時に削除しないassertも維持。記載済みの未検証通知順を成功扱いしていない。追加指摘なし。"
+    },
+    {
+      "round": 3,
+      "view": "独立反証・変異検知",
+      "result": "前回未検知3変異と関連追加3変異を個別に適用し、全6件がENV-R10のassert失敗・exit1で検知。構文エラーやcancelledを検知数へ混入していない。各変異後に元bytesへ復元。"
+    },
+    {
+      "round": 4,
+      "view": "全対象最終巡・資料同期・復元確認",
+      "result": "共通201/全467項目、環境32行の全11列をMarkdownと両CSVで照合。13件最新正式成功と不変19件の旧正式成功の分離、索引/ガイド/引継ぎ/進捗の最新状態を確認。baseline・中間復元・最終復元は各13成功・他0。保護10ファイルのハッシュ不変。新規指摘なし。"
+    }
+  ],
+  "findings": [],
+  "counts": {
+    "critical": 0,
+    "minor": 0
+  },
+  "priorFindings": {
+    "UT-ENV-RR01": "解消確認。元エラー消失と未起動kill追加をどちらも非同期失敗状態のENV-R10が検知。",
+    "UT-ENV-RR02": "解消確認。spawnをtry/finally外へ戻す変異を同期例外状態のENV-R10が検知。復元時は同状態を含め成功。"
+  },
+  "effectiveness": {
+    "attemptedBehavioralMutants": 6,
+    "detected": 6,
+    "undetected": 0,
+    "results": [
+      { "id": "M-R10-error-loss", "change": "元spawnErrorを別エラーへ置換", "expected": "ENV-R10", "actual": "ENV-R10", "exit": 1 },
+      { "id": "M-R10-unstarted-kill", "change": "非同期error通知時に未起動子killを追加", "expected": "ENV-R10", "actual": "ENV-R10", "exit": 1 },
+      { "id": "M-R10-sync-outside-try", "change": "spawnをtry/finally外へ移動", "expected": "ENV-R10", "actual": "ENV-R10", "exit": 1 },
+      { "id": "M-R10-ready-early", "change": "READY待ち期限10000msを9975msへ短縮", "expected": "ENV-R10", "actual": "ENV-R10", "exit": 1 },
+      { "id": "M-R10-cleanup-skip", "change": "server未取得の同期例外時に隔離先削除を抑止", "expected": "ENV-R10", "actual": "ENV-R10", "exit": 1 },
+      { "id": "M-R10-extra-error", "change": "起動/処理失敗の集約へ無関係なエラーを追加", "expected": "ENV-R10", "actual": "ENV-R10", "exit": 1 }
+    ]
+  },
+  "limitedRegression": {
+    "baseline": { "tests": 13, "pass": 13, "fail": 0, "cancelled": 0, "skipped": 0, "exit": 0 },
+    "finalRestored": { "tests": 13, "pass": 13, "fail": 0, "cancelled": 0, "skipped": 0, "exit": 0 },
+    "notAddedToFormalCounts": true
+  },
+  "restoration": {
+    "sourceBytesRestored": true,
+    "protectedFiles": 10,
+    "allProtectedHashesUnchanged": true,
+    "newTemporaryDirectoriesRemaining": 0,
+    "permanentSourceOrTestOrDocumentEdits": "none; new review evidence only"
+  },
+  "executionIssue": "初回の3番目変異でCRLF非対応のアンカー照合に失敗し、その変異の書込み前に停止。finallyで元bytes復元と13件成功を確認。実改変/実行済み2件は保持し、実際の改行を使った補足実行で残り4件を完遂した。失敗を無視せず初回監査と補足記録を両方保持する。",
+  "evidence": [
+    "review-20261029-1536-1793255907709-audit.json",
+    "review-20261029-1536-1793255907709-supplement.json",
+    "review-20261029-1536-1793255907709-static.json",
+    "review-20261029-1536-1793255907709-baseline.tap",
+    "review-20261029-1536-1793255907709-final-restored.tap",
+    "review-20261029-1536-1793255907709-M-R10-error-loss.tap",
+    "review-20261029-1536-1793255907709-M-R10-unstarted-kill.tap",
+    "review-20261029-1536-1793255907709-M-R10-sync-outside-try.tap",
+    "review-20261029-1536-1793255907709-M-R10-ready-early.tap",
+    "review-20261029-1536-1793255907709-M-R10-cleanup-skip.tap",
+    "review-20261029-1536-1793255907709-M-R10-extra-error.tap"
+  ],
+  "unverified": [
+    "既存435業務項目・フォーム追加分・単体工程全体の最終レビューと新構成での必要な業務回帰",
+    "実Chrome/Edge・実API・公式最新Stable適合・実プロセス/ポート競合やOS通知の全順序",
+    "PID未確定かつerrorなしの起動成否待ち超過、遅延PID取得成功、起動後の後発errorとcleanupの全順序（本修正で追加検証していない）",
+    "B/A/P/C19件とM6の再実行・再変異は今回範囲外。過去証跡は不変範囲だけに限定する",
+    "索引/引継ぎ等への今回のレビュー記録のリンクとRR解消状態の同期（作成者担当）"
+  ],
+  "conclusion": "今回の対象範囲に限り指摘なし・RR01/RR02解消と判断。単体試験工程全体の完了とは判断しない。",
+  "next": "PMが /db-test-create → 単体試験作成者を起動し、今回のレビュー記録・RR解消・残る未確認範囲を既存索引/引継ぎ/進捗へ同期する。既存の未完了範囲を整理した上で単体工程全体の完了レビューと実PM承認を別途行う。結合着手は自動承認しない。"
+}

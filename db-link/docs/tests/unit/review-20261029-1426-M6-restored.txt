@@ -1,0 +1,50 @@
+﻿TAP version 13
+# Subtest: ENV-A01 registered old assets are replaced exactly; unrelated files and marker survive
+ok 1 - ENV-A01 registered old assets are replaced exactly; unrelated files and marker survive # SKIP test name does not match pattern
+  ---
+  duration_ms: 2.0501
+  ...
+# Subtest: ENV-A02 preflight is read-only and empty destination can establish first manifest
+ok 2 - ENV-A02 preflight is read-only and empty destination can establish first manifest # SKIP test name does not match pattern
+  ---
+  duration_ms: 0.1609
+  ...
+# Subtest: ENV-A03 missing baseline, unregistered, missing and hand-edited generated assets stop unchanged
+ok 3 - ENV-A03 missing baseline, unregistered, missing and hand-edited generated assets stop unchanged # SKIP test name does not match pattern
+  ---
+  duration_ms: 1.4917
+  ...
+# Subtest: ENV-A04 malformed manifest schemas, paths, hashes and duplicates stop unchanged
+ok 4 - ENV-A04 malformed manifest schemas, paths, hashes and duplicates stop unchanged # SKIP test name does not match pattern
+  ---
+  duration_ms: 0.2686
+  ...
+# Subtest: ENV-A05 unknown, nested and linked paths stop without touching source or destination
+ok 5 - ENV-A05 unknown, nested and linked paths stop without touching source or destination # SKIP test name does not match pattern
+  ---
+  duration_ms: 0.147
+  ...
+# Subtest: ENV-A06 missing index, JS or CSS rejects incomplete frontend output unchanged
+ok 6 - ENV-A06 missing index, JS or CSS rejects incomplete frontend output unchanged
+  ---
+  duration_ms: 3703.6422
+  ...
+# Subtest: ENV-A07 read or copy error propagates without false synchronization success
+ok 7 - ENV-A07 read or copy error propagates without false synchronization success # SKIP test name does not match pattern
+  ---
+  duration_ms: 0.1209
+  ...
+# Subtest: ENV-A08 post-copy hash mismatch fails and does not commit a new manifest
+ok 8 - ENV-A08 post-copy hash mismatch fails and does not commit a new manifest # SKIP test name does not match pattern
+  ---
+  duration_ms: 0.0969
+  ...
+1..8
+# tests 8
+# suites 0
+# pass 1
+# fail 0
+# cancelled 0
+# skipped 7
+# todo 0
+# duration_ms 3858.6048

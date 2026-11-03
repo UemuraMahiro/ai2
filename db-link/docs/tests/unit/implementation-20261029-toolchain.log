@@ -1,0 +1,119 @@
+Implementation validation, not formal test results.
+Node: v20.13.1; npm: 10.5.2
+Command: npm ci --engine-strict --no-audit --no-fund
+
+added 18 packages in 6s
+Exit: 0
+Before build assets:
+index-2UfyZRJC.js
+index-4f3qNSe3.css
+index-Ba4nSZia.js
+index-BgEOSG5B.css
+index-Bk9WfQuy.js
+index-BKDTmGWq.css
+index-BPNfUYsh.js
+index-BqDHA5jN.js
+index-BseD36W1.css
+index-CsCazwGk.js
+index-Cw6YPY2d.css
+index-CXb8yDwZ.js
+index-DH8Woyav.js
+index-Dwx-hUKE.js
+index-D_B6Nc4M.js
+index-G78bktpe.js
+index-gBG9kBcm.js
+index-M8fB5arB.css
+old-asset-check.css
+old-asset-check.js
+Command: .\scripts\build.ps1 -GoExe C:\Users\80970458\AppData\Local\Programs\Go1.27.3\go\bin\go.exe -NodeDirectory "C:\Program Files\nodejs"
+
+> db-link-frontend@1.0.0 typecheck
+> tsc --noEmit
+
+
+> db-link-frontend@1.0.0 build
+> npm run typecheck && vite build
+
+
+> db-link-frontend@1.0.0 typecheck
+> tsc --noEmit
+
+[36mvite v6.4.1 [32mbuilding for production...[36m[39m
+transforming...
+[32m✓[39m 8 modules transformed.
+rendering chunks...
+computing gzip size...
+[2mdist/[22m[32mindex.html                 [39m[1m[2m 1.03 kB[22m[1m[22m[2m │ gzip:  0.63 kB[22m
+[2mdist/[22m[35massets/index-2g1-Em6Z.css  [39m[1m[2m 7.53 kB[22m[1m[22m[2m │ gzip:  2.38 kB[22m
+[2mdist/[22m[36massets/index-CK060-WD.js   [39m[1m[2m53.24 kB[22m[1m[22m[2m │ gzip: 16.26 kB[22m
+[32m✓ built in 401ms[39m
+Asset SHA256: EE10AA9F1DE46D290B97ABB4E2F6F963F39EC9387810C99DCF57A0766C9DFCBE index.html
+Asset SHA256: ACDBDAFB289C5E755C56D35EB4C65CCEA24C550B1DA386B1F44571C84D0B011F assets\index-2g1-Em6Z.css
+Asset SHA256: 3E456D68DC327DC7D6C28D6D8A8D5AB4F1E3860B9CEF3247DB0141CB09E594A0 assets\index-CK060-WD.js
+Assets synchronized: 3 files; .gitkeep is preserved and excluded from go:embed.
+Built: C:\Users\80970458\ai\db-link\build\db-link.exe
+[eval]:1
+const fs=require(fs); const semver=require(C:\\Program
+                                           ^
+System.Management.Automation.RemoteException
+SyntaxError: missing ) after argument list
+    at makeContextifyScript (node:internal/vm:185:14)
+    at node:internal/process/execution:107:22
+    at [eval]-wrapper:6:24
+    at runScript (node:internal/process/execution:101:62)
+    at evalScript (node:internal/process/execution:133:3)
+    at node:internal/main/eval_string:51:3
+System.Management.Automation.RemoteException
+Node.js v20.13.1
+[stdin]:8
+    if (range && !semver.satisfies(value, range)) throw Error(`${name}: ${tool} requires ${range}`);
+                                                  ^
+System.Management.Automation.RemoteException
+Error: node_modules/@napi-rs/lzma-linux-x64-gnu: node requires ^22.20 || ^24.12 || >=25
+    at [stdin]:8:57
+    at runScriptInThisContext (node:internal/vm:209:10)
+    at node:internal/process/execution:118:14
+    at [stdin]-wrapper:6:24
+    at runScript (node:internal/process/execution:101:62)
+    at evalScript (node:internal/process/execution:133:3)
+    at node:internal/main/eval_stdin:32:5
+    at Socket.<anonymous> (node:internal/process/execution:234:5)
+    at Socket.emit (node:events:531:35)
+    at endReadableNT (node:internal/streams/readable:1696:12)
+System.Management.Automation.RemoteException
+Node.js v20.13.1
+NOT APPLICABLE: node_modules/@napi-rs/lzma-linux-x64-gnu: ["linux"] ["x64"], node ^22.20 || ^24.12 || >=25; optional foreign platform
+LOCK CHECK PASS: 78 packages have integrity; 19 entries applicable to Windows x64 satisfy Node/npm engines.
+vite 6.4.1 {"node":"^18.0.0 || ^20.0.0 || >=22.0.0"}
+typescript 5.9.3 {"node":">=14.17"}
+rollup 4.66.0 {"node":">=18.0.0","npm":">=8.0.0"}
+esbuild 0.25.12 {"node":">=18"}
+@rollup/rollup-win32-x64-msvc 4.66.0 undefined
+@esbuild/win32-x64 0.25.12 {"node":">=18"}
+FINAL BUILD with final asset helper (Get-FileHash -ErrorAction Stop):
+
+> db-link-frontend@1.0.0 typecheck
+> tsc --noEmit
+
+
+> db-link-frontend@1.0.0 build
+> npm run typecheck && vite build
+
+
+> db-link-frontend@1.0.0 typecheck
+> tsc --noEmit
+
+[36mvite v6.4.1 [32mbuilding for production...[36m[39m
+transforming...
+[32m✓[39m 8 modules transformed.
+rendering chunks...
+computing gzip size...
+[2mdist/[22m[32mindex.html                 [39m[1m[2m 1.03 kB[22m[1m[22m[2m │ gzip:  0.63 kB[22m
+[2mdist/[22m[35massets/index-2g1-Em6Z.css  [39m[1m[2m 7.53 kB[22m[1m[22m[2m │ gzip:  2.38 kB[22m
+[2mdist/[22m[36massets/index-CK060-WD.js   [39m[1m[2m53.24 kB[22m[1m[22m[2m │ gzip: 16.26 kB[22m
+[32m✓ built in 854ms[39m
+Asset SHA256: EE10AA9F1DE46D290B97ABB4E2F6F963F39EC9387810C99DCF57A0766C9DFCBE index.html
+Asset SHA256: ACDBDAFB289C5E755C56D35EB4C65CCEA24C550B1DA386B1F44571C84D0B011F assets\index-2g1-Em6Z.css
+Asset SHA256: 3E456D68DC327DC7D6C28D6D8A8D5AB4F1E3860B9CEF3247DB0141CB09E594A0 assets\index-CK060-WD.js
+Assets synchronized: 3 files; .gitkeep is preserved and excluded from go:embed.
+Built: C:\Users\80970458\ai\db-link\build\db-link.exe

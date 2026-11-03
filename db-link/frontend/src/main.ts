@@ -56,6 +56,7 @@ let focusOrder: string | null = null;
 let orderDetailReturn: Route = { screen: 'orders', id: null };
 const labels: Record<LegacyScreen, string> = { orders: 'オーダー履歴', resources: '回線・ルーター一覧' };
 const navButtons = new Map<Screen, HTMLButtonElement>();
+const navSections: { toggle: HTMLButtonElement; items: HTMLElement; screens: Screen[] }[] = [];
 const navGroups: [string, [Screen, string][]][] = [
   ['申込', [['new', '新規申込'], ['change', '変更申込'], ['delete', '廃止申込']]],
   ['台帳', [['lines', '回線一覧'], ['routers', 'ルーター一覧']]],
@@ -64,11 +65,23 @@ const navGroups: [string, [Screen, string][]][] = [
 ];
 for (const [groupTitle, items] of navGroups) {
   const group = el('section', undefined, 'nav-group');
-  group.append(el('h2', groupTitle));
+  const itemsContainer = el('div', undefined, 'nav-items');
+  itemsContainer.id = `nav-group-${navSections.length}`;
+  const toggle = button(groupTitle, () => {
+    const expanded = toggle.getAttribute('aria-expanded') === 'true';
+    toggle.setAttribute('aria-expanded', String(!expanded));
+    itemsContainer.hidden = expanded;
+  }, 'nav-toggle');
+  toggle.setAttribute('aria-expanded', 'true');
+  toggle.setAttribute('aria-controls', itemsContainer.id);
+  const title = el('h2');
+  title.append(toggle);
+  group.append(title, itemsContainer);
+  navSections.push({ toggle, items: itemsContainer, screens: items.map(([screen]) => screen) });
   for (const [screen, label] of items) {
     const node = button(label, () => navigate({ screen, id: null }), 'menu-button');
     navButtons.set(screen, node);
-    group.append(node);
+    itemsContainer.append(node);
   }
   nav.append(group);
 }
@@ -101,7 +114,16 @@ function routeHash(value: Route): string {
   return value.id ? `#orders/${encodeURIComponent(value.id)}` : `#${value.screen}`;
 }
 function updateMenu(): void {
-  const activeScreen = route.screen === 'resource-detail' ? features.navigationScreen() : route.screen;
+  const selectedRoute = route.screen === 'orders' && route.id ? orderDetailReturn : route;
+  const activeScreen = selectedRoute.screen === 'resource-detail'
+    ? features.navigationScreen(true) : selectedRoute.screen;
+  for (const section of navSections) {
+    section.toggle.disabled = withdrawing;
+    if (section.screens.includes(activeScreen)) {
+      section.toggle.setAttribute('aria-expanded', 'true');
+      section.items.hidden = false;
+    }
+  }
   for (const [screen, node] of navButtons) {
     node.disabled = withdrawing;
     if (screen === activeScreen) node.setAttribute('aria-current', 'page');
@@ -430,9 +452,9 @@ function renderDetail(id: string): void {
   notification.setAttribute('aria-label', '処理結果');
   if (state.loading) notification.append(notice('詳細を読み込み中です。'));
   if (withdrawing) notification.append(notice('取り下げを実行中です。応答をお待ちください。'));
-  if (state.uncertain) notification.append(notice('取り下げの結果は未確認です。再取得、または利用者による再実行で確認してください。', true));
+  if (state.uncertain) notification.append(notice('取り下げの結果は未確認です。再取得、または利用者による再実行で確認してください。', true, 'warning'));
   if (state.error) notification.append(notice(state.error, true));
-  if (state.info) notification.append(notice(state.info));
+  if (state.info) notification.append(notice(state.info, false, 'success'));
   if (state.error.includes('画面を再読み込み')) {
     notification.append(el('p', '再読み込み後も操作できない場合は、利用URLが http://127.0.0.1:8765 であることと端末の診断ログを確認してください。', 'hint'));
   }

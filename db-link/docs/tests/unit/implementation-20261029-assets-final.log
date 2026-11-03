@@ -1,0 +1,30 @@
+Asset SHA256: 388A8102EA91001351A434FCFD343D73AF8B1021F1468FC5DA866552B030523B assets\index-new.js
+Asset SHA256: 7506EC13707B1A6C7A4D8936C8E0F2D8F4265E62CD869D609F24F7FC8B8F872D assets\index-new.css
+Asset SHA256: 39F3E9AE4C6AF4630FAFDF9C4A213E4BF3C36F371896695E36A5619BF58A8888 index.html
+Assets synchronized: 3 files; .gitkeep is preserved and excluded from go:embed.
+PASS: old asset removed, .gitkeep preserved, all paths and hashes match.
+PASS: unknown file rejected: Unrecognized file; refusing to modify assets: C:\Users\80970458\.copilot\session-state\2634e378-9e0d-41cd-8df4-e45ec503278b\files\asset-check-efd4171dd8574e7992b91d516981ef35\backend\web\notes.txt
+PASS: locked asset read/sync failure terminates: ファイル 'C:\Users\80970458\.copilot\session-state\2634e378-9e0d-41cd-8df4-e45ec503278b\files\asset-check-efd4171dd8574e7992b91d516981ef35\backend\web\assets\index-new.js' を読み取れません: 別のプロセスで使用されているため、プロセスはファイル 'C:\Users\80970458\.copilot\session-state\2634e378-9e0d-41cd-8df4-e45ec503278b\files\asset-check-efd4171dd8574e7992b91d516981ef35\backend\web\assets\index-new.js' にアクセスできません。
+
+> db-link-frontend@1.0.0 typecheck
+> tsc --noEmit
+
+
+> db-link-frontend@1.0.0 build
+> npm run typecheck && vite build
+
+
+> db-link-frontend@1.0.0 typecheck
+> tsc --noEmit
+
+[36mvite v6.4.1 [32mbuilding for production...[36m[39m
+transforming...
+[32m✓[39m 8 modules transformed.
+rendering chunks...
+computing gzip size...
+[2mdist/[22m[32mindex.html                 [39m[1m[2m 1.03 kB[22m[1m[22m[2m │ gzip:  0.63 kB[22m
+[2mdist/[22m[35massets/index-2g1-Em6Z.css  [39m[1m[2m 7.53 kB[22m[1m[22m[2m │ gzip:  2.38 kB[22m
+[2mdist/[22m[36massets/index-CK060-WD.js   [39m[1m[2m53.24 kB[22m[1m[22m[2m │ gzip: 16.26 kB[22m
+[32m✓ built in 548ms[39m
+EXPECTED FAILURE: ファイル 'C:\Users\80970458\ai\db-link\backend\web\assets\index-CK060-WD.js' を読み取れません: 別のプロセスで使用されているため、プロセスはファイル 'C:\Users\80970458\ai\db-link\backend\web\assets\index-CK060-WD.js' にアクセスできません。
+PASS: full build stops before Go build/success notification when destination hash read fails.
