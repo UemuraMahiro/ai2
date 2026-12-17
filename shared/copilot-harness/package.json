@@ -1,0 +1,11 @@
+{
+  "name": "uem-harness-validation",
+  "private": true,
+  "scripts": {
+    "check:syntax": "node scripts\\check-definition-syntax.cjs",
+    "test:syntax": "node --test scripts\\test-definition-syntax.cjs"
+  },
+  "devDependencies": {
+    "yaml": "2.8.3"
+  }
+}
