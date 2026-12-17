@@ -1,0 +1,70 @@
+﻿{
+    "date":  "2026-10-29T14:28:55.4339329+09:00",
+    "role":  "unit-test-reviewer",
+    "scope":  "32 environment unit tests; not existing 435 or real browsers",
+    "formal":  false,
+    "baseline":  {
+                     "skip":  0,
+                     "cancelled":  6,
+                     "pass":  24,
+                     "fail":  2,
+                     "total":  32
+                 },
+    "isolated":  {
+                     "R08":  "cancelled: pending promise",
+                     "R10":  "assertion failure: server.stopped undefined",
+                     "R13":  "pass",
+                     "R11":  "cancelled: pending promise",
+                     "R12":  "cancelled: pending promise"
+                 },
+    "mutation":  {
+                     "allRestored":  true,
+                     "undetected":  "M6: accept missing JS or CSS; ENV-A06 remains passing",
+                     "attempted":  6,
+                     "detected":  5
+                 },
+    "findings":  [
+                     {
+                         "issue":  "localized JSON parse error and output encoding do not match English-only regex",
+                         "case":  "ENV-A04",
+                         "cause":  "test defect",
+                         "id":  "UTR-ENV-01",
+                         "severity":  "MINOR"
+                     },
+                     {
+                         "issue":  "Linked asset regex does not match Nested or linked asset",
+                         "case":  "ENV-A05",
+                         "cause":  "test defect",
+                         "id":  "UTR-ENV-02",
+                         "severity":  "MINOR"
+                     },
+                     {
+                         "issue":  "clock advanced 0ms before readiness polling at 25ms; cleanup deadline starts after initial polling",
+                         "case":  "ENV-R08/R11/R12",
+                         "cause":  "test defect",
+                         "id":  "UTR-ENV-03",
+                         "severity":  "MINOR"
+                     },
+                     {
+                         "issue":  "all missing files lower count below 3; both-kind guard not independently exercised; M6 undetected",
+                         "case":  "ENV-A06",
+                         "cause":  "test defect",
+                         "id":  "UTR-ENV-04",
+                         "severity":  "MINOR"
+                     },
+                     {
+                         "issue":  "PID absent before async spawn error; cleanup state missing; neutral cause investigation required",
+                         "case":  "ENV-R10",
+                         "cause":  "implementation defect suspected; not confirmed",
+                         "id":  "UTR-ENV-05",
+                         "severity":  "MINOR"
+                     }
+                 ],
+    "rounds":  [
+                   "requirements to asserts",
+                   "boundaries and failure states",
+                   "independent mutation and isolated runs",
+                   "related-condition re-scan and final pass"
+               ],
+    "completion":  "withheld: test fixes, neutral cause investigation, formal run and documentation synchronization required"
+}

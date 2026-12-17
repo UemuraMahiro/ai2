@@ -1,0 +1,76 @@
+TAP version 13
+# Subtest: UT-FD-001 F4 line一覧：各列ラベルと識別値を対応づけ、ID選択で詳細へ遷移する
+not ok 1 - UT-FD-001 F4 line一覧：各列ラベルと識別値を対応づけ、ID選択で詳細へ遷移する
+  ---
+  duration_ms: 447.4428
+  location: 'C:\\Users\\80970458\\ai\\db-link\\frontend\\tests\\unit\\list-display.test.cjs:69:3'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+    
+      [
+    +   'LINE-LOCATION-926',
+    +   'LINE-NAME-418',
+    -   'LINE-NAME-418',
+    -   'LINE-LOCATION-926',
+        'LINE-PLAN-537'
+      ]
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    0: 'LINE-NAME-418'
+    1: 'LINE-LOCATION-926'
+    2: 'LINE-PLAN-537'
+  actual:
+    0: 'LINE-LOCATION-926'
+    1: 'LINE-NAME-418'
+    2: 'LINE-PLAN-537'
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (C:\Users\80970458\ai\db-link\frontend\tests\unit\list-display.test.cjs:103:12)
+    async Test.run (node:internal/test_runner/test:657:9)
+    async startSubtest (node:internal/test_runner/harness:235:3)
+  ...
+# Subtest: UT-FD-002 F4 router一覧：各列ラベルと識別値を対応づけ、ID選択で詳細へ遷移する
+not ok 2 - UT-FD-002 F4 router一覧：各列ラベルと識別値を対応づけ、ID選択で詳細へ遷移する
+  ---
+  duration_ms: 193.5903
+  location: 'C:\\Users\\80970458\\ai\\db-link\\frontend\\tests\\unit\\list-display.test.cjs:69:3'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+    
+      [
+    +   'ROUTER-LOCATION-853',
+    +   'ROUTER-NAME-619',
+    -   'ROUTER-NAME-619',
+    -   'ROUTER-LOCATION-853',
+        'ROUTER-MODEL-742'
+      ]
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    0: 'ROUTER-NAME-619'
+    1: 'ROUTER-LOCATION-853'
+    2: 'ROUTER-MODEL-742'
+  actual:
+    0: 'ROUTER-LOCATION-853'
+    1: 'ROUTER-NAME-619'
+    2: 'ROUTER-MODEL-742'
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (C:\Users\80970458\ai\db-link\frontend\tests\unit\list-display.test.cjs:103:12)
+    async Test.run (node:internal/test_runner/test:657:9)
+    async Test.processPendingSubtests (node:internal/test_runner/test:389:7)
+  ...
+1..2
+# tests 2
+# suites 0
+# pass 0
+# fail 2
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1083.9114

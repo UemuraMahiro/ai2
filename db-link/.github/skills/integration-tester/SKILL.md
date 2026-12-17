@@ -4,7 +4,7 @@ user-invocable: false
 description: 'Run the integration-tester workflow with its role-specific instructions.'
 ---
 ステータス: 運用中(/db-test-runから選択する内部手順)
-最終更新: 2026-10-21
+最終更新: 2026-12-15
 
 # /integration-tester
 
@@ -30,6 +30,7 @@ Use this skill to perform the **結合試験者** role. Treat the text provided 
 
 ## 出力形式
 
+- [共通の報告・出力ルール](../../copilot-instructions.md#各エージェントの報告出力ルール)に従い、実行対象・結果・件数の範囲・未実施・証跡を示す。
 - 実行したテスト一覧と結果(失敗時は原因の切り分け)
 - 「結合試験レビュー者」へのレビュー依頼メッセージ
 

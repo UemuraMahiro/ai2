@@ -1,0 +1,9 @@
+﻿{
+    "item_id":  "INT-UI-02",
+    "test":  "F1詳細から戻る際、F7変更を適用し検索条件を保って1ページ目を再取得する",
+    "start":  "2026-12-16T05:43:38.2062593Z",
+    "end":  "2026-12-16T05:43:39.3674149Z",
+    "command":  "node --test --test-name-pattern=\"F1詳細から戻る際、F7変更を適用し検索条件を保って1ページ目を再取得する\" tests\\integration\\screens.integration.test.cjs tests\\integration\\main.integration.test.cjs",
+    "exit_code":  0,
+    "pass":  true
+}

@@ -1,0 +1,111 @@
+﻿TAP version 13
+# Subtest: ENV-R01 asset success, immediate rejection and body rejection are collected without unhandled rejection
+ok 1 - ENV-R01 asset success, immediate rejection and body rejection are collected without unhandled rejection # SKIP test name does not match pattern
+  ---
+  duration_ms: 2.5438
+  ...
+# Subtest: ENV-R02 asset task does not time out at 9999ms, fails at 10000ms and clears timers
+ok 2 - ENV-R02 asset task does not time out at 9999ms, fails at 10000ms and clears timers # SKIP test name does not match pattern
+  ---
+  duration_ms: 0.286
+  ...
+# Subtest: ENV-R03 HTTP success reads requested format, rejects status/redirect and always clears timeout
+ok 3 - ENV-R03 HTTP success reads requested format, rejects status/redirect and always clears timeout # SKIP test name does not match pattern
+  ---
+  duration_ms: 0.2275
+  ...
+# Subtest: ENV-R04 HTTP default deadline aborts both pending headers and pending body at exactly 10000ms
+ok 4 - ENV-R04 HTTP default deadline aborts both pending headers and pending body at exactly 10000ms # SKIP test name does not match pattern
+  ---
+  duration_ms: 0.3611
+  ...
+# Subtest: ENV-R05 malformed body and network failures propagate; unsupported format is rejected before fetching
+ok 5 - ENV-R05 malformed body and network failures propagate; unsupported format is rejected before fetching # SKIP test name does not match pattern
+  ---
+  duration_ms: 0.4498
+  ...
+# Subtest: ENV-R06 ownership requires one IPv4 listener with exact PID and finite PowerShell query
+ok 6 - ENV-R06 ownership requires one IPv4 listener with exact PID and finite PowerShell query # SKIP test name does not match pattern
+  ---
+  duration_ms: 0.2314
+  ...
+# Subtest: ENV-R07 invalid PID/port, exited child and failed ownership query block confirmation
+ok 7 - ENV-R07 invalid PID/port, exited child and failed ownership query block confirmation # SKIP test name does not match pattern
+  ---
+  duration_ms: 0.2011
+  ...
+# Subtest: ENV-R08 owned server isolates storage, records output, confirms ownership and cleans only its child
+not ok 8 - ENV-R08 owned server isolates storage, records output, confirms ownership and cleans only its child
+  ---
+  duration_ms: 12.1962
+  location: 'C:\\Users\\80970458\\ai\\db-link\\tests\\unit\\runtime.test.cjs:222:1'
+  failureType: 'cancelledByParent'
+  error: 'Promise resolution is still pending but the event loop has already resolved'
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    process.emit (node:events:519:28)
+  ...
+# Subtest: ENV-R09 occupied port and failed preflight close prevent child startup
+not ok 9 - ENV-R09 occupied port and failed preflight close prevent child startup # SKIP test name does not match pattern
+  ---
+  duration_ms: 0
+  location: 'C:\\Users\\80970458\\ai\\db-link\\tests\\unit\\runtime.test.cjs:247:1'
+  failureType: 'cancelledByParent'
+  error: 'Promise resolution is still pending but the event loop has already resolved'
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    process.emit (node:events:519:28)
+  ...
+# Subtest: ENV-R10 spawn failure, early child exit and missing readiness stop and clean up without HTTP work
+not ok 10 - ENV-R10 spawn failure, early child exit and missing readiness stop and clean up without HTTP work # SKIP test name does not match pattern
+  ---
+  duration_ms: 0
+  location: 'C:\\Users\\80970458\\ai\\db-link\\tests\\unit\\runtime.test.cjs:258:1'
+  failureType: 'cancelledByParent'
+  error: 'Promise resolution is still pending but the event loop has already resolved'
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    process.emit (node:events:519:28)
+  ...
+# Subtest: ENV-R11 wrong listener and failed work propagate original error while ensuring cleanup
+not ok 11 - ENV-R11 wrong listener and failed work propagate original error while ensuring cleanup # SKIP test name does not match pattern
+  ---
+  duration_ms: 0
+  location: 'C:\\Users\\80970458\\ai\\db-link\\tests\\unit\\runtime.test.cjs:273:1'
+  failureType: 'cancelledByParent'
+  error: 'Promise resolution is still pending but the event loop has already resolved'
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    process.emit (node:events:519:28)
+  ...
+# Subtest: ENV-R12 cleanup failure remains visible alongside work error; unconfirmed stop preserves storage
+not ok 12 - ENV-R12 cleanup failure remains visible alongside work error; unconfirmed stop preserves storage # SKIP test name does not match pattern
+  ---
+  duration_ms: 0
+  location: 'C:\\Users\\80970458\\ai\\db-link\\tests\\unit\\runtime.test.cjs:291:1'
+  failureType: 'cancelledByParent'
+  error: 'Promise resolution is still pending but the event loop has already resolved'
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    process.emit (node:events:519:28)
+  ...
+# Subtest: ENV-R13 error serialization retains nested failures and environment evidence covers source hashes
+not ok 13 - ENV-R13 error serialization retains nested failures and environment evidence covers source hashes # SKIP test name does not match pattern
+  ---
+  duration_ms: 0
+  location: 'C:\\Users\\80970458\\ai\\db-link\\tests\\unit\\runtime.test.cjs:310:1'
+  failureType: 'cancelledByParent'
+  error: 'Promise resolution is still pending but the event loop has already resolved'
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    process.emit (node:events:519:28)
+  ...
+1..13
+# tests 13
+# suites 0
+# pass 0
+# fail 0
+# cancelled 1
+# skipped 12
+# todo 0
+# duration_ms 162.4311

@@ -1,0 +1,30 @@
+﻿{
+    "start":  "2026-12-16T05:24:44.4443183Z",
+    "end":  "2026-12-16T05:24:50.3823183Z",
+    "os":  "Microsoft Windows NT 10.0.26300.0",
+    "runtime_go":  null,
+    "runtime_node":  "v20.13.1",
+    "command":  "node --test tests\\integration\\screens.integration.test.cjs tests\\integration\\main.integration.test.cjs",
+    "target_ids":  [
+                       "INT-UI-01",
+                       "INT-UI-02",
+                       "INT-UI-03",
+                       "INT-UI-04",
+                       "INT-UI-05",
+                       "INT-UI-06",
+                       "INT-UI-07",
+                       "INT-UI-08",
+                       "INT-UI-09",
+                       "INT-UI-10",
+                       "INT-UI-11"
+                   ],
+    "tests":  11,
+    "pass":  11,
+    "fail":  0,
+    "cancelled":  0,
+    "skip":  0,
+    "todo":  0,
+    "exit_code":  0,
+    "log":  "docs/tests/integration/run-20261216-142444-integration-frontend.tap",
+    "stderr":  "docs/tests/integration/run-20261216-142444-integration-frontend.err.log"
+}

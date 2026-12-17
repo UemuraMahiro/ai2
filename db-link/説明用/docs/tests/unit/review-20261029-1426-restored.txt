@@ -1,0 +1,170 @@
+﻿TAP version 13
+# Subtest: ENV-A01 registered old assets are replaced exactly; unrelated files and marker survive
+ok 1 - ENV-A01 registered old assets are replaced exactly; unrelated files and marker survive # SKIP test name does not match pattern
+  ---
+  duration_ms: 1.8154
+  ...
+# Subtest: ENV-A02 preflight is read-only and empty destination can establish first manifest
+ok 2 - ENV-A02 preflight is read-only and empty destination can establish first manifest # SKIP test name does not match pattern
+  ---
+  duration_ms: 0.1601
+  ...
+# Subtest: ENV-A03 missing baseline, unregistered, missing and hand-edited generated assets stop unchanged
+ok 3 - ENV-A03 missing baseline, unregistered, missing and hand-edited generated assets stop unchanged
+  ---
+  duration_ms: 4239.6509
+  ...
+# Subtest: ENV-A04 malformed manifest schemas, paths, hashes and duplicates stop unchanged
+ok 4 - ENV-A04 malformed manifest schemas, paths, hashes and duplicates stop unchanged # SKIP test name does not match pattern
+  ---
+  duration_ms: 0.1206
+  ...
+# Subtest: ENV-A05 unknown, nested and linked paths stop without touching source or destination
+ok 5 - ENV-A05 unknown, nested and linked paths stop without touching source or destination # SKIP test name does not match pattern
+  ---
+  duration_ms: 0.4146
+  ...
+# Subtest: ENV-A06 missing index, JS or CSS rejects incomplete frontend output unchanged
+ok 6 - ENV-A06 missing index, JS or CSS rejects incomplete frontend output unchanged # SKIP test name does not match pattern
+  ---
+  duration_ms: 0.1638
+  ...
+# Subtest: ENV-A07 read or copy error propagates without false synchronization success
+ok 7 - ENV-A07 read or copy error propagates without false synchronization success # SKIP test name does not match pattern
+  ---
+  duration_ms: 0.2561
+  ...
+# Subtest: ENV-A08 post-copy hash mismatch fails and does not commit a new manifest
+ok 8 - ENV-A08 post-copy hash mismatch fails and does not commit a new manifest # SKIP test name does not match pattern
+  ---
+  duration_ms: 0.2435
+  ...
+# Subtest: ENV-P01 probe covers both channels with exact runtime versions, 42 evaluation, headless and closure
+ok 9 - ENV-P01 probe covers both channels with exact runtime versions, 42 evaluation, headless and closure
+  ---
+  duration_ms: 13.7267
+  ...
+# Subtest: ENV-P02 Node/tool mismatch blocks launch without substituting another runtime
+ok 10 - ENV-P02 Node/tool mismatch blocks launch without substituting another runtime # SKIP test name does not match pattern
+  ---
+  duration_ms: 0.2541
+  ...
+# Subtest: ENV-P03 either channel launch/page/version/evaluation/close failure fails the probe
+ok 11 - ENV-P03 either channel launch/page/version/evaluation/close failure fails the probe # SKIP test name does not match pattern
+  ---
+  duration_ms: 0.1237
+  ...
+# Subtest: ENV-P04 limited runner rejects invalid versions/assets before owned server startup and records failure
+ok 12 - ENV-P04 limited runner rejects invalid versions/assets before owned server startup and records failure # SKIP test name does not match pattern
+  ---
+  duration_ms: 0.0989
+  ...
+# Subtest: ENV-P05 occupied port or launch failure propagates through the runner into exclusive evidence
+ok 13 - ENV-P05 occupied port or launch failure propagates through the runner into exclusive evidence # SKIP test name does not match pattern
+  ---
+  duration_ms: 0.1325
+  ...
+# Subtest: ENV-C01 dependency declarations, isolated lock and npm acquisition settings retain approved values
+ok 14 - ENV-C01 dependency declarations, isolated lock and npm acquisition settings retain approved values # SKIP test name does not match pattern
+  ---
+  duration_ms: 0.0973
+  ...
+# Subtest: ENV-B01 explicit tools, ordering, offline Go settings and success notification
+ok 15 - ENV-B01 explicit tools, ordering, offline Go settings and success notification
+  ---
+  duration_ms: 786.8453
+  ...
+# Subtest: ENV-B02 omitted tools select only the dedicated toolchain
+ok 16 - ENV-B02 omitted tools select only the dedicated toolchain # SKIP test name does not match pattern
+  ---
+  duration_ms: 0.1856
+  ...
+# Subtest: ENV-B03 missing executables or npm stop before invoking tools
+ok 17 - ENV-B03 missing executables or npm stop before invoking tools # SKIP test name does not match pattern
+  ---
+  duration_ms: 0.1758
+  ...
+# Subtest: ENV-B04 wrong versions and nonzero version commands cannot enter preflight
+ok 18 - ENV-B04 wrong versions and nonzero version commands cannot enter preflight # SKIP test name does not match pattern
+  ---
+  duration_ms: 0.1322
+  ...
+# Subtest: ENV-B05 every pipeline failure stops all downstream stages and Built notification
+ok 19 - ENV-B05 every pipeline failure stops all downstream stages and Built notification # SKIP test name does not match pattern
+  ---
+  duration_ms: 0.1263
+  ...
+# Subtest: ENV-R01 asset success, immediate rejection and body rejection are collected without unhandled rejection
+ok 20 - ENV-R01 asset success, immediate rejection and body rejection are collected without unhandled rejection # SKIP test name does not match pattern
+  ---
+  duration_ms: 5.1053
+  ...
+# Subtest: ENV-R02 asset task does not time out at 9999ms, fails at 10000ms and clears timers
+ok 21 - ENV-R02 asset task does not time out at 9999ms, fails at 10000ms and clears timers # SKIP test name does not match pattern
+  ---
+  duration_ms: 0.2334
+  ...
+# Subtest: ENV-R03 HTTP success reads requested format, rejects status/redirect and always clears timeout
+ok 22 - ENV-R03 HTTP success reads requested format, rejects status/redirect and always clears timeout # SKIP test name does not match pattern
+  ---
+  duration_ms: 0.1266
+  ...
+# Subtest: ENV-R04 HTTP default deadline aborts both pending headers and pending body at exactly 10000ms
+ok 23 - ENV-R04 HTTP default deadline aborts both pending headers and pending body at exactly 10000ms
+  ---
+  duration_ms: 8.0397
+  ...
+# Subtest: ENV-R05 malformed body and network failures propagate; unsupported format is rejected before fetching
+ok 24 - ENV-R05 malformed body and network failures propagate; unsupported format is rejected before fetching # SKIP test name does not match pattern
+  ---
+  duration_ms: 0.1407
+  ...
+# Subtest: ENV-R06 ownership requires one IPv4 listener with exact PID and finite PowerShell query
+ok 25 - ENV-R06 ownership requires one IPv4 listener with exact PID and finite PowerShell query
+  ---
+  duration_ms: 15.6262
+  ...
+# Subtest: ENV-R07 invalid PID/port, exited child and failed ownership query block confirmation
+ok 26 - ENV-R07 invalid PID/port, exited child and failed ownership query block confirmation # SKIP test name does not match pattern
+  ---
+  duration_ms: 0.1505
+  ...
+# Subtest: ENV-R08 owned server isolates storage, records output, confirms ownership and cleans only its child
+ok 27 - ENV-R08 owned server isolates storage, records output, confirms ownership and cleans only its child # SKIP test name does not match pattern
+  ---
+  duration_ms: 0.1804
+  ...
+# Subtest: ENV-R09 occupied port and failed preflight close prevent child startup
+ok 28 - ENV-R09 occupied port and failed preflight close prevent child startup # SKIP test name does not match pattern
+  ---
+  duration_ms: 0.123
+  ...
+# Subtest: ENV-R10 spawn failure, early child exit and missing readiness stop and clean up without HTTP work
+ok 29 - ENV-R10 spawn failure, early child exit and missing readiness stop and clean up without HTTP work # SKIP test name does not match pattern
+  ---
+  duration_ms: 0.892
+  ...
+# Subtest: ENV-R11 wrong listener and failed work propagate original error while ensuring cleanup
+ok 30 - ENV-R11 wrong listener and failed work propagate original error while ensuring cleanup # SKIP test name does not match pattern
+  ---
+  duration_ms: 0.1657
+  ...
+# Subtest: ENV-R12 cleanup failure remains visible alongside work error; unconfirmed stop preserves storage
+ok 31 - ENV-R12 cleanup failure remains visible alongside work error; unconfirmed stop preserves storage # SKIP test name does not match pattern
+  ---
+  duration_ms: 0.1062
+  ...
+# Subtest: ENV-R13 error serialization retains nested failures and environment evidence covers source hashes
+ok 32 - ENV-R13 error serialization retains nested failures and environment evidence covers source hashes # SKIP test name does not match pattern
+  ---
+  duration_ms: 0.1464
+  ...
+1..32
+# tests 32
+# suites 0
+# pass 5
+# fail 0
+# cancelled 0
+# skipped 27
+# todo 0
+# duration_ms 5776.158

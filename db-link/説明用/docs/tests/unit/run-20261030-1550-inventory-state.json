@@ -1,0 +1,32 @@
+{
+    "runId":  "20261030-1550-inventory",
+    "recordedAtJST":  "2026-10-30T15:52:17+09:00",
+    "runtime":  {
+                    "go":  "go version go1.27.3 windows/amd64"
+                },
+    "backend":  {
+                    "command":  "go test -count=1 -json -run \u0027^TestUnitSeedInventorySelection$\u0027 .",
+                    "workingDirectory":  "backend",
+                    "parentTests":  1,
+                    "pass":  1,
+                    "fail":  0,
+                    "skip":  0,
+                    "caseIds":  [
+                                    "UT-SI-001",
+                                    "UT-SI-002",
+                                    "UT-SI-003",
+                                    "UT-SI-004",
+                                    "UT-SI-005",
+                                    "UT-SI-006",
+                                    "UT-SI-007",
+                                    "UT-SI-008",
+                                    "UT-SI-009",
+                                    "UT-SI-010"
+                                ],
+                    "log":  "run-20261030-1550-inventory-backend.jsonl",
+                    "testSha256":  "62BEB7F590808E56BCA266A0A5962D785A8ABC78F22571292591C8DEE0039E0D",
+                    "implementationSha256":  "36597135700B6FD0118F4A299D14BE8D159B6DF79D7DCF6725CE3E46EE3CA8C6",
+                    "exitCode":  0
+                },
+    "scope":  "Focused rerun after fixture correction; not a full unit phase sign-off."
+}

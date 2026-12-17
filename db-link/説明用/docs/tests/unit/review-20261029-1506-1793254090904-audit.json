@@ -1,0 +1,567 @@
+{
+  "role": "unit-test-reviewer",
+  "formal": false,
+  "started": "2026-10-29T06:08:10.904Z",
+  "node": "v20.13.1",
+  "os": {
+    "release": "10.0.26300",
+    "arch": "x64"
+  },
+  "prefix": "review-20261029-1506-1793254090904",
+  "formalHashComparison": [
+    {
+      "file": "C:\\Users\\80970458\\ai\\db-link\\tests\\unit\\assets-driver.ps1",
+      "sha256": "1823cc6e67bb851aa801a7e8cacda06faf109e22d9451e1056adc29826404dc6",
+      "matches": true
+    },
+    {
+      "file": "C:\\Users\\80970458\\ai\\db-link\\tests\\unit\\assets.test.cjs",
+      "sha256": "f40db70dde7ab1972e03f7b240699399c657981dd96f5ddf927f1b5b072cad27",
+      "matches": true
+    },
+    {
+      "file": "C:\\Users\\80970458\\ai\\db-link\\tests\\unit\\browser-tools.test.cjs",
+      "sha256": "123620f6aed2e83e7a1aef9ba3eb05d1d3afce52d328e8f5f2f3062ad770e55d",
+      "matches": true
+    },
+    {
+      "file": "C:\\Users\\80970458\\ai\\db-link\\tests\\unit\\build-driver.ps1",
+      "sha256": "ee40e35106efd4496cbb2d9180ed0f19436f9ddae9333b8c28eecbb62b32079d",
+      "matches": true
+    },
+    {
+      "file": "C:\\Users\\80970458\\ai\\db-link\\tests\\unit\\build.test.cjs",
+      "sha256": "b46bc6a76749913a8e135394555b7bb6c9bad1efd3317ab2138d09958ea851ac",
+      "matches": true
+    },
+    {
+      "file": "C:\\Users\\80970458\\ai\\db-link\\tests\\unit\\load-cjs.cjs",
+      "sha256": "a185a2183fed4c2f1e7b24922ef5e9ba19c4c2ba793869a131aa67475c8dca2b",
+      "matches": true
+    },
+    {
+      "file": "C:\\Users\\80970458\\ai\\db-link\\tests\\unit\\runtime.test.cjs",
+      "sha256": "38955a81ffcaf14914f3c0d563cd27aa46ab97a55021de5dd0a09341a7fea39d",
+      "matches": true
+    },
+    {
+      "file": "C:\\Users\\80970458\\ai\\db-link\\scripts\\build.ps1",
+      "sha256": "42c18522afa669604264660affa10266e524ac1ead353d7563811df220335056",
+      "matches": true
+    },
+    {
+      "file": "C:\\Users\\80970458\\ai\\db-link\\scripts\\sync-web-assets.ps1",
+      "sha256": "b7d7e0932a611d9ab586c107a7f4e93b38876b2f2cbf6c2e06cecb145d64b6a8",
+      "matches": true
+    },
+    {
+      "file": "C:\\Users\\80970458\\ai\\db-link\\tests\\browser\\verification-runtime.cjs",
+      "sha256": "554c35112079c799cf0e3ec5eb12af7179468433eddb93de05bbd82adb1cce80",
+      "matches": true
+    },
+    {
+      "file": "C:\\Users\\80970458\\ai\\db-link\\tests\\browser\\probe.cjs",
+      "sha256": "b6fd900505096818ddeecd500d32e5c28533858b41ae7d9f020df313288b6403",
+      "matches": true
+    },
+    {
+      "file": "C:\\Users\\80970458\\ai\\db-link\\tests\\browser\\limited-check.cjs",
+      "sha256": "cae9d094b4ca5ae4a8c96e427b21baf9866f4571c8ab8c3af4f4d5a5daa731b5",
+      "matches": true
+    },
+    {
+      "file": "C:\\Users\\80970458\\ai\\db-link\\tests\\browser\\package.json",
+      "sha256": "81cad332a8f0851b73be11147c94a10aba85f6cd9a9048a9c9736788ee7e1073",
+      "matches": true
+    },
+    {
+      "file": "C:\\Users\\80970458\\ai\\db-link\\tests\\browser\\package-lock.json",
+      "sha256": "b9bb8e8d10d5d74aaaeb524aa3cffb46926c8dbeb9d51371d702d666045066c0",
+      "matches": true
+    },
+    {
+      "file": "C:\\Users\\80970458\\ai\\db-link\\frontend\\package.json",
+      "sha256": "617a8ae3a81381a6d16572b407fe6c83d490e99b62d58466b14689af142009be",
+      "matches": true
+    },
+    {
+      "file": "C:\\Users\\80970458\\ai\\db-link\\frontend\\package-lock.json",
+      "sha256": "945a581f59328a5a747d4aa608dc1bfd9d93f7111eb6372344a1d6872ae2cbf2",
+      "matches": true
+    },
+    {
+      "file": "C:\\Users\\80970458\\ai\\db-link\\frontend\\.npmrc",
+      "sha256": "765d1bc31e4137c682fecbf6e8a1d84ebf5fb7c0308b4162330ac2d5cab17761",
+      "matches": true
+    },
+    {
+      "file": "C:\\Users\\80970458\\ai\\db-link\\tests\\browser\\.npmrc",
+      "sha256": "aa60db519a0f1dc2c5026b4d90b3f520b5001f8d33ef3eae384c5bf331e1dbb5",
+      "matches": true
+    }
+  ],
+  "baseline": {
+    "id": "baseline",
+    "command": [
+      "C:\\Program Files\\nodejs\\node.exe",
+      "--test",
+      "--test-concurrency=1",
+      "tests\\unit\\build.test.cjs",
+      "tests\\unit\\assets.test.cjs",
+      "tests\\unit\\runtime.test.cjs",
+      "tests\\unit\\browser-tools.test.cjs"
+    ],
+    "exit": 0,
+    "signal": null,
+    "error": null,
+    "tests": 32,
+    "pass": 32,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "failures": [],
+    "log": "review-20261029-1506-1793254090904-baseline.tap"
+  },
+  "mutations": [
+    {
+      "id": "M6",
+      "target": "scripts\\sync-web-assets.ps1",
+      "old": "throw 'Frontend output must include both generated JS and CSS.'",
+      "replacement": "Write-Output 'mutation: accept missing asset kind'",
+      "file": "tests\\unit\\assets.test.cjs",
+      "pattern": "ENV-A06",
+      "expected": "ENV-A06",
+      "command": [
+        "C:\\Program Files\\nodejs\\node.exe",
+        "--test",
+        "--test-concurrency=1",
+        "--test-name-pattern=ENV-A06",
+        "tests\\unit\\assets.test.cjs"
+      ],
+      "exit": 1,
+      "signal": null,
+      "error": null,
+      "tests": 8,
+      "pass": 0,
+      "fail": 1,
+      "cancelled": 0,
+      "skipped": 7,
+      "failures": [
+        "ENV-A06"
+      ],
+      "log": "review-20261029-1506-1793254090904-M6.tap",
+      "replacements": 1,
+      "before": "b7d7e0932a611d9ab586c107a7f4e93b38876b2f2cbf6c2e06cecb145d64b6a8",
+      "after": "b7d7e0932a611d9ab586c107a7f4e93b38876b2f2cbf6c2e06cecb145d64b6a8",
+      "restored": true,
+      "detected": true
+    },
+    {
+      "id": "M-A04",
+      "target": "scripts\\sync-web-assets.ps1",
+      "old": "$manifest.version -ne 1",
+      "replacement": "$manifest.version -ne 2",
+      "file": "tests\\unit\\assets.test.cjs",
+      "pattern": "ENV-A04",
+      "expected": "ENV-A04",
+      "command": [
+        "C:\\Program Files\\nodejs\\node.exe",
+        "--test",
+        "--test-concurrency=1",
+        "--test-name-pattern=ENV-A04",
+        "tests\\unit\\assets.test.cjs"
+      ],
+      "exit": 1,
+      "signal": null,
+      "error": null,
+      "tests": 8,
+      "pass": 0,
+      "fail": 1,
+      "cancelled": 0,
+      "skipped": 7,
+      "failures": [
+        "ENV-A04"
+      ],
+      "log": "review-20261029-1506-1793254090904-M-A04.tap",
+      "replacements": 1,
+      "before": "b7d7e0932a611d9ab586c107a7f4e93b38876b2f2cbf6c2e06cecb145d64b6a8",
+      "after": "b7d7e0932a611d9ab586c107a7f4e93b38876b2f2cbf6c2e06cecb145d64b6a8",
+      "restored": true,
+      "detected": true
+    },
+    {
+      "id": "M-A05",
+      "target": "scripts\\sync-web-assets.ps1",
+      "old": "throw \"Linked asset path is not allowed: $current\"",
+      "replacement": "Write-Output 'mutation: linked path accepted'",
+      "file": "tests\\unit\\assets.test.cjs",
+      "pattern": "ENV-A05",
+      "expected": "ENV-A05",
+      "command": [
+        "C:\\Program Files\\nodejs\\node.exe",
+        "--test",
+        "--test-concurrency=1",
+        "--test-name-pattern=ENV-A05",
+        "tests\\unit\\assets.test.cjs"
+      ],
+      "exit": 1,
+      "signal": null,
+      "error": null,
+      "tests": 8,
+      "pass": 0,
+      "fail": 1,
+      "cancelled": 0,
+      "skipped": 7,
+      "failures": [
+        "ENV-A05"
+      ],
+      "log": "review-20261029-1506-1793254090904-M-A05.tap",
+      "replacements": 1,
+      "before": "b7d7e0932a611d9ab586c107a7f4e93b38876b2f2cbf6c2e06cecb145d64b6a8",
+      "after": "b7d7e0932a611d9ab586c107a7f4e93b38876b2f2cbf6c2e06cecb145d64b6a8",
+      "restored": true,
+      "detected": true
+    },
+    {
+      "id": "M-R02",
+      "target": "tests\\browser\\verification-runtime.cjs",
+      "old": "deadline(work, 10000, 'Asset verification')",
+      "replacement": "deadline(work, 9999, 'Asset verification')",
+      "file": "tests\\unit\\runtime.test.cjs",
+      "pattern": "ENV-R02",
+      "expected": "ENV-R02",
+      "command": [
+        "C:\\Program Files\\nodejs\\node.exe",
+        "--test",
+        "--test-concurrency=1",
+        "--test-name-pattern=ENV-R02",
+        "tests\\unit\\runtime.test.cjs"
+      ],
+      "exit": 1,
+      "signal": null,
+      "error": null,
+      "tests": 13,
+      "pass": 0,
+      "fail": 1,
+      "cancelled": 0,
+      "skipped": 12,
+      "failures": [
+        "ENV-R02"
+      ],
+      "log": "review-20261029-1506-1793254090904-M-R02.tap",
+      "replacements": 1,
+      "before": "554c35112079c799cf0e3ec5eb12af7179468433eddb93de05bbd82adb1cce80",
+      "after": "554c35112079c799cf0e3ec5eb12af7179468433eddb93de05bbd82adb1cce80",
+      "restored": true,
+      "detected": true
+    },
+    {
+      "id": "M-R04",
+      "target": "tests\\browser\\verification-runtime.cjs",
+      "old": "async function fetchBody(url, format, ms = 10000)",
+      "replacement": "async function fetchBody(url, format, ms = 9999)",
+      "file": "tests\\unit\\runtime.test.cjs",
+      "pattern": "ENV-R04",
+      "expected": "ENV-R04",
+      "command": [
+        "C:\\Program Files\\nodejs\\node.exe",
+        "--test",
+        "--test-concurrency=1",
+        "--test-name-pattern=ENV-R04",
+        "tests\\unit\\runtime.test.cjs"
+      ],
+      "exit": 1,
+      "signal": null,
+      "error": null,
+      "tests": 13,
+      "pass": 0,
+      "fail": 1,
+      "cancelled": 0,
+      "skipped": 12,
+      "failures": [
+        "ENV-R04"
+      ],
+      "log": "review-20261029-1506-1793254090904-M-R04.tap",
+      "replacements": 1,
+      "before": "554c35112079c799cf0e3ec5eb12af7179468433eddb93de05bbd82adb1cce80",
+      "after": "554c35112079c799cf0e3ec5eb12af7179468433eddb93de05bbd82adb1cce80",
+      "restored": true,
+      "detected": true
+    },
+    {
+      "id": "M-R06",
+      "target": "tests\\browser\\verification-runtime.cjs",
+      "old": "assert.equal(listeners[0].OwningProcess, server.pid, 'Listener PID is not the owned child');",
+      "replacement": "void server.pid;",
+      "file": "tests\\unit\\runtime.test.cjs",
+      "pattern": "ENV-R06",
+      "expected": "ENV-R06",
+      "command": [
+        "C:\\Program Files\\nodejs\\node.exe",
+        "--test",
+        "--test-concurrency=1",
+        "--test-name-pattern=ENV-R06",
+        "tests\\unit\\runtime.test.cjs"
+      ],
+      "exit": 1,
+      "signal": null,
+      "error": null,
+      "tests": 13,
+      "pass": 0,
+      "fail": 1,
+      "cancelled": 0,
+      "skipped": 12,
+      "failures": [
+        "ENV-R06"
+      ],
+      "log": "review-20261029-1506-1793254090904-M-R06.tap",
+      "replacements": 1,
+      "before": "554c35112079c799cf0e3ec5eb12af7179468433eddb93de05bbd82adb1cce80",
+      "after": "554c35112079c799cf0e3ec5eb12af7179468433eddb93de05bbd82adb1cce80",
+      "restored": true,
+      "detected": true
+    },
+    {
+      "id": "M-R08",
+      "target": "tests\\browser\\verification-runtime.cjs",
+      "old": "LOCALAPPDATA: isolated",
+      "replacement": "LOCALAPPDATA: 'C:\\\\wrong-private-storage'",
+      "file": "tests\\unit\\runtime.test.cjs",
+      "pattern": "ENV-R08",
+      "expected": "ENV-R08",
+      "command": [
+        "C:\\Program Files\\nodejs\\node.exe",
+        "--test",
+        "--test-concurrency=1",
+        "--test-name-pattern=ENV-R08",
+        "tests\\unit\\runtime.test.cjs"
+      ],
+      "exit": 1,
+      "signal": null,
+      "error": null,
+      "tests": 13,
+      "pass": 0,
+      "fail": 1,
+      "cancelled": 0,
+      "skipped": 12,
+      "failures": [
+        "ENV-R08"
+      ],
+      "log": "review-20261029-1506-1793254090904-M-R08.tap",
+      "replacements": 1,
+      "before": "554c35112079c799cf0e3ec5eb12af7179468433eddb93de05bbd82adb1cce80",
+      "after": "554c35112079c799cf0e3ec5eb12af7179468433eddb93de05bbd82adb1cce80",
+      "restored": true,
+      "detected": true
+    },
+    {
+      "id": "M-R10-error-loss",
+      "target": "tests\\browser\\verification-runtime.cjs",
+      "old": "if (spawnError) throw spawnError;",
+      "replacement": "if (spawnError) throw new Error('Owned server has no PID');",
+      "all": true,
+      "file": "tests\\unit\\runtime.test.cjs",
+      "expected": "ENV-R10",
+      "command": [
+        "C:\\Program Files\\nodejs\\node.exe",
+        "--test",
+        "--test-concurrency=1",
+        "tests\\unit\\runtime.test.cjs"
+      ],
+      "exit": 0,
+      "signal": null,
+      "error": null,
+      "tests": 13,
+      "pass": 13,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "failures": [],
+      "log": "review-20261029-1506-1793254090904-M-R10-error-loss.tap",
+      "replacements": 3,
+      "before": "554c35112079c799cf0e3ec5eb12af7179468433eddb93de05bbd82adb1cce80",
+      "after": "554c35112079c799cf0e3ec5eb12af7179468433eddb93de05bbd82adb1cce80",
+      "restored": true,
+      "detected": false
+    },
+    {
+      "id": "M-R10-unstarted-kill",
+      "target": "tests\\browser\\verification-runtime.cjs",
+      "old": "if (spawnError) throw spawnError;",
+      "replacement": "if (spawnError) { server.kill(); throw spawnError; }",
+      "all": true,
+      "file": "tests\\unit\\runtime.test.cjs",
+      "expected": "ENV-R10",
+      "command": [
+        "C:\\Program Files\\nodejs\\node.exe",
+        "--test",
+        "--test-concurrency=1",
+        "tests\\unit\\runtime.test.cjs"
+      ],
+      "exit": 0,
+      "signal": null,
+      "error": null,
+      "tests": 13,
+      "pass": 13,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "failures": [],
+      "log": "review-20261029-1506-1793254090904-M-R10-unstarted-kill.tap",
+      "replacements": 3,
+      "before": "554c35112079c799cf0e3ec5eb12af7179468433eddb93de05bbd82adb1cce80",
+      "after": "554c35112079c799cf0e3ec5eb12af7179468433eddb93de05bbd82adb1cce80",
+      "restored": true,
+      "detected": false
+    },
+    {
+      "id": "M-R12",
+      "target": "tests\\browser\\verification-runtime.cjs",
+      "old": "10000, 'Owned server cleanup'",
+      "replacement": "9999, 'Owned server cleanup'",
+      "file": "tests\\unit\\runtime.test.cjs",
+      "pattern": "ENV-R12",
+      "expected": "ENV-R12",
+      "command": [
+        "C:\\Program Files\\nodejs\\node.exe",
+        "--test",
+        "--test-concurrency=1",
+        "--test-name-pattern=ENV-R12",
+        "tests\\unit\\runtime.test.cjs"
+      ],
+      "exit": 0,
+      "signal": null,
+      "error": null,
+      "tests": 13,
+      "pass": 1,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 12,
+      "failures": [],
+      "log": "review-20261029-1506-1793254090904-M-R12.tap",
+      "replacements": 1,
+      "before": "554c35112079c799cf0e3ec5eb12af7179468433eddb93de05bbd82adb1cce80",
+      "after": "554c35112079c799cf0e3ec5eb12af7179468433eddb93de05bbd82adb1cce80",
+      "restored": true,
+      "detected": false
+    }
+  ],
+  "restored": {
+    "id": "restored",
+    "command": [
+      "C:\\Program Files\\nodejs\\node.exe",
+      "--test",
+      "--test-concurrency=1",
+      "tests\\unit\\build.test.cjs",
+      "tests\\unit\\assets.test.cjs",
+      "tests\\unit\\runtime.test.cjs",
+      "tests\\unit\\browser-tools.test.cjs"
+    ],
+    "exit": 0,
+    "signal": null,
+    "error": null,
+    "tests": 32,
+    "pass": 32,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "failures": [],
+    "log": "review-20261029-1506-1793254090904-restored.tap"
+  },
+  "finished": "2026-10-29T06:09:43.552Z",
+  "finalHashes": [
+    {
+      "file": "C:\\Users\\80970458\\ai\\db-link\\tests\\unit\\assets-driver.ps1",
+      "sha256": "1823cc6e67bb851aa801a7e8cacda06faf109e22d9451e1056adc29826404dc6",
+      "unchanged": true
+    },
+    {
+      "file": "C:\\Users\\80970458\\ai\\db-link\\tests\\unit\\assets.test.cjs",
+      "sha256": "f40db70dde7ab1972e03f7b240699399c657981dd96f5ddf927f1b5b072cad27",
+      "unchanged": true
+    },
+    {
+      "file": "C:\\Users\\80970458\\ai\\db-link\\tests\\unit\\browser-tools.test.cjs",
+      "sha256": "123620f6aed2e83e7a1aef9ba3eb05d1d3afce52d328e8f5f2f3062ad770e55d",
+      "unchanged": true
+    },
+    {
+      "file": "C:\\Users\\80970458\\ai\\db-link\\tests\\unit\\build-driver.ps1",
+      "sha256": "ee40e35106efd4496cbb2d9180ed0f19436f9ddae9333b8c28eecbb62b32079d",
+      "unchanged": true
+    },
+    {
+      "file": "C:\\Users\\80970458\\ai\\db-link\\tests\\unit\\build.test.cjs",
+      "sha256": "b46bc6a76749913a8e135394555b7bb6c9bad1efd3317ab2138d09958ea851ac",
+      "unchanged": true
+    },
+    {
+      "file": "C:\\Users\\80970458\\ai\\db-link\\tests\\unit\\load-cjs.cjs",
+      "sha256": "a185a2183fed4c2f1e7b24922ef5e9ba19c4c2ba793869a131aa67475c8dca2b",
+      "unchanged": true
+    },
+    {
+      "file": "C:\\Users\\80970458\\ai\\db-link\\tests\\unit\\runtime.test.cjs",
+      "sha256": "38955a81ffcaf14914f3c0d563cd27aa46ab97a55021de5dd0a09341a7fea39d",
+      "unchanged": true
+    },
+    {
+      "file": "C:\\Users\\80970458\\ai\\db-link\\scripts\\build.ps1",
+      "sha256": "42c18522afa669604264660affa10266e524ac1ead353d7563811df220335056",
+      "unchanged": true
+    },
+    {
+      "file": "C:\\Users\\80970458\\ai\\db-link\\scripts\\sync-web-assets.ps1",
+      "sha256": "b7d7e0932a611d9ab586c107a7f4e93b38876b2f2cbf6c2e06cecb145d64b6a8",
+      "unchanged": true
+    },
+    {
+      "file": "C:\\Users\\80970458\\ai\\db-link\\tests\\browser\\verification-runtime.cjs",
+      "sha256": "554c35112079c799cf0e3ec5eb12af7179468433eddb93de05bbd82adb1cce80",
+      "unchanged": true
+    },
+    {
+      "file": "C:\\Users\\80970458\\ai\\db-link\\tests\\browser\\probe.cjs",
+      "sha256": "b6fd900505096818ddeecd500d32e5c28533858b41ae7d9f020df313288b6403",
+      "unchanged": true
+    },
+    {
+      "file": "C:\\Users\\80970458\\ai\\db-link\\tests\\browser\\limited-check.cjs",
+      "sha256": "cae9d094b4ca5ae4a8c96e427b21baf9866f4571c8ab8c3af4f4d5a5daa731b5",
+      "unchanged": true
+    },
+    {
+      "file": "C:\\Users\\80970458\\ai\\db-link\\tests\\browser\\package.json",
+      "sha256": "81cad332a8f0851b73be11147c94a10aba85f6cd9a9048a9c9736788ee7e1073",
+      "unchanged": true
+    },
+    {
+      "file": "C:\\Users\\80970458\\ai\\db-link\\tests\\browser\\package-lock.json",
+      "sha256": "b9bb8e8d10d5d74aaaeb524aa3cffb46926c8dbeb9d51371d702d666045066c0",
+      "unchanged": true
+    },
+    {
+      "file": "C:\\Users\\80970458\\ai\\db-link\\frontend\\package.json",
+      "sha256": "617a8ae3a81381a6d16572b407fe6c83d490e99b62d58466b14689af142009be",
+      "unchanged": true
+    },
+    {
+      "file": "C:\\Users\\80970458\\ai\\db-link\\frontend\\package-lock.json",
+      "sha256": "945a581f59328a5a747d4aa608dc1bfd9d93f7111eb6372344a1d6872ae2cbf2",
+      "unchanged": true
+    },
+    {
+      "file": "C:\\Users\\80970458\\ai\\db-link\\frontend\\.npmrc",
+      "sha256": "765d1bc31e4137c682fecbf6e8a1d84ebf5fb7c0308b4162330ac2d5cab17761",
+      "unchanged": true
+    },
+    {
+      "file": "C:\\Users\\80970458\\ai\\db-link\\tests\\browser\\.npmrc",
+      "sha256": "aa60db519a0f1dc2c5026b4d90b3f520b5001f8d33ef3eae384c5bf331e1dbb5",
+      "unchanged": true
+    }
+  ],
+  "newTemporaryDirectoriesRemaining": [],
+  "detected": 7,
+  "mutationCount": 10
+}

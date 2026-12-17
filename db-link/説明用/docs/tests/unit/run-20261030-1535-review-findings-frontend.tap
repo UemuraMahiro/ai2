@@ -1,0 +1,285 @@
+TAP version 13
+# Subtest: 共通：新しい読込開始で前要求を中止し、古い完了処理は新要求を消さない
+ok 1 - 共通：新しい読込開始で前要求を中止し、古い完了処理は新要求を消さない
+  ---
+  duration_ms: 332.7356
+  ...
+# Subtest: F1/F3：通信例外は結果未確認とし、同一要求を自動再送しない
+ok 2 - F1/F3：通信例外は結果未確認とし、同一要求を自動再送しない
+  ---
+  duration_ms: 80.89
+  ...
+# Subtest: 共通：10秒で打切り、成否未確認を通知し要求を中止する
+ok 3 - 共通：10秒で打切り、成否未確認を通知し要求を中止する
+  ---
+  duration_ms: 63.4705
+  ...
+# Subtest: 共通：応答JSON不正とサーバーエラーを成功値に置き換えない
+ok 4 - 共通：応答JSON不正とサーバーエラーを成功値に置き換えない
+  ---
+  duration_ms: 233.1724
+  ...
+# Subtest: F3：POSTのCSRF・冪等キー・本文とキャッシュ禁止を保持する
+ok 5 - F3：POSTのCSRF・冪等キー・本文とキャッシュ禁止を保持する
+  ---
+  duration_ms: 50.9432
+  ...
+# Subtest: UT-FF-001 F3フォーム new/line：101→102文字の再編集・再描画でも全欄のエラーを維持する
+ok 6 - UT-FF-001 F3フォーム new/line：101→102文字の再編集・再描画でも全欄のエラーを維持する
+  ---
+  duration_ms: 1401.6526
+  ...
+# Subtest: UT-FF-002 F3フォーム new/line：有効に直した欄だけ解除し、空白再入力は再び不正にする
+ok 7 - UT-FF-002 F3フォーム new/line：有効に直した欄だけ解除し、空白再入力は再び不正にする
+  ---
+  duration_ms: 623.5613
+  ...
+# Subtest: UT-FF-003 F3フォーム new/line：検証前はエラーを出さず、100コードポイントで確認・戻りを許可する
+ok 8 - UT-FF-003 F3フォーム new/line：検証前はエラーを出さず、100コードポイントで確認・戻りを許可する
+  ---
+  duration_ms: 522.5776
+  ...
+# Subtest: UT-FF-004 F3フォーム new/line：種別変更で入力と検証表示を初期化する
+ok 9 - UT-FF-004 F3フォーム new/line：種別変更で入力と検証表示を初期化する
+  ---
+  duration_ms: 358.5142
+  ...
+# Subtest: UT-FF-019 F3フォーム new/line：空欄・空白だけの属性は確認へ進めない
+ok 10 - UT-FF-019 F3フォーム new/line：空欄・空白だけの属性は確認へ進めない
+  ---
+  duration_ms: 284.7129
+  ...
+# Subtest: UT-FF-023 F3フォーム new/line：前後空白除去後1コードポイントを確認へ進める
+ok 11 - UT-FF-023 F3フォーム new/line：前後空白除去後1コードポイントを確認へ進める
+  ---
+  duration_ms: 261.8103
+  ...
+# Subtest: UT-FF-005 F3フォーム new/router：101→102文字の再編集・再描画でも全欄のエラーを維持する
+ok 12 - UT-FF-005 F3フォーム new/router：101→102文字の再編集・再描画でも全欄のエラーを維持する
+  ---
+  duration_ms: 246.1407
+  ...
+# Subtest: UT-FF-006 F3フォーム new/router：有効に直した欄だけ解除し、空白再入力は再び不正にする
+ok 13 - UT-FF-006 F3フォーム new/router：有効に直した欄だけ解除し、空白再入力は再び不正にする
+  ---
+  duration_ms: 244.5612
+  ...
+# Subtest: UT-FF-007 F3フォーム new/router：検証前はエラーを出さず、100コードポイントで確認・戻りを許可する
+ok 14 - UT-FF-007 F3フォーム new/router：検証前はエラーを出さず、100コードポイントで確認・戻りを許可する
+  ---
+  duration_ms: 221.081
+  ...
+# Subtest: UT-FF-008 F3フォーム new/router：種別変更で入力と検証表示を初期化する
+ok 15 - UT-FF-008 F3フォーム new/router：種別変更で入力と検証表示を初期化する
+  ---
+  duration_ms: 243.3691
+  ...
+# Subtest: UT-FF-020 F3フォーム new/router：空欄・空白だけの属性は確認へ進めない
+ok 16 - UT-FF-020 F3フォーム new/router：空欄・空白だけの属性は確認へ進めない
+  ---
+  duration_ms: 209.426
+  ...
+# Subtest: UT-FF-024 F3フォーム new/router：前後空白除去後1コードポイントを確認へ進める
+ok 17 - UT-FF-024 F3フォーム new/router：前後空白除去後1コードポイントを確認へ進める
+  ---
+  duration_ms: 184.8986
+  ...
+# Subtest: UT-FF-009 F3フォーム change/line：101→102文字の再編集・再描画でも全欄のエラーを維持する
+ok 18 - UT-FF-009 F3フォーム change/line：101→102文字の再編集・再描画でも全欄のエラーを維持する
+  ---
+  duration_ms: 315.1584
+  ...
+# Subtest: UT-FF-010 F3フォーム change/line：有効に直した欄だけ解除し、空白再入力は再び不正にする
+ok 19 - UT-FF-010 F3フォーム change/line：有効に直した欄だけ解除し、空白再入力は再び不正にする
+  ---
+  duration_ms: 267.3238
+  ...
+# Subtest: UT-FF-011 F3フォーム change/line：検証前はエラーを出さず、100コードポイントで確認・戻りを許可する
+ok 20 - UT-FF-011 F3フォーム change/line：検証前はエラーを出さず、100コードポイントで確認・戻りを許可する
+  ---
+  duration_ms: 167.7857
+  ...
+# Subtest: UT-FF-012 F3フォーム change/line：種別変更で入力と検証表示を初期化する
+ok 21 - UT-FF-012 F3フォーム change/line：種別変更で入力と検証表示を初期化する
+  ---
+  duration_ms: 166.693
+  ...
+# Subtest: UT-FF-017 F3フォーム change/line：全属性が同一なら確認へ進まず変更を拒否する
+ok 22 - UT-FF-017 F3フォーム change/line：全属性が同一なら確認へ進まず変更を拒否する
+  ---
+  duration_ms: 156.777
+  ...
+# Subtest: UT-FF-021 F3フォーム change/line：空欄・空白だけの属性は確認へ進めない
+ok 23 - UT-FF-021 F3フォーム change/line：空欄・空白だけの属性は確認へ進めない
+  ---
+  duration_ms: 165.8019
+  ...
+# Subtest: UT-FF-025 F3フォーム change/line：前後空白除去後1コードポイントを確認へ進める
+ok 24 - UT-FF-025 F3フォーム change/line：前後空白除去後1コードポイントを確認へ進める
+  ---
+  duration_ms: 125.9825
+  ...
+# Subtest: UT-FF-013 F3フォーム change/router：101→102文字の再編集・再描画でも全欄のエラーを維持する
+ok 25 - UT-FF-013 F3フォーム change/router：101→102文字の再編集・再描画でも全欄のエラーを維持する
+  ---
+  duration_ms: 234.001
+  ...
+# Subtest: UT-FF-014 F3フォーム change/router：有効に直した欄だけ解除し、空白再入力は再び不正にする
+ok 26 - UT-FF-014 F3フォーム change/router：有効に直した欄だけ解除し、空白再入力は再び不正にする
+  ---
+  duration_ms: 208.513
+  ...
+# Subtest: UT-FF-015 F3フォーム change/router：検証前はエラーを出さず、100コードポイントで確認・戻りを許可する
+ok 27 - UT-FF-015 F3フォーム change/router：検証前はエラーを出さず、100コードポイントで確認・戻りを許可する
+  ---
+  duration_ms: 175.3678
+  ...
+# Subtest: UT-FF-016 F3フォーム change/router：種別変更で入力と検証表示を初期化する
+ok 28 - UT-FF-016 F3フォーム change/router：種別変更で入力と検証表示を初期化する
+  ---
+  duration_ms: 147.1083
+  ...
+# Subtest: UT-FF-018 F3フォーム change/router：全属性が同一なら確認へ進まず変更を拒否する
+ok 29 - UT-FF-018 F3フォーム change/router：全属性が同一なら確認へ進まず変更を拒否する
+  ---
+  duration_ms: 111.4054
+  ...
+# Subtest: UT-FF-022 F3フォーム change/router：空欄・空白だけの属性は確認へ進めない
+ok 30 - UT-FF-022 F3フォーム change/router：空欄・空白だけの属性は確認へ進めない
+  ---
+  duration_ms: 116.9741
+  ...
+# Subtest: UT-FF-026 F3フォーム change/router：前後空白除去後1コードポイントを確認へ進める
+ok 31 - UT-FF-026 F3フォーム change/router：前後空白除去後1コードポイントを確認へ進める
+  ---
+  duration_ms: 114.9341
+  ...
+# Subtest: UT-FF-027 F3フォーム new/line：確認画面に属性ラベルと値を正しく表示する
+ok 32 - UT-FF-027 F3フォーム new/line：確認画面に属性ラベルと値を正しく表示する
+  ---
+  duration_ms: 87.1784
+  ...
+# Subtest: UT-FF-028 F3フォーム new/router：確認画面に属性ラベルと値を正しく表示する
+ok 33 - UT-FF-028 F3フォーム new/router：確認画面に属性ラベルと値を正しく表示する
+  ---
+  duration_ms: 105.9032
+  ...
+# Subtest: UT-FF-029 F3フォーム change/line：確認画面に属性ラベルと値を正しく表示する
+ok 34 - UT-FF-029 F3フォーム change/line：確認画面に属性ラベルと値を正しく表示する
+  ---
+  duration_ms: 90.3669
+  ...
+# Subtest: UT-FF-030 F3フォーム change/router：確認画面に属性ラベルと値を正しく表示する
+ok 35 - UT-FF-030 F3フォーム change/router：確認画面に属性ラベルと値を正しく表示する
+  ---
+  duration_ms: 98.3372
+  ...
+# Subtest: UT-FF-031 F3フォーム delete/line：確認画面に属性ラベルと値を正しく表示する
+ok 36 - UT-FF-031 F3フォーム delete/line：確認画面に属性ラベルと値を正しく表示する
+  ---
+  duration_ms: 95.4715
+  ...
+# Subtest: UT-FF-032 F3フォーム delete/router：確認画面に属性ラベルと値を正しく表示する
+ok 37 - UT-FF-032 F3フォーム delete/router：確認画面に属性ラベルと値を正しく表示する
+  ---
+  duration_ms: 107.862
+  ...
+# Subtest: UT-LD-001 F4 line一覧：各列ラベルと識別値を対応づけ、ID選択で詳細へ遷移する
+ok 38 - UT-LD-001 F4 line一覧：各列ラベルと識別値を対応づけ、ID選択で詳細へ遷移する
+  ---
+  duration_ms: 1669.4498
+  ...
+# Subtest: UT-LD-002 F4 router一覧：各列ラベルと識別値を対応づけ、ID選択で詳細へ遷移する
+ok 39 - UT-LD-002 F4 router一覧：各列ラベルと識別値を対応づけ、ID選択で詳細へ遷移する
+  ---
+  duration_ms: 529.2144
+  ...
+# Subtest: F1/F2：検索上限はコードポイント、語数は重複除去前、全体長は空白除去前
+ok 40 - F1/F2：検索上限はコードポイント、語数は重複除去前、全体長は空白除去前
+  ---
+  duration_ms: 16.1669
+  ...
+# Subtest: F3：属性の必須・前後空白・1/100/101コードポイント境界
+ok 41 - F3：属性の必須・前後空白・1/100/101コードポイント境界
+  ---
+  duration_ms: 0.7088
+  ...
+# Subtest: F1/F2：検索URLは単一項目を1回、選択項目だけを繰り返し指定する
+ok 42 - F1/F2：検索URLは単一項目を1回、選択項目だけを繰り返し指定する
+  ---
+  duration_ms: 5.0319
+  ...
+# Subtest: F1/F2/F4/F6：ページ応答の不正値を空の成功結果として扱わない
+ok 43 - F1/F2/F4/F6：ページ応答の不正値を空の成功結果として扱わない
+  ---
+  duration_ms: 15.6739
+  ...
+# Subtest: F1/F3：申込詳細・状態履歴・未割当ID・日本時間の秒単位表示
+ok 44 - F1/F3：申込詳細・状態履歴・未割当ID・日本時間の秒単位表示
+  ---
+  duration_ms: 32.3713
+  ...
+# Subtest: F4：現在の台帳属性と申込当時の属性を別々に解釈する
+ok 45 - F4：現在の台帳属性と申込当時の属性を別々に解釈する
+  ---
+  duration_ms: 20.0359
+  ...
+# Subtest: F5/F6：件数・状態・イベント位置を読み取り、不正応答を通知対象にする
+ok 46 - F5/F6：件数・状態・イベント位置を読み取り、不正応答を通知対象にする
+  ---
+  duration_ms: 8.1317
+  ...
+# Subtest: UT-RV-001 F4 line詳細：現在属性の各ラベルと値を関連オーダーと区別して表示する
+ok 47 - UT-RV-001 F4 line詳細：現在属性の各ラベルと値を関連オーダーと区別して表示する
+  ---
+  duration_ms: 1652.1695
+  ...
+# Subtest: UT-RV-002 F4 router詳細：現在属性の各ラベルと値を関連オーダーと区別して表示する
+ok 48 - UT-RV-002 F4 router詳細：現在属性の各ラベルと値を関連オーダーと区別して表示する
+  ---
+  duration_ms: 644.7058
+  ...
+# Subtest: UT-RV-003 F4詳細：関連オーダー0件を正常表示し、現在台帳属性を維持する
+ok 49 - UT-RV-003 F4詳細：関連オーダー0件を正常表示し、現在台帳属性を維持する
+  ---
+  duration_ms: 485.4599
+  ...
+# Subtest: F7：未設定は20、正しい保存値20/50/100を復元する
+ok 50 - F7：未設定は20、正しい保存値20/50/100を復元する
+  ---
+  duration_ms: 3063.7948
+  ...
+# Subtest: F7：不正値は一時20件で通知し、読み込みだけで上書きしない
+ok 51 - F7：不正値は一時20件で通知し、読み込みだけで上書きしない
+  ---
+  duration_ms: 1734.4625
+  ...
+# Subtest: F7：読込例外は一時20件を通知し、保存されたと誤表示しない
+ok 52 - F7：読込例外は一時20件を通知し、保存されたと誤表示しない
+  ---
+  duration_ms: 236.4809
+  ...
+# Subtest: F7：選択だけでは反映せず、保存後のみ適用し次回生成で復元する
+ok 53 - F7：選択だけでは反映せず、保存後のみ適用し次回生成で復元する
+  ---
+  duration_ms: 945.4426
+  ...
+# Subtest: F7：キャンセルは未保存の選択を破棄し、有効値と保存値を維持する
+ok 54 - F7：キャンセルは未保存の選択を破棄し、有効値と保存値を維持する
+  ---
+  duration_ms: 166.1263
+  ...
+# Subtest: F7：保存例外では前回有効値と保存値を保持し、成功通知を出さない
+ok 55 - F7：保存例外では前回有効値と保存値を保持し、成功通知を出さない
+  ---
+  duration_ms: 189.5665
+  ...
+1..55
+# tests 55
+# suites 0
+# pass 55
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 9137.2201

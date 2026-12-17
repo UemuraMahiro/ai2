@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>AI駆動開発学習_学習状況説明資料</title>
+<style>
+  :root {
+    --navy: #1b3a6b;
+    --blue: #2f6fed;
+    --soft: #eaf1ff;
+    --gray: #f3f5f8;
+    --line: #dde2e9;
+    --text: #1f2937;
+    --muted: #5b6673;
+    --mark: #ffe58a;
+    --bg: #2b2f36;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; background: var(--bg); overflow: hidden; }
+  body { font-family: "Segoe UI", "Yu Gothic UI", "Hiragino Kaku Gothic ProN", sans-serif; color: var(--text); word-break: auto-phrase; text-wrap: pretty; }
+
+  /* ---- スライド枠(1280x720を画面サイズに合わせて拡大縮小) ---- */
+  #stage { position: absolute; top: 50%; left: 50%; width: 1280px; height: 720px; transform-origin: center center; }
+  .slide { position: absolute; inset: 0; display: none; flex-direction: column; background: #fff; padding: 52px 80px 48px; line-height: 1.6; box-shadow: 0 10px 40px rgba(0,0,0,.35); }
+  .slide.active { display: flex; }
+  .page-no { position: absolute; right: 32px; bottom: 18px; font-size: 14px; color: var(--muted); }
+
+  /* 視線の起点：左上に章ラベル → 結論の見出し */
+  .kicker { font-size: 18px; font-weight: 800; color: var(--blue); letter-spacing: .06em; }
+  .slide h2 { margin: 6px 0 0; font-size: 40px; color: var(--navy); line-height: 1.35; }
+  /* 本文は残りの高さの中で上下中央に置き、間延びした余白を作らない */
+  .body { flex: 1; display: flex; flex-direction: column; justify-content: center; padding-top: 24px; }
+  .mk { background: linear-gradient(transparent 58%, var(--mark) 58%); }
+  .ico { width: 1em; height: 1em; display: inline-block; vertical-align: middle; }
+  .num { display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; width: 46px; height: 46px; border-radius: 50%; background: var(--blue); color: #fff; font-size: 22px; font-weight: 800; }
+  .arrow { color: var(--blue); font-size: 34px; font-weight: 800; display: flex; align-items: center; justify-content: center; }
+
+  /* ---- 表紙 ---- */
+  .cover { background: var(--navy); color: #fff; justify-content: center; padding-left: 120px; }
+  .cover .catch { font-size: 28px; font-weight: 700; color: #9fc0ff; margin-bottom: 18px; }
+  .cover h1 { margin: 0; font-size: 62px; line-height: 1.3; }
+  .cover .bar { width: 120px; height: 6px; background: var(--blue); margin: 36px 0; border-radius: 3px; }
+  .cover .theme { font-size: 26px; opacity: .9; }
+
+  /* ---- アジェンダ(上から順に読む1列) ---- */
+  .agenda { list-style: none; margin: 0; padding: 0; }
+  .agenda li { display: flex; align-items: center; gap: 28px; font-size: 30px; font-weight: 800; color: var(--navy); padding: 12px 0; border-bottom: 2px solid var(--line); }
+  .agenda li:last-child { border-bottom: none; }
+  .agenda li span { font-size: 30px; color: var(--blue); width: 50px; }
+
+  /* ---- 章扉 ---- */
+  .chapter { justify-content: center; padding-left: 120px; }
+  .chapter .no { font-size: 130px; font-weight: 800; color: var(--blue); line-height: 1; }
+  .chapter h1 { margin: 20px 0 0; font-size: 60px; color: var(--navy); line-height: 1.3; }
+  .chapter .bar { width: 120px; height: 6px; background: var(--blue); margin: 36px 0 0; border-radius: 3px; }
+  .chapter p { margin: 26px 0 0; font-size: 26px; color: var(--muted); }
+
+  /* ---- 締めのスライド ---- */
+  .statement { justify-content: center; }
+  .statement .big { text-align: center; font-size: 46px; font-weight: 800; color: var(--navy); line-height: 1.5; }
+
+  /* ---- 年表(左→右) ---- */
+  .timeline { position: relative; display: grid; grid-template-columns: repeat(6, 1fr); gap: 10px; margin: 0 -30px; }
+  .timeline::before { content: ""; position: absolute; left: 4%; right: 4%; top: 48px; height: 4px; background: var(--line); }
+  .tl { position: relative; }
+  .tl .m { font-size: 22px; font-weight: 800; color: var(--muted); height: 34px; }
+  .tl .dot { width: 30px; height: 30px; border-radius: 50%; background: #fff; border: 5px solid var(--blue); margin: 0 0 16px; position: relative; z-index: 1; }
+  .tl .verb { font-size: 30px; font-weight: 800; color: var(--navy); line-height: 1.3; }
+  .tl p { margin: 12px 0 0; font-size: 18px; line-height: 1.65; color: var(--text); }
+  .tl.now .dot { background: var(--blue); }
+  .tl.now .m, .tl.now .verb { color: var(--blue); }
+  .tl.plan .dot { border-style: dashed; }
+  .tl.plan .verb, .tl.plan p { color: var(--muted); }
+  .tag { display: inline-block; font-size: 16px; font-weight: 800; color: #fff; background: var(--blue); border-radius: 999px; padding: 1px 12px; margin-left: 6px; vertical-align: middle; }
+  .tl.plan .tag { background: var(--muted); }
+
+  /* ---- 作ったもの(左→右に段階が上がる) ---- */
+  .made { display: grid; grid-template-columns: 1fr 60px 1fr 60px 1fr; align-items: stretch; }
+  .made .item { background: var(--gray); border-radius: 16px; padding: 30px 30px 34px; border-top: 8px solid #b8c3d3; }
+  .made .item.own { background: var(--soft); border-top-color: var(--blue); }
+  .made .when { font-size: 20px; font-weight: 800; color: var(--blue); }
+  .made h3 { margin: 10px 0 18px; font-size: 32px; color: var(--navy); line-height: 1.35; }
+  .made .how { font-size: 22px; line-height: 1.6; padding-top: 16px; border-top: 2px solid var(--line); }
+
+  /* ---- ビフォー/アフター(行ごとに左→右で比べる) ---- */
+  .ba { display: grid; grid-template-columns: 1fr 70px 1fr; row-gap: 14px; }
+  .ba .h { font-size: 24px; font-weight: 800; padding: 0 4px 4px; }
+  .ba .h.b { color: var(--muted); }
+  .ba .h.a { color: var(--blue); }
+  .ba .c { border-radius: 14px; padding: 22px 28px; font-size: 26px; font-weight: 700; display: flex; align-items: center; gap: 16px; }
+  .ba .c .n { display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; width: 34px; height: 34px; border-radius: 50%; background: var(--muted); color: #fff; font-size: 18px; font-weight: 800; }
+  .ba .c.b { background: var(--gray); color: var(--muted); }
+  .ba .c.a { background: var(--soft); color: var(--navy); border-left: 6px solid var(--blue); }
+
+  /* ---- 事実 → 対策(左→右) ---- */
+  .fact { display: grid; grid-template-columns: 1fr 70px 1fr; align-items: stretch; }
+  .fact .c { border-radius: 16px; padding: 30px 34px; }
+  .fact .c.b { background: var(--gray); }
+  .fact .c.a { background: var(--soft); border-left: 6px solid var(--blue); }
+  .fact .lbl { display: inline-block; font-size: 20px; font-weight: 800; color: #fff; border-radius: 8px; padding: 4px 16px; margin-bottom: 18px; }
+  .fact .b .lbl { background: var(--muted); }
+  .fact .a .lbl { background: var(--blue); }
+  .fact .t { font-size: 30px; font-weight: 800; color: var(--navy); line-height: 1.55; }
+  .fact .s { font-size: 21px; margin-top: 18px; padding-top: 16px; border-top: 2px dashed rgba(0,0,0,.12); color: var(--text); line-height: 1.6; }
+  .fact .s b { display: block; font-size: 17px; color: var(--blue); margin-bottom: 2px; }
+
+  /* ---- 知見(番号 → 結論 → たとえ を横に読む) ---- */
+  .lessons { display: grid; grid-template-columns: 46px 1fr 1fr; column-gap: 26px; row-gap: 0; align-items: center; }
+  .lessons .hd { font-size: 17px; font-weight: 800; color: var(--muted); padding-bottom: 8px; }
+  .lessons .r { display: contents; }
+  .lessons .r > * { padding: 20px 0; border-top: 2px solid var(--line); height: 100%; display: flex; align-items: center; }
+  .lessons .r > .num { border-top: none; height: 46px; padding: 0; }
+  .lessons h4 { margin: 0; font-size: 27px; color: var(--navy); line-height: 1.4; }
+  .lessons p { margin: 0; font-size: 21px; color: var(--text); }
+
+  /* ---- AIチーム構成図(左→右) ---- */
+  .team { display: flex; align-items: stretch; gap: 6px; height: 390px; }
+  .rowlbl { width: 60px; flex-shrink: 0; display: grid; grid-template-rows: 56px 1fr 28px 1fr; text-align: center; font-size: 17px; font-weight: 800; color: var(--muted); }
+  .rowlbl span { display: flex; align-items: center; justify-content: center; }
+  .who { width: 128px; flex-shrink: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; background: var(--navy); color: #fff; border-radius: 16px; font-size: 23px; font-weight: 800; padding: 10px; }
+  .who .ico { font-size: 50px; margin-bottom: 8px; }
+  .who small { font-size: 17px; font-weight: 400; opacity: .85; margin-top: 4px; }
+  .team .arrow { width: 22px; font-size: 26px; }
+  /* 工程の区切りで人が確認するゲート */
+  .gate { width: 72px; flex-shrink: 0; align-self: center; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; padding: 14px 0; background: #fff; color: var(--navy); border: 3px solid var(--navy); border-radius: 14px; font-size: 17px; font-weight: 800; text-align: center; line-height: 1.35; }
+  .gate .ico { font-size: 30px; }
+  .dept { flex: 1; display: grid; grid-template-rows: 56px 1fr 28px 1fr; }
+  .dept .name { text-align: center; font-size: 21px; font-weight: 800; color: var(--navy); line-height: 1.2; }
+  .dept .name small { display: block; font-size: 15px; color: var(--muted); }
+  .ai { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; border-radius: 14px; padding: 8px; }
+  .ai .ico { font-size: 38px; margin-bottom: 4px; }
+  .ai b { font-size: 22px; }
+  .ai span { font-size: 17px; color: var(--muted); }
+  .ai.make { background: var(--soft); color: var(--navy); }
+  .ai.make .ico { color: var(--blue); }
+  .ai.check { background: #fff; border: 2px dashed #9aa4b1; }
+  .ai.check .ico { color: var(--muted); }
+  .rel { display: flex; align-items: center; justify-content: center; font-size: 15px; color: var(--muted); }
+  /* 下流工程は工程が多いため、左右の余白を使って各カードの幅を確保する */
+  .body.wide { margin: 0 -40px; }
+  .team.down { gap: 4px; height: 400px; }
+  .team.down .who { width: 108px; font-size: 21px; }
+  .team.down .rowlbl { width: 44px; grid-template-rows: 56px 1fr 36px 1fr; }
+  .team.down .dept { grid-template-rows: 56px 1fr 36px 1fr; }
+  .team.down .gate { width: 60px; font-size: 16px; }
+  .team.down .ai { margin: 0 6px; }
+  .point { margin-top: 22px; display: flex; align-items: center; gap: 18px; background: #fffbe6; border-left: 6px solid #f2c200; border-radius: 10px; padding: 14px 22px; font-size: 22px; font-weight: 700; }
+  .point b { flex-shrink: 0; color: #8a6d00; }
+
+  /* ---- 目標(行をそろえて短期⇔長期を見比べる) ---- */
+  .goals { display: grid; grid-template-columns: 150px 1fr 1fr; gap: 12px 18px; }
+  .goals .ch { padding: 14px 24px; border-radius: 12px; color: #fff; font-size: 26px; font-weight: 800; }
+  .goals .ch small { font-size: 18px; opacity: .85; margin-left: 10px; }
+  .goals .ch.s { background: var(--blue); }
+  .goals .ch.l { background: var(--navy); }
+  .goals .rh { display: flex; align-items: center; font-size: 20px; font-weight: 800; color: var(--muted); }
+  .goals .cell { background: var(--gray); border-radius: 12px; padding: 18px 24px; font-size: 22px; line-height: 1.55; display: flex; flex-direction: column; justify-content: center; }
+  .goals .cell.goal { background: var(--soft); font-size: 27px; font-weight: 800; color: var(--navy); }
+  .goals .orig { font-size: 15px; font-weight: 400; color: var(--muted); margin-top: 6px; }
+
+  /* ---- 3つの工夫(列ごとに上から読む) ---- */
+  .cats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 26px; }
+  .cat .head { display: flex; align-items: center; gap: 14px; padding-bottom: 14px; border-bottom: 4px solid var(--blue); }
+  .cat .head .ico { font-size: 46px; color: var(--blue); }
+  .cat h3 { margin: 0; font-size: 28px; color: var(--navy); line-height: 1.2; }
+  .cat h3 small { display: block; font-size: 17px; font-weight: 400; color: var(--muted); margin-top: 4px; }
+  .cat ul { list-style: none; margin: 10px 0 0; padding: 0; }
+  .cat li { font-size: 21px; font-weight: 700; padding: 11px 12px 11px 40px; margin-top: 8px; border: 2px solid var(--line); border-radius: 10px; position: relative; line-height: 1.4; color: var(--muted); }
+  .cat li::before { content: "…"; position: absolute; left: 14px; color: var(--muted); font-weight: 800; }
+  /* 実施済みは背景色で区別 */
+  .cat li.done { background: var(--soft); border-color: var(--soft); color: var(--navy); }
+  .cat li.done::before { content: "✓"; color: var(--blue); }
+  .cat li small { display: block; font-size: 16px; font-weight: 400; margin-top: 2px; }
+  .status { display: flex; justify-content: flex-end; gap: 22px; font-size: 17px; font-weight: 700; color: var(--muted); margin-bottom: 10px; }
+  .status span { display: inline-flex; align-items: center; gap: 8px; }
+  .status i { display: inline-block; width: 26px; height: 18px; border-radius: 5px; border: 2px solid var(--line); }
+  .status i.done { background: var(--soft); border-color: var(--soft); }
+
+  /* ---- 12月までの取り組み(Z順: 1→2 / 3→4 / 5→6) ---- */
+  .todo { display: grid; grid-template-columns: 1fr 1fr; gap: 16px 26px; }
+  .todo > div { display: flex; gap: 20px; align-items: center; background: var(--gray); border-radius: 14px; padding: 20px 24px; }
+  .todo b { display: block; font-size: 25px; color: var(--navy); }
+  .todo span.d { font-size: 19px; color: var(--muted); }
+
+  /* ---- まとめ(左→右に進む) ---- */
+  .road { display: grid; grid-template-columns: 1fr 44px 1fr 44px 1fr; align-items: start; }
+  .road .stage { border-top: 8px solid var(--line); padding-top: 18px; }
+  .road .stage.g { border-top-color: var(--blue); }
+  .road .arrow { padding-top: 6px; }
+  .road .t { font-size: 32px; font-weight: 800; color: var(--navy); }
+  .road .t small { font-size: 18px; color: var(--muted); margin-left: 10px; }
+  .road p { margin: 14px 0 0; font-size: 22px; line-height: 1.6; }
+  .road .stage.g p { font-weight: 800; color: var(--navy); }
+  .next { margin-top: 48px; font-size: 24px; font-weight: 800; color: #fff; background: var(--navy); border-radius: 12px; padding: 18px 26px; }
+  .next b { color: #9fc0ff; margin-right: 16px; }
+
+  /* ---- 操作UI ---- */
+  #hud { position: fixed; bottom: 10px; left: 50%; transform: translateX(-50%); color: #cfd6e0; font-size: 13px; font-family: inherit; opacity: .75; user-select: none; white-space: nowrap; }
+
+  /* ---- 印刷時は全スライドを1枚ずつ出力 ---- */
+  @media print {
+    @page { size: 1280px 720px; margin: 0; }
+    html, body { background: #fff; overflow: visible; height: auto; }
+    #stage { position: static; transform: none !important; width: auto; height: auto; }
+    .slide { display: flex !important; position: relative; width: 1280px; height: 720px; box-shadow: none; page-break-after: always; }
+    #hud { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- 線画アイコン定義 -->
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <symbol id="i-person" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></symbol>
+    <symbol id="i-robot" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="8" width="16" height="12" rx="3"/><path d="M12 4v4"/><circle cx="12" cy="3" r="1"/><circle cx="9" cy="14" r="1.3"/><circle cx="15" cy="14" r="1.3"/><path d="M2 13v3M22 13v3"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l5 5"/></symbol>
+    <symbol id="i-team" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="3"/><circle cx="16" cy="8" r="3"/><path d="M2 20c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5"/><path d="M14 14.6c.6-.1 1.3-.1 2-.1 3.3 0 6 2.2 6 5.5"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5"/><path d="M8 7h7M8 11h7"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.7 5.6 6.1.8-4.4 4.3 1 6.1L12 17l-5.4 2.8 1-6.1L3.2 9.4l6.1-.8z"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+  </defs>
+</svg>
+
+<div id="stage">
+
+  <!-- 表紙 -->
+  <section class="slide cover">
+    <h1>AI駆動開発学習<br>学習状況説明資料</h1>
+    <div class="bar"></div>
+    <div class="theme">7月〜12月の取り組みと今後の目標</div>
+  </section>
+
+  <!-- アジェンダ -->
+  <section class="slide">
+    <h2>本日の流れ</h2>
+    <div class="body">
+      <ol class="agenda">
+        <li><span>01</span>これまでの取り組み</li>
+        <li><span>02</span>得られた知見</li>
+        <li><span>03</span>AIエージェント構成</li>
+        <li><span>04</span>今後の目標と達成条件</li>
+        <li><span>05</span>AIエージェント実演</li>
+        <li><span>06</span>まとめ・今後の展望</li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- 章扉 1 -->
+  <section class="slide chapter">
+    <div class="no">01</div>
+    <h1>これまでの取り組み</h1>
+    <div class="bar"></div>
+  </section>
+
+  <!-- 1. 年表 -->
+  <section class="slide">
+    <div class="kicker">01.これまでの取り組み</div>
+    <h2>7月から段階的に推進、12月は学習内容の展開を予定</h2>
+    <div class="body">
+      <div class="timeline">
+        <div class="tl"><div class="m">7月</div><div class="dot"></div><div class="verb">学習</div><p>育成資料でAI活用の<br>基礎を学習し、<br>小規模システムを作成</p></div>
+        <div class="tl"><div class="m">8月</div><div class="dot"></div><div class="verb">試行</div><p>Spec Kitを使用し、<br>作業ごとに担当<br>エージェントを作成</p></div>
+        <div class="tl"><div class="m">9月</div><div class="dot"></div><div class="verb">比較</div><p>通常のAIと<br>担当エージェントに<br>同一の依頼を出し、<br>評価・検証</p></div>
+        <div class="tl"><div class="m">10月</div><div class="dot"></div><div class="verb">作成</div><p>Spec Kitを使用せず、<br>エージェントを<br>一から作成</p></div>
+        <div class="tl now"><div class="m">11月<span class="tag">現在</span></div><div class="dot"></div><div class="verb">実践</div><p>エージェントと人の<br>役割分担を運用し、<br>手順を整理</p></div>
+        <div class="tl plan"><div class="m">12月<span class="tag">今後</span></div><div class="dot"></div><div class="verb">展開</div><p>学習内容を<br>育成資料にまとめ、<br>後輩へ展開</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 1. 作ったもの -->
+  <section class="slide">
+    <div class="kicker">01.これまでの取り組み</div>
+    <h2>作成した3つのシステム</h2>
+    <div class="body">
+      <div class="made">
+        <div class="item">
+          <div class="when">7月</div>
+          <h3>在庫管理システム</h3>
+          <div class="how">育成資料・資材をもとに作成</div>
+        </div>
+        <div class="arrow">➜</div>
+        <div class="item">
+          <div class="when">8月〜9月</div>
+          <h3>タスク管理システム</h3>
+          <div class="how">Spec Kitを使用し、一から作成</div>
+        </div>
+        <div class="arrow">➜</div>
+        <div class="item own">
+          <div class="when">10月〜</div>
+          <h3>DB-RINKの1画面</h3>
+          <div class="how">Spec Kitを使用せず、一から作成</div>
+        </div>
+      </div>
+      <div class="point"><b>Spec Kitとは</b>GitHubが公開しているAI駆動開発のツール。<br>仕様書をもとに、設計・タスク分解・実装をAIに段階的に進めさせる。</div>
+    </div>
+  </section>
+
+  <!-- 章扉 2 -->
+  <section class="slide chapter">
+    <div class="no">02</div>
+    <h1>得られた知見</h1>
+    <div class="bar"></div>
+  </section>
+
+  <!-- 2. 半年で変わったこと(まとめ) -->
+  <section class="slide">
+    <div class="kicker">02.得られた知見</div>
+    <h2>半年でAIの使い方が変わった</h2>
+    <div class="body">
+      <div class="ba">
+        <div class="h b">開始時期（7月）</div><div></div><div class="h a">現在（11月）</div>
+        <div class="c b"><span class="n">1</span>依頼の仕方次第で、結果がばらつく</div><div class="arrow">➜</div><div class="c a"><span>役割とルールをハーネスに定め、<br><span class="mk">結果のばらつきを抑制</span></span></div>
+        <div class="c b"><span class="n">2</span>1体のエージェントに作成もチェックも任せる</div><div class="arrow">➜</div><div class="c a"><span>作成とチェックを<span class="mk">エージェントで分担</span></span></div>
+        <div class="c b"><span class="n">3</span>同じ失敗を繰り返す</div><div class="arrow">➜</div><div class="c a"><span>失敗をハーネスに追加し、<span class="mk">再発を防止</span></span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. 詳細1 -->
+  <section class="slide">
+    <div class="kicker">02.得られた知見 ｜ 詳細1</div>
+    <h2>出力のばらつきは、ハーネスでそろえる</h2>
+    <div class="body">
+      <div class="fact">
+        <div class="c b"><span class="lbl">事実</span><div class="t">AIに<span class="mk">同一の依頼を3回</span><br>行った結果、<br>出力にばらつきが発生</div><div class="s"><b>具体例</b>9月の比較検証で、通常のAIと担当エージェントに<br>同一の依頼を3回ずつ出し、5つの観点で採点</div></div>
+        <div class="arrow">➜</div>
+        <div class="c a"><span class="lbl">対策</span><div class="t">依頼の仕方ではなく、<br><span class="mk">ハーネスで品質をそろえる</span><br>方針に変更</div><div class="s">ハーネス：役割分担・ルール・チェック役など、<br>エージェントに守らせる決まりごと。<br>依頼者によらず同一品質に近づける。</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. 詳細2 -->
+  <section class="slide">
+    <div class="kicker">02.得られた知見 ｜ 詳細2</div>
+    <h2>作成とチェックを、別のエージェントに分担</h2>
+    <div class="body">
+      <div class="fact">
+        <div class="c b"><span class="lbl">事実</span><div class="t">1体のエージェントに<br>作成もチェックも<br>任せる</div><div class="s">自分で作ったものの誤りは、<br>自分では見落としやすい</div></div>
+        <div class="arrow">➜</div>
+        <div class="c a"><span class="lbl">対策</span><div class="t">作成とチェックを<br><span class="mk">エージェントで分担</span></div><div class="s"><b>具体例</b>チェック担当エージェントは、使用できる<br>ツールを読み取り・検索のみに制限し、<br>成果物を直接修正できないようにした</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. 詳細3 -->
+  <section class="slide">
+    <div class="kicker">02.得られた知見 ｜ 詳細3</div>
+    <h2>失敗の原因を分析し、ハーネスで再発を防止</h2>
+    <div class="body">
+      <div class="fact">
+        <div class="c b"><span class="lbl">事実</span><div class="t">同じ失敗を<br>繰り返す</div><div class="s">指摘して修正しても、<br>別の依頼で同じ誤りが再び発生</div></div>
+        <div class="arrow">➜</div>
+        <div class="c a"><span class="lbl">対策</span><div class="t">失敗をハーネスに追加し、<br><span class="mk">再発を防止</span></div><div class="s"><b>具体例</b>原因調査エージェントが「なぜなぜ分析」を実施し、<br>人が承認した再発防止策をハーネスに追加</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 章扉 3 -->
+  <section class="slide chapter">
+    <div class="no">03</div>
+    <h1>AIエージェント構成</h1>
+    <div class="bar"></div>
+  </section>
+
+  <!-- 3. 上流工程 -->
+  <section class="slide">
+    <div class="kicker">03.AIエージェント構成 ｜ 上流工程</div>
+    <h2>まず「何を作るか」をエージェントと決める</h2>
+    <div class="body">
+      <div class="team">
+        <div class="who"><svg class="ico"><use href="#i-person"/></svg>依頼者<small>要望を伝える</small></div>
+        <div class="arrow">➜</div>
+        <div class="dept">
+          <div class="name">要件定義<small>何を作るか</small></div>
+          <div class="ai make"><svg class="ico"><use href="#i-robot"/></svg><b>要件定義<br>エージェント</b><span>顧客の要望を整理</span></div>
+          <div class="rel">相談</div>
+          <div class="ai make"><svg class="ico"><use href="#i-robot"/></svg><b>技術検討<br>エージェント</b><span>使用技術を提案</span></div>
+        </div>
+        <div class="arrow">➜</div>
+        <div class="gate"><svg class="ico"><use href="#i-person"/></svg><span>承認</span></div>
+        <div class="arrow">➜</div>
+        <div class="dept">
+          <div class="name">設計<small>どう作るか</small></div>
+          <div class="ai make"><svg class="ico"><use href="#i-robot"/></svg><b>設計<br>エージェント</b><span>設計書を作成</span></div>
+          <div class="rel">チェック・差し戻し</div>
+          <div class="ai check"><svg class="ico"><use href="#i-search"/></svg><b>設計チェック<br>エージェント</b><span>レビューのみ（修正しない）</span></div>
+        </div>
+        <div class="arrow">➜</div>
+        <div class="who"><svg class="ico"><use href="#i-person"/></svg>人が承認<small>製造工程へ</small></div>
+      </div>
+      <div class="point"><b>ポイント</b>工程の区切りで必ず人が承認。チェック役はレビューのみで、修正は作成した担当が行う。</div>
+    </div>
+  </section>
+
+  <!-- 3. 下流工程 -->
+  <section class="slide">
+    <div class="kicker">03.AIエージェント構成 ｜ 下流工程</div>
+    <h2>次に「製造、テスト、レビュー」も工程ごとに分解</h2>
+    <div class="body wide">
+      <div class="team down">
+        <div class="who"><svg class="ico"><use href="#i-person"/></svg>依頼者<small>製造を依頼</small></div>
+        <div class="arrow">➜</div>
+        <div class="rowlbl"><span></span><span>作る</span><span></span><span>チェック</span></div>
+        <div class="dept">
+          <div class="name">製造<small>プログラム作成</small></div>
+          <div class="ai make"><svg class="ico"><use href="#i-robot"/></svg><b>製造<br>エージェント</b><span>プログラムを作成</span></div>
+          <div class="rel">チェック・差し戻し</div>
+          <div class="ai check"><svg class="ico"><use href="#i-search"/></svg><b>製造チェック<br>エージェント</b><span>レビューのみ</span></div>
+        </div>
+        <div class="arrow">➜</div>
+        <div class="gate"><svg class="ico"><use href="#i-person"/></svg><span>承認</span></div>
+        <div class="arrow">➜</div>
+        <div class="dept">
+          <div class="name">部品のテスト<small>単体試験 UT</small></div>
+          <div class="ai make"><svg class="ico"><use href="#i-robot"/></svg><b>UT担当<br>エージェント</b><span>部品単位で確認</span></div>
+          <div class="rel">チェック・差し戻し</div>
+          <div class="ai check"><svg class="ico"><use href="#i-search"/></svg><b>UTチェック<br>エージェント</b><span>レビューのみ</span></div>
+        </div>
+        <div class="arrow">➜</div>
+        <div class="gate"><svg class="ico"><use href="#i-person"/></svg><span>承認</span></div>
+        <div class="arrow">➜</div>
+        <div class="dept">
+          <div class="name">全体のテスト<small>結合試験 IT</small></div>
+          <div class="ai make"><svg class="ico"><use href="#i-robot"/></svg><b>IT担当<br>エージェント</b><span>結合して確認</span></div>
+          <div class="rel">チェック・差し戻し</div>
+          <div class="ai check"><svg class="ico"><use href="#i-search"/></svg><b>ITチェック<br>エージェント</b><span>レビューのみ</span></div>
+        </div>
+        <div class="arrow">➜</div>
+        <div class="who"><svg class="ico"><use href="#i-person"/></svg>最終確認<small>人が承認</small></div>
+      </div>
+      <div class="point"><b>問題が起きたら</b>原因調査エージェントが「なぜなぜ分析」 ➜ 人が対策を承認 ➜ ハーネスに追加</div>
+    </div>
+  </section>
+
+  <!-- 章扉 4 -->
+  <section class="slide chapter">
+    <div class="no">04</div>
+    <h1>今後の目標と達成条件</h1>
+    <div class="bar"></div>
+  </section>
+
+  <!-- 4. 目標と完了条件 -->
+  <section class="slide">
+    <div class="kicker">04.今後の目標と達成条件</div>
+    <h2>まずは「知識の共有」、次に「誰でも同じ品質」を目指す</h2>
+    <div class="body">
+      <div class="goals">
+        <div></div>
+        <div class="ch s">短期目標<small>1ヶ月後</small></div>
+        <div class="ch l">長期目標</div>
+
+        <div class="rh">目標</div>
+        <div class="cell goal"><span>学習内容を<span class="mk">育成資料にまとめ</span>、<br>後輩に展開</span></div>
+        <div class="cell goal"><span>依頼の仕方によらず、<br><span class="mk">やり直しゼロ</span>の成果物を出力する<br>ハーネスを構築</span></div>
+
+        <div class="rh">達成条件</div>
+        <div class="cell">育成資料が完成し、<br>後輩への説明を実施済み</div>
+        <div class="cell">依頼の仕方を変えて繰り返し検証しても、<br>チェック役の指摘0件を継続</div>
+
+        <div class="rh">理由</div>
+        <div class="cell">自分だけが使える状態ではなく、<br>チーム全体の力にするため</div>
+        <div class="cell">確認・やり直しの手間とコストを削減するため</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. 短期目標達成に向けた3つの観点 -->
+  <section class="slide">
+    <div class="kicker">04.今後の目標と達成条件</div>
+    <h2>短期目標達成に向けた3つの観点</h2>
+    <div class="body">
+      <div class="status"><span><i class="done"></i>実施済み</span><span><i></i>実施中</span></div>
+      <div class="cats">
+        <div class="cat">
+          <div class="head"><svg class="ico"><use href="#i-star"/></svg><h3>品質向上<small>成果物の品質を均一化</small></h3></div>
+          <ul>
+            <li>評価の公平性向上<small>客観的な根拠として示す</small></li>
+            <li>結果のばらつきを数値化<small>目標への到達度を示す</small></li>
+          </ul>
+        </div>
+        <div class="cat">
+          <div class="head"><svg class="ico"><use href="#i-clock"/></svg><h3>効率化<small>人の負担とコストを削減</small></h3></div>
+          <ul>
+            <li>引き継ぎルールの効果検証<small>継続すべきルールかを判断</small></li>
+            <li>AIモデル使い分けの効果検証<small>品質を保ちつつコストを抑制</small></li>
+            <li>短い依頼での動作検証<small>細かい指示なしで同じ結果に近づける</small></li>
+          </ul>
+        </div>
+        <div class="cat">
+          <div class="head"><svg class="ico"><use href="#i-team"/></svg><h3>展開<small>チーム全体の力にする</small></h3></div>
+          <ul>
+            <li>学習内容の育成資料化<small>後輩へ展開できる状態にする</small></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. 長期目標達成に向けた3つの観点 -->
+  <section class="slide">
+    <div class="kicker">04.今後の目標と達成条件</div>
+    <h2>長期目標達成に向けた3つの観点</h2>
+    <div class="body">
+      <div class="status"><span><i class="done"></i>実施済み</span><span><i></i>実施中</span></div>
+      <div class="cats">
+        <div class="cat">
+          <div class="head"><svg class="ico"><use href="#i-star"/></svg><h3>品質向上<small>成果物の品質を均一化</small></h3></div>
+          <ul>
+            <li class="done">役割の分担<small>作業ごとに担当エージェントを決める</small></li>
+            <li class="done">チェック役の権限制限<small>レビューのみで、修正はさせない</small></li>
+            <li class="done">あいまいな依頼への対応<small>対応範囲を明確にして返させる</small></li>
+            <li>通常のAIとの比較評価<small>同一の依頼を決めた基準で採点</small></li>
+          </ul>
+        </div>
+        <div class="cat">
+          <div class="head"><svg class="ico"><use href="#i-shield"/></svg><h3>再発防止<small>同じ問題を二度と起こさない</small></h3></div>
+          <ul>
+            <li class="done">原因調査の専任化<small>専用エージェントがなぜなぜ分析</small></li>
+            <li class="done">対策の人による承認<small>AIの提案をそのまま採用しない</small></li>
+            <li class="done">対策のハーネス反映<small>承認した対策で同じ問題を防ぐ</small></li>
+          </ul>
+        </div>
+        <div class="cat">
+          <div class="head"><svg class="ico"><use href="#i-clock"/></svg><h3>効率化<small>人の負担とコストを削減</small></h3></div>
+          <ul>
+            <li class="done">報告形式の統一<small>毎回同じ項目・順番で報告させる</small></li>
+            <li>次の担当者の明示<small>作業の最後に次の担当を案内させる</small></li>
+            <li>AIモデルの使い分け<small>難しい判断は高性能、定型は軽量</small></li>
+            <li>短い依頼への対応<small>細かい指示なしでルールに沿って動作</small></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 章扉 5 -->
+  <section class="slide chapter">
+    <div class="no">05</div>
+    <h1>AIエージェント実演</h1>
+    <div class="bar"></div>
+  </section>
+
+  <!-- 章扉 6 -->
+  <section class="slide chapter">
+    <div class="no">06</div>
+    <h1>まとめ・今後の展望</h1>
+    <div class="bar"></div>
+  </section>
+
+  <!-- 6. まとめ -->
+  <section class="slide">
+    <div class="kicker">06.まとめ・今後の展望</div>
+    <h2>「自分ができる」から「チームでできる」へ</h2>
+    <div class="body">
+      <div class="road">
+        <div class="stage">
+          <div class="t">現状<small>11月時点</small></div>
+          <p>ハーネス<br>（役割・ルール・チェック役）で、<br>エージェントの品質を<br>そろえられることを確認</p>
+          <p>ただし、知見はまだ<br>個人にとどまっている</p>
+        </div>
+        <div class="arrow">➜</div>
+        <div class="stage g">
+          <div class="t">1ヶ月後<small>短期目標</small></div>
+          <p>学習内容を育成資料にまとめ、<br>後輩に展開</p>
+        </div>
+        <div class="arrow">➜</div>
+        <div class="stage g">
+          <div class="t">将来<small>長期目標</small></div>
+          <p>依頼の仕方によらず、<br>やり直しゼロの成果物を出力する<br>ハーネスを構築</p>
+        </div>
+      </div>
+      <div class="next"><b>次のアクション</b>12月中に育成資料を作成し、後輩への展開を開始</div>
+    </div>
+  </section>
+
+  <!-- 終わり -->
+  <section class="slide statement">
+    <div class="big">ご清聴ありがとうございました</div>
+  </section>
+
+</div>
+
+<div id="hud">← → / スペースでページ送り　|　F で全画面　|　<span id="pos"></span></div>
+
+<script>
+(function () {
+  const stage = document.getElementById('stage');
+  const slides = [...document.querySelectorAll('.slide')];
+  const pos = document.getElementById('pos');
+  let idx = 0;
+
+  slides.forEach((s, i) => {
+    if (i === 0) return;
+    const n = document.createElement('div');
+    n.className = 'page-no';
+    n.textContent = (i + 1) + ' / ' + slides.length;
+    s.appendChild(n);
+  });
+
+  function fit() {
+    const scale = Math.min(window.innerWidth / 1280, (window.innerHeight - 30) / 720);
+    stage.style.transform = 'translate(-50%, calc(-50% - 10px)) scale(' + scale + ')';
+  }
+  function show(i) {
+    idx = Math.max(0, Math.min(slides.length - 1, i));
+    slides.forEach((s, k) => s.classList.toggle('active', k === idx));
+    pos.textContent = (idx + 1) + ' / ' + slides.length;
+    history.replaceState(null, '', '#' + (idx + 1));
+  }
+
+  document.addEventListener('keydown', e => {
+    if (['ArrowRight', 'PageDown', ' ', 'Enter'].includes(e.key)) { e.preventDefault(); show(idx + 1); }
+    else if (['ArrowLeft', 'PageUp', 'Backspace'].includes(e.key)) { e.preventDefault(); show(idx - 1); }
+    else if (e.key === 'Home') show(0);
+    else if (e.key === 'End') show(slides.length - 1);
+    else if (e.key === 'f' || e.key === 'F') {
+      if (document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen();
+    }
+  });
+  window.addEventListener('resize', fit);
+
+  fit();
+  show((parseInt(location.hash.slice(1), 10) || 1) - 1);
+})();
+</script>
+</body>
+</html>

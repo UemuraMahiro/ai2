@@ -1,0 +1,9 @@
+﻿{
+    "item_id":  "INT-UI-05",
+    "test":  "回線・ルーター一覧からF4詳細へ進み、関連オーダーをF1詳細へ渡して一覧へ戻れる",
+    "start":  "2026-12-16T05:43:42.4399198Z",
+    "end":  "2026-12-16T05:43:42.9423005Z",
+    "command":  "node --test --test-name-pattern=\"回線・ルーター一覧からF4詳細へ進み、関連オーダーをF1詳細へ渡して一覧へ戻れる\" tests\\integration\\screens.integration.test.cjs tests\\integration\\main.integration.test.cjs",
+    "exit_code":  0,
+    "pass":  true
+}

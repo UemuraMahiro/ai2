@@ -1,0 +1,9 @@
+﻿{
+    "item_id":  "INT-UI-08",
+    "test":  "F2からF3廃止申込へ対象を選ぶと、回線・ルーターの現在属性を確認できる",
+    "start":  "2026-12-16T05:43:45.3281407Z",
+    "end":  "2026-12-16T05:43:47.3525885Z",
+    "command":  "node --test --test-name-pattern=\"F2からF3廃止申込へ対象を選ぶと、回線・ルーターの現在属性を確認できる\" tests\\integration\\screens.integration.test.cjs tests\\integration\\main.integration.test.cjs",
+    "exit_code":  0,
+    "pass":  true
+}

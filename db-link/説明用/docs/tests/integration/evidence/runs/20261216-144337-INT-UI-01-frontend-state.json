@@ -1,0 +1,9 @@
+﻿{
+    "item_id":  "INT-UI-01",
+    "test":  "F7設定を保存後に開いたF2/F4/F6一覧へ適用し、F5の固定件数には適用しない",
+    "start":  "2026-12-16T05:43:37.1904442Z",
+    "end":  "2026-12-16T05:43:38.0752828Z",
+    "command":  "node --test --test-name-pattern=\"F7設定を保存後に開いたF2/F4/F6一覧へ適用し、F5の固定件数には適用しない\" tests\\integration\\screens.integration.test.cjs tests\\integration\\main.integration.test.cjs",
+    "exit_code":  0,
+    "pass":  true
+}

@@ -1,0 +1,9 @@
+﻿{
+    "item_id":  "INT-UI-09",
+    "test":  "F4現在の台帳属性とF1申込当時の変更前後属性を回線・ルーター別に区別する",
+    "start":  "2026-12-16T05:43:47.3575912Z",
+    "end":  "2026-12-16T05:43:48.8320590Z",
+    "command":  "node --test --test-name-pattern=\"F4現在の台帳属性とF1申込当時の変更前後属性を回線・ルーター別に区別する\" tests\\integration\\screens.integration.test.cjs tests\\integration\\main.integration.test.cjs",
+    "exit_code":  0,
+    "pass":  true
+}

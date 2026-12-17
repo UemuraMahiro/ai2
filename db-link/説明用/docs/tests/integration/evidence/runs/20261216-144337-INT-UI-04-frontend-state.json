@@ -1,0 +1,9 @@
+﻿{
+    "item_id":  "INT-UI-04",
+    "test":  "F5は受付中・処理中の5件を表示し、選択をF1詳細へ渡す",
+    "start":  "2026-12-16T05:43:40.7534823Z",
+    "end":  "2026-12-16T05:43:42.4358729Z",
+    "command":  "node --test --test-name-pattern=\"F5は受付中・処理中の5件を表示し、選択をF1詳細へ渡す\" tests\\integration\\screens.integration.test.cjs tests\\integration\\main.integration.test.cjs",
+    "exit_code":  0,
+    "pass":  true
+}

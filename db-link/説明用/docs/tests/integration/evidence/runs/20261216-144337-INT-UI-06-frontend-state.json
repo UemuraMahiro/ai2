@@ -1,0 +1,9 @@
+﻿{
+    "item_id":  "INT-UI-06",
+    "test":  "回線・ルーター一覧からF3へ進み、種別未選択を保ってキャンセル時に戻れる",
+    "start":  "2026-12-16T05:43:42.9463562Z",
+    "end":  "2026-12-16T05:43:44.4638223Z",
+    "command":  "node --test --test-name-pattern=\"回線・ルーター一覧からF3へ進み、種別未選択を保ってキャンセル時に戻れる\" tests\\integration\\screens.integration.test.cjs tests\\integration\\main.integration.test.cjs",
+    "exit_code":  0,
+    "pass":  true
+}

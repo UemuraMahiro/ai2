@@ -1,0 +1,98 @@
+{
+  "commonMarkdownRows": 201,
+  "commonCSVDataRows": 201,
+  "allCSVDataRows": 467,
+  "businessRowsRetained": 435,
+  "envIDsMatchingFormalTAP": 32,
+  "allRowsHave11Columns": true,
+  "commonMarkdownCSVAllItemsMatch": true,
+  "datesAndResultsMatch": true,
+  "validationCorrections": [
+    "Raw Markdown vs CSV comparison needed existing <br>/link representation conversions.",
+    "PowerShell stdin script literal transcoding was eliminated with Unicode escapes for the success label. No source/data changes or omitted rows."
+  ],
+  "csvBOM": [
+    {
+      "file": "common.csv",
+      "bom": true
+    },
+    {
+      "file": "all-items.csv",
+      "bom": true
+    }
+  ],
+  "formalHashes": [
+    {
+      "file": "C:\\Users\\80970458\\ai\\db-link\\tests\\unit\\assets-driver.ps1",
+      "matches": true
+    },
+    {
+      "file": "C:\\Users\\80970458\\ai\\db-link\\tests\\unit\\assets.test.cjs",
+      "matches": true
+    },
+    {
+      "file": "C:\\Users\\80970458\\ai\\db-link\\tests\\unit\\browser-tools.test.cjs",
+      "matches": true
+    },
+    {
+      "file": "C:\\Users\\80970458\\ai\\db-link\\tests\\unit\\build-driver.ps1",
+      "matches": true
+    },
+    {
+      "file": "C:\\Users\\80970458\\ai\\db-link\\tests\\unit\\build.test.cjs",
+      "matches": true
+    },
+    {
+      "file": "C:\\Users\\80970458\\ai\\db-link\\tests\\unit\\load-cjs.cjs",
+      "matches": true
+    },
+    {
+      "file": "C:\\Users\\80970458\\ai\\db-link\\tests\\unit\\runtime.test.cjs",
+      "matches": true
+    },
+    {
+      "file": "C:\\Users\\80970458\\ai\\db-link\\scripts\\build.ps1",
+      "matches": true
+    },
+    {
+      "file": "C:\\Users\\80970458\\ai\\db-link\\scripts\\sync-web-assets.ps1",
+      "matches": true
+    },
+    {
+      "file": "C:\\Users\\80970458\\ai\\db-link\\tests\\browser\\verification-runtime.cjs",
+      "matches": true
+    },
+    {
+      "file": "C:\\Users\\80970458\\ai\\db-link\\tests\\browser\\probe.cjs",
+      "matches": true
+    },
+    {
+      "file": "C:\\Users\\80970458\\ai\\db-link\\tests\\browser\\limited-check.cjs",
+      "matches": true
+    },
+    {
+      "file": "C:\\Users\\80970458\\ai\\db-link\\tests\\browser\\package.json",
+      "matches": true
+    },
+    {
+      "file": "C:\\Users\\80970458\\ai\\db-link\\tests\\browser\\package-lock.json",
+      "matches": true
+    },
+    {
+      "file": "C:\\Users\\80970458\\ai\\db-link\\frontend\\package.json",
+      "matches": true
+    },
+    {
+      "file": "C:\\Users\\80970458\\ai\\db-link\\frontend\\package-lock.json",
+      "matches": true
+    },
+    {
+      "file": "C:\\Users\\80970458\\ai\\db-link\\frontend\\.npmrc",
+      "matches": true
+    },
+    {
+      "file": "C:\\Users\\80970458\\ai\\db-link\\tests\\browser\\.npmrc",
+      "matches": true
+    }
+  ]
+}

@@ -1,0 +1,73 @@
+TAP version 13
+# Subtest: ENV-A01 registered old assets are replaced exactly; unrelated files and marker survive
+ok 1 - ENV-A01 registered old assets are replaced exactly; unrelated files and marker survive # SKIP test name does not match pattern
+  ---
+  duration_ms: 1.5334
+  ...
+# Subtest: ENV-A02 preflight is read-only and empty destination can establish first manifest
+ok 2 - ENV-A02 preflight is read-only and empty destination can establish first manifest # SKIP test name does not match pattern
+  ---
+  duration_ms: 0.1125
+  ...
+# Subtest: ENV-A03 missing baseline, unregistered, missing and hand-edited generated assets stop unchanged
+ok 3 - ENV-A03 missing baseline, unregistered, missing and hand-edited generated assets stop unchanged # SKIP test name does not match pattern
+  ---
+  duration_ms: 0.1109
+  ...
+# Subtest: ENV-A04 malformed manifest schemas, paths, hashes and duplicates stop unchanged
+not ok 4 - ENV-A04 malformed manifest schemas, paths, hashes and duplicates stop unchanged
+  ---
+  duration_ms: 2102.0189
+  location: 'C:\\Users\\80970458\\ai\\db-link\\tests\\unit\\assets.test.cjs:119:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    The input did not match the regular expression /Invalid asset manifest schema|Invalid or duplicate asset manifest entry/. Input:
+    
+    'Destination asset set differs from manifest; refusing to modify files.'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual: 'Destination asset set differs from manifest; refusing to modify files.'
+  operator: 'match'
+  stack: |-
+    refused (C:\Users\80970458\ai\db-link\tests\unit\assets.test.cjs:63:10)
+    C:\Users\80970458\ai\db-link\tests\unit\assets.test.cjs:137:7
+    fixture (C:\Users\80970458\ai\db-link\tests\unit\assets.test.cjs:57:16)
+    TestContext.<anonymous> (C:\Users\80970458\ai\db-link\tests\unit\assets.test.cjs:128:32)
+    Test.runInAsyncScope (node:async_hooks:206:9)
+    Test.run (node:internal/test_runner/test:656:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:389:18)
+    Test.postRun (node:internal/test_runner/test:742:19)
+    Test.run (node:internal/test_runner/test:698:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:389:7)
+  ...
+# Subtest: ENV-A05 unknown, nested and linked paths stop without touching source or destination
+ok 5 - ENV-A05 unknown, nested and linked paths stop without touching source or destination # SKIP test name does not match pattern
+  ---
+  duration_ms: 0.249
+  ...
+# Subtest: ENV-A06 missing index, JS or CSS rejects incomplete frontend output unchanged
+ok 6 - ENV-A06 missing index, JS or CSS rejects incomplete frontend output unchanged # SKIP test name does not match pattern
+  ---
+  duration_ms: 0.1676
+  ...
+# Subtest: ENV-A07 read or copy error propagates without false synchronization success
+ok 7 - ENV-A07 read or copy error propagates without false synchronization success # SKIP test name does not match pattern
+  ---
+  duration_ms: 0.1134
+  ...
+# Subtest: ENV-A08 post-copy hash mismatch fails and does not commit a new manifest
+ok 8 - ENV-A08 post-copy hash mismatch fails and does not commit a new manifest # SKIP test name does not match pattern
+  ---
+  duration_ms: 0.2435
+  ...
+1..8
+# tests 8
+# suites 0
+# pass 0
+# fail 1
+# cancelled 0
+# skipped 7
+# todo 0
+# duration_ms 2247.6482

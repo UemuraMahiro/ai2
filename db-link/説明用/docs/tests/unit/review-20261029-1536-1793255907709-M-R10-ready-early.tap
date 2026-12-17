@@ -1,0 +1,92 @@
+TAP version 13
+# Subtest: ENV-R01 asset success, immediate rejection and body rejection are collected without unhandled rejection
+ok 1 - ENV-R01 asset success, immediate rejection and body rejection are collected without unhandled rejection
+  ---
+  duration_ms: 5.0255
+  ...
+# Subtest: ENV-R02 asset task does not time out at 9999ms, fails at 10000ms and clears timers
+ok 2 - ENV-R02 asset task does not time out at 9999ms, fails at 10000ms and clears timers
+  ---
+  duration_ms: 2.7877
+  ...
+# Subtest: ENV-R03 HTTP success reads requested format, rejects status/redirect and always clears timeout
+ok 3 - ENV-R03 HTTP success reads requested format, rejects status/redirect and always clears timeout
+  ---
+  duration_ms: 4.1438
+  ...
+# Subtest: ENV-R04 HTTP default deadline aborts both pending headers and pending body at exactly 10000ms
+ok 4 - ENV-R04 HTTP default deadline aborts both pending headers and pending body at exactly 10000ms
+  ---
+  duration_ms: 6.0679
+  ...
+# Subtest: ENV-R05 malformed body and network failures propagate; unsupported format is rejected before fetching
+ok 5 - ENV-R05 malformed body and network failures propagate; unsupported format is rejected before fetching
+  ---
+  duration_ms: 12.2159
+  ...
+# Subtest: ENV-R06 ownership requires one IPv4 listener with exact PID and finite PowerShell query
+ok 6 - ENV-R06 ownership requires one IPv4 listener with exact PID and finite PowerShell query
+  ---
+  duration_ms: 6.1143
+  ...
+# Subtest: ENV-R07 invalid PID/port, exited child and failed ownership query block confirmation
+ok 7 - ENV-R07 invalid PID/port, exited child and failed ownership query block confirmation
+  ---
+  duration_ms: 6.5454
+  ...
+# Subtest: ENV-R08 owned server isolates storage, records output, confirms ownership and cleans only its child
+ok 8 - ENV-R08 owned server isolates storage, records output, confirms ownership and cleans only its child
+  ---
+  duration_ms: 2.7086
+  ...
+# Subtest: ENV-R09 occupied port and failed preflight close prevent child startup
+ok 9 - ENV-R09 occupied port and failed preflight close prevent child startup
+  ---
+  duration_ms: 2.1866
+  ...
+# Subtest: ENV-R10 spawn failure, early child exit and missing readiness stop and clean up without HTTP work
+not ok 10 - ENV-R10 spawn failure, early child exit and missing readiness stop and clean up without HTTP work
+  ---
+  duration_ms: 32.4156
+  location: 'C:\\Users\\80970458\\ai\\db-link\\tests\\unit\\runtime.test.cjs:263:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    1 !== 0
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 0
+  actual: 1
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (C:\Users\80970458\ai\db-link\tests\unit\runtime.test.cjs:316:14)
+    async Test.run (node:internal/test_runner/test:657:9)
+    async Test.processPendingSubtests (node:internal/test_runner/test:389:7)
+  ...
+# Subtest: ENV-R11 wrong listener and failed work propagate original error while ensuring cleanup
+ok 11 - ENV-R11 wrong listener and failed work propagate original error while ensuring cleanup
+  ---
+  duration_ms: 4.5297
+  ...
+# Subtest: ENV-R12 cleanup failure remains visible alongside work error; unconfirmed stop preserves storage
+ok 12 - ENV-R12 cleanup failure remains visible alongside work error; unconfirmed stop preserves storage
+  ---
+  duration_ms: 26.5611
+  ...
+# Subtest: ENV-R13 error serialization retains nested failures and environment evidence covers source hashes
+ok 13 - ENV-R13 error serialization retains nested failures and environment evidence covers source hashes
+  ---
+  duration_ms: 2.7208
+  ...
+# Error: Test "ENV-R10 spawn failure, early child exit and missing readiness stop and clean up without HTTP work" at tests\\unit\\runtime.test.cjs:263:1 generated asynchronous activity after the test ended. This activity created the error "AssertionError [ERR_ASSERTION]: missing readiness" and would have caused the test to fail, but instead triggered an unhandledRejection event.
+1..13
+# tests 13
+# suites 0
+# pass 12
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 200.3704

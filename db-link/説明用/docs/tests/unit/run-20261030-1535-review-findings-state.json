@@ -1,0 +1,57 @@
+{
+  "runId": "20261030-1535-review-findings",
+  "recordedAtJST": "2026-10-30T15:38:10+09:00",
+  "runtime": {
+    "go": "go1.27.3 windows/amd64",
+    "node": "v20.13.1",
+    "npm": "10.5.2"
+  },
+  "backend": {
+    "command": "go test -count=1 -json -run '^TestUnitSeedInventorySelection$' .",
+    "workingDirectory": "backend",
+    "parentTests": 1,
+    "pass": 0,
+    "fail": 1,
+    "skip": 0,
+    "caseIds": [
+      "UT-SI-001",
+      "UT-SI-002",
+      "UT-SI-003",
+      "UT-SI-004",
+      "UT-SI-005",
+      "UT-SI-006",
+      "UT-SI-007",
+      "UT-SI-008",
+      "UT-SI-009",
+      "UT-SI-010"
+    ],
+    "failedParent": "TestUnitSeedInventorySelection",
+    "failure": "router ASCII-sorted history candidate not retained for its kind: ROUTER-HISTORY-15",
+    "primaryEstimate": "Test defect: LINE-DEMO-0001 is another eligible router history candidate and sorts before ROUTER-HISTORY-01..20, so expecting all first 15 ROUTER-HISTORY IDs is incorrect for this fixture.",
+    "log": "run-20261030-1535-review-findings-backend.jsonl",
+    "testSha256": "4820cb7826a34c89b8d577c2d5b1442b65086328713952e37cce68b18a171835"
+  },
+  "frontend": {
+    "command": "node --test --test-reporter=tap tests\\unit\\model.test.cjs tests\\unit\\settings.test.cjs tests\\unit\\api.test.cjs tests\\unit\\form.test.cjs tests\\unit\\list-display.test.cjs tests\\unit\\resource-detail-display.test.cjs",
+    "workingDirectory": "frontend",
+    "tests": 55,
+    "pass": 55,
+    "fail": 0,
+    "cancelled": 0,
+    "skip": 0,
+    "todo": 0,
+    "targetCaseIds": [
+      "UT-LD-001",
+      "UT-LD-002",
+      "UT-RV-001",
+      "UT-RV-002",
+      "UT-RV-003"
+    ],
+    "log": "run-20261030-1535-review-findings-frontend.tap",
+    "testSha256": {
+      "list-display.test.cjs": "6296164dc70dd69967990e388fc743688e6df70c8249606051d226f6ffbf2a81",
+      "resource-detail-display.test.cjs": "76508acaae25741e584c522b8b586bf65d7fdbed94fb03cc60984b7a5e135fd7"
+    }
+  },
+  "scope": "Focused review-finding reruns only; not a full unit phase sign-off."
+}

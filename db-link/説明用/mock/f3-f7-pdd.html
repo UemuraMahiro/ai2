@@ -1,0 +1,461 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>F3〜F7 画面案 | 回線管理コンソール</title>
+  <style>
+    :root {
+      color-scheme: light;
+      font-family: "Yu Gothic UI", "Meiryo", sans-serif;
+      color: #253849;
+      background: #f6f8fa;
+      font-synthesis: none;
+      line-height: 1.6;
+      --border: #d5dde5;
+      --primary: #125c96;
+      --ink-soft: #52616d;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; }
+    button, input, select { font: inherit; }
+    button, a, input, select { touch-action: manipulation; }
+    button, select { cursor: pointer; }
+    :focus-visible { outline: 3px solid #8244bb; outline-offset: 3px; }
+    .skip { position: absolute; top: -80px; left: 16px; z-index: 10; background: #fff; padding: 10px; }
+    .skip:focus { top: 10px; }
+    .app-shell { display: grid; grid-template-columns: 248px minmax(0, 1fr); min-height: 100vh; }
+    .top { position: sticky; top: 0; height: 100vh; overflow-y: auto; color: #fff; background: #173b60; padding: 22px 14px; }
+    .brand { font-size: 1.2rem; font-weight: 700; padding: 0 8px; }
+    .top p { color: #c7d9e4; margin: 5px 8px 24px; font-size: .9rem; }
+    nav[aria-label="画面案の移動"] { display: flex; flex-direction: column; gap: 7px; }
+    .nav-group { position: relative; padding: 0; }
+    .nav-group summary { list-style: none; cursor: pointer; color: #fff; border-left: 3px solid transparent; border-radius: 2px; padding: 9px 12px; font-weight: 600; }
+    .nav-group summary::-webkit-details-marker { display: none; }
+    .nav-group summary::after { content: "＋"; float: right; color: #b8d5e2; }
+    .nav-group[open] summary { color: #fff; border-left-color: #70b7e4; background: #214b73; }
+    .nav-group[open] summary::after { content: "−"; }
+    .nav-links { display: flex; flex-direction: column; gap: 3px; padding: 4px 0 8px 13px; }
+    .nav-links a, nav[aria-label="画面案の移動"] > a { display: block; color: #e2edf2; border-left: 3px solid transparent; border-radius: 2px; padding: 8px 10px; text-decoration: none; }
+    .nav-links a:hover, nav[aria-label="画面案の移動"] > a:hover { background: #214b73; }
+    nav[aria-label="画面案の移動"] a[aria-current="page"] { color: #fff; border-left-color: #70b7e4; background: #285781; font-weight: 700; }
+    .work-area { min-width: 0; }
+    .workspace-head { min-height: 58px; display: flex; align-items: center; padding: 10px 30px; color: #334c60; background: #fff; border-bottom: 1px solid var(--border); font-weight: 600; }
+    main { max-width: 1320px; margin: auto; padding: 24px 30px 64px; }
+    .crumbs { color: #126f91; margin: 0 0 26px; font-size: .94rem; }
+    .crumbs span { color: #607386; padding: 0 8px; }
+    .draft { display: flex; gap: 10px; align-items: flex-start; padding: 12px 16px; margin-bottom: 20px; border: 1px solid #d9be70; border-left: 5px solid #a97816; background: #fff8e5; border-radius: 6px; }
+    .draft strong { white-space: nowrap; }
+    h1 { margin: 0 0 14px; font-size: 2.1rem; line-height: 1.35; font-weight: 500; }
+    h2 { margin: 0 0 14px; font-size: 1.15rem; }
+    .lead { color: var(--ink-soft); margin: 0 0 20px; }
+    .panel { margin: 18px 0; padding: 22px; border: 1px solid var(--border); border-radius: 4px; background: #fff; }
+    .panel-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; }
+    .panel-head h2 { margin: 0; }
+    .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    .grid.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .field { margin: 12px 0; }
+    .field label, .label { display: block; font-weight: 700; margin-bottom: 5px; }
+    input[type="text"], input[type="search"], select { width: 100%; min-height: 42px; padding: 7px 10px; color: #253849; border: 1px solid #8799a8; border-radius: 3px; background: #fff; }
+    input[readonly] { background: #f2f5f8; color: #526273; }
+    .hint, .muted { color: #53677a; font-size: .92rem; }
+    .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+    .button { min-height: 42px; padding: 8px 16px; color: #173e60; border: 1px solid #8799a8; border-radius: 3px; background: #fff; }
+    .button:hover { background: #edf3f8; }
+    .button.primary { color: #fff; border-color: var(--primary); background: var(--primary); }
+    .button.primary:hover { background: #0d4978; }
+    .button.subtle { color: #334b61; background: #f6f8fa; }
+    .link-button { color: #164f80; background: none; border: 0; text-decoration: underline; text-underline-offset: 3px; padding: 2px; font-weight: 600; }
+    .notice { padding: 11px 14px; border-left: 4px solid #326a99; background: #eef5fc; border-radius: 3px; }
+    .notice.warning { border-color: #a97816; background: #fff8e5; }
+    .metric { min-height: 120px; display: flex; flex-direction: column; justify-content: center; }
+    .metric span { color: #53677a; font-weight: 600; }
+    .metric strong { color: #153f63; font-size: 2rem; line-height: 1.25; }
+    .table-wrap { max-width: 100%; overflow-x: auto; border: 1px solid var(--border); border-radius: 3px; }
+    table { width: 100%; border-collapse: collapse; min-width: 700px; text-align: left; }
+    th, td { padding: 11px 13px; border-top: 1px solid var(--border); vertical-align: top; overflow-wrap: anywhere; }
+    thead th { background: #e8eef4; white-space: nowrap; }
+    tbody tr:nth-child(even) { background: #f8fafc; }
+    .tag { display: inline-block; padding: 2px 9px; border: 1px solid #97b9dc; border-radius: 12px; color: #164f80; background: #e7f2ff; font-size: .88rem; white-space: nowrap; }
+    .tag.wait { color: #72510b; border-color: #d2b561; background: #fff3ce; }
+    .tag.done { color: #215b38; border-color: #91b89e; background: #e5f4ea; }
+    .toolbar { display: flex; justify-content: space-between; align-items: center; gap: 14px; flex-wrap: wrap; margin: 16px 0; }
+    .toolbar-left { flex: 1 1 340px; display: flex; align-items: end; gap: 10px; flex-wrap: wrap; }
+    .toolbar-left .field { flex: 1 1 220px; margin: 0; }
+    .list-actions { display: flex; justify-content: flex-start; margin: 8px 0 20px; }
+    .list-actions .button { display: inline-flex; align-items: center; min-width: 160px; text-decoration: none; }
+    .pager { display: flex; justify-content: center; align-items: center; gap: 16px; margin-top: 18px; }
+    .facts { display: grid; grid-template-columns: minmax(150px, 220px) 1fr; }
+    .facts dt, .facts dd { margin: 0; padding: 10px 4px; border-top: 1px solid #e0e6ec; overflow-wrap: anywhere; }
+    .facts dt { color: #53677a; font-weight: 600; }
+    .subnav { display: flex; gap: 8px; flex-wrap: wrap; margin: 0 0 18px; }
+    .subnav a { padding: 6px 10px; border: 1px solid var(--border); border-radius: 5px; color: #164f80; background: white; text-decoration: none; }
+    .subnav a.active { color: white; background: var(--primary); border-color: var(--primary); }
+    .step { display: flex; gap: 10px; flex-wrap: wrap; margin: 16px 0; }
+    .step span { padding: 5px 12px; border: 1px solid var(--border); border-radius: 20px; background: white; }
+    .step span.active { color: #fff; border-color: var(--primary); background: var(--primary); }
+    .choice { display: inline-flex; gap: 7px; align-items: center; margin: 4px 18px 4px 0; }
+    .choice input { width: 18px; height: 18px; accent-color: var(--primary); }
+    .sample-foot { color: #53677a; border-top: 1px solid var(--border); padding-top: 12px; margin-top: 18px; font-size: .9rem; }
+    dialog { width: min(760px, calc(100% - 28px)); max-height: 85vh; overflow: auto; border: 1px solid #8095a7; border-radius: 9px; padding: 22px; color: #172b43; box-shadow: 0 16px 64px #10223466; }
+    dialog::backdrop { background: #10223499; }
+    .hidden { display: none !important; }
+    @media (max-width: 720px) {
+      .app-shell { grid-template-columns: 1fr; }
+      .top { position: static; height: auto; padding: 14px 14px 10px; }
+      .top p { margin-bottom: 12px; }
+      nav[aria-label="画面案の移動"] { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .nav-group { min-width: 0; }
+      .nav-links { padding-left: 5px; }
+      .workspace-head { min-height: 46px; padding: 8px 14px; }
+      main { padding: 18px 14px 40px; }
+      h1 { font-size: 1.8rem; }
+      .panel { padding: 16px; }
+      .grid, .grid.three { grid-template-columns: 1fr; }
+      .facts { grid-template-columns: 1fr; }
+      .facts dd { border-top: 0; padding-top: 2px; }
+      .draft { display: block; }
+    }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; } }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">本文へ移動</a>
+  <div class="app-shell">
+    <aside class="top">
+      <div class="brand">回線管理</div>
+      <p>申込と管理情報</p>
+      <nav aria-label="画面案の移動">
+        <details class="nav-group" data-group="申込"><summary>申込</summary><div class="nav-links"><a href="#create" data-route="create">新規申込</a><a href="#change" data-route="change">変更申込</a><a href="#delete" data-route="delete">廃止申込</a></div></details>
+        <details class="nav-group" data-group="台帳"><summary>台帳</summary><div class="nav-links"><a href="#lines" data-route="lines">回線一覧</a><a href="#routers" data-route="routers">ルーター一覧</a></div></details>
+        <details class="nav-group" data-group="状況確認"><summary>状況確認</summary><div class="nav-links"><a href="#dashboard" data-route="dashboard">ダッシュボード</a><a href="#activity" data-route="activity">通知・操作履歴</a></div></details>
+        <a href="#settings" data-route="settings">設定</a>
+      </nav>
+    </aside>
+    <div class="work-area">
+      <header class="workspace-head">回線管理コンソール　/　操作画面</header>
+      <main id="main" tabindex="-1">
+        <aside class="draft"><strong>画面案・確認用</strong><span>これはPDD用の静的モックです。表示データはすべて架空で、保存・API通信・本実装への反映は行いません。画面案への意見確認後に仕様を確定します。</span></aside>
+        <nav class="crumbs" id="breadcrumbs" aria-label="現在位置"></nav>
+
+    <section data-screen="dashboard">
+      <h1>ダッシュボード</h1>
+      <p class="lead">対応が必要な申込の件数と、最近更新された対象を確認します。</p>
+      <div class="grid">
+        <article class="panel metric"><span>受付中</span><strong>12 件</strong><span class="muted">すべての申込から集計</span></article>
+        <article class="panel metric"><span>処理中</span><strong>8 件</strong><span class="muted">すべての申込から集計</span></article>
+      </div>
+      <section class="panel">
+        <div class="panel-head"><h2>確認が必要な申込</h2><span class="muted">更新日時の新しい順・最大5件</span></div>
+        <div class="table-wrap"><table>
+          <thead><tr><th>オーダーID</th><th>対象</th><th>申込種別</th><th>更新日時</th><th>状態</th></tr></thead>
+          <tbody>
+            <tr><td><a class="link-button f1-link" href="#f1-order-detail">ORDER-DEMO-0004</a></td><td>回線</td><td>変更</td><td>2026/10/09 11:42</td><td><span class="tag wait">処理中</span></td></tr>
+            <tr><td><a class="link-button f1-link" href="#f1-order-detail">ORDER-DEMO-0007</a></td><td>ルーター</td><td>新規</td><td>2026/10/09 10:15</td><td><span class="tag">受付中</span></td></tr>
+            <tr><td><a class="link-button f1-link" href="#f1-order-detail">ORDER-DEMO-0012</a></td><td>回線</td><td>廃止</td><td>2026/10/08 16:08</td><td><span class="tag">受付中</span></td></tr>
+          </tbody>
+        </table></div>
+        <p class="sample-foot">行のオーダーIDから既存のオーダー詳細へ移動する想定です。</p>
+      </section>
+    </section>
+
+    <section data-screen="create" class="hidden" data-request="新規申込">
+      <h1>新規申込</h1><p class="lead">新たに追加する回線またはルーターの情報を入力します。</p>
+      <div class="step"><span class="active" data-step="input">1. 入力</span><span data-step="confirm">2. 内容確認</span></div>
+      <div class="panel form-stage">
+        <h2>申込内容</h2>
+        <div class="field"><span class="label">リソース種別</span><label class="choice"><input type="radio" name="create-type" value="line"> 回線</label><label class="choice"><input type="radio" name="create-type" value="router"> ルーター</label></div>
+        <div class="grid">
+          <div class="field"><label for="create-name">名称</label><input id="create-name" type="text" value="サンプル本社回線"></div>
+          <div class="field"><label for="create-place">設置場所</label><input id="create-place" type="text" value="東京都千代田区"></div>
+          <div class="field"><label for="create-plan" id="create-property-label">プラン名または機種名</label><input id="create-plan" type="text" placeholder="種別を選択して入力"></div>
+          <div class="field"><label for="create-id">リソースID</label><input id="create-id" type="text" value="申込時は未割当" readonly></div>
+        </div>
+        <p class="hint">入力後、確認画面で内容を確認してから申込を確定します。</p>
+        <div class="actions"><button class="button subtle" data-notice="入力内容は保存されず、前の画面に戻る想定です。">キャンセル</button><button class="button primary" data-confirm>確認へ</button></div>
+        <div class="confirm-box hidden notice" aria-live="polite"><strong>入力内容の確認</strong><p>申込種別: 新規 / 対象種別: <span data-create-type-summary>未選択</span></p><p>名称: <span data-create-name-summary>未入力</span> / 設置場所: <span data-create-place-summary>未入力</span> / <span data-create-property-summary>プラン名または機種名</span>: <span data-create-property-value>未入力</span></p><p>確定後は受付中のオーダー履歴に記録されます。</p><div class="actions"><button class="button" data-back>入力に戻る</button><button class="button primary" data-notice="PDD確認用のため、申込データは保存されません。">申込を確定</button></div></div>
+      </div>
+    </section>
+
+    <section data-screen="change" class="hidden" data-request="変更申込">
+      <h1>変更申込</h1><p class="lead">台帳から対象を選び、変更後の内容を入力します。</p>
+      <div class="step"><span class="active" data-step="input">1. 入力</span><span data-step="confirm">2. 内容確認</span></div>
+      <div class="panel form-stage">
+        <h2>対象と変更内容</h2>
+        <div class="field"><span class="label">リソース種別</span><label class="choice"><input type="radio" name="change-type" value="line" checked> 回線</label><label class="choice"><input type="radio" name="change-type" value="router"> ルーター</label></div>
+        <div class="field"><span class="label">変更対象</span><div class="toolbar-left"><input type="text" data-resource-target readonly value="LINE-0008 | サンプル本社回線"><button class="button" data-open-resource>対象を選択</button></div></div>
+        <div class="grid">
+          <div class="field"><label for="change-name">変更後の名称</label><input id="change-name" type="text" value="サンプル本社回線"></div>
+          <div class="field"><label for="change-place">変更後の設置場所</label><input id="change-place" type="text" value="東京都千代田区"></div>
+          <div class="field"><label for="change-plan" id="change-property-label">変更後のプラン名</label><input id="change-plan" type="text" value="大容量プラン"></div>
+        </div>
+        <div class="notice">現在の属性: サンプル本社回線 / 東京都千代田区 / 標準プラン</div>
+        <div class="actions"><button class="button subtle" data-notice="入力内容は保存されず、前の画面に戻る想定です。">キャンセル</button><button class="button primary" data-confirm>確認へ</button></div>
+        <div class="confirm-box hidden notice" aria-live="polite"><strong>変更内容の確認</strong><p>対象: LINE-0008 / 回線</p><p>プラン名: 標準プラン → 大容量プラン</p><p>確定後は受付中のオーダー履歴に記録されます。台帳の現在値は変更されません。</p><div class="actions"><button class="button" data-back>入力に戻る</button><button class="button primary" data-notice="PDD確認用のため、変更申込データは保存されません。">申込を確定</button></div></div>
+      </div>
+    </section>
+
+    <section data-screen="delete" class="hidden" data-request="廃止申込">
+      <h1>廃止申込</h1><p class="lead">台帳から廃止対象を選択し、対象情報を確認して申込を行います。</p>
+      <div class="step"><span class="active" data-step="input">1. 入力</span><span data-step="confirm">2. 内容確認</span></div>
+      <div class="panel form-stage">
+        <h2>廃止対象</h2>
+        <div class="field"><span class="label">リソース種別</span><label class="choice"><input type="radio" name="delete-type" value="line" checked> 回線</label><label class="choice"><input type="radio" name="delete-type" value="router"> ルーター</label></div>
+        <div class="field"><span class="label">対象</span><div class="toolbar-left"><input type="text" data-resource-target readonly value="LINE-0008 | サンプル本社回線"><button class="button" data-open-resource>対象を選択</button></div></div>
+        <div class="panel"><h2>現在の台帳情報</h2><dl class="facts"><dt>リソースID</dt><dd>LINE-0008</dd><dt>名称</dt><dd>サンプル本社回線</dd><dt>設置場所</dt><dd>東京都千代田区</dd><dt id="delete-property-label">プラン名</dt><dd>標準プラン</dd></dl></div>
+        <p class="hint">申込を受け付けても台帳は自動で変更されません。</p>
+        <div class="actions"><button class="button subtle" data-notice="入力内容は保存されず、前の画面に戻る想定です。">キャンセル</button><button class="button primary" data-confirm>確認へ</button></div>
+        <div class="confirm-box hidden notice" aria-live="polite"><strong>廃止申込の確認</strong><p>対象: LINE-0008 / サンプル本社回線</p><p>確定後は受付中のオーダー履歴に記録されます。台帳の現在値は変更されません。</p><div class="actions"><button class="button" data-back>入力に戻る</button><button class="button primary" data-notice="PDD確認用のため、廃止申込データは保存されません。">申込を確定</button></div></div>
+      </div>
+    </section>
+
+    <section data-screen="lines" class="hidden">
+      <h1>回線一覧</h1><p class="lead">登録されている回線の台帳情報を検索します。</p>
+      <div class="panel"><div class="toolbar"><div class="toolbar-left"><div class="field"><label for="line-query">キーワード</label><input id="line-query" type="search" placeholder="ID・名称・設置場所"></div><button class="button primary" data-notice="入力した条件で回線一覧を検索する想定です。">検索</button><button class="button" data-clear="line-query">クリア</button></div><label>表示件数 <select aria-label="回線一覧の表示件数"><option>20件</option><option>50件</option><option>100件</option></select></label></div>
+        <div class="list-actions"><a class="button primary" href="#create" data-route="create">新規申込</a></div>
+        <div class="panel-head"><h2>検索結果</h2><span>全 24 件</span></div>
+        <div class="table-wrap"><table><thead><tr><th>リソースID</th><th>名称</th><th>設置場所</th><th>プラン名</th></tr></thead><tbody>
+          <tr><td><a class="link-button" href="#resource">LINE-0001</a></td><td>サンプル本社回線</td><td>東京都千代田区</td><td>標準プラン</td></tr>
+          <tr><td><a class="link-button" href="#resource">LINE-0008</a></td><td>東支店回線</td><td>千葉県千葉市</td><td>大容量プラン</td></tr>
+          <tr><td><a class="link-button" href="#resource">LINE-0012</a></td><td>西営業所回線</td><td>大阪府大阪市</td><td>標準プラン</td></tr>
+        </tbody></table></div><div class="pager"><button class="button" data-notice="前のページを表示する想定です。">前へ</button><span>1 / 2 ページ</span><button class="button" data-notice="次のページを表示する想定です。">次へ</button></div>
+      </div>
+    </section>
+
+    <section data-screen="routers" class="hidden">
+      <h1>ルーター一覧</h1><p class="lead">登録されているルーターの台帳情報を検索します。</p>
+      <div class="panel"><div class="toolbar"><div class="toolbar-left"><div class="field"><label for="router-query">キーワード</label><input id="router-query" type="search" placeholder="ID・名称・設置場所"></div><button class="button primary" data-notice="入力した条件でルーター一覧を検索する想定です。">検索</button><button class="button" data-clear="router-query">クリア</button></div><label>表示件数 <select aria-label="ルーター一覧の表示件数"><option>20件</option><option>50件</option><option>100件</option></select></label></div>
+        <div class="list-actions"><a class="button primary" href="#create" data-route="create">新規申込</a></div>
+        <div class="panel-head"><h2>検索結果</h2><span>全 12 件</span></div>
+        <div class="table-wrap"><table><thead><tr><th>リソースID</th><th>名称</th><th>設置場所</th><th>機種名</th></tr></thead><tbody>
+          <tr><td><a class="link-button" href="#resource">RTR-0001</a></td><td>本社ルーター</td><td>東京都千代田区</td><td>モデルA</td></tr>
+          <tr><td><a class="link-button" href="#resource">RTR-0004</a></td><td>東支店ルーター</td><td>千葉県千葉市</td><td>モデルB</td></tr>
+          <tr><td><a class="link-button" href="#resource">RTR-0009</a></td><td>西営業所ルーター</td><td>大阪府大阪市</td><td>モデルA</td></tr>
+        </tbody></table></div><div class="pager"><button class="button" data-notice="前のページを表示する想定です。">前へ</button><span>1 / 1 ページ</span><button class="button" data-notice="次のページを表示する想定です。">次へ</button></div>
+      </div>
+    </section>
+
+    <section data-screen="resource" class="hidden">
+      <h1>リソース詳細</h1><p class="lead">台帳の現在情報と、このリソースに関連する申込履歴を確認します。</p>
+      <p><a class="link-button" href="#lines">‹ 回線一覧へ戻る</a></p>
+      <section class="panel"><h2>現在の台帳情報</h2><dl class="facts"><dt>リソースID</dt><dd>LINE-0008</dd><dt>種別</dt><dd>回線</dd><dt>名称</dt><dd>東支店回線</dd><dt>設置場所</dt><dd>千葉県千葉市</dd><dt>プラン名</dt><dd>大容量プラン</dd></dl></section>
+      <section class="panel"><div class="panel-head"><h2>関連オーダー</h2><span>全 3 件</span></div><p class="muted">台帳の現在値とは別に、申込時点の履歴を表示します。</p>
+        <div class="table-wrap"><table><thead><tr><th>オーダーID</th><th>申込種別</th><th>状態</th><th>申請日時</th><th>更新日時</th></tr></thead><tbody>
+          <tr><td><a class="link-button f1-link" href="#f1-order-detail">ORDER-DEMO-0004</a></td><td>変更</td><td><span class="tag wait">処理中</span></td><td>2026/10/06 09:10</td><td>2026/10/09 11:42</td></tr>
+          <tr><td><a class="link-button f1-link" href="#f1-order-detail">ORDER-DEMO-0012</a></td><td>変更</td><td><span class="tag done">完了</span></td><td>2026/08/14 14:20</td><td>2026/08/18 10:00</td></tr>
+          <tr><td><a class="link-button f1-link" href="#f1-order-detail">ORDER-DEMO-0020</a></td><td>新規</td><td><span class="tag done">完了</span></td><td>2026/03/02 08:30</td><td>2026/03/05 15:20</td></tr>
+        </tbody></table></div><div class="pager"><button class="button" data-notice="前の関連オーダーページを表示する想定です。">前へ</button><span>1 / 1 ページ</span><button class="button" data-notice="次の関連オーダーページを表示する想定です。">次へ</button></div>
+      </section>
+    </section>
+
+    <section data-screen="activity" class="hidden">
+      <h1>通知・操作履歴</h1><p class="lead">申込受付や状態変更の記録を新しい順に確認します。</p>
+      <div class="panel"><div class="toolbar"><span>表示件数: 20件</span><span class="muted">編集・削除・既読化はできません</span></div>
+        <div class="table-wrap"><table><thead><tr><th>発生日時</th><th>オーダーID</th><th>状態</th><th>対象</th><th>申込種別</th><th>リソースID</th></tr></thead><tbody>
+          <tr><td>2026/10/09 11:42</td><td><a class="link-button f1-link" href="#f1-order-detail">ORDER-DEMO-0004</a></td><td><span class="tag wait">処理中</span></td><td>回線</td><td>変更</td><td>LINE-0008</td></tr>
+          <tr><td>2026/10/09 10:15</td><td><a class="link-button f1-link" href="#f1-order-detail">ORDER-DEMO-0007</a></td><td><span class="tag">受付中</span></td><td>ルーター</td><td>新規</td><td>未割当</td></tr>
+          <tr><td>2026/10/08 16:08</td><td><a class="link-button f1-link" href="#f1-order-detail">ORDER-DEMO-0012</a></td><td><span class="tag">受付中</span></td><td>回線</td><td>廃止</td><td>LINE-0008</td></tr>
+        </tbody></table></div><div class="pager"><button class="button" data-notice="前の履歴ページを表示する想定です。">前へ</button><span>1 / 6 ページ</span><button class="button" data-notice="次の履歴ページを表示する想定です。">次へ</button></div>
+      </div>
+    </section>
+
+    <section data-screen="settings" class="hidden">
+      <h1>表示設定</h1><p class="lead">一覧画面で一度に表示する行数を選択します。</p>
+      <section class="panel">
+        <h2>一覧の初期表示件数</h2>
+        <p>設定の対象: オーダー / 回線 / ルーター / 通知・操作履歴</p>
+        <fieldset style="border:1px solid var(--border);border-radius:6px;padding:12px 16px">
+          <legend>表示件数</legend>
+          <label class="choice"><input type="radio" name="page-size" value="20" checked> 20件</label>
+          <label class="choice"><input type="radio" name="page-size" value="50"> 50件</label>
+          <label class="choice"><input type="radio" name="page-size" value="100"> 100件</label>
+        </fieldset>
+        <p class="muted">現在の保存値: <strong id="saved-size">20件</strong> / 初期値: 20件</p>
+        <div class="actions"><button class="button subtle" data-notice="設定は変更されず、前の画面に戻る想定です。">キャンセル</button><button class="button primary" id="save-size">保存</button></div>
+        <div id="settings-note" class="notice hidden" role="status" aria-live="polite"></div>
+        <p class="sample-foot">このモックでは選択内容をブラウザーに保存しません。実画面ではブラウザープロファイル単位で保持する設計です。</p>
+      </section>
+    </section>
+
+    <div id="notice" class="notice hidden" role="status" aria-live="polite"></div>
+      </main>
+    </div>
+  </div>
+  <dialog id="resource-picker" aria-labelledby="picker-title">
+    <div class="panel-head"><h2 id="picker-title">対象リソースを選択</h2><button class="button" data-close-resource>閉じる</button></div>
+    <div class="subnav" aria-label="対象種別"><button class="button active" data-picker-type="line">回線</button><button class="button" data-picker-type="router">ルーター</button></div>
+    <div class="toolbar-left"><div class="field"><label for="picker-query">キーワード</label><input id="picker-query" type="search" placeholder="ID・名称・設置場所"></div><button class="button primary" data-notice="対象候補を検索する想定です。">検索</button></div>
+    <div class="table-wrap"><table><thead><tr><th>ID</th><th>名称</th><th>設置場所</th><th>プラン名/機種名</th><th></th></tr></thead><tbody>
+      <tr data-resource-type="line"><td>LINE-0008</td><td>サンプル本社回線</td><td>東京都千代田区</td><td>標準プラン</td><td><button class="link-button" data-select-resource>選択</button></td></tr>
+      <tr data-resource-type="line"><td>LINE-0012</td><td>西営業所回線</td><td>大阪府大阪市</td><td>標準プラン</td><td><button class="link-button" data-select-resource>選択</button></td></tr>
+      <tr data-resource-type="router" class="hidden"><td>RTR-0001</td><td>本社ルーター</td><td>東京都千代田区</td><td>モデルA</td><td><button class="link-button" data-select-resource>選択</button></td></tr>
+      <tr data-resource-type="router" class="hidden"><td>RTR-0004</td><td>東支店ルーター</td><td>千葉県千葉市</td><td>モデルB</td><td><button class="link-button" data-select-resource>選択</button></td></tr>
+    </tbody></table></div>
+    <div class="pager"><button class="button">前へ</button><span>1 / 12 ページ</span><button class="button">次へ</button></div>
+  </dialog>
+  <script>
+    const screenNames = {
+      dashboard: "ダッシュボード",
+      create: "新規申込",
+      change: "変更申込",
+      delete: "廃止申込",
+      lines: "回線一覧",
+      routers: "ルーター一覧",
+      resource: "リソース詳細",
+      activity: "通知・操作履歴",
+      settings: "表示設定"
+    };
+    const screenGroups = {
+      dashboard: "状況確認", create: "申込", change: "申込", delete: "申込",
+      lines: "台帳", routers: "台帳", resource: "台帳", activity: "状況確認", settings: "設定"
+    };
+    const notice = document.querySelector("#notice");
+    const picker = document.querySelector("#resource-picker");
+    let pickerSource;
+
+    function showNotice(message) {
+      notice.textContent = message;
+      notice.classList.remove("hidden");
+      window.setTimeout(() => notice.classList.add("hidden"), 3500);
+    }
+
+    function navigate() {
+      const route = location.hash.slice(1) || "dashboard";
+      const active = Object.hasOwn(screenNames, route) ? route : "dashboard";
+      document.querySelectorAll("[data-screen]").forEach((screen) => {
+        screen.classList.toggle("hidden", screen.dataset.screen !== active);
+      });
+      document.querySelectorAll("nav [data-route]").forEach((link) => {
+        if (link.dataset.route === active) link.setAttribute("aria-current", "page");
+        else link.removeAttribute("aria-current");
+      });
+      document.querySelectorAll(".nav-group").forEach((group) => {
+        group.open = group.dataset.group === screenGroups[active];
+      });
+      const breadcrumbs = document.querySelector("#breadcrumbs");
+      breadcrumbs.replaceChildren();
+      ["ホーム", screenGroups[active], screenNames[active]].forEach((label, index) => {
+        if (index > 0) {
+          const separator = document.createElement("span");
+          separator.textContent = "›";
+          breadcrumbs.append(separator);
+        }
+        breadcrumbs.append(document.createTextNode(label));
+      });
+      document.title = `${screenNames[active]} | 画面案`;
+      document.querySelector("#main").focus({ preventScroll: true });
+    }
+
+    document.querySelector("nav[aria-label='画面案の移動']").addEventListener("click", (event) => {
+      const summary = event.target.closest(".nav-group summary");
+      if (!summary) return;
+      document.querySelectorAll(".nav-group").forEach((group) => {
+        if (group !== summary.parentElement) group.open = false;
+      });
+    });
+    document.querySelectorAll('input[type="radio"][name$="-type"]').forEach((radio) => {
+      radio.addEventListener("change", () => {
+        const section = radio.closest("[data-screen]");
+        const propertyLabel = radio.value === "router" ? "機種名" : "プラン名";
+        const labelId = `${section.dataset.screen}-property-label`;
+        const label = document.getElementById(labelId) || section.querySelector("#delete-property-label");
+        if (label) label.textContent = section.dataset.screen === "change" && radio.value === "line"
+          ? "変更後のプラン名"
+          : section.dataset.screen === "change" ? `変更後の${propertyLabel}` : propertyLabel;
+      });
+    });
+    window.addEventListener("hashchange", navigate);
+    document.addEventListener("click", (event) => {
+      const target = event.target.closest("button");
+      if (!target) {
+        const orderLink = event.target.closest("a.f1-link");
+        if (orderLink) {
+          event.preventDefault();
+          showNotice("既存のF1オーダー詳細へ移動する想定です（このモックの対象外）。");
+        }
+        return;
+      }
+      if (target.hasAttribute("data-confirm")) {
+        const section = target.closest("[data-screen]");
+        const selectedType = section.querySelector('input[name$="-type"]:checked');
+        if (section.dataset.screen === "create" && !selectedType) {
+          showNotice("リソース種別を選択してください。");
+          return;
+        }
+        if (section.dataset.screen === "create") {
+          const propertyLabel = selectedType.value === "router" ? "機種名" : "プラン名";
+          section.querySelector("[data-create-type-summary]").textContent = selectedType.value === "router" ? "ルーター" : "回線";
+          section.querySelector("[data-create-property-summary]").textContent = propertyLabel;
+          section.querySelector("[data-create-name-summary]").textContent = section.querySelector("#create-name").value || "未入力";
+          section.querySelector("[data-create-place-summary]").textContent = section.querySelector("#create-place").value || "未入力";
+          section.querySelector("[data-create-property-value]").textContent = section.querySelector("#create-plan").value || "未入力";
+        }
+        const form = section.querySelector(".form-stage");
+        form.querySelectorAll(":scope > :not(.confirm-box)").forEach((item) => item.classList.add("hidden"));
+        form.querySelector(".confirm-box").classList.remove("hidden");
+        section.querySelector('[data-step="input"]').classList.remove("active");
+        section.querySelector('[data-step="confirm"]').classList.add("active");
+        return;
+      }
+      if (target.hasAttribute("data-back")) {
+        const section = target.closest("[data-screen]");
+        const form = section.querySelector(".form-stage");
+        form.querySelectorAll(":scope > :not(.confirm-box)").forEach((item) => item.classList.remove("hidden"));
+        form.querySelector(".confirm-box").classList.add("hidden");
+        section.querySelector('[data-step="input"]').classList.add("active");
+        section.querySelector('[data-step="confirm"]').classList.remove("active");
+        return;
+      }
+      if (target.hasAttribute("data-open-resource")) {
+        pickerSource = target.closest("[data-screen]");
+        const type = pickerSource.querySelector('input[type="radio"]:checked').value;
+        setPickerType(type);
+        picker.showModal();
+        return;
+      }
+      if (target.hasAttribute("data-close-resource")) {
+        picker.close();
+        return;
+      }
+      if (target.hasAttribute("data-select-resource")) {
+        const row = target.closest("tr");
+        const currentTarget = pickerSource.querySelector("[data-resource-target]");
+        currentTarget.value = `${row.cells[0].textContent} | ${row.cells[1].textContent}`;
+        picker.close();
+        showNotice("選択した対象をフォームに反映しました。");
+        return;
+      }
+      if (target.hasAttribute("data-picker-type")) {
+        setPickerType(target.dataset.pickerType);
+        return;
+      }
+      if (target.hasAttribute("data-clear")) {
+        document.getElementById(target.dataset.clear).value = "";
+        return;
+      }
+      if (target.id === "save-size") {
+        const selected = document.querySelector('input[name="page-size"]:checked').value;
+        document.querySelector("#saved-size").textContent = `${selected}件`;
+        const note = document.querySelector("#settings-note");
+        note.textContent = `表示件数 ${selected}件を選択しました（このモックでは保存されません）。`;
+        note.classList.remove("hidden");
+        return;
+      }
+      if (target.dataset.notice) showNotice(target.dataset.notice);
+    });
+    function setPickerType(type) {
+      document.querySelectorAll("#resource-picker [data-resource-type]").forEach((row) => {
+        row.classList.toggle("hidden", row.dataset.resourceType !== type);
+      });
+      document.querySelectorAll("#resource-picker [data-picker-type]").forEach((button) => {
+        button.classList.toggle("active", button.dataset.pickerType === type);
+      });
+      if (pickerSource) {
+        pickerSource.querySelector(`input[type="radio"][value="${type}"]`).checked = true;
+      }
+    }
+    navigate();
+  </script>
+</body>
+</html>

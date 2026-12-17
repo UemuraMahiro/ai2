@@ -1,0 +1,66 @@
+﻿TAP version 13
+# Subtest: UT-DC-001 機能別Markdownの項目行と同名CSVで、ID順序・区分・試験日・試験結果が一致する
+ok 1 - UT-DC-001 機能別Markdownの項目行と同名CSVで、ID順序・区分・試験日・試験結果が一致する
+  ---
+  duration_ms: 19.1145
+  ...
+# Subtest: UT-DC-002 全件CSVは機能別CSVの和集合と件数・ID・試験日・試験結果が一致し、IDが重複しない
+ok 2 - UT-DC-002 全件CSVは機能別CSVの和集合と件数・ID・試験日・試験結果が一致し、IDが重複しない
+  ---
+  duration_ms: 7.8219
+  ...
+# Subtest: UT-DC-003 試験結果は成功/失敗/未実行のみで、実行済みは試験日あり・未実行は試験日「—」、ケースIDは全資料で一意
+ok 3 - UT-DC-003 試験結果は成功/失敗/未実行のみで、実行済みは試験日あり・未実行は試験日「—」、ケースIDは全資料で一意
+  ---
+  duration_ms: 0.6389
+  ...
+# Subtest: UT-DC-004 引継ぎの435項目マッピング表のPASS行は、現行の項目行も成功であり、現行未実行の印がある行は未実行である
+ok 4 - UT-DC-004 引継ぎの435項目マッピング表のPASS行は、現行の項目行も成功であり、現行未実行の印がある行は未実行である
+  ---
+  duration_ms: 1.6272
+  ...
+# Subtest: UT-DC-005 基準以後の実行状態ファイルは役割・正式/限定・版・開始終了時刻・ケース別のテストハッシュを持つ
+ok 5 - UT-DC-005 基準以後の実行状態ファイルは役割・正式/限定・版・開始終了時刻・ケース別のテストハッシュを持つ
+  ---
+  duration_ms: 1.7727
+  ...
+# Subtest: UT-DC-006 正式実行の最新結果が資料へ同期され、テスト・依存ファイル変更後の旧結果を成功として残さない
+not ok 6 - UT-DC-006 正式実行の最新結果が資料へ同期され、テスト・依存ファイル変更後の旧結果を成功として残さない
+  ---
+  duration_ms: 4.6369
+  location: 'C:\\Users\\80970458\\ai\\db-link\\frontend\\tests\\unit\\doc-consistency.test.cjs:223:1'
+  failureType: 'testCodeFailure'
+  error: 'f6-activity-history.md:98 UT-AV-001: run-20261030-1655-rework-formal-state.json の結果を同期する'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: '成功'
+  actual: '未実行'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (C:\Users\80970458\ai\db-link\frontend\tests\unit\doc-consistency.test.cjs:232:12)
+    Test.runInAsyncScope (node:async_hooks:206:9)
+    Test.run (node:internal/test_runner/test:656:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:389:18)
+    Test.postRun (node:internal/test_runner/test:742:19)
+    Test.run (node:internal/test_runner/test:698:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:389:7)
+  ...
+# Subtest: UT-DC-007 表示assertマトリクスと変異回帰リストが参照するケースIDは資料に存在する
+ok 7 - UT-DC-007 表示assertマトリクスと変異回帰リストが参照するケースIDは資料に存在する
+  ---
+  duration_ms: 1.2467
+  ...
+# Subtest: UT-DC-008 成功/失敗の項目行・追加ケース行は最新の正式実行の状態ファイル（凍結リストと完全一致する項目行は旧正式実行）に対応し、限定実行だけを根拠にしない
+ok 8 - UT-DC-008 成功/失敗の項目行・追加ケース行は最新の正式実行の状態ファイル（凍結リストと完全一致する項目行は旧正式実行）に対応し、限定実行だけを根拠にしない
+  ---
+  duration_ms: 2.9902
+  ...
+1..8
+# tests 8
+# suites 0
+# pass 7
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 134.4542

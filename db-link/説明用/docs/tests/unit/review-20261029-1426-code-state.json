@@ -1,0 +1,53 @@
+﻿{
+    "date":  "2026-10-29T14:28:09.9640031+09:00",
+    "node":  "20.13.1",
+    "npm":  "10.5.2",
+    "powershell":  "5.1.26100.9444",
+    "os":  "Microsoft Windows NT 10.0.26300.0",
+    "hashes":  [
+                   {
+                       "Path":  "C:\\Users\\80970458\\ai\\db-link\\tests\\unit\\load-cjs.cjs",
+                       "Hash":  "A185A2183FED4C2F1E7B24922EF5E9BA19C4C2BA793869A131AA67475C8DCA2B"
+                   },
+                   {
+                       "Path":  "C:\\Users\\80970458\\ai\\db-link\\tests\\unit\\runtime.test.cjs",
+                       "Hash":  "2A83D7A6CD1347FBC13746541EE4E79D994CBA941B78C16FA52E645278EA415A"
+                   },
+                   {
+                       "Path":  "C:\\Users\\80970458\\ai\\db-link\\tests\\unit\\assets.test.cjs",
+                       "Hash":  "7BB734294F6D5A1DE37A26322B5C9F614CC8FA681E7AC852ACBD3F761691A5D2"
+                   },
+                   {
+                       "Path":  "C:\\Users\\80970458\\ai\\db-link\\tests\\unit\\assets-driver.ps1",
+                       "Hash":  "D878F2D7025958B284ABFD2880AFEB4BF71F321CE64CC7314B2F8496BEA8E3BA"
+                   },
+                   {
+                       "Path":  "C:\\Users\\80970458\\ai\\db-link\\tests\\unit\\build.test.cjs",
+                       "Hash":  "B46BC6A76749913A8E135394555B7BB6C9BAD1EFD3317AB2138D09958EA851AC"
+                   },
+                   {
+                       "Path":  "C:\\Users\\80970458\\ai\\db-link\\tests\\unit\\build-driver.ps1",
+                       "Hash":  "EE40E35106EFD4496CBB2D9180ED0F19436F9DDAE9333B8C28EECBB62B32079D"
+                   },
+                   {
+                       "Path":  "C:\\Users\\80970458\\ai\\db-link\\tests\\unit\\browser-tools.test.cjs",
+                       "Hash":  "123620F6AED2E83E7A1AEF9BA3EB05D1D3AFCE52D328E8F5F2F3062AD770E55D"
+                   },
+                   {
+                       "Path":  "C:\\Users\\80970458\\ai\\db-link\\scripts\\build.ps1",
+                       "Hash":  "42C18522AFA669604264660AFFA10266E524AC1EAD353D7563811DF220335056"
+                   },
+                   {
+                       "Path":  "C:\\Users\\80970458\\ai\\db-link\\scripts\\sync-web-assets.ps1",
+                       "Hash":  "B7D7E0932A611D9AB586C107A7F4E93B38876B2F2CBF6C2E06CECB145D64B6A8"
+                   },
+                   {
+                       "Path":  "C:\\Users\\80970458\\ai\\db-link\\tests\\browser\\verification-runtime.cjs",
+                       "Hash":  "C476E5EAD8ACFB29D97451CE89DA4837B269B3A45825B687BB27C6A5E34E6335"
+                   },
+                   {
+                       "Path":  "C:\\Users\\80970458\\ai\\db-link\\tests\\browser\\probe.cjs",
+                       "Hash":  "B6FD900505096818DDEECD500D32E5C28533858B41AE7D9F020DF313288B6403"
+                   }
+               ]
+}

@@ -1,0 +1,9 @@
+﻿{
+    "item_id":  "INT-UI-11",
+    "test":  "F4関連オーダーからF1詳細へ移動中にF7を変更して戻ると、新件数・1ページ目で再取得する",
+    "start":  "2026-12-16T05:43:49.7285364Z",
+    "end":  "2026-12-16T05:43:51.3078179Z",
+    "command":  "node --test --test-name-pattern=\"F4関連オーダーからF1詳細へ移動中にF7を変更して戻ると、新件数・1ページ目で再取得する\" tests\\integration\\screens.integration.test.cjs tests\\integration\\main.integration.test.cjs",
+    "exit_code":  0,
+    "pass":  true
+}

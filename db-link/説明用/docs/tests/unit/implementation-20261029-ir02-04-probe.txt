@@ -1,0 +1,5 @@
+﻿{"date":"2026-10-29T04:57:15.565Z","node":"v20.13.1","tool":"C:\\Users\\80970458\\ai\\db-link\\tests\\browser\\node_modules\\@playwright\\test\\index.js","mode":"headless","formal":false}
+{"channel":"chrome","version":"156.0.8078.48","pageCreated":true,"javascriptResult":42}
+{"channel":"chrome","closed":true}
+{"channel":"msedge","version":"156.0.4314.42","pageCreated":true,"javascriptResult":42}
+{"channel":"msedge","closed":true}

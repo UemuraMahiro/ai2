@@ -3,15 +3,12 @@ const crypto = require('node:crypto');
 const fs = require('node:fs');
 const path = require('node:path');
 const { test } = require('node:test');
+const { featureDocs, guardTest, changedSince, validateGuardInputs } = require('./doc-guard-evidence.cjs');
 
 // 単体試験資料の結果同期漏れ（再実行後の未反映・MD/CSV不一致・旧ログの流用）を機械的に検知する。
 // 資料とテストファイルだけを読み、通信・外部依存・実行時刻に依存しない。
 const projectRoot = path.resolve(__dirname, '..', '..', '..');
 const docsDir = path.join(projectRoot, 'docs', 'tests', 'unit');
-const featureDocs = [
-  'common', 'f1-orders', 'f2-resources', 'f3-order-submission',
-  'f4-resource-detail', 'f5-dashboard', 'f6-activity-history', 'f7-settings',
-];
 const idPattern = /^(UT-[A-Z]{2}-\d{3}|ENV-[A-Z]\d{2})$/;
 const results = new Set(['成功', '失敗', '未実行']);
 const pendingMarker = '【現行未実行】';
@@ -125,13 +122,6 @@ function sha256(relative) {
   return crypto.createHash('sha256').update(fs.readFileSync(file)).digest('hex');
 }
 
-// 実行後に変更されたファイル（テスト本体・共通ヘルパー・対象ソース）。空なら記録時点のまま。
-function changedSince(run) {
-  return [{ file: run.testFile, sha256: run.testSha256 }, ...(run.dependencies ?? [])]
-    .filter(entry => sha256(entry.file).toLowerCase() !== entry.sha256.toLowerCase())
-    .map(entry => entry.file);
-}
-
 function jstDate(iso) {
   return new Date(Date.parse(iso) + 9 * 60 * 60 * 1000).toISOString().slice(0, 10);
 }
@@ -240,6 +230,13 @@ test('UT-DC-005 基準以後の実行状態ファイルは役割・正式/限定
         assert.match(dependency.sha256, /^[0-9a-fA-F]{64}$/, `${name} ${entry.id}: dependencies.sha256`);
       }
     }
+    if (state.guardInputs !== undefined ||
+        state.cases.some(entry => entry.testFile === guardTest && entry.testSha256.toLowerCase() === sha256(guardTest))) {
+      validateGuardInputs(state, name, file => ({
+        sha256: sha256(file),
+        state: JSON.parse(fs.readFileSync(path.join(projectRoot, file), 'utf8').replace(/^\uFEFF/, '')),
+      }));
+    }
   }
 });
 
@@ -247,7 +244,7 @@ test('UT-DC-006 正式実行の最新結果が資料へ同期され、テスト�
   for (const [id, run] of latestRuns(true)) {
     const row = resultById.get(id);
     assert.ok(row, `${run.name}: ${id} が項目資料にない`);
-    const changed = changedSince(run);
+    const changed = changedSince(run, sha256);
     if (changed.length) {
       assert.equal(row.result, '未実行', `${row.where} ${id}: ${run.name} 以後に ${changed.join(', ')} が変更されたため再実行待ち`);
       continue;

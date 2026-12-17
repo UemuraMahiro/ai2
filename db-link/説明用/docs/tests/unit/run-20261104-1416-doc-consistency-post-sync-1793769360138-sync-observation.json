@@ -1,0 +1,30 @@
+{
+  "kind": "試験後の静的な証跡確認（同期後の再実行ではない）",
+  "checkedAt": "2026-11-04T05:18:09.557Z",
+  "stateFile": "run-20261104-1416-doc-consistency-post-sync-1793769360138-state.json",
+  "testLog": "run-20261104-1416-doc-consistency-post-sync-1793769360138.tap",
+  "gitCommit": "6c9ab2369c12f007d8fa52831bb0e9c612a6a870",
+  "currentDocument": "docs/tests/unit/common.md",
+  "currentDocumentResult": "UT-DC-006: 失敗",
+  "latestFormalResult": "UT-DC-006: pass",
+  "documentHashAtExecution": "9f8e201ddf094fc401c1016da2ff35e3e8f150023549766a1d4843a31435b0b9",
+  "idsDependingOnDocument": [
+    "UT-DC-001",
+    "UT-DC-002",
+    "UT-DC-003",
+    "UT-DC-004",
+    "UT-DC-005",
+    "UT-DC-006",
+    "UT-DC-007",
+    "UT-DC-008",
+    "UT-DC-009"
+  ],
+  "illustrativeChange": "UT-DC-006の結果欄だけを失敗から成功へ変更",
+  "resultingHashInMemory": "ccaa56ca8e66650d93b7a9a64cd00773d6f5ba5d71fd34d5f610a2739dc5c8fb",
+  "inMemoryOnly": true,
+  "editedDocuments": false,
+  "rerunAfterSync": false,
+  "rule": "UT-DC-006は最新正式状態の依存ファイルが変わると、対応する資料行が未実行であることを要求する。",
+  "source": "frontend/tests/unit/doc-consistency.test.cjs:130,246",
+  "assessment": "試験記録と結果同期が循環する可能性。原因区分はテスト不備の一次推定であり、作成者による確認が必要。"
+}

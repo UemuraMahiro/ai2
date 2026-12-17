@@ -1,0 +1,1091 @@
+{
+  "schemaVersion": 2,
+  "role": "単体試験者",
+  "formal": true,
+  "started": "2026-11-04T06:00:14.390Z",
+  "finished": "2026-11-04T06:00:15.809Z",
+  "runtime": {
+    "node": "v20.13.1",
+    "npm": "10.5.2"
+  },
+  "commands": [
+    "frontend: node tests\\unit\\doc-guard-run.cjs --formal",
+    "frontend: node --test --test-reporter=tap tests\\unit\\doc-consistency.test.cjs tests\\unit\\doc-guard-evidence.test.cjs"
+  ],
+  "cases": [
+    {
+      "id": "UT-DC-001",
+      "result": "pass",
+      "testFile": "frontend/tests/unit/doc-consistency.test.cjs",
+      "testSha256": "db64936454985eef54f0d5ddc01c5d972e47511cbf69d40297b73c8088031f2f",
+      "dependencies": [
+        {
+          "file": "frontend/tests/unit/doc-guard-evidence.cjs",
+          "sha256": "b33d9ab80edf7e7cc6cf126f798007a13a28c484a318c5b9af27a10c73632761"
+        },
+        {
+          "file": "frontend/tests/unit/doc-guard-run.cjs",
+          "sha256": "cab86f94332c61df1dd5c509d549893f33fd7f17fc8420d79f19757146d9a9cb"
+        }
+      ]
+    },
+    {
+      "id": "UT-DC-002",
+      "result": "pass",
+      "testFile": "frontend/tests/unit/doc-consistency.test.cjs",
+      "testSha256": "db64936454985eef54f0d5ddc01c5d972e47511cbf69d40297b73c8088031f2f",
+      "dependencies": [
+        {
+          "file": "frontend/tests/unit/doc-guard-evidence.cjs",
+          "sha256": "b33d9ab80edf7e7cc6cf126f798007a13a28c484a318c5b9af27a10c73632761"
+        },
+        {
+          "file": "frontend/tests/unit/doc-guard-run.cjs",
+          "sha256": "cab86f94332c61df1dd5c509d549893f33fd7f17fc8420d79f19757146d9a9cb"
+        }
+      ]
+    },
+    {
+      "id": "UT-DC-003",
+      "result": "pass",
+      "testFile": "frontend/tests/unit/doc-consistency.test.cjs",
+      "testSha256": "db64936454985eef54f0d5ddc01c5d972e47511cbf69d40297b73c8088031f2f",
+      "dependencies": [
+        {
+          "file": "frontend/tests/unit/doc-guard-evidence.cjs",
+          "sha256": "b33d9ab80edf7e7cc6cf126f798007a13a28c484a318c5b9af27a10c73632761"
+        },
+        {
+          "file": "frontend/tests/unit/doc-guard-run.cjs",
+          "sha256": "cab86f94332c61df1dd5c509d549893f33fd7f17fc8420d79f19757146d9a9cb"
+        }
+      ]
+    },
+    {
+      "id": "UT-DC-004",
+      "result": "pass",
+      "testFile": "frontend/tests/unit/doc-consistency.test.cjs",
+      "testSha256": "db64936454985eef54f0d5ddc01c5d972e47511cbf69d40297b73c8088031f2f",
+      "dependencies": [
+        {
+          "file": "frontend/tests/unit/doc-guard-evidence.cjs",
+          "sha256": "b33d9ab80edf7e7cc6cf126f798007a13a28c484a318c5b9af27a10c73632761"
+        },
+        {
+          "file": "frontend/tests/unit/doc-guard-run.cjs",
+          "sha256": "cab86f94332c61df1dd5c509d549893f33fd7f17fc8420d79f19757146d9a9cb"
+        }
+      ]
+    },
+    {
+      "id": "UT-DC-005",
+      "result": "pass",
+      "testFile": "frontend/tests/unit/doc-consistency.test.cjs",
+      "testSha256": "db64936454985eef54f0d5ddc01c5d972e47511cbf69d40297b73c8088031f2f",
+      "dependencies": [
+        {
+          "file": "frontend/tests/unit/doc-guard-evidence.cjs",
+          "sha256": "b33d9ab80edf7e7cc6cf126f798007a13a28c484a318c5b9af27a10c73632761"
+        },
+        {
+          "file": "frontend/tests/unit/doc-guard-run.cjs",
+          "sha256": "cab86f94332c61df1dd5c509d549893f33fd7f17fc8420d79f19757146d9a9cb"
+        }
+      ]
+    },
+    {
+      "id": "UT-DC-006",
+      "result": "pass",
+      "testFile": "frontend/tests/unit/doc-consistency.test.cjs",
+      "testSha256": "db64936454985eef54f0d5ddc01c5d972e47511cbf69d40297b73c8088031f2f",
+      "dependencies": [
+        {
+          "file": "backend/errors.go",
+          "sha256": "008b103283b0b8a036a7920721c4452df3012e99cf367937612edec0956b909b"
+        },
+        {
+          "file": "backend/f3f7.go",
+          "sha256": "b5b573181bcdb2a8f7a31820b298747f86222f860de3d054a4130f39bb31bb31"
+        },
+        {
+          "file": "backend/implementation_review_test.go",
+          "sha256": "7d4285c429553ccf257fdec245c5eef89cf068d46fe7288f8c35f400ec754c72"
+        },
+        {
+          "file": "backend/main.go",
+          "sha256": "cc261243124e8cd4dec95bf138ea42b9d603e9e66a3e93ec415dbbc400ee3b04"
+        },
+        {
+          "file": "backend/model.go",
+          "sha256": "69abfa7f4fe7baf15a36d9fb24821b5f33724a8b5032daa15c7b219d17c88f42"
+        },
+        {
+          "file": "backend/query.go",
+          "sha256": "11647828ac72beaa803c19a1d1fcc0707fc9ece6c8a7fce1d226549b303e8e5d"
+        },
+        {
+          "file": "backend/seed.go",
+          "sha256": "36597135700b6fd0118f4a299d14be8d159b6df79d7dcf6725ce3e46ee3ca8c6"
+        },
+        {
+          "file": "backend/server.go",
+          "sha256": "c53cf8bae8754f056e9897608d4392bded6324ef9da782ddd07c401f051abbd6"
+        },
+        {
+          "file": "backend/storage.go",
+          "sha256": "36dad98466566e92484adb7f81e1cb85dc2fbd3cc9ab5f932a41a3920f71dd83"
+        },
+        {
+          "file": "backend/storage_windows.go",
+          "sha256": "52389fffa27e2a63c388a9cac5261d09441529dbf0a6836a104c7cad02a2f8df"
+        },
+        {
+          "file": "backend/unit_model_test.go",
+          "sha256": "167cd718156394ddc06c2384f5c027e2712c379650cbcf399772f7e52056f2e4"
+        },
+        {
+          "file": "backend/unit_query_test.go",
+          "sha256": "fe7fd8240e26fff7aaff57d4f2b4bcee4c63b8b0c38d96ceed59a40956f1bdfe"
+        },
+        {
+          "file": "backend/unit_seed_test.go",
+          "sha256": "91a495e9c32da718b3fe372ea01f813915d29bfd309816621ff6f2b5ef98ae37"
+        },
+        {
+          "file": "backend/unit_service_test.go",
+          "sha256": "7119a33db46d076b2a4746adab4978700113bd22da4f6b784576a54bac80dc3f"
+        },
+        {
+          "file": "docs/tests/unit/legacy-formal-results-20261030.json",
+          "sha256": "405ee1ed860f6de091d57048ee46fa257d9591b80fc269bba1b0d84df78d2dc5"
+        },
+        {
+          "file": "docs/tests/unit/run-20261029-145455-environment-state.json",
+          "sha256": "3e413889afcf2766aef2be45e918d835615f8b8b829103a1eabb7a93d1b16950"
+        },
+        {
+          "file": "docs/tests/unit/run-20261029-153030-runtime-1793255430138-state.json",
+          "sha256": "b29a84c9f5bbfe22c344df3248ec7b9b87239be0317681f3a8a1a81b2516662a"
+        },
+        {
+          "file": "docs/tests/unit/run-20261030-0832-business-1793316907920-state.json",
+          "sha256": "f4aece3b38f894370f3945eb714a13ba1f38132516a17a96802fa392a351c48e"
+        },
+        {
+          "file": "frontend/.npmrc",
+          "sha256": "765d1bc31e4137c682fecbf6e8a1d84ebf5fb7c0308b4162330ac2d5cab17761"
+        },
+        {
+          "file": "frontend/package-lock.json",
+          "sha256": "945a581f59328a5a747d4aa608dc1bfd9d93f7111eb6372344a1d6872ae2cbf2"
+        },
+        {
+          "file": "frontend/package.json",
+          "sha256": "617a8ae3a81381a6d16572b407fe6c83d490e99b62d58466b14689af142009be"
+        },
+        {
+          "file": "frontend/src/api.ts",
+          "sha256": "5179c38d8c86f83669db5bca912e17864d9fb86c6dc4f73f67ed7bedd6696e9c"
+        },
+        {
+          "file": "frontend/src/dom.ts",
+          "sha256": "908fa97f57bd7f510bf3c8307ee1a97ee92a6c38761fe77bfde766321e5d1156"
+        },
+        {
+          "file": "frontend/src/feature-screens.ts",
+          "sha256": "2596991962d97778b02cd0e31ce2386628e3a0875567ebe58e269eac0f5f92f6"
+        },
+        {
+          "file": "frontend/src/main.ts",
+          "sha256": "2da8168b991ce67de71023bd0205531d29ab7283c9b99e7bd9a40692d25a3864"
+        },
+        {
+          "file": "frontend/src/model.ts",
+          "sha256": "0a4753f880d551f66c1aa80a79ad87c66f8f9ec5025761d6087a803b46cc8965"
+        },
+        {
+          "file": "frontend/src/style.css",
+          "sha256": "fad759eeb8621707bbe48bef789573587b0bdad25f4d5fe3f7556cf19aa04eba"
+        },
+        {
+          "file": "frontend/tests/unit/api.test.cjs",
+          "sha256": "e90a8956d4044da33ccb9de87f43fff070c125c0373371df7990dc28b7762b80"
+        },
+        {
+          "file": "frontend/tests/unit/dashboard-activity-display.test.cjs",
+          "sha256": "6267d234d53e336c35e2937b2aea1cfcd7bcfbb640ba9a7714db71ab8024bd14"
+        },
+        {
+          "file": "frontend/tests/unit/doc-guard-evidence.cjs",
+          "sha256": "b33d9ab80edf7e7cc6cf126f798007a13a28c484a318c5b9af27a10c73632761"
+        },
+        {
+          "file": "frontend/tests/unit/doc-guard-evidence.test.cjs",
+          "sha256": "90d7c2e96af629b9fff3ea1a32ddb625c0d8569d68a4448591c5fbf4134903b7"
+        },
+        {
+          "file": "frontend/tests/unit/doc-guard-run.cjs",
+          "sha256": "cab86f94332c61df1dd5c509d549893f33fd7f17fc8420d79f19757146d9a9cb"
+        },
+        {
+          "file": "frontend/tests/unit/form.test.cjs",
+          "sha256": "cc7f6ada84f3c58cefb4b980fe757ac95dcd887436de4d40bcab31a9f15273df"
+        },
+        {
+          "file": "frontend/tests/unit/list-display.test.cjs",
+          "sha256": "6296164dc70dd69967990e388fc743688e6df70c8249606051d226f6ffbf2a81"
+        },
+        {
+          "file": "frontend/tests/unit/load-source.cjs",
+          "sha256": "a3e49a8f7d613f0a75b2a12aa977659681c2cfb91728c764ef0252850d46f92b"
+        },
+        {
+          "file": "frontend/tests/unit/model.test.cjs",
+          "sha256": "ed1327c9c248644b4b86c3184ab6e3d451e53f06f5aef54c437d38ce03422e01"
+        },
+        {
+          "file": "frontend/tests/unit/order-display.test.cjs",
+          "sha256": "0289bca442b176dd42011d841bfe15f12de708054017e1487c8f2257a65f49d0"
+        },
+        {
+          "file": "frontend/tests/unit/resource-detail-display.test.cjs",
+          "sha256": "76508acaae25741e584c522b8b586bf65d7fdbed94fb03cc60984b7a5e135fd7"
+        },
+        {
+          "file": "frontend/tests/unit/settings.test.cjs",
+          "sha256": "52a46f55b1f4f0c0f77299740c8490894f091f3724e8f425872916ced58d4f1b"
+        },
+        {
+          "file": "scripts/build.ps1",
+          "sha256": "42c18522afa669604264660affa10266e524ac1ead353d7563811df220335056"
+        },
+        {
+          "file": "scripts/sync-web-assets.ps1",
+          "sha256": "b7d7e0932a611d9ab586c107a7f4e93b38876b2f2cbf6c2e06cecb145d64b6a8"
+        },
+        {
+          "file": "tests/browser/.npmrc",
+          "sha256": "aa60db519a0f1dc2c5026b4d90b3f520b5001f8d33ef3eae384c5bf331e1dbb5"
+        },
+        {
+          "file": "tests/browser/limited-check.cjs",
+          "sha256": "cae9d094b4ca5ae4a8c96e427b21baf9866f4571c8ab8c3af4f4d5a5daa731b5"
+        },
+        {
+          "file": "tests/browser/package-lock.json",
+          "sha256": "b9bb8e8d10d5d74aaaeb524aa3cffb46926c8dbeb9d51371d702d666045066c0"
+        },
+        {
+          "file": "tests/browser/package.json",
+          "sha256": "81cad332a8f0851b73be11147c94a10aba85f6cd9a9048a9c9736788ee7e1073"
+        },
+        {
+          "file": "tests/browser/probe.cjs",
+          "sha256": "b6fd900505096818ddeecd500d32e5c28533858b41ae7d9f020df313288b6403"
+        },
+        {
+          "file": "tests/browser/verification-runtime.cjs",
+          "sha256": "554c35112079c799cf0e3ec5eb12af7179468433eddb93de05bbd82adb1cce80"
+        },
+        {
+          "file": "tests/unit/assets-driver.ps1",
+          "sha256": "1823cc6e67bb851aa801a7e8cacda06faf109e22d9451e1056adc29826404dc6"
+        },
+        {
+          "file": "tests/unit/assets.test.cjs",
+          "sha256": "f40db70dde7ab1972e03f7b240699399c657981dd96f5ddf927f1b5b072cad27"
+        },
+        {
+          "file": "tests/unit/browser-tools.test.cjs",
+          "sha256": "123620f6aed2e83e7a1aef9ba3eb05d1d3afce52d328e8f5f2f3062ad770e55d"
+        },
+        {
+          "file": "tests/unit/build-driver.ps1",
+          "sha256": "ee40e35106efd4496cbb2d9180ed0f19436f9ddae9333b8c28eecbb62b32079d"
+        },
+        {
+          "file": "tests/unit/build.test.cjs",
+          "sha256": "b46bc6a76749913a8e135394555b7bb6c9bad1efd3317ab2138d09958ea851ac"
+        },
+        {
+          "file": "tests/unit/load-cjs.cjs",
+          "sha256": "a185a2183fed4c2f1e7b24922ef5e9ba19c4c2ba793869a131aa67475c8dca2b"
+        },
+        {
+          "file": "tests/unit/runtime.test.cjs",
+          "sha256": "8ef48f7778fe15b345f106a6e552120393498c6f50f30e15d505230cf95b72b9"
+        }
+      ]
+    },
+    {
+      "id": "UT-DC-007",
+      "result": "pass",
+      "testFile": "frontend/tests/unit/doc-consistency.test.cjs",
+      "testSha256": "db64936454985eef54f0d5ddc01c5d972e47511cbf69d40297b73c8088031f2f",
+      "dependencies": [
+        {
+          "file": "frontend/tests/unit/doc-guard-evidence.cjs",
+          "sha256": "b33d9ab80edf7e7cc6cf126f798007a13a28c484a318c5b9af27a10c73632761"
+        },
+        {
+          "file": "frontend/tests/unit/doc-guard-run.cjs",
+          "sha256": "cab86f94332c61df1dd5c509d549893f33fd7f17fc8420d79f19757146d9a9cb"
+        }
+      ]
+    },
+    {
+      "id": "UT-DC-008",
+      "result": "pass",
+      "testFile": "frontend/tests/unit/doc-consistency.test.cjs",
+      "testSha256": "db64936454985eef54f0d5ddc01c5d972e47511cbf69d40297b73c8088031f2f",
+      "dependencies": [
+        {
+          "file": "docs/tests/unit/legacy-formal-results-20261030.json",
+          "sha256": "405ee1ed860f6de091d57048ee46fa257d9591b80fc269bba1b0d84df78d2dc5"
+        },
+        {
+          "file": "frontend/tests/unit/doc-guard-evidence.cjs",
+          "sha256": "b33d9ab80edf7e7cc6cf126f798007a13a28c484a318c5b9af27a10c73632761"
+        },
+        {
+          "file": "frontend/tests/unit/doc-guard-run.cjs",
+          "sha256": "cab86f94332c61df1dd5c509d549893f33fd7f17fc8420d79f19757146d9a9cb"
+        }
+      ]
+    },
+    {
+      "id": "UT-DC-009",
+      "result": "pass",
+      "testFile": "frontend/tests/unit/doc-consistency.test.cjs",
+      "testSha256": "db64936454985eef54f0d5ddc01c5d972e47511cbf69d40297b73c8088031f2f",
+      "dependencies": [
+        {
+          "file": "backend/errors.go",
+          "sha256": "008b103283b0b8a036a7920721c4452df3012e99cf367937612edec0956b909b"
+        },
+        {
+          "file": "backend/f3f7.go",
+          "sha256": "b5b573181bcdb2a8f7a31820b298747f86222f860de3d054a4130f39bb31bb31"
+        },
+        {
+          "file": "backend/implementation_review_test.go",
+          "sha256": "7d4285c429553ccf257fdec245c5eef89cf068d46fe7288f8c35f400ec754c72"
+        },
+        {
+          "file": "backend/main.go",
+          "sha256": "cc261243124e8cd4dec95bf138ea42b9d603e9e66a3e93ec415dbbc400ee3b04"
+        },
+        {
+          "file": "backend/model.go",
+          "sha256": "69abfa7f4fe7baf15a36d9fb24821b5f33724a8b5032daa15c7b219d17c88f42"
+        },
+        {
+          "file": "backend/query.go",
+          "sha256": "11647828ac72beaa803c19a1d1fcc0707fc9ece6c8a7fce1d226549b303e8e5d"
+        },
+        {
+          "file": "backend/seed.go",
+          "sha256": "36597135700b6fd0118f4a299d14be8d159b6df79d7dcf6725ce3e46ee3ca8c6"
+        },
+        {
+          "file": "backend/server.go",
+          "sha256": "c53cf8bae8754f056e9897608d4392bded6324ef9da782ddd07c401f051abbd6"
+        },
+        {
+          "file": "backend/storage.go",
+          "sha256": "36dad98466566e92484adb7f81e1cb85dc2fbd3cc9ab5f932a41a3920f71dd83"
+        },
+        {
+          "file": "backend/storage_windows.go",
+          "sha256": "52389fffa27e2a63c388a9cac5261d09441529dbf0a6836a104c7cad02a2f8df"
+        },
+        {
+          "file": "backend/unit_model_test.go",
+          "sha256": "167cd718156394ddc06c2384f5c027e2712c379650cbcf399772f7e52056f2e4"
+        },
+        {
+          "file": "backend/unit_query_test.go",
+          "sha256": "fe7fd8240e26fff7aaff57d4f2b4bcee4c63b8b0c38d96ceed59a40956f1bdfe"
+        },
+        {
+          "file": "backend/unit_seed_test.go",
+          "sha256": "91a495e9c32da718b3fe372ea01f813915d29bfd309816621ff6f2b5ef98ae37"
+        },
+        {
+          "file": "backend/unit_service_test.go",
+          "sha256": "7119a33db46d076b2a4746adab4978700113bd22da4f6b784576a54bac80dc3f"
+        },
+        {
+          "file": "docs/tests/unit/legacy-formal-results-20261030.json",
+          "sha256": "405ee1ed860f6de091d57048ee46fa257d9591b80fc269bba1b0d84df78d2dc5"
+        },
+        {
+          "file": "docs/tests/unit/run-20261029-145455-environment-state.json",
+          "sha256": "3e413889afcf2766aef2be45e918d835615f8b8b829103a1eabb7a93d1b16950"
+        },
+        {
+          "file": "docs/tests/unit/run-20261029-153030-runtime-1793255430138-state.json",
+          "sha256": "b29a84c9f5bbfe22c344df3248ec7b9b87239be0317681f3a8a1a81b2516662a"
+        },
+        {
+          "file": "docs/tests/unit/run-20261030-0832-business-1793316907920-state.json",
+          "sha256": "f4aece3b38f894370f3945eb714a13ba1f38132516a17a96802fa392a351c48e"
+        },
+        {
+          "file": "frontend/.npmrc",
+          "sha256": "765d1bc31e4137c682fecbf6e8a1d84ebf5fb7c0308b4162330ac2d5cab17761"
+        },
+        {
+          "file": "frontend/package-lock.json",
+          "sha256": "945a581f59328a5a747d4aa608dc1bfd9d93f7111eb6372344a1d6872ae2cbf2"
+        },
+        {
+          "file": "frontend/package.json",
+          "sha256": "617a8ae3a81381a6d16572b407fe6c83d490e99b62d58466b14689af142009be"
+        },
+        {
+          "file": "frontend/src/api.ts",
+          "sha256": "5179c38d8c86f83669db5bca912e17864d9fb86c6dc4f73f67ed7bedd6696e9c"
+        },
+        {
+          "file": "frontend/src/dom.ts",
+          "sha256": "908fa97f57bd7f510bf3c8307ee1a97ee92a6c38761fe77bfde766321e5d1156"
+        },
+        {
+          "file": "frontend/src/feature-screens.ts",
+          "sha256": "2596991962d97778b02cd0e31ce2386628e3a0875567ebe58e269eac0f5f92f6"
+        },
+        {
+          "file": "frontend/src/main.ts",
+          "sha256": "2da8168b991ce67de71023bd0205531d29ab7283c9b99e7bd9a40692d25a3864"
+        },
+        {
+          "file": "frontend/src/model.ts",
+          "sha256": "0a4753f880d551f66c1aa80a79ad87c66f8f9ec5025761d6087a803b46cc8965"
+        },
+        {
+          "file": "frontend/src/style.css",
+          "sha256": "fad759eeb8621707bbe48bef789573587b0bdad25f4d5fe3f7556cf19aa04eba"
+        },
+        {
+          "file": "frontend/tests/unit/api.test.cjs",
+          "sha256": "e90a8956d4044da33ccb9de87f43fff070c125c0373371df7990dc28b7762b80"
+        },
+        {
+          "file": "frontend/tests/unit/doc-guard-evidence.cjs",
+          "sha256": "b33d9ab80edf7e7cc6cf126f798007a13a28c484a318c5b9af27a10c73632761"
+        },
+        {
+          "file": "frontend/tests/unit/doc-guard-run.cjs",
+          "sha256": "cab86f94332c61df1dd5c509d549893f33fd7f17fc8420d79f19757146d9a9cb"
+        },
+        {
+          "file": "frontend/tests/unit/load-source.cjs",
+          "sha256": "a3e49a8f7d613f0a75b2a12aa977659681c2cfb91728c764ef0252850d46f92b"
+        },
+        {
+          "file": "frontend/tests/unit/model.test.cjs",
+          "sha256": "ed1327c9c248644b4b86c3184ab6e3d451e53f06f5aef54c437d38ce03422e01"
+        },
+        {
+          "file": "frontend/tests/unit/settings.test.cjs",
+          "sha256": "52a46f55b1f4f0c0f77299740c8490894f091f3724e8f425872916ced58d4f1b"
+        },
+        {
+          "file": "scripts/build.ps1",
+          "sha256": "42c18522afa669604264660affa10266e524ac1ead353d7563811df220335056"
+        },
+        {
+          "file": "scripts/sync-web-assets.ps1",
+          "sha256": "b7d7e0932a611d9ab586c107a7f4e93b38876b2f2cbf6c2e06cecb145d64b6a8"
+        },
+        {
+          "file": "tests/browser/.npmrc",
+          "sha256": "aa60db519a0f1dc2c5026b4d90b3f520b5001f8d33ef3eae384c5bf331e1dbb5"
+        },
+        {
+          "file": "tests/browser/limited-check.cjs",
+          "sha256": "cae9d094b4ca5ae4a8c96e427b21baf9866f4571c8ab8c3af4f4d5a5daa731b5"
+        },
+        {
+          "file": "tests/browser/package-lock.json",
+          "sha256": "b9bb8e8d10d5d74aaaeb524aa3cffb46926c8dbeb9d51371d702d666045066c0"
+        },
+        {
+          "file": "tests/browser/package.json",
+          "sha256": "81cad332a8f0851b73be11147c94a10aba85f6cd9a9048a9c9736788ee7e1073"
+        },
+        {
+          "file": "tests/browser/probe.cjs",
+          "sha256": "b6fd900505096818ddeecd500d32e5c28533858b41ae7d9f020df313288b6403"
+        },
+        {
+          "file": "tests/browser/verification-runtime.cjs",
+          "sha256": "554c35112079c799cf0e3ec5eb12af7179468433eddb93de05bbd82adb1cce80"
+        },
+        {
+          "file": "tests/unit/assets-driver.ps1",
+          "sha256": "1823cc6e67bb851aa801a7e8cacda06faf109e22d9451e1056adc29826404dc6"
+        },
+        {
+          "file": "tests/unit/assets.test.cjs",
+          "sha256": "f40db70dde7ab1972e03f7b240699399c657981dd96f5ddf927f1b5b072cad27"
+        },
+        {
+          "file": "tests/unit/browser-tools.test.cjs",
+          "sha256": "123620f6aed2e83e7a1aef9ba3eb05d1d3afce52d328e8f5f2f3062ad770e55d"
+        },
+        {
+          "file": "tests/unit/build-driver.ps1",
+          "sha256": "ee40e35106efd4496cbb2d9180ed0f19436f9ddae9333b8c28eecbb62b32079d"
+        },
+        {
+          "file": "tests/unit/build.test.cjs",
+          "sha256": "b46bc6a76749913a8e135394555b7bb6c9bad1efd3317ab2138d09958ea851ac"
+        },
+        {
+          "file": "tests/unit/load-cjs.cjs",
+          "sha256": "a185a2183fed4c2f1e7b24922ef5e9ba19c4c2ba793869a131aa67475c8dca2b"
+        },
+        {
+          "file": "tests/unit/runtime.test.cjs",
+          "sha256": "8ef48f7778fe15b345f106a6e552120393498c6f50f30e15d505230cf95b72b9"
+        }
+      ]
+    },
+    {
+      "id": "UT-DE-001",
+      "result": "pass",
+      "testFile": "frontend/tests/unit/doc-guard-evidence.test.cjs",
+      "testSha256": "90d7c2e96af629b9fff3ea1a32ddb625c0d8569d68a4448591c5fbf4134903b7",
+      "dependencies": [
+        {
+          "file": "frontend/tests/unit/doc-guard-evidence.cjs",
+          "sha256": "b33d9ab80edf7e7cc6cf126f798007a13a28c484a318c5b9af27a10c73632761"
+        },
+        {
+          "file": "frontend/tests/unit/doc-guard-run.cjs",
+          "sha256": "cab86f94332c61df1dd5c509d549893f33fd7f17fc8420d79f19757146d9a9cb"
+        }
+      ]
+    },
+    {
+      "id": "UT-DE-002",
+      "result": "pass",
+      "testFile": "frontend/tests/unit/doc-guard-evidence.test.cjs",
+      "testSha256": "90d7c2e96af629b9fff3ea1a32ddb625c0d8569d68a4448591c5fbf4134903b7",
+      "dependencies": [
+        {
+          "file": "frontend/tests/unit/doc-guard-evidence.cjs",
+          "sha256": "b33d9ab80edf7e7cc6cf126f798007a13a28c484a318c5b9af27a10c73632761"
+        },
+        {
+          "file": "frontend/tests/unit/doc-guard-run.cjs",
+          "sha256": "cab86f94332c61df1dd5c509d549893f33fd7f17fc8420d79f19757146d9a9cb"
+        }
+      ]
+    },
+    {
+      "id": "UT-DE-003",
+      "result": "pass",
+      "testFile": "frontend/tests/unit/doc-guard-evidence.test.cjs",
+      "testSha256": "90d7c2e96af629b9fff3ea1a32ddb625c0d8569d68a4448591c5fbf4134903b7",
+      "dependencies": [
+        {
+          "file": "frontend/tests/unit/doc-guard-evidence.cjs",
+          "sha256": "b33d9ab80edf7e7cc6cf126f798007a13a28c484a318c5b9af27a10c73632761"
+        },
+        {
+          "file": "frontend/tests/unit/doc-guard-run.cjs",
+          "sha256": "cab86f94332c61df1dd5c509d549893f33fd7f17fc8420d79f19757146d9a9cb"
+        }
+      ]
+    },
+    {
+      "id": "UT-DE-004",
+      "result": "pass",
+      "testFile": "frontend/tests/unit/doc-guard-evidence.test.cjs",
+      "testSha256": "90d7c2e96af629b9fff3ea1a32ddb625c0d8569d68a4448591c5fbf4134903b7",
+      "dependencies": [
+        {
+          "file": "frontend/tests/unit/doc-guard-evidence.cjs",
+          "sha256": "b33d9ab80edf7e7cc6cf126f798007a13a28c484a318c5b9af27a10c73632761"
+        },
+        {
+          "file": "frontend/tests/unit/doc-guard-run.cjs",
+          "sha256": "cab86f94332c61df1dd5c509d549893f33fd7f17fc8420d79f19757146d9a9cb"
+        }
+      ]
+    },
+    {
+      "id": "UT-DE-005",
+      "result": "pass",
+      "testFile": "frontend/tests/unit/doc-guard-evidence.test.cjs",
+      "testSha256": "90d7c2e96af629b9fff3ea1a32ddb625c0d8569d68a4448591c5fbf4134903b7",
+      "dependencies": [
+        {
+          "file": "frontend/tests/unit/doc-guard-evidence.cjs",
+          "sha256": "b33d9ab80edf7e7cc6cf126f798007a13a28c484a318c5b9af27a10c73632761"
+        },
+        {
+          "file": "frontend/tests/unit/doc-guard-run.cjs",
+          "sha256": "cab86f94332c61df1dd5c509d549893f33fd7f17fc8420d79f19757146d9a9cb"
+        }
+      ]
+    },
+    {
+      "id": "UT-DE-006",
+      "result": "pass",
+      "testFile": "frontend/tests/unit/doc-guard-evidence.test.cjs",
+      "testSha256": "90d7c2e96af629b9fff3ea1a32ddb625c0d8569d68a4448591c5fbf4134903b7",
+      "dependencies": [
+        {
+          "file": "frontend/tests/unit/doc-guard-evidence.cjs",
+          "sha256": "b33d9ab80edf7e7cc6cf126f798007a13a28c484a318c5b9af27a10c73632761"
+        },
+        {
+          "file": "frontend/tests/unit/doc-guard-run.cjs",
+          "sha256": "cab86f94332c61df1dd5c509d549893f33fd7f17fc8420d79f19757146d9a9cb"
+        }
+      ]
+    }
+  ],
+  "guardInputs": {
+    "version": 1,
+    "caseIds": [
+      "UT-DC-001",
+      "UT-DC-002",
+      "UT-DC-003",
+      "UT-DC-004",
+      "UT-DC-005",
+      "UT-DC-006",
+      "UT-DC-007",
+      "UT-DC-008",
+      "UT-DC-009",
+      "UT-DE-001",
+      "UT-DE-002",
+      "UT-DE-003",
+      "UT-DE-004",
+      "UT-DE-005",
+      "UT-DE-006"
+    ],
+    "stateFiles": [
+      "docs/tests/unit/run-20261030-1655-rework-formal-state.json",
+      "docs/tests/unit/run-20261030-1713-legacy-rerun-formal-state.json",
+      "docs/tests/unit/run-20261102-0928-legacy-rerun-formal-state.json",
+      "docs/tests/unit/run-20261104-1416-doc-consistency-post-sync-1793769360138-state.json"
+    ],
+    "additionalFiles": [
+      "backend/errors.go",
+      "backend/f3f7.go",
+      "backend/go.mod",
+      "backend/implementation_review_test.go",
+      "backend/integration_api_test.go",
+      "backend/main.go",
+      "backend/model.go",
+      "backend/query.go",
+      "backend/seed.go",
+      "backend/server.go",
+      "backend/storage.go",
+      "backend/storage_windows.go",
+      "backend/unit_model_test.go",
+      "backend/unit_query_test.go",
+      "backend/unit_seed_test.go",
+      "backend/unit_service_test.go",
+      "docs/tests/unit/all-items.csv",
+      "docs/tests/unit/common.csv",
+      "docs/tests/unit/common.md",
+      "docs/tests/unit/f1-orders.csv",
+      "docs/tests/unit/f1-orders.md",
+      "docs/tests/unit/f2-resources.csv",
+      "docs/tests/unit/f2-resources.md",
+      "docs/tests/unit/f3-order-submission.csv",
+      "docs/tests/unit/f3-order-submission.md",
+      "docs/tests/unit/f4-resource-detail.csv",
+      "docs/tests/unit/f4-resource-detail.md",
+      "docs/tests/unit/f5-dashboard.csv",
+      "docs/tests/unit/f5-dashboard.md",
+      "docs/tests/unit/f6-activity-history.csv",
+      "docs/tests/unit/f6-activity-history.md",
+      "docs/tests/unit/f7-settings.csv",
+      "docs/tests/unit/f7-settings.md",
+      "docs/tests/unit/guide.md",
+      "docs/tests/unit/handoff.md",
+      "docs/tests/unit/legacy-formal-results-20261030.json",
+      "docs/tests/unit/run-20261029-145455-environment-state.json",
+      "docs/tests/unit/run-20261029-153030-runtime-1793255430138-state.json",
+      "docs/tests/unit/run-20261030-0832-business-1793316907920-state.json",
+      "docs/tests/unit/run-20261030-1655-rework-formal-state.json",
+      "docs/tests/unit/run-20261030-1713-legacy-rerun-formal-state.json",
+      "docs/tests/unit/run-20261102-0928-legacy-rerun-formal-state.json",
+      "frontend/.npmrc",
+      "frontend/node_modules/typescript/package.json",
+      "frontend/package-lock.json",
+      "frontend/package.json",
+      "frontend/src/api.ts",
+      "frontend/src/dom.ts",
+      "frontend/src/feature-screens.ts",
+      "frontend/src/main.ts",
+      "frontend/src/model.ts",
+      "frontend/src/style.css",
+      "frontend/tests/unit/README.md",
+      "frontend/tests/unit/api.test.cjs",
+      "frontend/tests/unit/dashboard-activity-display.test.cjs",
+      "frontend/tests/unit/doc-consistency.test.cjs",
+      "frontend/tests/unit/form.test.cjs",
+      "frontend/tests/unit/list-display.test.cjs",
+      "frontend/tests/unit/load-source.cjs",
+      "frontend/tests/unit/model.test.cjs",
+      "frontend/tests/unit/order-display.test.cjs",
+      "frontend/tests/unit/resource-detail-display.test.cjs",
+      "frontend/tests/unit/settings.test.cjs",
+      "scripts/build.ps1",
+      "scripts/sync-web-assets.ps1",
+      "tests/browser/.npmrc",
+      "tests/browser/limited-check.cjs",
+      "tests/browser/package-lock.json",
+      "tests/browser/package.json",
+      "tests/browser/probe.cjs",
+      "tests/browser/verification-runtime.cjs",
+      "tests/unit/assets-driver.ps1",
+      "tests/unit/assets.test.cjs",
+      "tests/unit/browser-tools.test.cjs",
+      "tests/unit/build-driver.ps1",
+      "tests/unit/build.test.cjs",
+      "tests/unit/load-cjs.cjs",
+      "tests/unit/runtime.test.cjs"
+    ],
+    "files": [
+      {
+        "file": "backend/errors.go",
+        "sha256": "008b103283b0b8a036a7920721c4452df3012e99cf367937612edec0956b909b"
+      },
+      {
+        "file": "backend/f3f7.go",
+        "sha256": "b5b573181bcdb2a8f7a31820b298747f86222f860de3d054a4130f39bb31bb31"
+      },
+      {
+        "file": "backend/go.mod",
+        "sha256": "a4cd9a41bc964856afd1e0078409b36f72f9f024be1725d7bdb5d2006864b449"
+      },
+      {
+        "file": "backend/implementation_review_test.go",
+        "sha256": "7d4285c429553ccf257fdec245c5eef89cf068d46fe7288f8c35f400ec754c72"
+      },
+      {
+        "file": "backend/integration_api_test.go",
+        "sha256": "ef25c877e3e00c3a612d07153908c609524ed8037e0fa88dde7c9207cf37e967"
+      },
+      {
+        "file": "backend/main.go",
+        "sha256": "cc261243124e8cd4dec95bf138ea42b9d603e9e66a3e93ec415dbbc400ee3b04"
+      },
+      {
+        "file": "backend/model.go",
+        "sha256": "69abfa7f4fe7baf15a36d9fb24821b5f33724a8b5032daa15c7b219d17c88f42"
+      },
+      {
+        "file": "backend/query.go",
+        "sha256": "11647828ac72beaa803c19a1d1fcc0707fc9ece6c8a7fce1d226549b303e8e5d"
+      },
+      {
+        "file": "backend/seed.go",
+        "sha256": "36597135700b6fd0118f4a299d14be8d159b6df79d7dcf6725ce3e46ee3ca8c6"
+      },
+      {
+        "file": "backend/server.go",
+        "sha256": "c53cf8bae8754f056e9897608d4392bded6324ef9da782ddd07c401f051abbd6"
+      },
+      {
+        "file": "backend/storage.go",
+        "sha256": "36dad98466566e92484adb7f81e1cb85dc2fbd3cc9ab5f932a41a3920f71dd83"
+      },
+      {
+        "file": "backend/storage_windows.go",
+        "sha256": "52389fffa27e2a63c388a9cac5261d09441529dbf0a6836a104c7cad02a2f8df"
+      },
+      {
+        "file": "backend/unit_model_test.go",
+        "sha256": "167cd718156394ddc06c2384f5c027e2712c379650cbcf399772f7e52056f2e4"
+      },
+      {
+        "file": "backend/unit_query_test.go",
+        "sha256": "fe7fd8240e26fff7aaff57d4f2b4bcee4c63b8b0c38d96ceed59a40956f1bdfe"
+      },
+      {
+        "file": "backend/unit_seed_test.go",
+        "sha256": "91a495e9c32da718b3fe372ea01f813915d29bfd309816621ff6f2b5ef98ae37"
+      },
+      {
+        "file": "backend/unit_service_test.go",
+        "sha256": "7119a33db46d076b2a4746adab4978700113bd22da4f6b784576a54bac80dc3f"
+      },
+      {
+        "file": "docs/tests/unit/all-items.csv",
+        "sha256": "06cf4aa9f6ae4b8084fb52ea52043c1ff2fb84e9fb20d1fc10fe9f95d3cde266"
+      },
+      {
+        "file": "docs/tests/unit/common.csv",
+        "sha256": "358e0b8fa995da274536647e7edb9a8d4b745b7e00c99d6a103d8726cecbead5"
+      },
+      {
+        "file": "docs/tests/unit/common.md",
+        "sha256": "ac583dd8c7d71f6eeb77e8a6cb1a96fbbd873ab9617b404a4245eec815240f32"
+      },
+      {
+        "file": "docs/tests/unit/f1-orders.csv",
+        "sha256": "182f34fb846b45d0252234fa593299d9cb487738bc0390d004ecf64d5899d1e1"
+      },
+      {
+        "file": "docs/tests/unit/f1-orders.md",
+        "sha256": "29ac4f1826da9276d2d4b743fd39eba4fb335a27631e806483d94e9aa00383cc"
+      },
+      {
+        "file": "docs/tests/unit/f2-resources.csv",
+        "sha256": "652920be500636bb86a5a9c00b685491de63e2645745dd9719f292567b57fe83"
+      },
+      {
+        "file": "docs/tests/unit/f2-resources.md",
+        "sha256": "5122693423becc5b63b7bb0f71a26e7d8a95ccba3b692cbce061a4329930e7e8"
+      },
+      {
+        "file": "docs/tests/unit/f3-order-submission.csv",
+        "sha256": "ef75eb766b495cd5882000998fb77ea799191c3942431a4c5e8d2bd68de1f7df"
+      },
+      {
+        "file": "docs/tests/unit/f3-order-submission.md",
+        "sha256": "7a6733eb0eb9393741d7973023300b03ecc839ec6960722908b1b72898d5572c"
+      },
+      {
+        "file": "docs/tests/unit/f4-resource-detail.csv",
+        "sha256": "f97e019be4fd96d9160df006352c2920831b58ed3b05493fa52e169a4d3791f5"
+      },
+      {
+        "file": "docs/tests/unit/f4-resource-detail.md",
+        "sha256": "a36c31c40157b6e8100aea709b59deec33a156576a64f69507b255f85fee20b8"
+      },
+      {
+        "file": "docs/tests/unit/f5-dashboard.csv",
+        "sha256": "1a4f7c9b4cdffaa59069c47119b39674018f483c4d0f36a787e960c857eba667"
+      },
+      {
+        "file": "docs/tests/unit/f5-dashboard.md",
+        "sha256": "f090e5b51ef08a9f38e6f2a359f196b27106b16f6a70cf375e7454bcb1ff7c9a"
+      },
+      {
+        "file": "docs/tests/unit/f6-activity-history.csv",
+        "sha256": "1a040761d9ac1317372344ba1e10cea0e2fab83280088d062e445a713808234c"
+      },
+      {
+        "file": "docs/tests/unit/f6-activity-history.md",
+        "sha256": "a61376af3436dea29d3f6204016a51c12ed5f1d9694fa0d418b5264ab5fdad34"
+      },
+      {
+        "file": "docs/tests/unit/f7-settings.csv",
+        "sha256": "0322ac9acc332541a29ad7c602dd9ee289d80a61d7aec397921c40cc6d1dc05d"
+      },
+      {
+        "file": "docs/tests/unit/f7-settings.md",
+        "sha256": "e93b660c2898de66dfed5dacd0b3c8e5ff865d79e770138aed02117e4852c41d"
+      },
+      {
+        "file": "docs/tests/unit/guide.md",
+        "sha256": "b3b471d1b341a16c0e299b3bc22f9541466bee3026d25186aedbecc2336d344f"
+      },
+      {
+        "file": "docs/tests/unit/handoff.md",
+        "sha256": "ee3db30da58af889815a6de0a45ac9f28ab4d6100c5a170a1699016be85945c0"
+      },
+      {
+        "file": "docs/tests/unit/legacy-formal-results-20261030.json",
+        "sha256": "405ee1ed860f6de091d57048ee46fa257d9591b80fc269bba1b0d84df78d2dc5"
+      },
+      {
+        "file": "docs/tests/unit/run-20261029-145455-environment-state.json",
+        "sha256": "3e413889afcf2766aef2be45e918d835615f8b8b829103a1eabb7a93d1b16950"
+      },
+      {
+        "file": "docs/tests/unit/run-20261029-153030-runtime-1793255430138-state.json",
+        "sha256": "b29a84c9f5bbfe22c344df3248ec7b9b87239be0317681f3a8a1a81b2516662a"
+      },
+      {
+        "file": "docs/tests/unit/run-20261030-0832-business-1793316907920-state.json",
+        "sha256": "f4aece3b38f894370f3945eb714a13ba1f38132516a17a96802fa392a351c48e"
+      },
+      {
+        "file": "docs/tests/unit/run-20261030-1655-rework-formal-state.json",
+        "sha256": "5b905929e00debd6f0e4a9d6e6cc391a4fb9c9d69bff20366fdba145c284d3a5"
+      },
+      {
+        "file": "docs/tests/unit/run-20261030-1713-legacy-rerun-formal-state.json",
+        "sha256": "ae094e00fd147dbc28df26a1ea73da396be4f77911e473657ddd2c4cfb8620e5"
+      },
+      {
+        "file": "docs/tests/unit/run-20261102-0928-legacy-rerun-formal-state.json",
+        "sha256": "a29c2948c8e47d4b219c4a21c573fe9c259698ae5463136fde667716778e8317"
+      },
+      {
+        "file": "docs/tests/unit/run-20261104-1416-doc-consistency-post-sync-1793769360138-state.json",
+        "sha256": "12a3d13a3f9e2f41c8211c94cd98fb6678464444fec02708583521bb90b5471f"
+      },
+      {
+        "file": "frontend/.npmrc",
+        "sha256": "765d1bc31e4137c682fecbf6e8a1d84ebf5fb7c0308b4162330ac2d5cab17761"
+      },
+      {
+        "file": "frontend/node_modules/typescript/package.json",
+        "sha256": "822ef7ca6452205657b6288b066481ecf508bfbf43455d715cf7d3ec457561e6"
+      },
+      {
+        "file": "frontend/package-lock.json",
+        "sha256": "945a581f59328a5a747d4aa608dc1bfd9d93f7111eb6372344a1d6872ae2cbf2"
+      },
+      {
+        "file": "frontend/package.json",
+        "sha256": "617a8ae3a81381a6d16572b407fe6c83d490e99b62d58466b14689af142009be"
+      },
+      {
+        "file": "frontend/src/api.ts",
+        "sha256": "5179c38d8c86f83669db5bca912e17864d9fb86c6dc4f73f67ed7bedd6696e9c"
+      },
+      {
+        "file": "frontend/src/dom.ts",
+        "sha256": "908fa97f57bd7f510bf3c8307ee1a97ee92a6c38761fe77bfde766321e5d1156"
+      },
+      {
+        "file": "frontend/src/feature-screens.ts",
+        "sha256": "2596991962d97778b02cd0e31ce2386628e3a0875567ebe58e269eac0f5f92f6"
+      },
+      {
+        "file": "frontend/src/main.ts",
+        "sha256": "2da8168b991ce67de71023bd0205531d29ab7283c9b99e7bd9a40692d25a3864"
+      },
+      {
+        "file": "frontend/src/model.ts",
+        "sha256": "0a4753f880d551f66c1aa80a79ad87c66f8f9ec5025761d6087a803b46cc8965"
+      },
+      {
+        "file": "frontend/src/style.css",
+        "sha256": "fad759eeb8621707bbe48bef789573587b0bdad25f4d5fe3f7556cf19aa04eba"
+      },
+      {
+        "file": "frontend/tests/unit/README.md",
+        "sha256": "3c705fa807054282754fbeea2fb79cd833d925abeda4e61ddb24bb272c326fea"
+      },
+      {
+        "file": "frontend/tests/unit/api.test.cjs",
+        "sha256": "e90a8956d4044da33ccb9de87f43fff070c125c0373371df7990dc28b7762b80"
+      },
+      {
+        "file": "frontend/tests/unit/dashboard-activity-display.test.cjs",
+        "sha256": "6267d234d53e336c35e2937b2aea1cfcd7bcfbb640ba9a7714db71ab8024bd14"
+      },
+      {
+        "file": "frontend/tests/unit/doc-consistency.test.cjs",
+        "sha256": "db64936454985eef54f0d5ddc01c5d972e47511cbf69d40297b73c8088031f2f"
+      },
+      {
+        "file": "frontend/tests/unit/form.test.cjs",
+        "sha256": "cc7f6ada84f3c58cefb4b980fe757ac95dcd887436de4d40bcab31a9f15273df"
+      },
+      {
+        "file": "frontend/tests/unit/list-display.test.cjs",
+        "sha256": "6296164dc70dd69967990e388fc743688e6df70c8249606051d226f6ffbf2a81"
+      },
+      {
+        "file": "frontend/tests/unit/load-source.cjs",
+        "sha256": "a3e49a8f7d613f0a75b2a12aa977659681c2cfb91728c764ef0252850d46f92b"
+      },
+      {
+        "file": "frontend/tests/unit/model.test.cjs",
+        "sha256": "ed1327c9c248644b4b86c3184ab6e3d451e53f06f5aef54c437d38ce03422e01"
+      },
+      {
+        "file": "frontend/tests/unit/order-display.test.cjs",
+        "sha256": "0289bca442b176dd42011d841bfe15f12de708054017e1487c8f2257a65f49d0"
+      },
+      {
+        "file": "frontend/tests/unit/resource-detail-display.test.cjs",
+        "sha256": "76508acaae25741e584c522b8b586bf65d7fdbed94fb03cc60984b7a5e135fd7"
+      },
+      {
+        "file": "frontend/tests/unit/settings.test.cjs",
+        "sha256": "52a46f55b1f4f0c0f77299740c8490894f091f3724e8f425872916ced58d4f1b"
+      },
+      {
+        "file": "scripts/build.ps1",
+        "sha256": "42c18522afa669604264660affa10266e524ac1ead353d7563811df220335056"
+      },
+      {
+        "file": "scripts/sync-web-assets.ps1",
+        "sha256": "b7d7e0932a611d9ab586c107a7f4e93b38876b2f2cbf6c2e06cecb145d64b6a8"
+      },
+      {
+        "file": "tests/browser/.npmrc",
+        "sha256": "aa60db519a0f1dc2c5026b4d90b3f520b5001f8d33ef3eae384c5bf331e1dbb5"
+      },
+      {
+        "file": "tests/browser/limited-check.cjs",
+        "sha256": "cae9d094b4ca5ae4a8c96e427b21baf9866f4571c8ab8c3af4f4d5a5daa731b5"
+      },
+      {
+        "file": "tests/browser/package-lock.json",
+        "sha256": "b9bb8e8d10d5d74aaaeb524aa3cffb46926c8dbeb9d51371d702d666045066c0"
+      },
+      {
+        "file": "tests/browser/package.json",
+        "sha256": "81cad332a8f0851b73be11147c94a10aba85f6cd9a9048a9c9736788ee7e1073"
+      },
+      {
+        "file": "tests/browser/probe.cjs",
+        "sha256": "b6fd900505096818ddeecd500d32e5c28533858b41ae7d9f020df313288b6403"
+      },
+      {
+        "file": "tests/browser/verification-runtime.cjs",
+        "sha256": "554c35112079c799cf0e3ec5eb12af7179468433eddb93de05bbd82adb1cce80"
+      },
+      {
+        "file": "tests/unit/assets-driver.ps1",
+        "sha256": "1823cc6e67bb851aa801a7e8cacda06faf109e22d9451e1056adc29826404dc6"
+      },
+      {
+        "file": "tests/unit/assets.test.cjs",
+        "sha256": "f40db70dde7ab1972e03f7b240699399c657981dd96f5ddf927f1b5b072cad27"
+      },
+      {
+        "file": "tests/unit/browser-tools.test.cjs",
+        "sha256": "123620f6aed2e83e7a1aef9ba3eb05d1d3afce52d328e8f5f2f3062ad770e55d"
+      },
+      {
+        "file": "tests/unit/build-driver.ps1",
+        "sha256": "ee40e35106efd4496cbb2d9180ed0f19436f9ddae9333b8c28eecbb62b32079d"
+      },
+      {
+        "file": "tests/unit/build.test.cjs",
+        "sha256": "b46bc6a76749913a8e135394555b7bb6c9bad1efd3317ab2138d09958ea851ac"
+      },
+      {
+        "file": "tests/unit/load-cjs.cjs",
+        "sha256": "a185a2183fed4c2f1e7b24922ef5e9ba19c4c2ba793869a131aa67475c8dca2b"
+      },
+      {
+        "file": "tests/unit/runtime.test.cjs",
+        "sha256": "8ef48f7778fe15b345f106a6e552120393498c6f50f30e15d505230cf95b72b9"
+      }
+    ]
+  },
+  "logs": [
+    "run-20261104-1500-doc-guard-formal-1793772014388.tap"
+  ],
+  "changedFiles": [],
+  "missingLegacyCandidates": [],
+  "summary": {
+    "tests": 15,
+    "pass": 15,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0,
+    "exitCode": 0
+  }
+}

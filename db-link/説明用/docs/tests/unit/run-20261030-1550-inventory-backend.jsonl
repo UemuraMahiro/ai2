@@ -1,0 +1,8 @@
+{"Time":"2026-10-30T15:52:14.7631878+09:00","Action":"start","Package":"db-link"}
+{"Time":"2026-10-30T15:52:17.4528273+09:00","Action":"run","Package":"db-link","Test":"TestUnitSeedInventorySelection"}
+{"Time":"2026-10-30T15:52:17.4528273+09:00","Action":"output","Package":"db-link","Test":"TestUnitSeedInventorySelection","Output":"=== RUN   TestUnitSeedInventorySelection\n","OutputType":"frame"}
+{"Time":"2026-10-30T15:52:17.4583062+09:00","Action":"output","Package":"db-link","Test":"TestUnitSeedInventorySelection","Output":"--- PASS: TestUnitSeedInventorySelection (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-10-30T15:52:17.4583062+09:00","Action":"pass","Package":"db-link","Test":"TestUnitSeedInventorySelection","Elapsed":0}
+{"Time":"2026-10-30T15:52:17.4583062+09:00","Action":"output","Package":"db-link","Output":"PASS\n","OutputType":"frame"}
+{"Time":"2026-10-30T15:52:17.4646781+09:00","Action":"output","Package":"db-link","Output":"ok  \tdb-link\t2.701s\n"}
+{"Time":"2026-10-30T15:52:17.4651942+09:00","Action":"pass","Package":"db-link","Elapsed":2.702}

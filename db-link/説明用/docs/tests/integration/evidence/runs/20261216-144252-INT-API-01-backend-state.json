@@ -1,0 +1,10 @@
+﻿{
+    "item_id":  "INT-API-01",
+    "test":  "TestIntegrationCreateFeedsOrderDashboardActivityAndResourceViews",
+    "start":  "2026-12-16T05:42:52.3890953Z",
+    "end":  "2026-12-16T05:42:57.1450462Z",
+    "command":  "go test -count=1 -run \"^TestIntegrationCreateFeedsOrderDashboardActivityAndResourceViews$\" .",
+    "exit_code":  0,
+    "pass":  true,
+    "log":  "docs/tests/integration/evidence/runs/20261216-144252-INT-API-01-backend.log"
+}

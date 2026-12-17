@@ -1,0 +1,26 @@
+﻿{
+    "start":  "2026-12-16T05:22:57Z",
+    "end":  "2026-12-16T05:24:28Z",
+    "os":  "Microsoft Windows NT 10.0.26300.0",
+    "runtime_go":  "go version go1.27.1 windows/amd64",
+    "runtime_node":  null,
+    "command":  "go test -count=1 -run \"^TestIntegration\" .",
+    "target_ids":  [
+                       "INT-API-01",
+                       "INT-API-02",
+                       "INT-API-03",
+                       "INT-API-04",
+                       "INT-API-05",
+                       "INT-API-06",
+                       "INT-API-07"
+                   ],
+    "tests":  7,
+    "pass":  7,
+    "fail":  0,
+    "cancelled":  0,
+    "skip":  0,
+    "todo":  0,
+    "exit_code":  0,
+    "log":  "docs/tests/integration/run-20261216-142257-integration-backend.log",
+    "stderr":  "docs/tests/integration/run-20261216-142257-integration-backend.err.log"
+}

@@ -1,0 +1,27 @@
+﻿{
+    "role":  "unit-test-reviewer",
+    "formal":  false,
+    "markdownItems":  201,
+    "commonCsvItems":  201,
+    "allCsvItems":  467,
+    "environmentRows":  32,
+    "all32Rows11ColumnsIdentical":  true,
+    "runtimeIds":  [
+                       "ENV-R01",
+                       "ENV-R02",
+                       "ENV-R03",
+                       "ENV-R04",
+                       "ENV-R05",
+                       "ENV-R06",
+                       "ENV-R07",
+                       "ENV-R08",
+                       "ENV-R09",
+                       "ENV-R10",
+                       "ENV-R11",
+                       "ENV-R12",
+                       "ENV-R13"
+                   ],
+    "formalHashesMatch":  true,
+    "documentationState":  "13 latest runtime formal successes plus 19 unchanged earlier formal successes; no all32 rerun or business completion inferred",
+    "reviewDocumentEdits":  "none"
+}

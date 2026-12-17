@@ -1,0 +1,177 @@
+{
+  "role": "単体試験レビュー者",
+  "date": "2026-10-29",
+  "scope": "環境単体32件と前回指摘01〜05の修正後再レビュー。業務435項目・フォーム32件・実ブラウザー適合・単体工程全体は対象外。",
+  "formal": false,
+  "environment": {
+    "node": "v20.13.1",
+    "npm": "10.5.2",
+    "powershell": "5.1.26100.9444",
+    "os": {
+      "release": "10.0.26300",
+      "arch": "x64"
+    }
+  },
+  "testDiscovery": "runTests returned No tests found; used repository-prescribed Node --test runner with fixed executable. No dependencies acquired.",
+  "reviewRounds": [
+    {
+      "round": 1,
+      "view": "正本・範囲・受入条件→assert・証跡",
+      "sources": [
+        "docs/requirements/common.md:27-45",
+        "docs/design/architecture.md:43-86",
+        "docs/agents.md:49-94"
+      ],
+      "result": "ビルドB01〜B05、資産A01〜A08、共通実行R01〜R13、入口P01〜P05/構成C01の具体的assertを照合。正式18対象ハッシュが現状一致。正式32ID・共通201/全467項目のCSV同期を確認。"
+    },
+    {
+      "round": 2,
+      "view": "境界・異常・状態対",
+      "result": "manifest正否/空非空/リンク、片種欠落、9999/10000ms、PIDとポート不正、起動/終了/片付け状態を照合。R10は同期例外のfixtureがなく、全状態共通の広いエラー正規表現とstopped/storageRemovedだけで判定している点を独立確認。"
+    },
+    {
+      "round": 3,
+      "view": "独立反証・変異検知",
+      "result": "M6ほか資産保護・期限・所有PID・隔離・cleanup期限を検知。R10の元エラー消失・未起動kill・同期spawnのtry外移動を未検知。いずれもruntime13件全成功で確認。"
+    },
+    {
+      "round": 4,
+      "view": "指摘の関連条件群再走査・全対象最終巡",
+      "result": "R08〜R12の起動/通知/停止/保存先保持のassert、資産ドライバー変更全8件、B/P/Cの不変範囲、正本と資料/コード状態を再照合。指摘は下記2件へ統合、追加指摘なし。恒久修正なし。"
+    }
+  ],
+  "priorFindings": {
+    "01": "A04ロケール/符号化修正は正式成功・拒否変異検知。今回範囲で解消確認。",
+    "02": "A05リンク期待値修正は正式成功・リンク保護変異検知。今回範囲で解消確認。",
+    "03": "R08/R11/R12仮想時計修正は成功・中断なし。隔離とcleanup期限の変異も検知。今回範囲で解消確認。",
+    "04": "A06の片種欠落入力追加によりM6を検知。今回範囲で解消確認。",
+    "05": "実装不備確定・修正/実装再レビュー済み、現行ENV-R10は正式成功。ただし修正の重要条件を守る単体テストの検知性に新規不足。現行実装の再不具合とは判定しない。"
+  },
+  "findings": [
+    {
+      "id": "UT-ENV-RR01",
+      "severity": "MINOR",
+      "cause": "テスト不備",
+      "file": "tests/unit/runtime.test.cjs",
+      "lines": [
+        262,
+        275
+      ],
+      "title": "ENV-R10が起動失敗の元エラー消失と未起動killを検知しない",
+      "evidence": [
+        "M-R10-error-loss: spawnErrorをOwned server has no PIDへ置換してもruntime13件pass/exit0。",
+        "M-R10-unstarted-kill: error受信時に未起動子killを追加してもruntime13件pass/exit0。"
+      ],
+      "reason": "複数状態を共通のOR正規表現で許容し、spawnError状態でkill0/所有照合0/元エラー保持をassertしていない。",
+      "recommendation": "状態別に期待エラーを分離。元spawnErrorの同一性またはcode/messageと集約エラー数、kill0・work0・所有照合0・隔離先の削除呼出をassert。起動済み早期終了/READYなしでは固有の期待値とkill回数を個別照合。",
+      "returnTo": "単体試験作成者"
+    },
+    {
+      "id": "UT-ENV-RR02",
+      "severity": "MINOR",
+      "cause": "テスト不備",
+      "file": "tests/unit/runtime.test.cjs",
+      "lines": [
+        51,
+        63,
+        263
+      ],
+      "title": "起動API同期例外の単体ケースがない",
+      "evidence": [
+        "M-R10-sync-outside-try: spawnをtry/finally外へ移動する回帰でもruntime13件pass/exit0。"
+      ],
+      "reason": "setupのspawn失敗は子を返した後の非同期error通知のみ。ENV-R10の3状態はいずれもspawn自体が同期throwしないため、今回追加した同期例外cleanup保護を検証できない。実装者限定11件は正式単体の代替ではない。",
+      "recommendation": "代替spawnが同期throwする状態を追加し、元例外の保持・work/所有照合/kill0・指定保存先だけの削除・timer0をassert。PID未確定→通知前/後・起動済み早期終了・通知待ち超過・正常の状態表も独立に見直し、未対応/未確認は明示。",
+      "returnTo": "単体試験作成者"
+    }
+  ],
+  "limitedRuns": {
+    "baseline": {
+      "id": "baseline",
+      "command": [
+        "C:\\Program Files\\nodejs\\node.exe",
+        "--test",
+        "--test-concurrency=1",
+        "tests\\unit\\build.test.cjs",
+        "tests\\unit\\assets.test.cjs",
+        "tests\\unit\\runtime.test.cjs",
+        "tests\\unit\\browser-tools.test.cjs"
+      ],
+      "exit": 0,
+      "signal": null,
+      "error": null,
+      "tests": 32,
+      "pass": 32,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "failures": [],
+      "log": "review-20261029-1506-1793254090904-baseline.tap"
+    },
+    "restored": {
+      "id": "restored",
+      "command": [
+        "C:\\Program Files\\nodejs\\node.exe",
+        "--test",
+        "--test-concurrency=1",
+        "tests\\unit\\build.test.cjs",
+        "tests\\unit\\assets.test.cjs",
+        "tests\\unit\\runtime.test.cjs",
+        "tests\\unit\\browser-tools.test.cjs"
+      ],
+      "exit": 0,
+      "signal": null,
+      "error": null,
+      "tests": 32,
+      "pass": 32,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "failures": [],
+      "log": "review-20261029-1506-1793254090904-restored.tap"
+    },
+    "finalRuntime": {
+      "id": "runtime-final-restored",
+      "exit": 0,
+      "log": "review-20261029-1506-1793254090904-runtime-final-restored.tap",
+      "pass": 13,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0
+    }
+  },
+  "effectiveness": {
+    "attempted": 12,
+    "behavioral": 11,
+    "detected": 8,
+    "undetected": [
+      "M-R10-error-loss",
+      "M-R10-unstarted-kill",
+      "M-R10-sync-outside-try"
+    ],
+    "equivalentExcluded": {
+      "id": "M-R12",
+      "classification": "Not counted as a behavioral mutant: 9999 and 10000 deadlines both expire at the 10000ms 25ms polling tick. M-R12-late uses 10025ms to produce an observable boundary regression."
+    },
+    "M6": "ENV-A06 failed/exit1; restored baseline passes"
+  },
+  "staticAudit": "review-20261029-1506-1793254090904-static.json",
+  "auditLogs": [
+    "review-20261029-1506-1793254090904-audit.json",
+    "review-20261029-1506-1793254090904-supplement.json"
+  ],
+  "restoration": {
+    "all18FormalHashesStillMatch": true,
+    "byteRestored": true,
+    "newTemporaryDirectoriesRemaining": []
+  },
+  "judgment": "重大0・軽微2（テスト不備）。環境単体の再レビュー合格・単体工程完了推奨を保留。正式32件成功を取消すものではなく、検知性不足の差戻し。",
+  "next": "PMが /db-test-create → 単体試験作成者を起動して修正。その後 /db-test-run → 単体試験者が影響範囲を正式再実行、作成者が資料同期、/db-review → 単体試験レビュー者で3未検知変異の再確認。今回の原因はテスト不備であり、設計/実装の一次推定を確定する原因調査者への依頼は不要。",
+  "unverified": [
+    "業務435項目・フォーム補強の新構成正式回帰",
+    "実ブラウザー画面・公式Stable適合",
+    "今回指摘修正後の単体/変異結果",
+    "単体工程完了承認・結合試験着手PM承認"
+  ],
+  "documentUpdateRequest": "レビュー者は既存資料を恒久編集しない。作成者は本summary/audit/TAPをhandoff/索引から参照し、今回の判定・未検知・復元を追記すること。正式成功とレビュー限定結果を分離し、原実行証跡を上書きしない。"
+}

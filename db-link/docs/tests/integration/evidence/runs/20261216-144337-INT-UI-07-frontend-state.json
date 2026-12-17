@@ -1,0 +1,9 @@
+﻿{
+    "item_id":  "INT-UI-07",
+    "test":  "回線・ルーターのF3申込成功結果から対応するF1オーダー詳細へ移動できる",
+    "start":  "2026-12-16T05:43:44.4712120Z",
+    "end":  "2026-12-16T05:43:45.3211788Z",
+    "command":  "node --test --test-name-pattern=\"回線・ルーターのF3申込成功結果から対応するF1オーダー詳細へ移動できる\" tests\\integration\\screens.integration.test.cjs tests\\integration\\main.integration.test.cjs",
+    "exit_code":  0,
+    "pass":  true
+}

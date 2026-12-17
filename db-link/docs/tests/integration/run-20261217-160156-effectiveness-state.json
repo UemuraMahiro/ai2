@@ -1,0 +1,44 @@
+{
+  "run_id": "20261217-160156",
+  "run_date": "2026-12-17",
+  "scope": "limited_mutation_check",
+  "os": "Windows 11",
+  "runtime_go": "go1.27.3",
+  "runtime_node": "v20.13.1",
+  "checks": [
+    {
+      "target": "backend",
+      "source": "backend/f3f7.go",
+      "source_sha256_before": "B5B573181BCDB2A8F7A31820B298747F86222F860DE3D054A4130F39BB31BB31",
+      "temporary_mutation": "Excluded processing orders from Store.dashboard item selection.",
+      "temporary_source_sha256": "6B5A2FF39BED5B4657B8358C11353172C6249B858232B10102BD7151F3981CD9",
+      "test_command": "go test -count=1 -run '^TestIntegrationDashboardSelectsFiveLatestActiveOrders$' .",
+      "mutated_test_exit_code": 1,
+      "detection": "The test failed because ORDER-TIE-B was missing from the expected active-order list.",
+      "mutated_stdout": "run-20261217-160156-effectiveness-backend-mutated.stdout.log",
+      "mutated_stderr": "run-20261217-160156-effectiveness-backend-mutated.stderr.log",
+      "restored_test_exit_code": 0,
+      "restored_sha256": "B5B573181BCDB2A8F7A31820B298747F86222F860DE3D054A4130F39BB31BB31",
+      "restored_stdout": "run-20261217-160156-effectiveness-backend-restored.stdout.log",
+      "restored_stderr": "run-20261217-160156-effectiveness-backend-restored.stderr.log"
+    },
+    {
+      "target": "frontend",
+      "source": "frontend/src/feature-screens.ts",
+      "source_sha256_before": "2596991962D97778B02CD0E31CE2386628E3A0875567EBE58E269EAC0F5F92F6",
+      "temporary_mutation": "Hardcoded the activity page_size to 50 instead of using the saved preference.",
+      "temporary_source_sha256": "AF74DE61149405230C6BFA48D0EEADBF429593489325D93E2660F1D9BB4B2E8C",
+      "test_command": "node --test --test-name-pattern='F7の100件設定' tests/integration/screens.integration.test.cjs",
+      "mutated_test_exit_code": 1,
+      "detection": "The test expected page_size=100 and received page_size=50.",
+      "mutated_tap": "run-20261217-160156-effectiveness-frontend-mutated.tap",
+      "mutated_stderr": "run-20261217-160156-effectiveness-frontend-mutated.stderr.log",
+      "restored_test_exit_code": 0,
+      "restored_sha256": "2596991962D97778B02CD0E31CE2386628E3A0875567EBE58E269EAC0F5F92F6",
+      "restored_tap": "run-20261217-160156-effectiveness-frontend-restored.tap",
+      "restored_stderr": "run-20261217-160156-effectiveness-frontend-restored.stderr.log"
+    }
+  ],
+  "result": "Both representative defects were detected. Both source files were restored and matched their original SHA-256 values.",
+  "limitation": "This check covers only the two named integration tests and does not establish effectiveness for the full test suite."
+}

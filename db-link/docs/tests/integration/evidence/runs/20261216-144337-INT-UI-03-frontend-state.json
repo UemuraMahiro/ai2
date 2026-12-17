@@ -1,0 +1,9 @@
+﻿{
+    "item_id":  "INT-UI-03",
+    "test":  "F2選択ダイアログからF3へ戻ると、入力内容を保持して対象リソースを確定できる",
+    "start":  "2026-12-16T05:43:39.3764196Z",
+    "end":  "2026-12-16T05:43:40.7037006Z",
+    "command":  "node --test --test-name-pattern=\"F2選択ダイアログからF3へ戻ると、入力内容を保持して対象リソースを確定できる\" tests\\integration\\screens.integration.test.cjs tests\\integration\\main.integration.test.cjs",
+    "exit_code":  0,
+    "pass":  true
+}

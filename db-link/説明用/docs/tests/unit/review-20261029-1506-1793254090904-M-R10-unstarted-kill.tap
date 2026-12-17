@@ -1,0 +1,75 @@
+TAP version 13
+# Subtest: ENV-R01 asset success, immediate rejection and body rejection are collected without unhandled rejection
+ok 1 - ENV-R01 asset success, immediate rejection and body rejection are collected without unhandled rejection
+  ---
+  duration_ms: 5.5669
+  ...
+# Subtest: ENV-R02 asset task does not time out at 9999ms, fails at 10000ms and clears timers
+ok 2 - ENV-R02 asset task does not time out at 9999ms, fails at 10000ms and clears timers
+  ---
+  duration_ms: 2.3789
+  ...
+# Subtest: ENV-R03 HTTP success reads requested format, rejects status/redirect and always clears timeout
+ok 3 - ENV-R03 HTTP success reads requested format, rejects status/redirect and always clears timeout
+  ---
+  duration_ms: 3.09
+  ...
+# Subtest: ENV-R04 HTTP default deadline aborts both pending headers and pending body at exactly 10000ms
+ok 4 - ENV-R04 HTTP default deadline aborts both pending headers and pending body at exactly 10000ms
+  ---
+  duration_ms: 5.5557
+  ...
+# Subtest: ENV-R05 malformed body and network failures propagate; unsupported format is rejected before fetching
+ok 5 - ENV-R05 malformed body and network failures propagate; unsupported format is rejected before fetching
+  ---
+  duration_ms: 11.3367
+  ...
+# Subtest: ENV-R06 ownership requires one IPv4 listener with exact PID and finite PowerShell query
+ok 6 - ENV-R06 ownership requires one IPv4 listener with exact PID and finite PowerShell query
+  ---
+  duration_ms: 8.1677
+  ...
+# Subtest: ENV-R07 invalid PID/port, exited child and failed ownership query block confirmation
+ok 7 - ENV-R07 invalid PID/port, exited child and failed ownership query block confirmation
+  ---
+  duration_ms: 7.8406
+  ...
+# Subtest: ENV-R08 owned server isolates storage, records output, confirms ownership and cleans only its child
+ok 8 - ENV-R08 owned server isolates storage, records output, confirms ownership and cleans only its child
+  ---
+  duration_ms: 4.1406
+  ...
+# Subtest: ENV-R09 occupied port and failed preflight close prevent child startup
+ok 9 - ENV-R09 occupied port and failed preflight close prevent child startup
+  ---
+  duration_ms: 6.3332
+  ...
+# Subtest: ENV-R10 spawn failure, early child exit and missing readiness stop and clean up without HTTP work
+ok 10 - ENV-R10 spawn failure, early child exit and missing readiness stop and clean up without HTTP work
+  ---
+  duration_ms: 50.9934
+  ...
+# Subtest: ENV-R11 wrong listener and failed work propagate original error while ensuring cleanup
+ok 11 - ENV-R11 wrong listener and failed work propagate original error while ensuring cleanup
+  ---
+  duration_ms: 7.3566
+  ...
+# Subtest: ENV-R12 cleanup failure remains visible alongside work error; unconfirmed stop preserves storage
+ok 12 - ENV-R12 cleanup failure remains visible alongside work error; unconfirmed stop preserves storage
+  ---
+  duration_ms: 47.7714
+  ...
+# Subtest: ENV-R13 error serialization retains nested failures and environment evidence covers source hashes
+ok 13 - ENV-R13 error serialization retains nested failures and environment evidence covers source hashes
+  ---
+  duration_ms: 5.5178
+  ...
+1..13
+# tests 13
+# suites 0
+# pass 13
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 286.6557

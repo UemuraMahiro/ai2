@@ -1,0 +1,150 @@
+{
+  "role": "unit-tester",
+  "formal": true,
+  "started": "2026-10-29T06:30:30.138Z",
+  "finished": "2026-10-29T06:30:30.902Z",
+  "timeZone": "Asia/Tokyo",
+  "scope": "RR01/RR02 test revision: runtime R01-R13 only; not all 32 environment tests or business/browser qualification",
+  "prerequisite": "Implementation review zero findings and PM unit restart approval recorded in handoff; continuing same unit phase after test-defect correction",
+  "command": "& 'C:\\Program Files\\nodejs\\node.exe' --test --test-concurrency=1 tests\\unit\\runtime.test.cjs",
+  "node": "v20.13.1",
+  "npm": "10.5.2",
+  "powershell": "5.1.26100.9444",
+  "os": {
+    "platform": "win32",
+    "arch": "x64",
+    "release": "10.0.26300"
+  },
+  "exitCode": 0,
+  "signal": null,
+  "executionError": null,
+  "summary": {
+    "tests": 13,
+    "pass": 13,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0,
+    "duration_ms": 222.9658
+  },
+  "expectedCaseIds": [
+    "ENV-R01",
+    "ENV-R02",
+    "ENV-R03",
+    "ENV-R04",
+    "ENV-R05",
+    "ENV-R06",
+    "ENV-R07",
+    "ENV-R08",
+    "ENV-R09",
+    "ENV-R10",
+    "ENV-R11",
+    "ENV-R12",
+    "ENV-R13"
+  ],
+  "cases": [
+    {
+      "id": "ENV-R01",
+      "result": "ok",
+      "name": "asset success, immediate rejection and body rejection are collected without unhandled rejection"
+    },
+    {
+      "id": "ENV-R02",
+      "result": "ok",
+      "name": "asset task does not time out at 9999ms, fails at 10000ms and clears timers"
+    },
+    {
+      "id": "ENV-R03",
+      "result": "ok",
+      "name": "HTTP success reads requested format, rejects status/redirect and always clears timeout"
+    },
+    {
+      "id": "ENV-R04",
+      "result": "ok",
+      "name": "HTTP default deadline aborts both pending headers and pending body at exactly 10000ms"
+    },
+    {
+      "id": "ENV-R05",
+      "result": "ok",
+      "name": "malformed body and network failures propagate; unsupported format is rejected before fetching"
+    },
+    {
+      "id": "ENV-R06",
+      "result": "ok",
+      "name": "ownership requires one IPv4 listener with exact PID and finite PowerShell query"
+    },
+    {
+      "id": "ENV-R07",
+      "result": "ok",
+      "name": "invalid PID/port, exited child and failed ownership query block confirmation"
+    },
+    {
+      "id": "ENV-R08",
+      "result": "ok",
+      "name": "owned server isolates storage, records output, confirms ownership and cleans only its child"
+    },
+    {
+      "id": "ENV-R09",
+      "result": "ok",
+      "name": "occupied port and failed preflight close prevent child startup"
+    },
+    {
+      "id": "ENV-R10",
+      "result": "ok",
+      "name": "spawn failure, early child exit and missing readiness stop and clean up without HTTP work"
+    },
+    {
+      "id": "ENV-R11",
+      "result": "ok",
+      "name": "wrong listener and failed work propagate original error while ensuring cleanup"
+    },
+    {
+      "id": "ENV-R12",
+      "result": "ok",
+      "name": "cleanup failure remains visible alongside work error; unconfirmed stop preserves storage"
+    },
+    {
+      "id": "ENV-R13",
+      "result": "ok",
+      "name": "error serialization retains nested failures and environment evidence covers source hashes"
+    }
+  ],
+  "allExpectedIdsExecuted": true,
+  "hashesBefore": [
+    {
+      "file": "tests\\unit\\runtime.test.cjs",
+      "sha256": "8ef48f7778fe15b345f106a6e552120393498c6f50f30e15d505230cf95b72b9"
+    },
+    {
+      "file": "tests\\unit\\load-cjs.cjs",
+      "sha256": "a185a2183fed4c2f1e7b24922ef5e9ba19c4c2ba793869a131aa67475c8dca2b"
+    },
+    {
+      "file": "tests\\browser\\verification-runtime.cjs",
+      "sha256": "554c35112079c799cf0e3ec5eb12af7179468433eddb93de05bbd82adb1cce80"
+    }
+  ],
+  "hashesAfter": [
+    {
+      "file": "tests\\unit\\runtime.test.cjs",
+      "sha256": "8ef48f7778fe15b345f106a6e552120393498c6f50f30e15d505230cf95b72b9",
+      "unchanged": true
+    },
+    {
+      "file": "tests\\unit\\load-cjs.cjs",
+      "sha256": "a185a2183fed4c2f1e7b24922ef5e9ba19c4c2ba793869a131aa67475c8dca2b",
+      "unchanged": true
+    },
+    {
+      "file": "tests\\browser\\verification-runtime.cjs",
+      "sha256": "554c35112079c799cf0e3ec5eb12af7179468433eddb93de05bbd82adb1cce80",
+      "unchanged": true
+    }
+  ],
+  "changedFiles": [],
+  "newTemporaryDirectoriesRemaining": [],
+  "tap": "docs\\tests\\unit\\run-20261029-153030-runtime-1793255430138.tap",
+  "stderrLog": null,
+  "documentationSync": "pending unit-test-creator",
+  "mutationRecheck": "not performed; three previously undetected mutants require unit-test-reviewer after result synchronization"
+}

@@ -1,0 +1,10 @@
+﻿{
+    "item_id":  "INT-API-02",
+    "test":  "TestIntegrationChangeAndDeleteFeedOrderResourceAndActivityViews",
+    "start":  "2026-12-16T05:42:57.2070510Z",
+    "end":  "2026-12-16T05:43:01.4676218Z",
+    "command":  "go test -count=1 -run \"^TestIntegrationChangeAndDeleteFeedOrderResourceAndActivityViews$\" .",
+    "exit_code":  0,
+    "pass":  true,
+    "log":  "docs/tests/integration/evidence/runs/20261216-144252-INT-API-02-backend.log"
+}

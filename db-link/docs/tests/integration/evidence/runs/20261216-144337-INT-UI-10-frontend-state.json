@@ -1,0 +1,9 @@
+﻿{
+    "item_id":  "INT-UI-10",
+    "test":  "F7の100件設定をルーター一覧・F4・F6へ適用し、F5の固定件数には追加しない",
+    "start":  "2026-12-16T05:43:48.8360025Z",
+    "end":  "2026-12-16T05:43:49.7195039Z",
+    "command":  "node --test --test-name-pattern=\"F7の100件設定をルーター一覧・F4・F6へ適用し、F5の固定件数には追加しない\" tests\\integration\\screens.integration.test.cjs tests\\integration\\main.integration.test.cjs",
+    "exit_code":  0,
+    "pass":  true
+}

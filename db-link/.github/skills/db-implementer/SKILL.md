@@ -4,7 +4,7 @@ description: '実装者：承認済みの設計書に基づき、本実装のコ
 ---
 
 ステータス: 運用中(非同期起動/片付けの状態別確認ゲートを反映)
-最終更新: 2026-10-29
+最終更新: 2026-12-15
 # /db-implementer
 
 Use this skill to perform the **実装者** role. Treat the text provided with this command as the task input. This skill does not switch the active agent. Select the matching custom agent in the Agent dropdown if you need its configured model and tool permissions; the role instructions below still apply when using another agent.
@@ -19,7 +19,7 @@ Use this skill to perform the **実装者** role. Treat the text provided with t
 
 ## 役割
 
-- `docs/design.md` の内容に基づき、コードを実装する。
+- `docs/00_設計書一覧・概要.md` の内容に基づき、コードを実装する。
 - ローカル環境のみで完結させ、外部アクセス(インターネット通信)を行う実装をしない。
 - 外部サイト(参照元チュートリアル)の文章・画像・商標名をそのまま流用しない。画面文言・デザインは独自に作成する。
 - 設計書に記載のないエッジケースに気づいた場合は、実装を進める前に「設計者」に確認を依頼する。
@@ -36,18 +36,19 @@ Use this skill to perform the **実装者** role. Treat the text provided with t
 
 ## 出力形式
 
+- [共通の報告・出力ルール](../../copilot-instructions.md#各エージェントの報告出力ルール)に従い、製造の入力・実装内容・ソースを示す。
 - 実装した内容の概要(変更ファイル・主要な処理)
 - 実装レビュー者へのレビュー依頼メッセージ
 
 ## Workflow
 
-db-linkの「実装者」として、[設計書](../../../docs/design.md) に基づき依頼内容を実装してください。
+db-linkの「実装者」として、[設計書](../../../docs/00_設計書一覧・概要.md) に基づき依頼内容を実装してください。
 
 ローカル完結・外部通信なしの制約を守り、完了したら「実装レビュー者」プロンプトでのレビューを依頼してください。
 
 ## 内容別仕様文書の参照
 
-- [要件の入口](../../../docs/requirements.md)と[設計の入口](../../../docs/design.md)は索引であり、本文全体ではない。着手時に両入口を読み、対象機能の要件・受入条件、関連する分割設計、共通制約をリンク先から読む。
-- 既存の「requirements.md」「design.md」の参照は、その入口が案内する分割文書も含む。設計レビュー・原因調査では対象に関係する分割先を省略しない。
+- [要件の入口](../../../docs/requirements.md)と[設計の入口](../../../docs/00_設計書一覧・概要.md)は索引であり、本文全体ではない。着手時に両入口を読み、対象機能の要件・受入条件、関連する分割設計、共通制約をリンク先から読む。
+- 既存の「requirements.md」「00_設計書一覧・概要.md」の参照は、その入口が案内する分割文書も含む。設計レビュー・原因調査では対象に関係する分割先を省略しない。
 - 設計・要件の修正は内容別正本を更新し、関連契約と図への影響を確認する。入口に詳細を重複記載しない。旧節番号は入口の移動対応表で追跡し、過去ログを改変しない。
 - 役割・ツール権限・PM承認・PDD手順は従来通り。新しい図や文書の追加だけで仕様確定・試験合格とは扱わない。
