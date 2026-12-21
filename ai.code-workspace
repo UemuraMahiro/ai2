@@ -1,0 +1,17 @@
+{
+	"folders": [
+		{
+			"path": "."
+		},
+		{
+			"path": "db-link"
+		}
+	],
+	"settings": {
+		"chat.promptFiles": true,
+		"chat.promptFilesLocations": {
+			".github/prompts": true,
+			"db-link/.github/prompts": true
+		}
+	}
+}
